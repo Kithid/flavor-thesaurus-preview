@@ -7,7 +7,7 @@ import { apiCatalog, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import { ENTITY_LABEL, type EntityType, type SearchHit } from "@/lib/types";
 import { FAMILIES, WHEEL_ORDER } from "@/lib/families";
 import { AssetPicture } from "./AssetPicture";
-import { getCompoundArtUrl, getFoodArt, getTechniqueArtUrl } from "@/lib/artManifest";
+import { getCompoundArtUrl, getFoodArt, getTechniqueThumbUrl } from "@/lib/artManifest";
 import { FamilyChip } from "./FamilyChip";
 import { Formula } from "./Formula";
 
@@ -315,9 +315,9 @@ export function SearchPageClient({
               : hit.type === "compound"
                 ? getCompoundArtUrl(hit.id)
                 : hit.type === "technique"
-                  ? getTechniqueArtUrl(hit.id)
+                  ? getTechniqueThumbUrl(hit.id)
                   : null;
-          const isWebpThumb = hit.type === "food" && foodArt?.kind === "webp";
+          const isWebpThumb = (hit.type === "food" && Boolean(foodArt)) || hit.type === "technique";
           return (
           <Link key={`${hit.type}-${hit.id}`} href={hit.href} className="card search-result-card" style={{ textDecoration: "none", color: "inherit" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 14, alignItems: "flex-start" }}>

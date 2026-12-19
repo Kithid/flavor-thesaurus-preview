@@ -6,6 +6,8 @@ const bundles = [
   "static-assets.b64.json",
   "art-foods-b64-1.json",
   "art-foods-b64-2.json",
+  "art-categories-b64.json",
+  "art-techniques-b64.json",
 ];
 
 let total = 0;

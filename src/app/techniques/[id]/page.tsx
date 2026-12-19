@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { PrintBriefButton } from "@/components/PrintBriefButton";
-import { getTechniqueInlineSvg } from "@/lib/artSvgs.server";
+import { getTechniqueArtUrl } from "@/lib/artManifest";
 import { getTechniqueDetail, listTechniques } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
   if (!detail) notFound();
   const { technique, foods, relatedCompounds, customFields } = detail;
 
-  const techniqueSvg = getTechniqueInlineSvg(technique.id);
+  const techniqueArtUrl = getTechniqueArtUrl(technique.id);
   const populatedParams = PARAM_LABELS.filter(({ key }) => Boolean(technique.parameters?.[key]));
   const allSources = [technique.source, ...foods.map((f) => f.source)];
 
@@ -42,12 +42,21 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
           </div>
           <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{technique.mechanism}</p>
         </div>
-        {techniqueSvg ? (
+        {techniqueArtUrl ? (
           <figure
             className="technique-diagram-badge"
-            aria-label={`Monoline diagram for ${technique.name}`}
-            dangerouslySetInnerHTML={{ __html: techniqueSvg }}
-          />
+            aria-label={`Botanical illustration for ${technique.name}`}
+          >
+            <img
+              src={techniqueArtUrl}
+              alt={`Editorial botanical illustration of ${technique.name}`}
+              width={140}
+              height={140}
+              loading="lazy"
+              decoding="async"
+              className="technique-diagram-img"
+            />
+          </figure>
         ) : null}
       </div>
 

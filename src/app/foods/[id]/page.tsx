@@ -9,7 +9,6 @@ import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
 import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
 import { getFoodArt } from "@/lib/artManifest";
-import { getCategoryInlineSvg } from "@/lib/artSvgs.server";
 import { computeFoodReceptorProfile } from "@/lib/receptors";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getFoodDetail, listFoods } from "@/lib/queries";
@@ -39,7 +38,6 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
   const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
 
   const foodArt = getFoodArt(food.id, food.category);
-  const categoryInlineSvg = foodArt?.kind !== "webp" ? getCategoryInlineSvg(food.id, food.category) : null;
 
   const allSources = [
     food.source,
@@ -69,11 +67,22 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
           <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{food.description}</p>
         </div>
 
-        {foodArt?.kind === "webp" ? (
-          <figure className="dossier-spot-art" aria-label={`Botanical illustration of ${food.name}`}>
+        {foodArt ? (
+          <figure
+            className="dossier-spot-art"
+            aria-label={
+              foodArt.kind === "webp"
+                ? `Botanical illustration of ${food.name}`
+                : `Botanical illustration for ${food.category}`
+            }
+          >
             <img
               src={foodArt.src}
-              alt={`Editorial botanical illustration of ${food.name}`}
+              alt={
+                foodArt.kind === "webp"
+                  ? `Editorial botanical illustration of ${food.name}`
+                  : `Editorial botanical illustration for ${food.category}`
+              }
               width={220}
               height={220}
               loading="lazy"
@@ -81,12 +90,6 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
               className="dossier-spot-img"
             />
           </figure>
-        ) : categoryInlineSvg ? (
-          <figure
-            className="dossier-spot-art dossier-spot-art--svg"
-            aria-label={`${food.category} editorial line illustration`}
-            dangerouslySetInnerHTML={{ __html: categoryInlineSvg }}
-          />
         ) : null}
       </div>
 

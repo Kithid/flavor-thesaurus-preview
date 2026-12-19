@@ -2,11 +2,15 @@ import rawManifest from "../../public/art/manifest.json";
 
 export type ArtManifest = {
   version: string;
-  generated: string;
+  generated?: string;
   compounds: Record<string, { path: string; bytes: number; pubchemCid?: number; accentFamily?: string }>;
-  categories: Record<string, { path: string; bytes: number; category: string; foodIds: string[] }>;
-  techniques: Record<string, { path: string; bytes: number }>;
+  categories: Record<
+    string,
+    { path: string; bytes: number; thumbPath: string; thumbBytes: number; category: string; foodIds: string[] }
+  >;
+  techniques: Record<string, { path: string; bytes: number; thumbPath: string; thumbBytes: number }>;
   foods: Record<string, { path: string; bytes: number; thumbPath: string; thumbBytes: number }>;
+  site?: Record<string, { path: string; bytes: number; width?: number; height?: number }>;
 };
 
 export const ART_MANIFEST = rawManifest as unknown as ArtManifest;
@@ -20,18 +24,21 @@ function slugifyCategory(cat: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-const CATEGORY_BY_NAME = new Map<string, { slug: string; path: string }>();
-const CATEGORY_BY_FOOD_ID = new Map<string, { slug: string; path: string }>();
+type CategoryArtEntry = { slug: string; path: string; thumbPath: string };
+
+const CATEGORY_BY_NAME = new Map<string, CategoryArtEntry>();
+const CATEGORY_BY_FOOD_ID = new Map<string, CategoryArtEntry>();
 
 for (const [slug, entry] of Object.entries(ART_MANIFEST.categories ?? {})) {
-  CATEGORY_BY_NAME.set(entry.category.toLowerCase(), { slug, path: entry.path });
-  CATEGORY_BY_NAME.set(slug.toLowerCase(), { slug, path: entry.path });
+  const item: CategoryArtEntry = { slug, path: entry.path, thumbPath: entry.thumbPath };
+  CATEGORY_BY_NAME.set(entry.category.toLowerCase(), item);
+  CATEGORY_BY_NAME.set(slug.toLowerCase(), item);
   for (const fid of entry.foodIds ?? []) {
-    CATEGORY_BY_FOOD_ID.set(fid, { slug, path: entry.path });
+    CATEGORY_BY_FOOD_ID.set(fid, item);
   }
 }
 
-export function resolveCategorySlug(foodId: string, category?: string): { slug: string; path: string } | null {
+export function resolveCategorySlug(foodId: string, category?: string): CategoryArtEntry | null {
   if (category) {
     const direct = CATEGORY_BY_NAME.get(category.toLowerCase());
     if (direct) return direct;
@@ -59,7 +66,7 @@ export function resolveCategorySlug(foodId: string, category?: string): { slug: 
 
 export type FoodArtResult =
   | { kind: "webp"; src: string; thumbSrc: string; fallbackCategoryPath: string | null }
-  | { kind: "category-svg"; src: string; thumbSrc: string; slug: string }
+  | { kind: "category-webp"; src: string; thumbSrc: string; slug: string }
   | null;
 
 export function getFoodArt(foodId: string, category?: string): FoodArtResult {
@@ -74,8 +81,12 @@ export function getFoodArt(foodId: string, category?: string): FoodArtResult {
     };
   }
   if (cat) {
-    const url = `${BASE_PATH}/art/${cat.path}`;
-    return { kind: "category-svg", src: url, thumbSrc: url, slug: cat.slug };
+    return {
+      kind: "category-webp",
+      src: `${BASE_PATH}/art/${cat.path}`,
+      thumbSrc: `${BASE_PATH}/art/${cat.thumbPath}`,
+      slug: cat.slug,
+    };
   }
   return null;
 }
@@ -88,4 +99,9 @@ export function getCompoundArtUrl(compoundId: string): string | null {
 export function getTechniqueArtUrl(techniqueId: string): string | null {
   const entry = ART_MANIFEST.techniques?.[techniqueId];
   return entry ? `${BASE_PATH}/art/${entry.path}` : null;
+}
+
+export function getTechniqueThumbUrl(techniqueId: string): string | null {
+  const entry = ART_MANIFEST.techniques?.[techniqueId];
+  return entry ? `${BASE_PATH}/art/${entry.thumbPath}` : null;
 }

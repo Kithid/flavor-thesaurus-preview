@@ -273,14 +273,13 @@ a:hover { text-decoration-thickness: 2px; }
   max-height: min(64vh, 620px);
   object-fit: contain;
   object-position: right center;
-  mix-blend-mode: multiply;
   pointer-events: none;
   z-index: 0;
 }
 .hero-illo { display: block; }
 .hero-illo-mobile { display: none; }
 
-.illo { display: block; width: 100%; mix-blend-mode: multiply; }
+.illo { display: block; width: 100%; }
 
 .section { padding: 96px 0; }
 .section + .section { border-top: 1px solid var(--hairline); }
@@ -688,9 +687,8 @@ a:hover { text-decoration-thickness: 2px; }
   height: auto;
   display: block;
 }
-.hero-illo img { height: 100%; object-fit: contain; object-position: right center; mix-blend-mode: multiply; }
-.hero-illo-mobile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 75% 50%; mix-blend-mode: multiply; }
-.illo img { mix-blend-mode: multiply; }
+.hero-illo img { height: 100%; object-fit: contain; object-position: right center; }
+.hero-illo-mobile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 75% 50%; }
 
 .admin-grid { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -715,7 +713,7 @@ input.field:focus, select.field:focus, textarea.field:focus {
   text-align: center;
   padding: 64px 24px;
 }
-.empty img, .empty picture { width: min(280px, 70%); margin-inline: auto; mix-blend-mode: multiply; }
+.empty img, .empty picture { width: min(280px, 70%); margin-inline: auto; }
 
 .sr-only {
   position: absolute;
@@ -1569,7 +1567,6 @@ input.field:focus, select.field:focus, textarea.field:focus {
   width: 220px;
   height: 220px;
   object-fit: contain;
-  mix-blend-mode: multiply;
   display: block;
 }
 .dossier-spot-art--svg svg {
@@ -1640,11 +1637,11 @@ input.field:focus, select.field:focus, textarea.field:focus {
   }
 }
 
-/* Technique Monoline Micro-Diagram */
+/* Technique Botanical Illustration */
 .technique-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 24px;
   align-items: start;
 }
 .technique-header-copy {
@@ -1652,30 +1649,27 @@ input.field:focus, select.field:focus, textarea.field:focus {
 }
 .technique-diagram-badge {
   margin: 0;
-  width: 96px;
-  height: 96px;
-  border-radius: 12px;
-  border: 1px solid var(--hairline);
-  background: var(--paper);
+  width: 140px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  flex-shrink: 0;
 }
-.technique-diagram-badge svg {
+.technique-diagram-img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
   display: block;
 }
 @media (max-width: 640px) {
   .technique-header {
-    grid-template-columns: minmax(0, 1fr) 64px;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 14px;
   }
   .technique-diagram-badge {
-    width: 64px;
-    height: 64px;
-    padding: 8px;
+    width: 88px;
+    height: 88px;
   }
 }
 
@@ -1691,13 +1685,12 @@ input.field:focus, select.field:focus, textarea.field:focus {
   overflow: hidden;
 }
 .search-thumb--webp {
-  background: var(--canvas);
+  background: transparent;
 }
 .search-thumb--webp img {
   width: 56px;
   height: 56px;
   object-fit: contain;
-  mix-blend-mode: multiply;
   display: block;
 }
 .search-thumb--svg {

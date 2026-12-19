@@ -1,6 +1,14 @@
 {
-  "version": "1.4",
-  "generated": "2026-12-19",
+  "version": "1.4.1",
+  "generated": "2026-12-20",
+  "backgroundSpec": {
+    "format": "RGBA WebP (alpha-transparent background)",
+    "liveCanvasMeasured": "#F7F2E9",
+    "liveCanvasToken": "#FAF7F2",
+    "livePaperToken": "#FFFDF9",
+    "beforeImageBg": "#FBF8F2",
+    "afterImageBg": "transparent (alpha=0, 0-delta match on desktop & mobile)"
+  },
   "compounds": {
     "vanillin": {
       "path": "compounds/vanillin.svg",
@@ -521,8 +529,10 @@
   },
   "categories": {
     "beer": {
-      "path": "categories/beer.svg",
-      "bytes": 778,
+      "path": "categories/beer.webp",
+      "bytes": 12968,
+      "thumbPath": "categories/beer-thumb.webp",
+      "thumbBytes": 4002,
       "category": "Beer",
       "foodIds": [
         "beer-ipa",
@@ -537,16 +547,20 @@
       ]
     },
     "beverages-aromatics": {
-      "path": "categories/beverages-aromatics.svg",
-      "bytes": 509,
+      "path": "categories/beverages-aromatics.webp",
+      "bytes": 12620,
+      "thumbPath": "categories/beverages-aromatics-thumb.webp",
+      "thumbBytes": 3794,
       "category": "Beverages & Aromatics",
       "foodIds": [
         "aromatic-bitters"
       ]
     },
     "dairy-eggs": {
-      "path": "categories/dairy-eggs.svg",
-      "bytes": 620,
+      "path": "categories/dairy-eggs.webp",
+      "bytes": 11066,
+      "thumbPath": "categories/dairy-eggs-thumb.webp",
+      "thumbBytes": 2940,
       "category": "Dairy & Eggs",
       "foodIds": [
         "butter",
@@ -560,8 +574,10 @@
       ]
     },
     "fermented-condiments": {
-      "path": "categories/fermented-condiments.svg",
-      "bytes": 701,
+      "path": "categories/fermented-condiments.webp",
+      "bytes": 16102,
+      "thumbPath": "categories/fermented-condiments-thumb.webp",
+      "thumbBytes": 4514,
       "category": "Fermented & Condiments",
       "foodIds": [
         "soy-sauce",
@@ -575,8 +591,10 @@
       ]
     },
     "fruits": {
-      "path": "categories/fruits.svg",
-      "bytes": 687,
+      "path": "categories/fruits.webp",
+      "bytes": 14684,
+      "thumbPath": "categories/fruits-thumb.webp",
+      "thumbBytes": 3974,
       "category": "Fruits",
       "foodIds": [
         "strawberry",
@@ -600,8 +618,10 @@
       ]
     },
     "grains-legumes": {
-      "path": "categories/grains-legumes.svg",
-      "bytes": 901,
+      "path": "categories/grains-legumes.webp",
+      "bytes": 26458,
+      "thumbPath": "categories/grains-legumes-thumb.webp",
+      "thumbBytes": 7384,
       "category": "Grains & Legumes",
       "foodIds": [
         "basmati-rice",
@@ -613,8 +633,10 @@
       ]
     },
     "herbs": {
-      "path": "categories/herbs.svg",
-      "bytes": 656,
+      "path": "categories/herbs.webp",
+      "bytes": 24278,
+      "thumbPath": "categories/herbs-thumb.webp",
+      "thumbBytes": 6572,
       "category": "Herbs",
       "foodIds": [
         "sweet-basil",
@@ -633,8 +655,10 @@
       ]
     },
     "meats-seafood": {
-      "path": "categories/meats-seafood.svg",
-      "bytes": 576,
+      "path": "categories/meats-seafood.webp",
+      "bytes": 13594,
+      "thumbPath": "categories/meats-seafood-thumb.webp",
+      "thumbBytes": 3678,
       "category": "Meats & Seafood",
       "foodIds": [
         "roasted-beef",
@@ -649,8 +673,10 @@
       ]
     },
     "non-alcoholic-beverages": {
-      "path": "categories/non-alcoholic-beverages.svg",
-      "bytes": 715,
+      "path": "categories/non-alcoholic-beverages.webp",
+      "bytes": 13062,
+      "thumbPath": "categories/non-alcoholic-beverages-thumb.webp",
+      "thumbBytes": 3396,
       "category": "Non-Alcoholic Beverages",
       "foodIds": [
         "roasted-coffee",
@@ -665,8 +691,10 @@
       ]
     },
     "nuts-seeds": {
-      "path": "categories/nuts-seeds.svg",
-      "bytes": 714,
+      "path": "categories/nuts-seeds.webp",
+      "bytes": 17710,
+      "thumbPath": "categories/nuts-seeds-thumb.webp",
+      "thumbBytes": 3998,
       "category": "Nuts & Seeds",
       "foodIds": [
         "almond",
@@ -679,8 +707,10 @@
       ]
     },
     "oils-fats": {
-      "path": "categories/oils-fats.svg",
-      "bytes": 796,
+      "path": "categories/oils-fats.webp",
+      "bytes": 13766,
+      "thumbPath": "categories/oils-fats-thumb.webp",
+      "thumbBytes": 3846,
       "category": "Oils & Fats",
       "foodIds": [
         "extra-virgin-olive-oil",
@@ -689,8 +719,10 @@
       ]
     },
     "spices": {
-      "path": "categories/spices.svg",
-      "bytes": 660,
+      "path": "categories/spices.webp",
+      "bytes": 16276,
+      "thumbPath": "categories/spices-thumb.webp",
+      "thumbBytes": 3890,
       "category": "Spices",
       "foodIds": [
         "black-pepper",
@@ -713,8 +745,10 @@
       ]
     },
     "spirits-liqueurs": {
-      "path": "categories/spirits-liqueurs.svg",
-      "bytes": 501,
+      "path": "categories/spirits-liqueurs.webp",
+      "bytes": 18970,
+      "thumbPath": "categories/spirits-liqueurs-thumb.webp",
+      "thumbBytes": 5246,
       "category": "Spirits & Liqueurs",
       "foodIds": [
         "bourbon",
@@ -728,8 +762,10 @@
       ]
     },
     "sweets-chocolates": {
-      "path": "categories/sweets-chocolates.svg",
-      "bytes": 629,
+      "path": "categories/sweets-chocolates.webp",
+      "bytes": 18170,
+      "thumbPath": "categories/sweets-chocolates-thumb.webp",
+      "thumbBytes": 3834,
       "category": "Sweets & Chocolates",
       "foodIds": [
         "dark-chocolate",
@@ -740,8 +776,10 @@
       ]
     },
     "vegetables": {
-      "path": "categories/vegetables.svg",
-      "bytes": 592,
+      "path": "categories/vegetables.webp",
+      "bytes": 21788,
+      "thumbPath": "categories/vegetables-thumb.webp",
+      "thumbBytes": 5148,
       "category": "Vegetables",
       "foodIds": [
         "tomato",
@@ -761,8 +799,10 @@
       ]
     },
     "wine": {
-      "path": "categories/wine.svg",
-      "bytes": 737,
+      "path": "categories/wine.webp",
+      "bytes": 14738,
+      "thumbPath": "categories/wine-thumb.webp",
+      "thumbBytes": 4006,
       "category": "Wine",
       "foodIds": [
         "red-wine",
@@ -782,366 +822,392 @@
   },
   "techniques": {
     "maillard-browning": {
-      "path": "techniques/maillard-browning.svg",
-      "bytes": 490
+      "path": "techniques/maillard-browning.webp",
+      "bytes": 24550,
+      "thumbPath": "techniques/maillard-browning-thumb.webp",
+      "thumbBytes": 4926
     },
     "caramelization": {
-      "path": "techniques/caramelization.svg",
-      "bytes": 419
+      "path": "techniques/caramelization.webp",
+      "bytes": 14514,
+      "thumbPath": "techniques/caramelization-thumb.webp",
+      "thumbBytes": 3854
     },
     "dry-toasting-spices": {
-      "path": "techniques/dry-toasting-spices.svg",
-      "bytes": 466
+      "path": "techniques/dry-toasting-spices.webp",
+      "bytes": 22150,
+      "thumbPath": "techniques/dry-toasting-spices-thumb.webp",
+      "thumbBytes": 5048
     },
     "oil-blooming": {
-      "path": "techniques/oil-blooming.svg",
-      "bytes": 459
+      "path": "techniques/oil-blooming.webp",
+      "bytes": 10024,
+      "thumbPath": "techniques/oil-blooming-thumb.webp",
+      "thumbBytes": 2882
     },
     "lactic-fermentation": {
-      "path": "techniques/lactic-fermentation.svg",
-      "bytes": 467
+      "path": "techniques/lactic-fermentation.webp",
+      "bytes": 25766,
+      "thumbPath": "techniques/lactic-fermentation-thumb.webp",
+      "thumbBytes": 4758
     },
     "koji-fermentation": {
-      "path": "techniques/koji-fermentation.svg",
-      "bytes": 451
+      "path": "techniques/koji-fermentation.webp",
+      "bytes": 22898,
+      "thumbPath": "techniques/koji-fermentation-thumb.webp",
+      "thumbBytes": 4452
     },
     "enzymatic-cleavage": {
-      "path": "techniques/enzymatic-cleavage.svg",
-      "bytes": 355
+      "path": "techniques/enzymatic-cleavage.webp",
+      "bytes": 16564,
+      "thumbPath": "techniques/enzymatic-cleavage-thumb.webp",
+      "thumbBytes": 3928
     },
     "wood-smoking": {
-      "path": "techniques/wood-smoking.svg",
-      "bytes": 318
+      "path": "techniques/wood-smoking.webp",
+      "bytes": 13178,
+      "thumbPath": "techniques/wood-smoking-thumb.webp",
+      "thumbBytes": 3516
     },
     "dry-aging": {
-      "path": "techniques/dry-aging.svg",
-      "bytes": 392
+      "path": "techniques/dry-aging.webp",
+      "bytes": 19428,
+      "thumbPath": "techniques/dry-aging-thumb.webp",
+      "thumbBytes": 3748
     },
     "slow-braising": {
-      "path": "techniques/slow-braising.svg",
-      "bytes": 420
+      "path": "techniques/slow-braising.webp",
+      "bytes": 21094,
+      "thumbPath": "techniques/slow-braising-thumb.webp",
+      "thumbBytes": 4886
     },
     "charring-grilling": {
-      "path": "techniques/charring-grilling.svg",
-      "bytes": 413
+      "path": "techniques/charring-grilling.webp",
+      "bytes": 22906,
+      "thumbPath": "techniques/charring-grilling-thumb.webp",
+      "thumbBytes": 4242
     },
     "pickling-acidification": {
-      "path": "techniques/pickling-acidification.svg",
-      "bytes": 424
+      "path": "techniques/pickling-acidification.webp",
+      "bytes": 12704,
+      "thumbPath": "techniques/pickling-acidification-thumb.webp",
+      "thumbBytes": 2948
     },
     "steeping-infusion": {
-      "path": "techniques/steeping-infusion.svg",
-      "bytes": 378
+      "path": "techniques/steeping-infusion.webp",
+      "bytes": 17148,
+      "thumbPath": "techniques/steeping-infusion-thumb.webp",
+      "thumbBytes": 4008
     },
     "alcohol-extraction": {
-      "path": "techniques/alcohol-extraction.svg",
-      "bytes": 437
+      "path": "techniques/alcohol-extraction.webp",
+      "bytes": 14764,
+      "thumbPath": "techniques/alcohol-extraction-thumb.webp",
+      "thumbBytes": 3452
     },
     "browning-butter": {
-      "path": "techniques/browning-butter.svg",
-      "bytes": 439
+      "path": "techniques/browning-butter.webp",
+      "bytes": 16372,
+      "thumbPath": "techniques/browning-butter-thumb.webp",
+      "thumbBytes": 3680
     },
     "malting": {
-      "path": "techniques/malting.svg",
-      "bytes": 435
+      "path": "techniques/malting.webp",
+      "bytes": 11932,
+      "thumbPath": "techniques/malting-thumb.webp",
+      "thumbBytes": 3088
     },
     "nixtamalization": {
-      "path": "techniques/nixtamalization.svg",
-      "bytes": 387
+      "path": "techniques/nixtamalization.webp",
+      "bytes": 24038,
+      "thumbPath": "techniques/nixtamalization-thumb.webp",
+      "thumbBytes": 4798
     },
     "sun-drying-dehydrating": {
-      "path": "techniques/sun-drying-dehydrating.svg",
-      "bytes": 381
+      "path": "techniques/sun-drying-dehydrating.webp",
+      "bytes": 20894,
+      "thumbPath": "techniques/sun-drying-dehydrating-thumb.webp",
+      "thumbBytes": 3708
     },
     "salt-curing": {
-      "path": "techniques/salt-curing.svg",
-      "bytes": 385
+      "path": "techniques/salt-curing.webp",
+      "bytes": 17028,
+      "thumbPath": "techniques/salt-curing-thumb.webp",
+      "thumbBytes": 3468
     },
     "roasting-baking": {
-      "path": "techniques/roasting-baking.svg",
-      "bytes": 383
+      "path": "techniques/roasting-baking.webp",
+      "bytes": 19936,
+      "thumbPath": "techniques/roasting-baking-thumb.webp",
+      "thumbBytes": 4160
     },
     "emulsification": {
-      "path": "techniques/emulsification.svg",
-      "bytes": 468
+      "path": "techniques/emulsification.webp",
+      "bytes": 15864,
+      "thumbPath": "techniques/emulsification-thumb.webp",
+      "thumbBytes": 3862
     },
     "oak-barrel-aging": {
-      "path": "techniques/oak-barrel-aging.svg",
-      "bytes": 364
+      "path": "techniques/oak-barrel-aging.webp",
+      "bytes": 14226,
+      "thumbPath": "techniques/oak-barrel-aging-thumb.webp",
+      "thumbBytes": 3530
     }
   },
   "foods": {
     "almond": {
       "path": "foods/almond.webp",
-      "bytes": 24768,
+      "bytes": 32782,
       "thumbPath": "foods/almond-thumb.webp",
-      "thumbBytes": 2934
+      "thumbBytes": 7978
     },
     "apple": {
       "path": "foods/apple.webp",
-      "bytes": 26542,
+      "bytes": 33082,
       "thumbPath": "foods/apple-thumb.webp",
-      "thumbBytes": 2840
+      "thumbBytes": 7722
     },
     "black-pepper": {
       "path": "foods/black-pepper.webp",
-      "bytes": 16988,
+      "bytes": 25154,
       "thumbPath": "foods/black-pepper-thumb.webp",
-      "thumbBytes": 2428
+      "thumbBytes": 8060
     },
     "blue-cheese": {
       "path": "foods/blue-cheese.webp",
-      "bytes": 27456,
+      "bytes": 34218,
       "thumbPath": "foods/blue-cheese-thumb.webp",
-      "thumbBytes": 3158
+      "thumbBytes": 7540
     },
     "bourbon": {
       "path": "foods/bourbon.webp",
-      "bytes": 10224,
+      "bytes": 13270,
       "thumbPath": "foods/bourbon-thumb.webp",
-      "thumbBytes": 1358
+      "thumbBytes": 3810
     },
     "brut-champagne": {
       "path": "foods/brut-champagne.webp",
-      "bytes": 15022,
+      "bytes": 21074,
       "thumbPath": "foods/brut-champagne-thumb.webp",
-      "thumbBytes": 1716
+      "thumbBytes": 5876
     },
     "butter": {
       "path": "foods/butter.webp",
-      "bytes": 16918,
+      "bytes": 19918,
       "thumbPath": "foods/butter-thumb.webp",
-      "thumbBytes": 1632
+      "thumbBytes": 4124
     },
     "cabernet-sauvignon": {
       "path": "foods/cabernet-sauvignon.webp",
-      "bytes": 21062,
+      "bytes": 26666,
       "thumbPath": "foods/cabernet-sauvignon-thumb.webp",
-      "thumbBytes": 2584
+      "thumbBytes": 6658
     },
     "ceremonial-matcha": {
       "path": "foods/ceremonial-matcha.webp",
-      "bytes": 23028,
+      "bytes": 30964,
       "thumbPath": "foods/ceremonial-matcha-thumb.webp",
-      "thumbBytes": 2320
+      "thumbBytes": 7166
     },
     "chili-pepper": {
       "path": "foods/chili-pepper.webp",
-      "bytes": 7264,
+      "bytes": 10858,
       "thumbPath": "foods/chili-pepper-thumb.webp",
-      "thumbBytes": 1148
+      "thumbBytes": 3780
     },
     "cinnamon": {
       "path": "foods/cinnamon.webp",
-      "bytes": 27244,
+      "bytes": 34556,
       "thumbPath": "foods/cinnamon-thumb.webp",
-      "thumbBytes": 2968
+      "thumbBytes": 7872
     },
     "dark-chocolate": {
       "path": "foods/dark-chocolate.webp",
-      "bytes": 32414,
+      "bytes": 35274,
       "thumbPath": "foods/dark-chocolate-thumb.webp",
-      "thumbBytes": 3548
+      "thumbBytes": 7970
     },
     "dry-irish-stout": {
       "path": "foods/dry-irish-stout.webp",
-      "bytes": 26808,
+      "bytes": 33984,
       "thumbPath": "foods/dry-irish-stout-thumb.webp",
-      "thumbBytes": 3470
+      "thumbBytes": 8058
     },
     "fig": {
       "path": "foods/fig.webp",
-      "bytes": 27850,
+      "bytes": 32440,
       "thumbPath": "foods/fig-thumb.webp",
-      "thumbBytes": 2636
+      "thumbBytes": 6104
     },
     "garlic": {
       "path": "foods/garlic.webp",
-      "bytes": 16774,
+      "bytes": 22638,
       "thumbPath": "foods/garlic-thumb.webp",
-      "thumbBytes": 1706
+      "thumbBytes": 6020
     },
     "ginger": {
       "path": "foods/ginger.webp",
-      "bytes": 16504,
+      "bytes": 21368,
       "thumbPath": "foods/ginger-thumb.webp",
-      "thumbBytes": 1968
+      "thumbBytes": 5052
     },
     "green-tea": {
       "path": "foods/green-tea.webp",
-      "bytes": 20274,
+      "bytes": 25756,
       "thumbPath": "foods/green-tea-thumb.webp",
-      "thumbBytes": 2386
+      "thumbBytes": 6160
     },
     "hazelnut": {
       "path": "foods/hazelnut.webp",
-      "bytes": 33508,
+      "bytes": 34592,
       "thumbPath": "foods/hazelnut-thumb.webp",
-      "thumbBytes": 3418
+      "thumbBytes": 7874
     },
     "honey": {
       "path": "foods/honey.webp",
-      "bytes": 33756,
+      "bytes": 35368,
       "thumbPath": "foods/honey-thumb.webp",
-      "thumbBytes": 4450
+      "thumbBytes": 7946
     },
     "kimchi": {
       "path": "foods/kimchi.webp",
-      "bytes": 34530,
+      "bytes": 35288,
       "thumbPath": "foods/kimchi-thumb.webp",
-      "thumbBytes": 3386
+      "thumbBytes": 7560
     },
     "lemon": {
       "path": "foods/lemon.webp",
-      "bytes": 21004,
+      "bytes": 26086,
       "thumbPath": "foods/lemon-thumb.webp",
-      "thumbBytes": 1994
+      "thumbBytes": 5978
     },
     "london-dry-gin": {
       "path": "foods/london-dry-gin.webp",
-      "bytes": 24668,
+      "bytes": 33040,
       "thumbPath": "foods/london-dry-gin-thumb.webp",
-      "thumbBytes": 3090
+      "thumbBytes": 8092
     },
     "mint": {
       "path": "foods/mint.webp",
-      "bytes": 19696,
+      "bytes": 24684,
       "thumbPath": "foods/mint-thumb.webp",
-      "thumbBytes": 1832
+      "thumbBytes": 6056
     },
     "miso": {
       "path": "foods/miso.webp",
-      "bytes": 21396,
+      "bytes": 28154,
       "thumbPath": "foods/miso-thumb.webp",
-      "thumbBytes": 2582
+      "thumbBytes": 6386
     },
     "oyster": {
       "path": "foods/oyster.webp",
-      "bytes": 32174,
+      "bytes": 33156,
       "thumbPath": "foods/oyster-thumb.webp",
-      "thumbBytes": 3106
+      "thumbBytes": 7368
     },
     "parmigiano-reggiano": {
       "path": "foods/parmigiano-reggiano.webp",
-      "bytes": 33766,
+      "bytes": 34524,
       "thumbPath": "foods/parmigiano-reggiano-thumb.webp",
-      "thumbBytes": 3344
+      "thumbBytes": 7954
     },
     "peach": {
       "path": "foods/peach.webp",
-      "bytes": 26822,
+      "bytes": 32566,
       "thumbPath": "foods/peach-thumb.webp",
-      "thumbBytes": 2728
+      "thumbBytes": 7182
     },
     "roasted-beef": {
       "path": "foods/roasted-beef.webp",
-      "bytes": 34548,
+      "bytes": 33868,
       "thumbPath": "foods/roasted-beef-thumb.webp",
-      "thumbBytes": 3426
+      "thumbBytes": 7208
     },
     "roasted-coffee": {
       "path": "foods/roasted-coffee.webp",
-      "bytes": 28282,
+      "bytes": 33460,
       "thumbPath": "foods/roasted-coffee-thumb.webp",
-      "thumbBytes": 3524
+      "thumbBytes": 8180
     },
     "rosemary": {
       "path": "foods/rosemary.webp",
-      "bytes": 18710,
+      "bytes": 26468,
       "thumbPath": "foods/rosemary-thumb.webp",
-      "thumbBytes": 2174
+      "thumbBytes": 7058
     },
     "saffron": {
       "path": "foods/saffron.webp",
-      "bytes": 19464,
+      "bytes": 27682,
       "thumbPath": "foods/saffron-thumb.webp",
-      "thumbBytes": 2218
+      "thumbBytes": 7000
     },
     "salmon": {
       "path": "foods/salmon.webp",
-      "bytes": 22856,
+      "bytes": 29780,
       "thumbPath": "foods/salmon-thumb.webp",
-      "thumbBytes": 2210
+      "thumbBytes": 5812
     },
     "shiitake-mushroom": {
       "path": "foods/shiitake-mushroom.webp",
-      "bytes": 33540,
+      "bytes": 35414,
       "thumbPath": "foods/shiitake-mushroom-thumb.webp",
-      "thumbBytes": 3516
+      "thumbBytes": 7526
     },
     "soy-sauce": {
       "path": "foods/soy-sauce.webp",
-      "bytes": 15764,
+      "bytes": 23272,
       "thumbPath": "foods/soy-sauce-thumb.webp",
-      "thumbBytes": 2212
+      "thumbBytes": 6058
     },
     "strawberry": {
       "path": "foods/strawberry.webp",
-      "bytes": 30704,
+      "bytes": 34838,
       "thumbPath": "foods/strawberry-thumb.webp",
-      "thumbBytes": 3608
+      "thumbBytes": 8192
     },
     "sweet-basil": {
       "path": "foods/sweet-basil.webp",
-      "bytes": 18544,
+      "bytes": 22882,
       "thumbPath": "foods/sweet-basil-thumb.webp",
-      "thumbBytes": 2058
+      "thumbBytes": 6094
     },
     "tomato": {
       "path": "foods/tomato.webp",
-      "bytes": 31802,
+      "bytes": 35174,
       "thumbPath": "foods/tomato-thumb.webp",
-      "thumbBytes": 4470
+      "thumbBytes": 8010
     },
     "vanilla-bean": {
       "path": "foods/vanilla-bean.webp",
-      "bytes": 21518,
+      "bytes": 30692,
       "thumbPath": "foods/vanilla-bean-thumb.webp",
-      "thumbBytes": 2362
+      "thumbBytes": 7508
     },
     "west-coast-ipa": {
       "path": "foods/west-coast-ipa.webp",
-      "bytes": 21872,
+      "bytes": 28728,
       "thumbPath": "foods/west-coast-ipa-thumb.webp",
-      "thumbBytes": 2562
+      "thumbBytes": 6574
     },
     "yuzu": {
       "path": "foods/yuzu.webp",
-      "bytes": 18248,
+      "bytes": 24254,
       "thumbPath": "foods/yuzu-thumb.webp",
-      "thumbBytes": 2126
+      "thumbBytes": 6000
     }
   },
-  "summary": {
-    "compounds": {
-      "count": 86,
-      "totalBytes": 58695,
-      "maxBytes": 1740,
-      "capBytes": 3072
+  "site": {
+    "hero-botanical-culinary": {
+      "path": "site/hero-botanical-culinary.webp",
+      "bytes": 92930,
+      "width": 1280,
+      "height": 720
     },
-    "categories": {
-      "count": 16,
-      "totalBytes": 10772,
-      "maxBytes": 901,
-      "capBytes": 4096
-    },
-    "techniques": {
-      "count": 22,
-      "totalBytes": 9131,
-      "maxBytes": 490,
-      "capBytes": 2048
-    },
-    "foods": {
-      "count": 40,
-      "files": 80,
-      "mainTotalBytes": 954312,
-      "mainMaxBytes": 34548,
-      "mainCapBytes": 35840,
-      "thumbTotalBytes": 107196,
-      "thumbMaxBytes": 4470,
-      "thumbCapBytes": 8192
-    },
-    "totalFiles": 204,
-    "totalBytes": 1140106
+    "spot-aroma-botanicals": {
+      "path": "site/spot-aroma-botanicals.webp",
+      "bytes": 64128,
+      "width": 1024,
+      "height": 1024
+    }
   }
 }

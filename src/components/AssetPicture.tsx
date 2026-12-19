@@ -1,5 +1,4 @@
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 export function AssetPicture({
   name,
@@ -11,11 +10,10 @@ export function AssetPicture({
   className?: string;
 }) {
   const webp = `${BASE_PATH}/assets/${name}.webp`;
-  const png = `${BASE_PATH}/assets/${name}.png`;
   return (
     <picture className={className}>
       <source srcSet={webp} type="image/webp" />
-      <img src={IS_STATIC ? webp : png} alt={alt} />
+      <img src={webp} alt={alt} />
     </picture>
   );
 }
