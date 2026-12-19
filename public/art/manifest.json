@@ -1,0 +1,1147 @@
+{
+  "version": "1.4",
+  "generated": "2026-12-19",
+  "compounds": {
+    "vanillin": {
+      "path": "compounds/vanillin.svg",
+      "bytes": 704,
+      "pubchemCid": 1183,
+      "accentFamily": "sweet-caramel"
+    },
+    "d-limonene": {
+      "path": "compounds/d-limonene.svg",
+      "bytes": 440,
+      "pubchemCid": 440917,
+      "accentFamily": "citrus"
+    },
+    "linalool": {
+      "path": "compounds/linalool.svg",
+      "bytes": 556,
+      "pubchemCid": 6549,
+      "accentFamily": "floral"
+    },
+    "eugenol": {
+      "path": "compounds/eugenol.svg",
+      "bytes": 757,
+      "pubchemCid": 3314,
+      "accentFamily": "spicy"
+    },
+    "cinnamaldehyde": {
+      "path": "compounds/cinnamaldehyde.svg",
+      "bytes": 685,
+      "pubchemCid": 637511,
+      "accentFamily": "spicy"
+    },
+    "2-acetyl-1-pyrroline": {
+      "path": "compounds/2-acetyl-1-pyrroline.svg",
+      "bytes": 585,
+      "pubchemCid": 522834,
+      "accentFamily": "roasted-toasty"
+    },
+    "sotolon": {
+      "path": "compounds/sotolon.svg",
+      "bytes": 664,
+      "pubchemCid": 62835,
+      "accentFamily": "sweet-caramel"
+    },
+    "furaneol": {
+      "path": "compounds/furaneol.svg",
+      "bytes": 669,
+      "pubchemCid": 19309,
+      "accentFamily": "sweet-caramel"
+    },
+    "beta-ionone": {
+      "path": "compounds/beta-ionone.svg",
+      "bytes": 728,
+      "pubchemCid": 638014,
+      "accentFamily": "floral"
+    },
+    "alpha-pinene": {
+      "path": "compounds/alpha-pinene.svg",
+      "bytes": 425,
+      "pubchemCid": 6654,
+      "accentFamily": "woody-resinous"
+    },
+    "geosmin": {
+      "path": "compounds/geosmin.svg",
+      "bytes": 742,
+      "pubchemCid": 29746,
+      "accentFamily": "earthy-musty"
+    },
+    "allicin": {
+      "path": "compounds/allicin.svg",
+      "bytes": 603,
+      "pubchemCid": 65036,
+      "accentFamily": "sulfurous-allium"
+    },
+    "diallyl-disulfide": {
+      "path": "compounds/diallyl-disulfide.svg",
+      "bytes": 536,
+      "pubchemCid": 16590,
+      "accentFamily": "sulfurous-allium"
+    },
+    "capsaicin": {
+      "path": "compounds/capsaicin.svg",
+      "bytes": 1064,
+      "pubchemCid": 1548943,
+      "accentFamily": "spicy"
+    },
+    "piperine": {
+      "path": "compounds/piperine.svg",
+      "bytes": 1029,
+      "pubchemCid": 638024,
+      "accentFamily": "spicy"
+    },
+    "benzaldehyde": {
+      "path": "compounds/benzaldehyde.svg",
+      "bytes": 572,
+      "pubchemCid": 240,
+      "accentFamily": "nutty"
+    },
+    "isoamyl-acetate": {
+      "path": "compounds/isoamyl-acetate.svg",
+      "bytes": 536,
+      "pubchemCid": 31276,
+      "accentFamily": "fruity"
+    },
+    "hexanal": {
+      "path": "compounds/hexanal.svg",
+      "bytes": 470,
+      "pubchemCid": 6184,
+      "accentFamily": "green-vegetal"
+    },
+    "cis-3-hexenol": {
+      "path": "compounds/cis-3-hexenol.svg",
+      "bytes": 485,
+      "pubchemCid": 5281167,
+      "accentFamily": "green-vegetal"
+    },
+    "1-octen-3-ol": {
+      "path": "compounds/1-octen-3-ol.svg",
+      "bytes": 504,
+      "pubchemCid": 18827,
+      "accentFamily": "earthy-musty"
+    },
+    "guaiacol": {
+      "path": "compounds/guaiacol.svg",
+      "bytes": 622,
+      "pubchemCid": 460,
+      "accentFamily": "smoky-phenolic"
+    },
+    "4-ethylguaiacol": {
+      "path": "compounds/4-ethylguaiacol.svg",
+      "bytes": 654,
+      "pubchemCid": 62465,
+      "accentFamily": "smoky-phenolic"
+    },
+    "methional": {
+      "path": "compounds/methional.svg",
+      "bytes": 481,
+      "pubchemCid": 18635,
+      "accentFamily": "savory-umami"
+    },
+    "diacetyl": {
+      "path": "compounds/diacetyl.svg",
+      "bytes": 501,
+      "pubchemCid": 650,
+      "accentFamily": "creamy-dairy"
+    },
+    "butyric-acid": {
+      "path": "compounds/butyric-acid.svg",
+      "bytes": 496,
+      "pubchemCid": 264,
+      "accentFamily": "creamy-dairy"
+    },
+    "ethyl-butyrate": {
+      "path": "compounds/ethyl-butyrate.svg",
+      "bytes": 519,
+      "pubchemCid": 7762,
+      "accentFamily": "fruity"
+    },
+    "methyl-salicylate": {
+      "path": "compounds/methyl-salicylate.svg",
+      "bytes": 718,
+      "pubchemCid": 4133,
+      "accentFamily": "herbal"
+    },
+    "thymol": {
+      "path": "compounds/thymol.svg",
+      "bytes": 630,
+      "pubchemCid": 6989,
+      "accentFamily": "herbal"
+    },
+    "carvacrol": {
+      "path": "compounds/carvacrol.svg",
+      "bytes": 633,
+      "pubchemCid": 10364,
+      "accentFamily": "herbal"
+    },
+    "menthol": {
+      "path": "compounds/menthol.svg",
+      "bytes": 687,
+      "pubchemCid": 16666,
+      "accentFamily": "herbal"
+    },
+    "geraniol": {
+      "path": "compounds/geraniol.svg",
+      "bytes": 603,
+      "pubchemCid": 637566,
+      "accentFamily": "floral"
+    },
+    "citral": {
+      "path": "compounds/citral.svg",
+      "bytes": 602,
+      "pubchemCid": 638011,
+      "accentFamily": "citrus"
+    },
+    "anethole": {
+      "path": "compounds/anethole.svg",
+      "bytes": 649,
+      "pubchemCid": 637563,
+      "accentFamily": "herbal"
+    },
+    "estragole": {
+      "path": "compounds/estragole.svg",
+      "bytes": 647,
+      "pubchemCid": 8815,
+      "accentFamily": "herbal"
+    },
+    "cuminaldehyde": {
+      "path": "compounds/cuminaldehyde.svg",
+      "bytes": 655,
+      "pubchemCid": 326,
+      "accentFamily": "spicy"
+    },
+    "safranal": {
+      "path": "compounds/safranal.svg",
+      "bytes": 608,
+      "pubchemCid": 61041,
+      "accentFamily": "woody-resinous"
+    },
+    "rotundone": {
+      "path": "compounds/rotundone.svg",
+      "bytes": 1036,
+      "pubchemCid": 5321003,
+      "accentFamily": "spicy"
+    },
+    "2-isobutyl-3-methoxypyrazine": {
+      "path": "compounds/2-isobutyl-3-methoxypyrazine.svg",
+      "bytes": 678,
+      "pubchemCid": 32594,
+      "accentFamily": "green-vegetal"
+    },
+    "dimethyl-sulfide": {
+      "path": "compounds/dimethyl-sulfide.svg",
+      "bytes": 351,
+      "pubchemCid": 1068,
+      "accentFamily": "sulfurous-allium"
+    },
+    "lenthionine": {
+      "path": "compounds/lenthionine.svg",
+      "bytes": 591,
+      "pubchemCid": 67521,
+      "accentFamily": "earthy-musty"
+    },
+    "2-phenylethanol": {
+      "path": "compounds/2-phenylethanol.svg",
+      "bytes": 597,
+      "pubchemCid": 6054,
+      "accentFamily": "floral"
+    },
+    "gamma-decalactone": {
+      "path": "compounds/gamma-decalactone.svg",
+      "bytes": 641,
+      "pubchemCid": 12813,
+      "accentFamily": "fruity"
+    },
+    "delta-decalactone": {
+      "path": "compounds/delta-decalactone.svg",
+      "bytes": 660,
+      "pubchemCid": 12810,
+      "accentFamily": "creamy-dairy"
+    },
+    "maltol": {
+      "path": "compounds/maltol.svg",
+      "bytes": 634,
+      "pubchemCid": 8369,
+      "accentFamily": "sweet-caramel"
+    },
+    "2-5-dimethylpyrazine": {
+      "path": "compounds/2-5-dimethylpyrazine.svg",
+      "bytes": 571,
+      "pubchemCid": 31252,
+      "accentFamily": "nutty"
+    },
+    "2-acetylthiazole": {
+      "path": "compounds/2-acetylthiazole.svg",
+      "bytes": 636,
+      "pubchemCid": 520108,
+      "accentFamily": "savory-umami"
+    },
+    "allyl-isothiocyanate": {
+      "path": "compounds/allyl-isothiocyanate.svg",
+      "bytes": 523,
+      "pubchemCid": 5971,
+      "accentFamily": "sulfurous-allium"
+    },
+    "zingerone": {
+      "path": "compounds/zingerone.svg",
+      "bytes": 785,
+      "pubchemCid": 31211,
+      "accentFamily": "spicy"
+    },
+    "6-gingerol": {
+      "path": "compounds/6-gingerol.svg",
+      "bytes": 1044,
+      "pubchemCid": 442793,
+      "accentFamily": "spicy"
+    },
+    "curcumin": {
+      "path": "compounds/curcumin.svg",
+      "bytes": 1336,
+      "pubchemCid": 969516,
+      "accentFamily": "earthy-musty"
+    },
+    "myristicin": {
+      "path": "compounds/myristicin.svg",
+      "bytes": 835,
+      "pubchemCid": 4276,
+      "accentFamily": "spicy"
+    },
+    "carvone": {
+      "path": "compounds/carvone.svg",
+      "bytes": 616,
+      "pubchemCid": 7439,
+      "accentFamily": "herbal"
+    },
+    "1-8-cineole": {
+      "path": "compounds/1-8-cineole.svg",
+      "bytes": 610,
+      "pubchemCid": 2758,
+      "accentFamily": "herbal"
+    },
+    "beta-caryophyllene": {
+      "path": "compounds/beta-caryophyllene.svg",
+      "bytes": 547,
+      "pubchemCid": 5281515,
+      "accentFamily": "woody-resinous"
+    },
+    "alpha-humulene": {
+      "path": "compounds/alpha-humulene.svg",
+      "bytes": 551,
+      "pubchemCid": 5281520,
+      "accentFamily": "woody-resinous"
+    },
+    "2-furfurylthiol": {
+      "path": "compounds/2-furfurylthiol.svg",
+      "bytes": 582,
+      "pubchemCid": 7363,
+      "accentFamily": "roasted-toasty"
+    },
+    "syringol": {
+      "path": "compounds/syringol.svg",
+      "bytes": 667,
+      "pubchemCid": 7041,
+      "accentFamily": "smoky-phenolic"
+    },
+    "glutamic-acid": {
+      "path": "compounds/glutamic-acid.svg",
+      "bytes": 820,
+      "pubchemCid": 33032,
+      "accentFamily": "savory-umami"
+    },
+    "inosine-monophosphate": {
+      "path": "compounds/inosine-monophosphate.svg",
+      "bytes": 1740,
+      "pubchemCid": 135398640,
+      "accentFamily": "savory-umami"
+    },
+    "theobromine": {
+      "path": "compounds/theobromine.svg",
+      "bytes": 898,
+      "pubchemCid": 5429,
+      "accentFamily": "earthy-musty"
+    },
+    "caffeine": {
+      "path": "compounds/caffeine.svg",
+      "bytes": 899,
+      "pubchemCid": 2519,
+      "accentFamily": "earthy-musty"
+    },
+    "lactic-acid": {
+      "path": "compounds/lactic-acid.svg",
+      "bytes": 554,
+      "pubchemCid": 612,
+      "accentFamily": "creamy-dairy"
+    },
+    "acetic-acid": {
+      "path": "compounds/acetic-acid.svg",
+      "bytes": 470,
+      "pubchemCid": 176,
+      "accentFamily": "citrus"
+    },
+    "citric-acid": {
+      "path": "compounds/citric-acid.svg",
+      "bytes": 870,
+      "pubchemCid": 311,
+      "accentFamily": "citrus"
+    },
+    "3-methylbutanal": {
+      "path": "compounds/3-methylbutanal.svg",
+      "bytes": 452,
+      "pubchemCid": 11552,
+      "accentFamily": "roasted-toasty"
+    },
+    "2-methylbutanal": {
+      "path": "compounds/2-methylbutanal.svg",
+      "bytes": 451,
+      "pubchemCid": 7284,
+      "accentFamily": "roasted-toasty"
+    },
+    "gamma-nonalactone": {
+      "path": "compounds/gamma-nonalactone.svg",
+      "bytes": 617,
+      "pubchemCid": 7710,
+      "accentFamily": "creamy-dairy"
+    },
+    "methyl-cinnamate": {
+      "path": "compounds/methyl-cinnamate.svg",
+      "bytes": 747,
+      "pubchemCid": 637520,
+      "accentFamily": "fruity"
+    },
+    "alpha-terpineol": {
+      "path": "compounds/alpha-terpineol.svg",
+      "bytes": 602,
+      "pubchemCid": 17100,
+      "accentFamily": "woody-resinous"
+    },
+    "2-heptanone": {
+      "path": "compounds/2-heptanone.svg",
+      "bytes": 485,
+      "pubchemCid": 8051,
+      "accentFamily": "creamy-dairy"
+    },
+    "beta-myrcene": {
+      "path": "compounds/beta-myrcene.svg",
+      "bytes": 389,
+      "pubchemCid": 31253,
+      "accentFamily": "woody-resinous"
+    },
+    "3-mercaptohexan-1-ol": {
+      "path": "compounds/3-mercaptohexan-1-ol.svg",
+      "bytes": 544,
+      "pubchemCid": 521348,
+      "accentFamily": "fruity"
+    },
+    "3-mercaptohexyl-acetate": {
+      "path": "compounds/3-mercaptohexyl-acetate.svg",
+      "bytes": 658,
+      "pubchemCid": 518810,
+      "accentFamily": "fruity"
+    },
+    "4-ethylphenol": {
+      "path": "compounds/4-ethylphenol.svg",
+      "bytes": 587,
+      "pubchemCid": 31242,
+      "accentFamily": "smoky-phenolic"
+    },
+    "4-vinylguaiacol": {
+      "path": "compounds/4-vinylguaiacol.svg",
+      "bytes": 674,
+      "pubchemCid": 332,
+      "accentFamily": "spicy"
+    },
+    "isohumulone": {
+      "path": "compounds/isohumulone.svg",
+      "bytes": 1198,
+      "pubchemCid": 93090,
+      "accentFamily": "earthy-musty"
+    },
+    "quinine": {
+      "path": "compounds/quinine.svg",
+      "bytes": 1217,
+      "pubchemCid": 3034034,
+      "accentFamily": "earthy-musty"
+    },
+    "citronellol": {
+      "path": "compounds/citronellol.svg",
+      "bytes": 585,
+      "pubchemCid": 8842,
+      "accentFamily": "floral"
+    },
+    "tdn": {
+      "path": "compounds/tdn.svg",
+      "bytes": 512,
+      "pubchemCid": 121677,
+      "accentFamily": "earthy-musty"
+    },
+    "catechin": {
+      "path": "compounds/catechin.svg",
+      "bytes": 1349,
+      "pubchemCid": 9064,
+      "accentFamily": "earthy-musty"
+    },
+    "l-theanine": {
+      "path": "compounds/l-theanine.svg",
+      "bytes": 908,
+      "pubchemCid": 439378,
+      "accentFamily": "savory-umami"
+    },
+    "beta-damascenone": {
+      "path": "compounds/beta-damascenone.svg",
+      "bytes": 749,
+      "pubchemCid": 5366074,
+      "accentFamily": "floral"
+    },
+    "linalyl-acetate": {
+      "path": "compounds/linalyl-acetate.svg",
+      "bytes": 729,
+      "pubchemCid": 8294,
+      "accentFamily": "floral"
+    },
+    "ethyl-hexanoate": {
+      "path": "compounds/ethyl-hexanoate.svg",
+      "bytes": 577,
+      "pubchemCid": 31265,
+      "accentFamily": "fruity"
+    },
+    "whisky-lactone": {
+      "path": "compounds/whisky-lactone.svg",
+      "bytes": 634,
+      "pubchemCid": 62900,
+      "accentFamily": "woody-resinous"
+    },
+    "tartaric-acid": {
+      "path": "compounds/tartaric-acid.svg",
+      "bytes": 830,
+      "pubchemCid": 444305,
+      "accentFamily": "citrus"
+    }
+  },
+  "categories": {
+    "beer": {
+      "path": "categories/beer.svg",
+      "bytes": 778,
+      "category": "Beer",
+      "foodIds": [
+        "beer-ipa",
+        "west-coast-ipa",
+        "hazy-ipa",
+        "czech-pilsner",
+        "belgian-witbier",
+        "dry-irish-stout",
+        "belgian-dubbel",
+        "bavarian-hefeweizen",
+        "lambic-gueuze"
+      ]
+    },
+    "beverages-aromatics": {
+      "path": "categories/beverages-aromatics.svg",
+      "bytes": 509,
+      "category": "Beverages & Aromatics",
+      "foodIds": [
+        "aromatic-bitters"
+      ]
+    },
+    "dairy-eggs": {
+      "path": "categories/dairy-eggs.svg",
+      "bytes": 620,
+      "category": "Dairy & Eggs",
+      "foodIds": [
+        "butter",
+        "browned-butter",
+        "parmigiano-reggiano",
+        "blue-cheese",
+        "goat-cheese",
+        "cheddar",
+        "cream",
+        "feta"
+      ]
+    },
+    "fermented-condiments": {
+      "path": "categories/fermented-condiments.svg",
+      "bytes": 701,
+      "category": "Fermented & Condiments",
+      "foodIds": [
+        "soy-sauce",
+        "miso",
+        "balsamic-vinegar",
+        "fish-sauce",
+        "sauerkraut",
+        "kimchi",
+        "apple-cider-vinegar",
+        "caper"
+      ]
+    },
+    "fruits": {
+      "path": "categories/fruits.svg",
+      "bytes": 687,
+      "category": "Fruits",
+      "foodIds": [
+        "strawberry",
+        "lemon",
+        "lime",
+        "orange",
+        "grapefruit",
+        "apple",
+        "pear",
+        "peach",
+        "apricot",
+        "mango",
+        "banana",
+        "raspberry",
+        "cherry",
+        "pineapple",
+        "watermelon",
+        "fig",
+        "yuzu",
+        "tamarind"
+      ]
+    },
+    "grains-legumes": {
+      "path": "categories/grains-legumes.svg",
+      "bytes": 901,
+      "category": "Grains & Legumes",
+      "foodIds": [
+        "basmati-rice",
+        "sourdough-bread",
+        "oats",
+        "popcorn",
+        "chickpea",
+        "toasted-barley"
+      ]
+    },
+    "herbs": {
+      "path": "categories/herbs.svg",
+      "bytes": 656,
+      "category": "Herbs",
+      "foodIds": [
+        "sweet-basil",
+        "rosemary",
+        "thyme",
+        "oregano",
+        "mint",
+        "cilantro",
+        "dill",
+        "tarragon",
+        "sage",
+        "bay-leaf",
+        "parsley",
+        "lemongrass",
+        "elderflower"
+      ]
+    },
+    "meats-seafood": {
+      "path": "categories/meats-seafood.svg",
+      "bytes": 576,
+      "category": "Meats & Seafood",
+      "foodIds": [
+        "roasted-beef",
+        "pork",
+        "lamb",
+        "bacon",
+        "salmon",
+        "oyster",
+        "anchovy",
+        "shrimp",
+        "roasted-chicken"
+      ]
+    },
+    "non-alcoholic-beverages": {
+      "path": "categories/non-alcoholic-beverages.svg",
+      "bytes": 715,
+      "category": "Non-Alcoholic Beverages",
+      "foodIds": [
+        "roasted-coffee",
+        "black-tea",
+        "green-tea",
+        "ceremonial-matcha",
+        "cold-brew-coffee",
+        "earl-grey-tea",
+        "ginger-citrus-kombucha",
+        "quinine-tonic-water",
+        "verjus"
+      ]
+    },
+    "nuts-seeds": {
+      "path": "categories/nuts-seeds.svg",
+      "bytes": 714,
+      "category": "Nuts & Seeds",
+      "foodIds": [
+        "almond",
+        "hazelnut",
+        "peanut",
+        "walnut",
+        "sesame-seed",
+        "coconut",
+        "pistachio"
+      ]
+    },
+    "oils-fats": {
+      "path": "categories/oils-fats.svg",
+      "bytes": 796,
+      "category": "Oils & Fats",
+      "foodIds": [
+        "extra-virgin-olive-oil",
+        "toasted-sesame-oil",
+        "ghee"
+      ]
+    },
+    "spices": {
+      "path": "categories/spices.svg",
+      "bytes": 660,
+      "category": "Spices",
+      "foodIds": [
+        "black-pepper",
+        "clove",
+        "cinnamon",
+        "vanilla-bean",
+        "cumin",
+        "cardamom",
+        "star-anise",
+        "fennel-seed",
+        "nutmeg",
+        "saffron",
+        "ginger",
+        "turmeric",
+        "chili-pepper",
+        "mustard-seed",
+        "fenugreek",
+        "smoked-paprika",
+        "sumac"
+      ]
+    },
+    "spirits-liqueurs": {
+      "path": "categories/spirits-liqueurs.svg",
+      "bytes": 501,
+      "category": "Spirits & Liqueurs",
+      "foodIds": [
+        "bourbon",
+        "london-dry-gin",
+        "espadin-mezcal",
+        "red-bitter-aperitivo",
+        "sweet-vermouth",
+        "dry-vermouth",
+        "peated-islay-scotch",
+        "aged-dark-rum"
+      ]
+    },
+    "sweets-chocolates": {
+      "path": "categories/sweets-chocolates.svg",
+      "bytes": 629,
+      "category": "Sweets & Chocolates",
+      "foodIds": [
+        "dark-chocolate",
+        "maple-syrup",
+        "honey",
+        "caramel",
+        "molasses"
+      ]
+    },
+    "vegetables": {
+      "path": "categories/vegetables.svg",
+      "bytes": 592,
+      "category": "Vegetables",
+      "foodIds": [
+        "tomato",
+        "garlic",
+        "onion",
+        "shallot",
+        "bell-pepper",
+        "beetroot",
+        "button-mushroom",
+        "shiitake-mushroom",
+        "potato",
+        "celery",
+        "cucumber",
+        "carrot",
+        "sweet-corn",
+        "asparagus"
+      ]
+    },
+    "wine": {
+      "path": "categories/wine.svg",
+      "bytes": 737,
+      "category": "Wine",
+      "foodIds": [
+        "red-wine",
+        "sake",
+        "sauvignon-blanc",
+        "pinot-noir",
+        "cabernet-sauvignon",
+        "oaked-chardonnay",
+        "dry-riesling",
+        "syrah",
+        "brut-champagne",
+        "provence-rose",
+        "fino-sherry",
+        "tawny-port"
+      ]
+    }
+  },
+  "techniques": {
+    "maillard-browning": {
+      "path": "techniques/maillard-browning.svg",
+      "bytes": 490
+    },
+    "caramelization": {
+      "path": "techniques/caramelization.svg",
+      "bytes": 419
+    },
+    "dry-toasting-spices": {
+      "path": "techniques/dry-toasting-spices.svg",
+      "bytes": 466
+    },
+    "oil-blooming": {
+      "path": "techniques/oil-blooming.svg",
+      "bytes": 459
+    },
+    "lactic-fermentation": {
+      "path": "techniques/lactic-fermentation.svg",
+      "bytes": 467
+    },
+    "koji-fermentation": {
+      "path": "techniques/koji-fermentation.svg",
+      "bytes": 451
+    },
+    "enzymatic-cleavage": {
+      "path": "techniques/enzymatic-cleavage.svg",
+      "bytes": 355
+    },
+    "wood-smoking": {
+      "path": "techniques/wood-smoking.svg",
+      "bytes": 318
+    },
+    "dry-aging": {
+      "path": "techniques/dry-aging.svg",
+      "bytes": 392
+    },
+    "slow-braising": {
+      "path": "techniques/slow-braising.svg",
+      "bytes": 420
+    },
+    "charring-grilling": {
+      "path": "techniques/charring-grilling.svg",
+      "bytes": 413
+    },
+    "pickling-acidification": {
+      "path": "techniques/pickling-acidification.svg",
+      "bytes": 424
+    },
+    "steeping-infusion": {
+      "path": "techniques/steeping-infusion.svg",
+      "bytes": 378
+    },
+    "alcohol-extraction": {
+      "path": "techniques/alcohol-extraction.svg",
+      "bytes": 437
+    },
+    "browning-butter": {
+      "path": "techniques/browning-butter.svg",
+      "bytes": 439
+    },
+    "malting": {
+      "path": "techniques/malting.svg",
+      "bytes": 435
+    },
+    "nixtamalization": {
+      "path": "techniques/nixtamalization.svg",
+      "bytes": 387
+    },
+    "sun-drying-dehydrating": {
+      "path": "techniques/sun-drying-dehydrating.svg",
+      "bytes": 381
+    },
+    "salt-curing": {
+      "path": "techniques/salt-curing.svg",
+      "bytes": 385
+    },
+    "roasting-baking": {
+      "path": "techniques/roasting-baking.svg",
+      "bytes": 383
+    },
+    "emulsification": {
+      "path": "techniques/emulsification.svg",
+      "bytes": 468
+    },
+    "oak-barrel-aging": {
+      "path": "techniques/oak-barrel-aging.svg",
+      "bytes": 364
+    }
+  },
+  "foods": {
+    "almond": {
+      "path": "foods/almond.webp",
+      "bytes": 24768,
+      "thumbPath": "foods/almond-thumb.webp",
+      "thumbBytes": 2934
+    },
+    "apple": {
+      "path": "foods/apple.webp",
+      "bytes": 26542,
+      "thumbPath": "foods/apple-thumb.webp",
+      "thumbBytes": 2840
+    },
+    "black-pepper": {
+      "path": "foods/black-pepper.webp",
+      "bytes": 16988,
+      "thumbPath": "foods/black-pepper-thumb.webp",
+      "thumbBytes": 2428
+    },
+    "blue-cheese": {
+      "path": "foods/blue-cheese.webp",
+      "bytes": 27456,
+      "thumbPath": "foods/blue-cheese-thumb.webp",
+      "thumbBytes": 3158
+    },
+    "bourbon": {
+      "path": "foods/bourbon.webp",
+      "bytes": 10224,
+      "thumbPath": "foods/bourbon-thumb.webp",
+      "thumbBytes": 1358
+    },
+    "brut-champagne": {
+      "path": "foods/brut-champagne.webp",
+      "bytes": 15022,
+      "thumbPath": "foods/brut-champagne-thumb.webp",
+      "thumbBytes": 1716
+    },
+    "butter": {
+      "path": "foods/butter.webp",
+      "bytes": 16918,
+      "thumbPath": "foods/butter-thumb.webp",
+      "thumbBytes": 1632
+    },
+    "cabernet-sauvignon": {
+      "path": "foods/cabernet-sauvignon.webp",
+      "bytes": 21062,
+      "thumbPath": "foods/cabernet-sauvignon-thumb.webp",
+      "thumbBytes": 2584
+    },
+    "ceremonial-matcha": {
+      "path": "foods/ceremonial-matcha.webp",
+      "bytes": 23028,
+      "thumbPath": "foods/ceremonial-matcha-thumb.webp",
+      "thumbBytes": 2320
+    },
+    "chili-pepper": {
+      "path": "foods/chili-pepper.webp",
+      "bytes": 7264,
+      "thumbPath": "foods/chili-pepper-thumb.webp",
+      "thumbBytes": 1148
+    },
+    "cinnamon": {
+      "path": "foods/cinnamon.webp",
+      "bytes": 27244,
+      "thumbPath": "foods/cinnamon-thumb.webp",
+      "thumbBytes": 2968
+    },
+    "dark-chocolate": {
+      "path": "foods/dark-chocolate.webp",
+      "bytes": 32414,
+      "thumbPath": "foods/dark-chocolate-thumb.webp",
+      "thumbBytes": 3548
+    },
+    "dry-irish-stout": {
+      "path": "foods/dry-irish-stout.webp",
+      "bytes": 26808,
+      "thumbPath": "foods/dry-irish-stout-thumb.webp",
+      "thumbBytes": 3470
+    },
+    "fig": {
+      "path": "foods/fig.webp",
+      "bytes": 27850,
+      "thumbPath": "foods/fig-thumb.webp",
+      "thumbBytes": 2636
+    },
+    "garlic": {
+      "path": "foods/garlic.webp",
+      "bytes": 16774,
+      "thumbPath": "foods/garlic-thumb.webp",
+      "thumbBytes": 1706
+    },
+    "ginger": {
+      "path": "foods/ginger.webp",
+      "bytes": 16504,
+      "thumbPath": "foods/ginger-thumb.webp",
+      "thumbBytes": 1968
+    },
+    "green-tea": {
+      "path": "foods/green-tea.webp",
+      "bytes": 20274,
+      "thumbPath": "foods/green-tea-thumb.webp",
+      "thumbBytes": 2386
+    },
+    "hazelnut": {
+      "path": "foods/hazelnut.webp",
+      "bytes": 33508,
+      "thumbPath": "foods/hazelnut-thumb.webp",
+      "thumbBytes": 3418
+    },
+    "honey": {
+      "path": "foods/honey.webp",
+      "bytes": 33756,
+      "thumbPath": "foods/honey-thumb.webp",
+      "thumbBytes": 4450
+    },
+    "kimchi": {
+      "path": "foods/kimchi.webp",
+      "bytes": 34530,
+      "thumbPath": "foods/kimchi-thumb.webp",
+      "thumbBytes": 3386
+    },
+    "lemon": {
+      "path": "foods/lemon.webp",
+      "bytes": 21004,
+      "thumbPath": "foods/lemon-thumb.webp",
+      "thumbBytes": 1994
+    },
+    "london-dry-gin": {
+      "path": "foods/london-dry-gin.webp",
+      "bytes": 24668,
+      "thumbPath": "foods/london-dry-gin-thumb.webp",
+      "thumbBytes": 3090
+    },
+    "mint": {
+      "path": "foods/mint.webp",
+      "bytes": 19696,
+      "thumbPath": "foods/mint-thumb.webp",
+      "thumbBytes": 1832
+    },
+    "miso": {
+      "path": "foods/miso.webp",
+      "bytes": 21396,
+      "thumbPath": "foods/miso-thumb.webp",
+      "thumbBytes": 2582
+    },
+    "oyster": {
+      "path": "foods/oyster.webp",
+      "bytes": 32174,
+      "thumbPath": "foods/oyster-thumb.webp",
+      "thumbBytes": 3106
+    },
+    "parmigiano-reggiano": {
+      "path": "foods/parmigiano-reggiano.webp",
+      "bytes": 33766,
+      "thumbPath": "foods/parmigiano-reggiano-thumb.webp",
+      "thumbBytes": 3344
+    },
+    "peach": {
+      "path": "foods/peach.webp",
+      "bytes": 26822,
+      "thumbPath": "foods/peach-thumb.webp",
+      "thumbBytes": 2728
+    },
+    "roasted-beef": {
+      "path": "foods/roasted-beef.webp",
+      "bytes": 34548,
+      "thumbPath": "foods/roasted-beef-thumb.webp",
+      "thumbBytes": 3426
+    },
+    "roasted-coffee": {
+      "path": "foods/roasted-coffee.webp",
+      "bytes": 28282,
+      "thumbPath": "foods/roasted-coffee-thumb.webp",
+      "thumbBytes": 3524
+    },
+    "rosemary": {
+      "path": "foods/rosemary.webp",
+      "bytes": 18710,
+      "thumbPath": "foods/rosemary-thumb.webp",
+      "thumbBytes": 2174
+    },
+    "saffron": {
+      "path": "foods/saffron.webp",
+      "bytes": 19464,
+      "thumbPath": "foods/saffron-thumb.webp",
+      "thumbBytes": 2218
+    },
+    "salmon": {
+      "path": "foods/salmon.webp",
+      "bytes": 22856,
+      "thumbPath": "foods/salmon-thumb.webp",
+      "thumbBytes": 2210
+    },
+    "shiitake-mushroom": {
+      "path": "foods/shiitake-mushroom.webp",
+      "bytes": 33540,
+      "thumbPath": "foods/shiitake-mushroom-thumb.webp",
+      "thumbBytes": 3516
+    },
+    "soy-sauce": {
+      "path": "foods/soy-sauce.webp",
+      "bytes": 15764,
+      "thumbPath": "foods/soy-sauce-thumb.webp",
+      "thumbBytes": 2212
+    },
+    "strawberry": {
+      "path": "foods/strawberry.webp",
+      "bytes": 30704,
+      "thumbPath": "foods/strawberry-thumb.webp",
+      "thumbBytes": 3608
+    },
+    "sweet-basil": {
+      "path": "foods/sweet-basil.webp",
+      "bytes": 18544,
+      "thumbPath": "foods/sweet-basil-thumb.webp",
+      "thumbBytes": 2058
+    },
+    "tomato": {
+      "path": "foods/tomato.webp",
+      "bytes": 31802,
+      "thumbPath": "foods/tomato-thumb.webp",
+      "thumbBytes": 4470
+    },
+    "vanilla-bean": {
+      "path": "foods/vanilla-bean.webp",
+      "bytes": 21518,
+      "thumbPath": "foods/vanilla-bean-thumb.webp",
+      "thumbBytes": 2362
+    },
+    "west-coast-ipa": {
+      "path": "foods/west-coast-ipa.webp",
+      "bytes": 21872,
+      "thumbPath": "foods/west-coast-ipa-thumb.webp",
+      "thumbBytes": 2562
+    },
+    "yuzu": {
+      "path": "foods/yuzu.webp",
+      "bytes": 18248,
+      "thumbPath": "foods/yuzu-thumb.webp",
+      "thumbBytes": 2126
+    }
+  },
+  "summary": {
+    "compounds": {
+      "count": 86,
+      "totalBytes": 58695,
+      "maxBytes": 1740,
+      "capBytes": 3072
+    },
+    "categories": {
+      "count": 16,
+      "totalBytes": 10772,
+      "maxBytes": 901,
+      "capBytes": 4096
+    },
+    "techniques": {
+      "count": 22,
+      "totalBytes": 9131,
+      "maxBytes": 490,
+      "capBytes": 2048
+    },
+    "foods": {
+      "count": 40,
+      "files": 80,
+      "mainTotalBytes": 954312,
+      "mainMaxBytes": 34548,
+      "mainCapBytes": 35840,
+      "thumbTotalBytes": 107196,
+      "thumbMaxBytes": 4470,
+      "thumbCapBytes": 8192
+    },
+    "totalFiles": 204,
+    "totalBytes": 1140106
+  }
+}
