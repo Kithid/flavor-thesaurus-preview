@@ -579,7 +579,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .matrix-scroll thead th {
   background: transparent;
-  height: 184px;
+  height: 224px;
   vertical-align: bottom;
   padding: 16px 2px 10px;
   overflow: visible;
@@ -1070,7 +1070,7 @@ input.field:focus, select.field:focus, textarea.field:focus {
     padding-right: 48px;
   }
   .matrix-scroll thead th {
-    height: 168px;
+    height: 208px;
   }
   .matrix-scroll tbody th {
     max-width: 132px;
@@ -1081,3 +1081,13 @@ input.field:focus, select.field:focus, textarea.field:focus {
 
 .empty-compact { padding: 20px 24px 32px; }
 .empty-compact img, .empty-compact picture { width: min(160px, 50%); }
+
+/* v1.2.1: cap empty-state illustration */
+.empty-compact picture { display: block; width: auto; max-width: 100%; margin: 0 auto 8px; }
+.empty-compact picture img, .empty-compact img {
+  display: block; margin: 0 auto; max-height: 160px; width: auto; height: auto; max-width: 100%; object-fit: contain;
+}
+@media (max-width: 640px) {
+  .search .kbd { display: none; }
+  .search:not(.compact) input { padding-right: 14px; }
+}

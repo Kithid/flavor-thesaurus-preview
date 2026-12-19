@@ -8,8 +8,8 @@ const TERRACOTTA = "#B5532F";
 export const OVERLAY_COLORS = ["#B5532F", "#4B3F72", "#5F7A3E", "#C28A1E"];
 
 const W = 640;
-const H = 260;
-const M = { top: 34, right: 22, bottom: 34, left: 40 };
+const H = 272;
+const M = { top: 46, right: 22, bottom: 34, left: 40 };
 const PW = W - M.left - M.right;
 const PH = H - M.top - M.bottom;
 const TICK_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200];
@@ -183,9 +183,9 @@ export function SensoryFalloffChart({
         <path d={line} fill="none" stroke={accent} strokeWidth={2.4} strokeLinecap="round" />
         {placed.map((m) => (
           <g key={m.key}>
-            <line x1={m.x} x2={m.x} y1={M.top - 2 + m.row * 14} y2={M.top + PH} stroke={INK} strokeOpacity={0.35} strokeDasharray="3 3" strokeWidth={0.9} />
-            <rect x={m.px - 26} y={M.top - 26 + m.row * 14} width={52} height={15} rx={7.5} fill="#FAF7F2" stroke={INK} strokeOpacity={0.4} strokeWidth={0.8} />
-            <text x={m.px} y={M.top - 15 + m.row * 14} textAnchor="middle" fontSize={9.5} fontWeight={600} fill={INK} fontFamily="Inter, 'DM Sans', sans-serif">
+            <line x1={m.x} x2={m.x} y1={M.top - 27 + m.row * 18} y2={M.top + PH} stroke={INK} strokeOpacity={0.35} strokeDasharray="3 3" strokeWidth={0.9} />
+            <rect x={m.px - 26} y={M.top - 42 + m.row * 18} width={52} height={15} rx={7.5} fill="#FAF7F2" stroke={INK} strokeOpacity={0.4} strokeWidth={0.8} />
+            <text x={m.px} y={M.top - 31 + m.row * 18} textAnchor="middle" fontSize={9.5} fontWeight={600} fill={INK} fontFamily="Inter, 'DM Sans', sans-serif">
               {m.key}
             </text>
           </g>

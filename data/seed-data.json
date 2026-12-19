@@ -29999,6 +29999,34 @@
         },
         "tier": "classic",
         "affinityScore": 91
+      },
+      {
+        "foodAId": "bourbon",
+        "foodBId": "lemon",
+        "pairingType": "contrasting",
+        "sharedCompoundIds": [],
+        "rationale": "The Whiskey Sour axis: bright citric acidity cuts bourbon's vanillin-and-oak sweetness and lifts its caramel finish.",
+        "source": {
+          "name": "Flavor Thesaurus Editorial Curation (classic cocktail canon)",
+          "url": "https://en.wikipedia.org/wiki/List_of_IBA_official_cocktails"
+        },
+        "tier": "classic",
+        "affinityScore": 95
+      },
+      {
+        "foodAId": "espadin-mezcal",
+        "foodBId": "lime",
+        "pairingType": "contrasting",
+        "sharedCompoundIds": [
+          "d-limonene"
+        ],
+        "rationale": "Mezcal Margarita and Paloma logic: sharp lime acidity and limonene zest frame roasted-agave smoke.",
+        "source": {
+          "name": "Flavor Thesaurus Editorial Curation (classic cocktail canon)",
+          "url": "https://en.wikipedia.org/wiki/List_of_IBA_official_cocktails"
+        },
+        "tier": "classic",
+        "affinityScore": 96
       }
     ]
   }

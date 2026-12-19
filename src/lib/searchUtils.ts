@@ -90,7 +90,10 @@ export function compoundSectionHeading(category: string, subcategory = ""): stri
   const cat = category.toLowerCase();
   const sub = subcategory.toLowerCase();
   const both = cat + " " + sub;
-  if (cat.includes("non-alcoholic")) return "Molecules in the cup";
+  if (cat.includes("non-alcoholic")) {
+    if (/coffee|\btea\b|matcha|espresso|cocoa|tisane/.test(sub) && !/kombucha|fermented tea/.test(sub + " " + both)) return "Molecules in the cup";
+    return "Molecules in the glass";
+  }
   if (cat === "wine" || cat === "wines") return "Molecules in the glass";
   if (cat === "beer" || cat === "beers") return "Molecules in the brew";
   if (cat.includes("spirit") || cat.includes("liqueur")) return "Molecules in the spirit";
