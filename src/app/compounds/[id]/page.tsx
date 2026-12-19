@@ -92,15 +92,41 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                 <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.volatility.heatNote}</p>
               </div>
             ) : null}
-            {compound.odorThreshold ? (
-              <div className="param-box">
-                <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>Odor Threshold / Potency</p>
-                <div style={{ marginBottom: 8 }}>
-                  <span className="chip">Odor threshold: <strong>{({ trace: "Trace (extreme potency)", low: "Low (high potency)", moderate: "Moderate (medium potency)", high: "High (subtle potency)" } as Record<string, string>)[String(compound.odorThreshold.potency).toLowerCase()] ?? compound.odorThreshold.potency}</strong></span>
+            {compound.odorThreshold ? (() => {
+              const isNonVolatileTastant =
+                /non-volatile|\bnone\b/i.test(String(compound.volatility?.level ?? "")) ||
+                /non-volatile|odorless|tastant|taste compound|taste acid|taste alkaloid|gustatory|rather than an odorant|rather than a volatile/i.test(
+                  String(compound.odorThreshold.note ?? ""),
+                );
+              const thresholdLabel =
+                ({
+                  trace: "Trace (extreme potency)",
+                  low: "Low (high potency)",
+                  moderate: "Moderate (medium potency)",
+                  high: "High (subtle potency)",
+                } as Record<string, string>)[String(compound.odorThreshold.potency).toLowerCase()] ??
+                compound.odorThreshold.potency;
+              return (
+                <div className="param-box">
+                  <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>
+                    {isNonVolatileTastant ? "Palate Perception" : "Odor Threshold / Potency"}
+                  </p>
+                  <div style={{ marginBottom: 8 }}>
+                    {isNonVolatileTastant ? (
+                      <span className="chip"><strong>Non-volatile tastant (palate-driven)</strong></span>
+                    ) : (
+                      <span className="chip">Odor threshold: <strong>{thresholdLabel}</strong></span>
+                    )}
+                  </div>
+                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--ink-3)" }}>
+                    {isNonVolatileTastant
+                      ? "Perceived on the tongue (taste or trigeminal sensation) rather than through nasal aroma."
+                      : "Lower odor threshold = stronger aroma at tiny concentrations."}
+                  </p>
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
-              </div>
-            ) : null}
+              );
+            })() : null}
           </div>
         </section>
       ) : null}

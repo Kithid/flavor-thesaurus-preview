@@ -193,7 +193,7 @@ export default function HomePage() {
               This thesaurus records all three.
             </blockquote>
             <p>
-              All 70 aroma compounds were checked against the NCBI PubChem PUG REST API for CID, molecular
+              All {c.compounds} aroma compounds were checked against the NCBI PubChem PUG REST API for CID, molecular
               formula, and CAS number. Prominence is a culinary-chemistry signal, not a parts-per-million
               measurement: a molecule must still clear its odor threshold in the food.
             </p>

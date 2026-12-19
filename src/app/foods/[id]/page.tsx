@@ -52,6 +52,13 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         <Link className="btn btn-secondary" href={`/explore/network?focusType=food&focusId=${food.id}`}>Network</Link>
       </div>
       <p style={{ maxWidth: "68ch" }}>{food.description}</p>
+      <nav className="jump-pills" aria-label="Jump to section">
+        <a className="pill" href="#pairings">Pairings</a>
+        <a className="pill" href="#flavor-families">Flavor profile</a>
+        <a className="pill" href="#aroma-compounds">Aroma molecules</a>
+        {food.persistenceCurve ? <a className="pill" href="#sensory-falloff">Sensory falloff</a> : null}
+        <a className="pill" href="#sources">Sources</a>
+      </nav>
 
       {/* Basic Tastes strip */}
       {food.basicTastes ? (
@@ -108,9 +115,11 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
 
-      <SensoryFalloffChart curve={food.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · finish" idSuffix={food.id} />
+      <div id="sensory-falloff" className="jump-target">
+        <SensoryFalloffChart curve={food.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · finish" idSuffix={food.id} />
+      </div>
 
-      <section style={{ marginTop: 48 }}>
+      <section id="aroma-compounds" className="jump-target" style={{ marginTop: 48 }}>
         <p className="kicker">Aroma compounds</p>
         <h2>{heading}</h2>
         <div className="table-scroll">
@@ -139,7 +148,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </div>
       </section>
 
-      <section style={{ marginTop: 48 }}>
+      <section id="flavor-families" className="jump-target" style={{ marginTop: 48 }}>
         <p className="kicker">Sensory signature</p>
         <h2>Flavor families</h2>
         <p className="score-caption">Scores are a relative qualitative index from 0 to 100, not a concentration or ppm measurement.</p>
@@ -163,9 +172,12 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </div>
       </section>
 
-      <section style={{ marginTop: 48 }}>
+      <section id="pairings" className="jump-target" style={{ marginTop: 48 }}>
         <p className="kicker">Pairings</p>
         <h2>What it likes beside it</h2>
+        <p className="pairing-micro-legend">
+          <strong>Harmonic</strong>: shared aromas that reinforce · <strong>Contrasting</strong>: opposing tastes or notes that balance · <strong>Bridge</strong>: links two distinct ingredients
+        </p>
         <div className="grid-2">
           {pairings.map((p) => (
             <article className="card" key={`${p.foodAId}-${p.foodBId}`}>
@@ -221,7 +233,9 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
       </section>
 
       <CustomFields fields={customFields} />
-      <SourcesFooter sources={allSources} />
+      <div id="sources" className="jump-target">
+        <SourcesFooter sources={allSources} />
+      </div>
     </div>
   );
 }

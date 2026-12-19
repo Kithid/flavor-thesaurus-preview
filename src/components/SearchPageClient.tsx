@@ -18,7 +18,7 @@ const TYPES: { id: EntityType; label: string }[] = [
 ];
 
 const ENTITY_TYPES = new Set<string>(TYPES.map((t) => t.id));
-const EMPTY_SUGGESTIONS = ["Linalool", "Saffron", "Ginger", "Strawberry", "Maillard", "Vanillin"];
+const EMPTY_SUGGESTIONS = ["Strawberry", "Oak-Aged Bourbon", "Sauvignon Blanc", "Garlic", "Dark Chocolate", "Smoky", "Linalool"];
 
 type PickerOption = { type: EntityType; id: string; name: string; meta: string };
 
@@ -263,8 +263,8 @@ export function SearchPageClient({
             <>
               <input
                 className="field"
-                style={{ minWidth: 230 }}
-                placeholder="Filter by related entity (e.g. Linalool)…"
+                style={{ minWidth: 260 }}
+                placeholder="Linked to… (e.g. Linalool)"
                 value={relatedInput}
                 onFocus={() => setPickerOpen(true)}
                 onChange={(e) => {

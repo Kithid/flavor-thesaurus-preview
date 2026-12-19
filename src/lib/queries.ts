@@ -17,7 +17,7 @@ import {
   mapTechnique,
   orderedPair,
 } from "./db";
-import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit } from "./searchUtils";
+import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit, bridgeContextAdjustment } from "./searchUtils";
 import type {
   BridgeSuggestion,
   Compound,
@@ -496,6 +496,8 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
     foodCompMap.get(fid)!.push(String(r.compound_id));
   }
 
+  const foodA = allFoods.find((item) => item.id === foodAId) ?? null;
+  const foodB = allFoods.find((item) => item.id === foodBId) ?? null;
   const candidates: BridgeSuggestion[] = [];
   for (const f of allFoods) {
     if (f.id === foodAId || f.id === foodBId) continue;
@@ -513,7 +515,8 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
       (isPairedA ? 35 : 0) +
       (isPairedB ? 35 : 0) +
       Math.min(15, sharedA.length * 6) +
-      Math.min(15, sharedB.length * 6);
+      Math.min(15, sharedB.length * 6) +
+      bridgeContextAdjustment(foodA, foodB, f);
 
     const parts: string[] = [];
     if (isPairedA && isPairedB) {
@@ -562,7 +565,7 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
             name: f.name,
             familyId: dominantFamilyForFood(f.id),
             reason: `Paired with the first & bridges into the second's ${topFamB.get(sharedFam.familyId)} register`,
-            score: 28 + Math.round(sharedFam.score * 20),
+            score: 28 + Math.round(sharedFam.score * 20) + bridgeContextAdjustment(foodA, foodB, f),
             sharedWithA: [],
             sharedWithB: [],
             pairedWithA: true,
@@ -577,7 +580,7 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
             name: f.name,
             familyId: dominantFamilyForFood(f.id),
             reason: `Paired with the second & bridges into the first's ${topFamA.get(sharedFam.familyId)} register`,
-            score: 28 + Math.round(sharedFam.score * 20),
+            score: 28 + Math.round(sharedFam.score * 20) + bridgeContextAdjustment(foodA, foodB, f),
             sharedWithA: [],
             sharedWithB: [],
             pairedWithA: false,

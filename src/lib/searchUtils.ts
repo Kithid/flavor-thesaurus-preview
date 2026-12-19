@@ -8,13 +8,63 @@ function tokenize(text: string): string[] {
 }
 
 /**
- * Word-boundary / token-prefix matcher:
- * Every query token must match the START of at least one word in the target text
- * (or exact CAS/formula substring when the query contains digits/hyphens like a CAS number).
- * So "gin" matches "Gin", "Ginger", "Ginjo", and does NOT match "aging" or "origin".
+ * Everyday culinary & beverage synonym map so first-time users searching
+ * "whiskey", "bubbly", "spicy", "cilantro", "aubergine", etc. find matching entries.
  */
-export function matchesWordQuery(text: string, rawQuery: string): boolean {
+const SEARCH_SYNONYM_GROUPS: ReadonlyArray<readonly string[]> = [
+  ["whiskey", "whisky", "bourbon", "scotch", "rye"],
+  ["bubbly", "sparkling", "prosecco", "cava", "champagne"],
+  ["hot", "spicy", "chile", "chilli", "chili", "capsaicin"],
+  ["booze", "liquor", "spirits", "bourbon", "gin", "mezcal", "scotch", "rum"],
+  ["cilantro", "coriander"],
+  ["scallion", "scallions", "green onion", "spring onion"],
+  ["aubergine", "eggplant"],
+  ["courgette", "zucchini"],
+  ["prawn", "prawns", "shrimp"],
+  ["parmesan", "parmigiano"],
+  ["evoo", "extra-virgin olive oil", "olive oil"],
+];
+
+const SYNONYM_LOOKUP = new Map<string, string[]>();
+for (const group of SEARCH_SYNONYM_GROUPS) {
+  for (const term of group) {
+    const existing = SYNONYM_LOOKUP.get(term) ?? [];
+    for (const alt of group) {
+      if (alt !== term && !existing.includes(alt)) existing.push(alt);
+    }
+    SYNONYM_LOOKUP.set(term, existing);
+  }
+}
+
+export function expandQueryVariants(rawQuery: string): string[] {
   const q = rawQuery.trim().toLowerCase();
+  if (!q) return [];
+  const variants = new Set<string>([q]);
+
+  // Direct phrase match (e.g. "whiskey", "green onion", "evoo")
+  const directAlts = SYNONYM_LOOKUP.get(q);
+  if (directAlts) {
+    for (const alt of directAlts) variants.add(alt);
+  }
+
+  // Single-token expansion inside multi-word queries (e.g. "smoky whiskey" -> "smoky bourbon", "smoky scotch")
+  const tokens = tokenize(q);
+  if (tokens.length > 1) {
+    for (let i = 0; i < tokens.length; i++) {
+      const alts = SYNONYM_LOOKUP.get(tokens[i]);
+      if (!alts) continue;
+      for (const alt of alts) {
+        const replaced = [...tokens];
+        replaced[i] = alt;
+        variants.add(replaced.join(" "));
+      }
+    }
+  }
+
+  return [...variants];
+}
+
+function matchesWordQueryDirect(text: string, q: string): boolean {
   if (!q) return true;
   // Allow exact CAS-style queries (digits + hyphen, e.g. "78-70-6") or chemical formulas
   if (/^[0-9-]+$/.test(q) && q.includes("-")) {
@@ -27,17 +77,21 @@ export function matchesWordQuery(text: string, rawQuery: string): boolean {
 }
 
 /**
- * Lower score = higher rank.
- * 0: exact name or id match
- * 1: whole-word match in name (e.g. "gin" in "Dry Gin")
- * 2: name starts with query (e.g. "gin" in "Ginger")
- * 3: word-prefix match in name (e.g. "gin" in "Junmai Ginjo Sake")
- * 4: match in subtitle/body/descriptors
+ * Word-boundary / token-prefix matcher with everyday synonym support:
+ * Every query token must match the START of at least one word in the target text
+ * (or exact CAS/formula substring when the query contains digits/hyphens like a CAS number).
+ * So "gin" matches "Gin", "Ginger", "Ginjo", and does NOT match "aging" or "origin".
  */
-export function matchesEntityQuery(primaryText: string, descriptionText: string, rawQuery: string): boolean {
+export function matchesWordQuery(text: string, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase();
   if (!q) return true;
-  if (matchesWordQuery(primaryText, q)) return true;
+  const variants = expandQueryVariants(q);
+  return variants.some((v) => matchesWordQueryDirect(text, v));
+}
+
+function matchesEntityQueryDirect(primaryText: string, descriptionText: string, q: string): boolean {
+  if (!q) return true;
+  if (matchesWordQueryDirect(primaryText, q)) return true;
   if (!descriptionText) return false;
   const qTokens = tokenize(q);
   if (!qTokens.length) return true;
@@ -46,9 +100,14 @@ export function matchesEntityQuery(primaryText: string, descriptionText: string,
   return qTokens.every((qt) => descWords.includes(qt));
 }
 
-export function rankSearchHit(hit: { id: string; name: string; type: EntityType }, rawQuery: string): number {
+export function matchesEntityQuery(primaryText: string, descriptionText: string, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase();
-  if (!q) return 10;
+  if (!q) return true;
+  const variants = expandQueryVariants(q);
+  return variants.some((v) => matchesEntityQueryDirect(primaryText, descriptionText, v));
+}
+
+function rankDirect(hit: { id: string; name: string; type: EntityType }, q: string): number {
   const name = hit.name.toLowerCase();
   const id = hit.id.toLowerCase();
   if (name === q || id === q) return 0;
@@ -59,6 +118,89 @@ export function rankSearchHit(hit: { id: string; name: string; type: EntityType 
   if (name.startsWith(q)) return 2;
   if (qTokens.length > 0 && qTokens.every((qt) => nameWords.some((w) => w.startsWith(qt)))) return 3;
   return 4;
+}
+
+/**
+ * Lower score = higher rank.
+ * Direct matches rank 0..4; synonym-expanded matches rank 1.5..5.5 so exact matches win
+ * while synonym matches in names (e.g. "Oak-Aged Bourbon" for "whiskey") still rank above description-only hits.
+ */
+export function rankSearchHit(hit: { id: string; name: string; type: EntityType }, rawQuery: string): number {
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) return 10;
+  const direct = rankDirect(hit, q);
+  if (direct < 4) return direct;
+
+  const variants = expandQueryVariants(q);
+  let best = direct;
+  for (let i = 1; i < variants.length; i++) {
+    const r = rankDirect(hit, variants[i]);
+    if (r < 4) {
+      best = Math.min(best, r + 0.5);
+    }
+  }
+  return best;
+}
+
+const BEVERAGE_CATEGORIES = new Set([
+  "wine",
+  "beer",
+  "spirits & liqueurs",
+  "non-alcoholic beverages",
+  "beverages & aromatics",
+]);
+
+function isBeverageFood(food: { category?: string; subcategory?: string } | null | undefined): boolean {
+  if (!food) return false;
+  const cat = (food.category ?? "").toLowerCase();
+  if (BEVERAGE_CATEGORIES.has(cat)) return true;
+  return /wine|beer|spirit|liqueur|beverage/i.test(cat);
+}
+
+function isSavoryProteinFood(food: { category?: string; subcategory?: string } | null | undefined): boolean {
+  if (!food) return false;
+  const cat = (food.category ?? "").toLowerCase();
+  const sub = (food.subcategory ?? "").toLowerCase();
+  if (cat.includes("meat") || cat.includes("seafood")) return true;
+  return /fish|shellfish|beef|pork|lamb|poultry|oyster|anchovy|salmon|duck|bacon/i.test(sub);
+}
+
+function isBarFriendlyFood(food: { category?: string; subcategory?: string } | null | undefined): boolean {
+  if (!food) return false;
+  if (isBeverageFood(food)) return true;
+  const cat = (food.category ?? "").toLowerCase();
+  const sub = (food.subcategory ?? "").toLowerCase();
+  if (
+    cat === "fruits" ||
+    cat === "herbs" ||
+    cat === "spices" ||
+    cat === "sweets & chocolates"
+  ) {
+    return true;
+  }
+  return /citrus|botanical|aromatic|sweetener|honey|syrup|floral|bitters|tea|coffee/i.test(sub);
+}
+
+/**
+ * Context-aware score adjustment for Compare View bridge suggestions:
+ * When comparing beverages (or a beverage + non-protein mixer like Yuzu × Peated Islay Scotch),
+ * boost bar/botanical/citrus/herb/spice/sweetener bridges and penalize savory meat/seafood proteins
+ * so Salmon isn't suggested to bridge a cocktail or spirit comparison.
+ */
+export function bridgeContextAdjustment(
+  foodA: { category?: string; subcategory?: string } | null | undefined,
+  foodB: { category?: string; subcategory?: string } | null | undefined,
+  candidate: { category?: string; subcategory?: string },
+): number {
+  const bevA = isBeverageFood(foodA);
+  const bevB = isBeverageFood(foodB);
+  const proteinA = isSavoryProteinFood(foodA);
+  const proteinB = isSavoryProteinFood(foodB);
+  const beverageContext = (bevA && bevB) || ((bevA || bevB) && !proteinA && !proteinB);
+  if (!beverageContext) return 0;
+  if (isSavoryProteinFood(candidate)) return -80;
+  if (isBarFriendlyFood(candidate)) return 18;
+  return 0;
 }
 
 /**

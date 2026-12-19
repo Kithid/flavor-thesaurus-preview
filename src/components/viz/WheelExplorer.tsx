@@ -173,7 +173,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
         </select>
         {entity ? (
           <Link className="btn btn-secondary" href={kind === "food" ? `/foods/${entity.id}` : `/compounds/${entity.id}`}>
-            Open dossier
+            View full page
           </Link>
         ) : null}
       </div>

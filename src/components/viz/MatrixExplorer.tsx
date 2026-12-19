@@ -32,6 +32,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
   const [active, setActive] = useState<Cell | null>(null);
   const [sort, setSort] = useState<"family" | "affinity" | "az">("family");
   const [hover, setHover] = useState<{ row: string; col: string } | null>(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     if (IS_STATIC_EXPORT) {
@@ -76,33 +77,49 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
   return (
     <div className="explore-shell canvas-plain">
       <PlainCanvas />
-      <div className="toolbar">
-        {Object.entries(presets).map(([id, p]) => (
-          <button key={id} className="pill" aria-pressed={!ids && preset === id} onClick={() => { setIds(""); setPreset(id); }}>
-            {p.label}
+      <div className="toolbar matrix-toolbar">
+        <div className="mobile-controls-row">
+          <span className="pill" aria-pressed="true" style={{ cursor: "default" }}>
+            {ids ? `Custom (${foods.length})` : (presets[preset]?.label ?? preset)}
+          </span>
+          <button
+            type="button"
+            className="pill mobile-controls-toggle"
+            aria-expanded={mobileFiltersOpen}
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+          >
+            <span>Filters &amp; Controls</span>
+            <span aria-hidden="true">{mobileFiltersOpen ? "▴" : "▾"}</span>
           </button>
-        ))}
-        <select className="field" value={pick} onChange={(e) => setPick(e.target.value)}>
-          <option value="">Add a food…</option>
-          {index.map((f) => (
-            <option key={f.id} value={f.id}>{f.name}</option>
+        </div>
+        <div className={`matrix-toolbar-controls ${mobileFiltersOpen ? "is-open" : ""}`}>
+          {Object.entries(presets).map(([id, p]) => (
+            <button key={id} className="pill" aria-pressed={!ids && preset === id} onClick={() => { setIds(""); setPreset(id); }}>
+              {p.label}
+            </button>
           ))}
-        </select>
-        <button
-          className="btn btn-secondary"
-          onClick={() => {
-            if (!pick) return;
-            const next = [...new Set([...(ids ? ids.split(",") : foods.map((f) => f.id)), pick])];
-            setIds(next.join(","));
-          }}
-        >
-          Add
-        </button>
-        <select className="field" value={sort} onChange={(e) => setSort(e.target.value as "family" | "affinity" | "az")}>
-          <option value="family">Sort by family</option>
-          <option value="affinity">Sort by affinity</option>
-          <option value="az">Sort A–Z</option>
-        </select>
+          <select className="field" value={pick} onChange={(e) => setPick(e.target.value)}>
+            <option value="">Add a food…</option>
+            {index.map((f) => (
+              <option key={f.id} value={f.id}>{f.name}</option>
+            ))}
+          </select>
+          <button
+            className="btn btn-secondary"
+            onClick={() => {
+              if (!pick) return;
+              const next = [...new Set([...(ids ? ids.split(",") : foods.map((f) => f.id)), pick])];
+              setIds(next.join(","));
+            }}
+          >
+            Add
+          </button>
+          <select className="field" value={sort} onChange={(e) => setSort(e.target.value as "family" | "affinity" | "az")}>
+            <option value="family">Sort by family</option>
+            <option value="affinity">Sort by affinity</option>
+            <option value="az">Sort A–Z</option>
+          </select>
+        </div>
       </div>
       <div className="wrap" style={{ padding: "24px 0 48px" }}>
         <p className="kicker">Pairing matrix</p>
@@ -191,9 +208,10 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             ))}
           </div>
           <span>Combined culinary + molecular affinity (0–100)</span>
-          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-harmonic" /> Harmonic pair</span>
-          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-contrasting" /> Contrasting pair</span>
-          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-bridge" /> Bridge pair</span>
+          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-harmonic" /> Harmonic (shared aromas reinforce)</span>
+          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-contrasting" /> Contrasting (opposing notes balance)</span>
+          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-bridge" /> Bridge (links two distinct profiles)</span>
+          <span className="matrix-legend-mark"><i className="matrix-hatch-swatch" /> Hatched = no documented pairing or shared volatile compound yet</span>
         </div>
         {active ? (
           <div className="card" style={{ marginTop: 24, maxWidth: 480 }}>
@@ -213,7 +231,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             {active.pairing ? (
               <p>
                 <span className={`badge badge-${active.pairing.pairingType}`}>{active.pairing.pairingType}</span>{" "}
-                {active.pairing.tier ? (
+                {active.pairing.tier && active.pairing.tier.toLowerCase() !== String(active.pairing.pairingType).toLowerCase() ? (
                   <span className="badge" style={{ background: "var(--tint)", color: "var(--ink)", marginRight: 6 }}>
                     {active.pairing.tier}
                   </span>

@@ -18,7 +18,7 @@ export function Footer() {
           <Link href="/notes">Flavor notes</Link>
           <Link href="/techniques">Techniques</Link>
           <Link href="/search">Search</Link>
-          <Link href="/admin">Admin</Link>
+          {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? <Link href="/admin">Admin</Link> : null}
         </div>
       </div>
     </footer>

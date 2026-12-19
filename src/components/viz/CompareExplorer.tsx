@@ -64,6 +64,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
     }[];
   } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const [expandedPairs, setExpandedPairs] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (IS_STATIC_EXPORT) {
@@ -331,20 +332,74 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             ))}
           </div>
 
-          {data.pairings?.map((p) => {
-            const itemA = data.items.find((i) => i.id === p.a);
-            const itemB = data.items.find((i) => i.id === p.b);
-            const subs = [
-              ...(itemA?.substitutions ?? []).map((s) => ({ forFood: itemA!.name, ...s })),
-              ...(itemB?.substitutions ?? []).map((s) => ({ forFood: itemB!.name, ...s })),
-            ];
-            return (
-              <div className="card" key={`${p.a}-${p.b}`} style={{ marginTop: 16 }}>
-                <h3 style={{ marginTop: 0 }}>{nameOf(p.a)} × {nameOf(p.b)}</h3>
+          {data.pairings && data.pairings.length > 0 ? (
+            <div style={{ marginTop: 24 }}>
+              {data.items.length >= 3 ? (
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
+                  <p className="kicker" style={{ margin: 0 }}>Pairwise breakdown ({data.pairings.length} pairs)</p>
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    style={{ padding: "4px 10px", fontSize: 13 }}
+                    onClick={() => {
+                      const keys = data.pairings!.map((pair) => `${pair.a}-${pair.b}`);
+                      const allOpen = keys.every((k) => expandedPairs[k]);
+                      const next: Record<string, boolean> = {};
+                      for (const k of keys) next[k] = !allOpen;
+                      setExpandedPairs(next);
+                    }}
+                  >
+                    {data.pairings.every((pair) => expandedPairs[`${pair.a}-${pair.b}`]) ? "Collapse all" : "Expand all"}
+                  </button>
+                </div>
+              ) : null}
+              {data.pairings.map((p) => {
+                const pairKey = `${p.a}-${p.b}`;
+                const isCollapsible = data.items.length >= 3;
+                const isOpen = isCollapsible ? Boolean(expandedPairs[pairKey]) : true;
+                const itemA = data.items.find((i) => i.id === p.a);
+                const itemB = data.items.find((i) => i.id === p.b);
+                const subs = [
+                  ...(itemA?.substitutions ?? []).map((s) => ({ forFood: itemA!.name, ...s })),
+                  ...(itemB?.substitutions ?? []).map((s) => ({ forFood: itemB!.name, ...s })),
+                ];
+                return (
+                  <div className="card compare-pair-card" key={pairKey} style={{ marginTop: 12 }}>
+                    {isCollapsible ? (
+                      <button
+                        type="button"
+                        className="compare-pair-toggle"
+                        aria-expanded={isOpen}
+                        onClick={() => setExpandedPairs((cur) => ({ ...cur, [pairKey]: !cur[pairKey] }))}
+                      >
+                        <span className="compare-pair-title">{nameOf(p.a)} × {nameOf(p.b)}</span>
+                        <span className="compare-pair-summary">
+                          {p.pairing ? (
+                            <>
+                              <span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span>
+                              {typeof p.pairing.affinityScore === "number" ? (
+                                <span className="tnum" style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+                                  {p.pairing.affinityScore}/100
+                                </span>
+                              ) : null}
+                            </>
+                          ) : (
+                            <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+                              {p.shared.length} shared · {p.bridges?.length ?? 0} bridges
+                            </span>
+                          )}
+                          <span aria-hidden="true" style={{ fontSize: 14, color: "var(--ink-2)" }}>{isOpen ? "▾" : "▸"}</span>
+                        </span>
+                      </button>
+                    ) : (
+                      <h3 style={{ marginTop: 0 }}>{nameOf(p.a)} × {nameOf(p.b)}</h3>
+                    )}
+                    {isOpen ? (
+                      <div style={{ marginTop: isCollapsible ? 12 : 0 }}>
                 {p.pairing ? (
-                  <p>
+                  <p style={{ margin: 0 }}>
                     <span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span>{" "}
-                    {p.pairing.tier ? (
+                    {p.pairing.tier && p.pairing.tier.toLowerCase() !== String(p.pairing.pairingType).toLowerCase() ? (
                       <span className="badge" style={{ background: "var(--tint)", color: "var(--ink)", marginRight: 6 }}>
                         {p.pairing.tier}
                       </span>
@@ -413,9 +468,13 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                     ) : null}
                   </>
                 )}
-              </div>
-            );
-          })}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          ) : null}
         </>
       ) : (
         <p style={{ color: "var(--ink-3)" }}>Choose at least two entries to compare side by side.</p>

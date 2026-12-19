@@ -79,7 +79,10 @@ function defaultLabelIds(nodes: Node[], mode: NetworkLayoutMode) {
   }
   if (mode === "concentric") {
     for (const f of foods) out.add(f.id);
-    const otherCap = Math.min(20, Math.max(8, Math.ceil(others.length * 0.25)));
+    const isDense = nodes.length > 75;
+    const otherCap = isDense
+      ? Math.min(12, Math.max(6, Math.ceil(others.length * 0.12)))
+      : Math.min(20, Math.max(8, Math.ceil(others.length * 0.25)));
     for (const o of others.slice(0, otherCap)) out.add(o.id);
     return out;
   }
@@ -124,6 +127,7 @@ export function NetworkExplorer({
   const [selected, setSelected] = useState<Node | null>(null);
   const [tip, setTip] = useState<{ x: number; y: number; node: Node } | null>(null);
   const [showAllLabels, setShowAllLabels] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [layoutReady, setLayoutReady] = useState(0);
 
   useEffect(() => {
@@ -235,9 +239,10 @@ export function NetworkExplorer({
           (d.entityType === "food" ? 12.5 : 11) / scale,
         );
       } else {
-        const clamped = Math.max(0.68, Math.min(1.8, scale));
+        const isNarrow = (svgEl.clientWidth || 960) < 640;
+        const clamped = Math.max(isNarrow ? 0.66 : 0.68, Math.min(1.8, scale));
         g.selectAll<SVGTextElement, Node>("text.node-label").attr("font-size", (d) =>
-          (d.entityType === "food" ? 11.2 : 10) / clamped,
+          Math.min(22, (d.entityType === "food" ? 11.2 : 10) / clamped),
         );
       }
     });
@@ -317,7 +322,7 @@ export function NetworkExplorer({
           .attr("fill-opacity", 0.85);
 
         // Outer family label along an arc outside the radial node labels
-        const labelR = R + 158;
+        const labelR = R + 216;
         const arcSpan = fa.endAngle - fa.startAngle;
         const arcLen = arcSpan * labelR;
         const estWidth = fa.label.length * 6.4 + 10;
@@ -371,8 +376,8 @@ export function NetworkExplorer({
             .text(fa.label.toUpperCase());
         } else if (fa.count >= 2 || arcLen >= 34) {
           // Compact short family label radially aligned at midAngle
-          const lx = (labelR + 4) * Math.cos(fa.midAngle);
-          const ly = (labelR + 4) * Math.sin(fa.midAngle);
+          const lx = (labelR + 6) * Math.cos(fa.midAngle);
+          const ly = (labelR + 6) * Math.sin(fa.midAngle);
           const shortName = fa.label.split(" & ")[0].toUpperCase();
           const onLeft = Math.cos(fa.midAngle) < 0;
           guideLayer
@@ -646,7 +651,8 @@ export function NetworkExplorer({
       const usableW = Math.max(300, width - reserveRight);
       const dx = Math.max(1, maxX - minX);
       const dy = Math.max(1, maxY - minY);
-      const scale = Math.min(maxScale, 0.88 / Math.max(dx / usableW, dy / height));
+      const fill = width < 640 ? 0.94 : 0.88;
+      const scale = Math.min(maxScale, fill / Math.max(dx / usableW, dy / height));
       const tx = usableW / 2 - (scale * (minX + maxX)) / 2;
       const ty = height / 2 - (scale * (minY + maxY)) / 2;
       svg.call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
@@ -817,7 +823,8 @@ export function NetworkExplorer({
       });
 
     const scale = d3.zoomTransform(svgEl).k || 1;
-    const clampedScale = Math.max(0.68, Math.min(1.8, scale));
+    const isNarrow = (svgEl.clientWidth || 960) < 640;
+    const clampedScale = Math.max(isNarrow ? 0.66 : 0.68, Math.min(1.8, scale));
     const labels = d3.select(svgEl).selectAll<SVGTextElement, Node>("text.node-label");
     labels
       .attr("opacity", (d) => {
@@ -832,7 +839,7 @@ export function NetworkExplorer({
         if (layoutMode === "force") {
           return (focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale;
         }
-        return (focusedId && d.id === focusedId ? 13 : d.entityType === "food" ? 11.2 : 10) / clampedScale;
+        return Math.min(22, (focusedId && d.id === focusedId ? 13 : d.entityType === "food" ? 11.2 : 10) / clampedScale);
       });
 
     if (!showAllLabels) {
@@ -865,7 +872,7 @@ export function NetworkExplorer({
 
         if (pos?.labelMode === "radial" && pos.angle !== undefined) {
           // Angular spacing check for radial labels (accurate at 45-degree diagonals!)
-          const minArcPx = activeId ? 10 : 12.5;
+          const minArcPx = activeId ? 10 : layoutMode === "concentric" && nodes.length > 75 ? 16 : 13.5;
           const hits = placedRadialAngles.some(
             (a) => angularDistance(a, pos.angle!) * radialScreenRadius < minArcPx,
           );
@@ -927,6 +934,9 @@ export function NetworkExplorer({
     }
   }
 
+  const activeModeMeta = NETWORK_LAYOUT_MODES.find((m) => m.id === layoutMode) ?? NETWORK_LAYOUT_MODES[0];
+  const activeClusterLabel = cluster ? (clusters[cluster]?.label ?? cluster) : "Full graph";
+
   return (
     <div className="explore-shell canvas-plain">
       <PlainCanvas />
@@ -935,75 +945,94 @@ export function NetworkExplorer({
         <h1 className="page-title">Network graph</h1>
       </div>
       <div className="toolbar network-toolbar">
-        <div className="segmented-control" role="group" aria-label="Network layout mode">
-          {NETWORK_LAYOUT_MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className="segmented-btn"
-              aria-pressed={layoutMode === m.id}
-              title={m.description}
-              onClick={() => changeLayout(m.id)}
-            >
-              <span className="segmented-label-full">{m.label}</span>
-              <span className="segmented-label-short">{m.shortLabel}</span>
-            </button>
-          ))}
+        <div className="network-toolbar-primary">
+          <div className="segmented-control" role="group" aria-label="Network layout mode">
+            {NETWORK_LAYOUT_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className="segmented-btn"
+                aria-pressed={layoutMode === m.id}
+                title={m.description}
+                onClick={() => changeLayout(m.id)}
+              >
+                <span className="segmented-label-full">{m.label}</span>
+                <span className="segmented-label-short">{m.shortLabel}</span>
+              </button>
+            ))}
+          </div>
+          <span className="network-mode-caption" title={activeModeMeta.description}>
+            {activeModeMeta.description}
+          </span>
+        </div>
+        <div className="mobile-controls-row">
+          <button
+            type="button"
+            className="pill mobile-controls-toggle"
+            aria-expanded={mobileFiltersOpen}
+            onClick={() => setMobileFiltersOpen((v) => !v)}
+          >
+            <span>Filters &amp; Controls</span>
+            <span className="mobile-controls-meta">{activeClusterLabel} · {types.length} types</span>
+            <span aria-hidden="true">{mobileFiltersOpen ? "▴" : "▾"}</span>
+          </button>
         </div>
         <span className="toolbar-sep" aria-hidden="true" />
-        {(Object.keys(TYPE_LABEL) as EntityType[]).map((t) => (
+        <div className={`network-toolbar-secondary ${mobileFiltersOpen ? "is-open" : ""}`}>
+          {(Object.keys(TYPE_LABEL) as EntityType[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              className="pill"
+              aria-pressed={types.includes(t)}
+              onClick={() => {
+                setTip(null);
+                setTypes((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+              }}
+            >
+              {TYPE_LABEL[t]}
+            </button>
+          ))}
+          <select className="field" value={cluster} onChange={(e) => { setTip(null); setSelected(null); setCluster(e.target.value); setFocusId(""); }}>
+            <option value="">Full graph</option>
+            {Object.entries(clusters).map(([id, c]) => (
+              <option key={id} value={id}>{c.label}</option>
+            ))}
+          </select>
+          <select className="field" value={hops} onChange={(e) => { setTip(null); setHops(Number(e.target.value)); }}>
+            <option value={1}>1 hop</option>
+            <option value={2}>2 hops</option>
+          </select>
+          <input
+            className="field network-focus-input"
+            placeholder="Search to focus…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") searchFocus(); }}
+          />
+          <button type="button" className="btn btn-secondary" onClick={searchFocus}>Focus</button>
           <button
-            key={t}
             type="button"
             className="pill"
-            aria-pressed={types.includes(t)}
+            aria-pressed={showAllLabels}
+            onClick={() => setShowAllLabels((v) => !v)}
+          >
+            All labels
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost"
             onClick={() => {
               setTip(null);
-              setTypes((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+              setSelected(null);
+              setFocusId("");
+              setCluster("mediterranean");
+              setShowAllLabels(false);
             }}
           >
-            {TYPE_LABEL[t]}
+            Reset
           </button>
-        ))}
-        <select className="field" value={cluster} onChange={(e) => { setTip(null); setSelected(null); setCluster(e.target.value); setFocusId(""); }}>
-          <option value="">Full graph</option>
-          {Object.entries(clusters).map(([id, c]) => (
-            <option key={id} value={id}>{c.label}</option>
-          ))}
-        </select>
-        <select className="field" value={hops} onChange={(e) => { setTip(null); setHops(Number(e.target.value)); }}>
-          <option value={1}>1 hop</option>
-          <option value={2}>2 hops</option>
-        </select>
-        <input
-          className="field network-focus-input"
-          placeholder="Search to focus…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={(e) => { if (e.key === "Enter") searchFocus(); }}
-        />
-        <button type="button" className="btn btn-secondary" onClick={searchFocus}>Focus</button>
-        <button
-          type="button"
-          className="pill"
-          aria-pressed={showAllLabels}
-          onClick={() => setShowAllLabels((v) => !v)}
-        >
-          All labels
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={() => {
-            setTip(null);
-            setSelected(null);
-            setFocusId("");
-            setCluster("mediterranean");
-            setShowAllLabels(false);
-          }}
-        >
-          Reset
-        </button>
+        </div>
       </div>
       <div className="network-stage" style={{ position: "relative" }}>
         <svg ref={svgRef} width="100%" height="72vh" role="img" aria-label={`Flavor network graph (${layoutMode} layout)`} />
@@ -1038,6 +1067,12 @@ export function NetworkExplorer({
               </div>
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
+                  <rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="#EDE3D5" stroke="#5A4E45" strokeWidth="1.4" />
+                </svg>
+                <span>Technique (rounded sq.)</span>
+              </div>
+              <div className="network-legend-item">
+                <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <line x1="-8" y1="0" x2="8" y2="0" stroke="#B5532F" strokeWidth="2" strokeDasharray="3 2" />
                 </svg>
                 <span>Food pairing edge</span>
@@ -1061,7 +1096,7 @@ export function NetworkExplorer({
             <h2 className="page-title" style={{ fontSize: 32, margin: "6px 0 10px" }}>{selected.name}</h2>
             <FamilyChip familyId={selected.familyId} />
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
-              <Link className="btn btn-primary" href={ENTITY_HREF[selected.entityType](selected.entityId)}>Open entry</Link>
+              <Link className="btn btn-primary" href={ENTITY_HREF[selected.entityType](selected.entityId)}>View full page</Link>
               <button
                 type="button"
                 className="btn btn-secondary"

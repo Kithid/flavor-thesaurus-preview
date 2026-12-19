@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { IS_STATIC_EXPORT } from "@/lib/staticQueries";
+import { IS_STATIC_EXPORT, staticCounts } from "@/lib/staticQueries";
 import type { CustomFieldDef, EntityType } from "@/lib/types";
 
 type Session = { configured: boolean; authenticated: boolean };
@@ -26,16 +26,18 @@ export function AdminApp() {
   }, []);
 
   if (IS_STATIC_EXPORT) {
+    const counts = staticCounts();
+    const totalEntities = counts.foods + counts.compounds + counts.notes + counts.techniques;
     return (
       <div className="reading section">
         <p className="kicker">Static preview</p>
         <h1 className="page-title">Admin mode requires a Node + SQLite server.</h1>
         <article className="card" style={{ marginTop: 24 }}>
           <p className="dek" style={{ marginTop: 0 }}>
-            You are viewing the read-only GitHub Pages edition of Flavor Thesaurus v1.
+            You are viewing the read-only GitHub Pages edition of Flavor Thesaurus.
           </p>
           <p style={{ color: "var(--ink-2)" }}>
-            All public views — cross-search, all 263 entity pages, the network graph, flavor wheel, pairing matrix,
+            All public views — cross-search, all {totalEntities} entity pages ({counts.foods} foods &amp; drinks, {counts.compounds} compounds, {counts.notes} flavor notes, {counts.techniques} techniques), the network graph, flavor wheel, pairing matrix,
             and side-by-side comparison — run 100% interactively in your browser from the verified seed dataset.
           </p>
           <p style={{ color: "var(--ink-2)" }}>

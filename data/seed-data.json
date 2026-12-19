@@ -1,7 +1,7 @@
 {
   "meta": {
-    "schemaVersion": "1.2.0",
-    "generatedAt": "2026-12-19T16:40:00Z",
+    "schemaVersion": "1.2.2",
+    "generatedAt": "2026-12-19T20:45:00Z",
     "description": "Verified starter dataset for the Flavor Thesaurus public web app.",
     "licenseNote": "Original editorial curation with public-domain chemical identifiers verified live via NCBI PubChem PUG REST API. No verbatim text or bulk tables copied from NC-licensed or proprietary databases.",
     "verification": {
@@ -16,20 +16,20 @@
       "compounds": 86,
       "flavorNotes": 61,
       "techniques": 22,
-      "foodCompounds": 574,
+      "foodCompounds": 570,
       "compoundFlavorNotes": 226,
       "foodTechniques": 262,
-      "foodPairings": 344
+      "foodPairings": 349
     },
-    "version": "1.2.0",
-    "notes": "v1.2.0 expansion (100% backward-compatible with v1.1.0): added 37 new foods & beverages (10 Wines, 8 Beers, 7 Spirits & Liqueurs, 6 Non-Alcoholic Beverages, 6 Kitchen/Bar Staples), 16 PubChem-verified beverage/staple compounds, rich beverage-food cross-pairings, and sensory falloff persistenceCurves on 42 compounds and 56 foods & beverages.",
+    "version": "1.2.2",
+    "notes": "v1.2.2 hardening pass: applied all 20 findings of fact-check-v121 (persistence-curve citation corrections/downgrades, removed 4 dubious compound links, technique fixes, tastant odorThreshold standardization, beverage taxonomy unification, spirit sweetness recalibration) and added 3 classic London Dry Gin pairings (lime, lemon, sweet vermouth). v1.2.0 expansion (100% backward-compatible with v1.1.0): added 37 new foods & beverages (10 Wines, 8 Beers, 7 Spirits & Liqueurs, 6 Non-Alcoholic Beverages, 6 Kitchen/Bar Staples), 16 PubChem-verified beverage/staple compounds, rich beverage-food cross-pairings, and sensory falloff persistenceCurves on 42 compounds and 56 foods & beverages.",
     "persistenceCurves": {
       "compounds": 42,
-      "compoundsLiteratureAveraged": 14,
-      "compoundsTypicalEstimate": 28,
+      "compoundsLiteratureAveraged": 8,
+      "compoundsTypicalEstimate": 34,
       "foods": 56,
-      "foodsLiteratureAveraged": 16,
-      "foodsTypicalEstimate": 40
+      "foodsLiteratureAveraged": 0,
+      "foodsTypicalEstimate": 56
     }
   },
   "foods": [
@@ -1704,10 +1704,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Fresh herbal top notes give way to prolonged TRPM8 menthol cooling that lingers over two minutes.",
-        "source": "Cliff & Green (1994), Physiology & Behavior 56(5), 1021-1029"
+        "note": "Fresh herbal top notes give way to prolonged TRPM8 menthol cooling that lingers over two minutes."
       }
     },
     {
@@ -2079,10 +2078,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Volatile piney terpenes flash first, followed by sustained piperine warmth and rotundone aroma lasting ~2.5 minutes.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "note": "Volatile piney terpenes flash first, followed by sustained piperine warmth and rotundone aroma lasting ~2.5 minutes."
       }
     },
     {
@@ -2260,7 +2258,7 @@
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
       },
       "basicTastes": {
-        "sweet": 45,
+        "sweet": 10,
         "sour": 5,
         "salty": 0,
         "bitter": 15,
@@ -2281,7 +2279,7 @@
         "balsamic-spice-wood",
         "blossom-lavender"
       ],
-      "dosageGuidance": "Split pod lengthwise, scrape caviar seeds into warm cream or syrup, and steep the spent pod (then dry it for vanilla sugar); add alcohol extract off-heat.",
+      "dosageGuidance": "Split pod lengthwise, scrape caviar seeds into warm cream or syrup, and steep the spent pod (then dry it for vanilla sugar); add alcohol extract off-heat. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low.",
       "substitutions": [
         {
           "substitute": "Oak-Aged Bourbon",
@@ -2799,10 +2797,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Extended",
-        "note": "Capsaicinoid heat builds slowly after chewing and lingers intensely for 4-5 minutes; fats and starch shorten perceived burn.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326; Lawless (1984), Chemical Senses 9(2), 143-155"
+        "note": "Capsaicinoid heat builds slowly after chewing and lingers intensely for 4-5 minutes; fats and starch shorten perceived burn."
       }
     },
     {
@@ -4631,7 +4628,7 @@
       "category": "Fermented & Condiments",
       "subcategory": "Pickled Buds",
       "flavorProfile": "Briny, floral-pungent, sharp mustard-like pop",
-      "description": "Pickled flower buds offering allyl isothiocyanate-like piquancy and salty snap beside lemon, butter, and fish.",
+      "description": "Pickled flower buds offering mustardy glucosinolate-derived piquancy (mainly methyl isothiocyanate from glucocapparin) and salty snap beside lemon, butter, and fish.",
       "source": {
         "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -4756,10 +4753,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Slow-melting cocoa butter releases roasted pyrazines gradually while theobromine and catechin tannins sustain a long, dry cocoa finish.",
-        "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345; Peleg & Noble (1999), Food Quality & Preference 10(4-5), 343-347"
+        "note": "Slow-melting cocoa butter releases roasted pyrazines gradually while theobromine and catechin tannins sustain a long, dry cocoa finish."
       }
     },
     {
@@ -4945,7 +4941,7 @@
     {
       "id": "roasted-coffee",
       "name": "Roasted Coffee",
-      "category": "Beverages & Aromatics",
+      "category": "Non-Alcoholic Beverages",
       "subcategory": "Caffeinated",
       "flavorProfile": "Intensely roasty, bittersweet, nutty-cocoa and smoky",
       "description": "Over 800 volatiles anchored by 2-furfurylthiol, guaiacol, 2-methylbutanal, and caffeine bitterness.",
@@ -5026,16 +5022,15 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Intense 2-furfurylthiol roast aroma peaks rapidly while caffeine bitterness and dark pyrazines linger nearly two minutes.",
-        "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345"
+        "note": "Intense 2-furfurylthiol roast aroma peaks rapidly while caffeine bitterness and dark pyrazines linger nearly two minutes."
       }
     },
     {
       "id": "black-tea",
       "name": "Black Tea",
-      "category": "Beverages & Aromatics",
+      "category": "Non-Alcoholic Beverages",
       "subcategory": "Teas",
       "flavorProfile": "Malty, floral-bergamot, briskly tannic and lightly smoky",
       "description": "Oxidation develops floral linalool, geraniol, and malty aldehydes that harmonize with lemon, cardamom, and milk.",
@@ -5124,7 +5119,7 @@
     {
       "id": "green-tea",
       "name": "Green Tea (Sencha / Matcha)",
-      "category": "Beverages & Aromatics",
+      "category": "Non-Alcoholic Beverages",
       "subcategory": "Teas",
       "flavorProfile": "Grassy, marine-umami, floral-sweet and gently astringent",
       "description": "Un-oxidized leaves preserve fresh cis-3-hexen-1-ol, savory glutamate, and delicate floral notes.",
@@ -5210,7 +5205,7 @@
     {
       "id": "red-wine",
       "name": "Full-Bodied Red Wine (Syrah / Cab)",
-      "category": "Beverages & Aromatics",
+      "category": "Wine",
       "subcategory": "Wines",
       "flavorProfile": "Dark-fruity, peppery-oak, tannic-savory structure",
       "description": "Unites rotundone pepperiness, oak vanillin, berry beta-ionone, and grape tannins to cut through seared beef and mushrooms.",
@@ -5291,16 +5286,15 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Full-bodied red wine finish driven by prolonged catechin astringency and oak-extracted phenolics after initial berry fruit fades.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376"
+        "note": "Full-bodied red wine finish driven by prolonged catechin astringency and oak-extracted phenolics after initial berry fruit fades."
       }
     },
     {
       "id": "bourbon",
       "name": "Oak-Aged Bourbon",
-      "category": "Beverages & Aromatics",
+      "category": "Spirits & Liqueurs",
       "subcategory": "Spirits",
       "flavorProfile": "Warm vanilla, toasted oak, coconut-caramel and spice",
       "description": "Charred new oak infuses corn spirit with vanillin, gamma-nonalactone, guaiacol, and sweet-corn richness.",
@@ -5309,7 +5303,7 @@
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
       },
       "basicTastes": {
-        "sweet": 55,
+        "sweet": 20,
         "sour": 15,
         "salty": 0,
         "bitter": 30,
@@ -5330,7 +5324,7 @@
         "wood-smoke",
         "warm-baking-spice"
       ],
-      "dosageGuidance": "Add off-heat or flambé briefly to burn off raw ethanol while keeping oak-extracted vanillin, whisky lactone, and char smoke; in cocktails, stir with large clear ice to control dilution.",
+      "dosageGuidance": "Add off-heat or flambé briefly to burn off raw ethanol while keeping oak-extracted vanillin, whisky lactone, and char smoke; in cocktails, stir with large clear ice to control dilution. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
       "substitutions": [
         {
           "substitute": "Dark aged rum",
@@ -5388,7 +5382,7 @@
     {
       "id": "beer-ipa",
       "name": "Hoppy Craft Beer (IPA)",
-      "category": "Beverages & Aromatics",
+      "category": "Beer",
       "subcategory": "Beers",
       "flavorProfile": "Citrus-piney hops, floral-herbal bitterness, malty backbone",
       "description": "Generous hops deliver alpha-humulene, beta-caryophyllene, and citrus terpenes over malted barley's 3-methylbutanal.",
@@ -5467,17 +5461,16 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Crisp hop aromatics yield to a lingering, dry iso-alpha-acid bitter finish characteristic of hop-forward ales.",
-        "source": "Pangborn, Lewis & Yamashita (1983), J. Inst. Brewing 89(5), 349-355"
+        "note": "Crisp hop aromatics yield to a lingering, dry iso-alpha-acid bitter finish characteristic of hop-forward ales."
       }
     },
     {
       "id": "sake",
       "name": "Junmai Ginjo Sake",
-      "category": "Beverages & Aromatics",
-      "subcategory": "Fermented Beverages",
+      "category": "Wine",
+      "subcategory": "Rice Wine (Sake)",
       "flavorProfile": "Delicate melon-banana fruitiness, clean umami, silky finish",
       "description": "Koji and cold yeast fermentation generate isoamyl acetate, 2-phenylethanol, and smooth lactic-umami harmony.",
       "source": {
@@ -5776,10 +5769,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Brisk tartaric acid and volatile 3-MH/3-MHA thiols flash brightly and clear cleanly in a zesty medium finish.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376"
+        "note": "Brisk tartaric acid and volatile 3-MH/3-MHA thiols flash brightly and clear cleanly in a zesty medium finish."
       }
     },
     {
@@ -5866,10 +5858,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Silky, low-tannin red wine: bright cherry and rose peak quickly and resolve into a graceful, medium-long earthy finish.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376"
+        "note": "Silky, low-tannin red wine: bright cherry and rose peak quickly and resolve into a graceful, medium-long earthy finish."
       }
     },
     {
@@ -5913,9 +5904,9 @@
           "note": "Comparable dark-fruit structure with cracked black pepper instead of pyrazine-cedar."
         },
         {
-          "substitute": "Full-Bodied Red Wine (Syrah / Cab)",
-          "foodId": "red-wine",
-          "note": "Direct general-purpose swap for braises and bordelaise reductions."
+          "substitute": "Pinot Noir",
+          "foodId": "pinot-noir",
+          "note": "Lighter tannin and red-fruit/earthy profile; use for leaner pan sauces and braises."
         }
       ],
       "persistenceCurve": {
@@ -5956,10 +5947,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Dark cassis fruit peaks early while catechin tannins and oak lactones sustain a structured, dry astringent finish past two minutes.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376; Peleg & Noble (1999), Food Quality & Preference 10(4-5), 343-347"
+        "note": "Dark cassis fruit peaks early while catechin tannins and oak lactones sustain a structured, dry astringent finish past two minutes."
       }
     },
     {
@@ -6047,10 +6037,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Creamy diacetyl and orchard fruit peak smoothly on the mid-palate, leaving a toasted-oak and hazelnut finish.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376"
+        "note": "Creamy diacetyl and orchard fruit peak smoothly on the mid-palate, leaving a toasted-oak and hazelnut finish."
       }
     },
     {
@@ -6182,9 +6171,9 @@
           "note": "Similar weight and tannin with cedar-cassis rather than black pepper."
         },
         {
-          "substitute": "Full-Bodied Red Wine (Syrah / Cab)",
-          "foodId": "red-wine",
-          "note": "Direct culinary substitute for reductions and braising liquids."
+          "substitute": "Pinot Noir",
+          "foodId": "pinot-noir",
+          "note": "Lighter, red-fruited swap for reductions and braising liquids; less pepper and tannin."
         }
       ],
       "persistenceCurve": {
@@ -6225,10 +6214,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Dark blackberry gives way to sustained rotundone black pepper, smoky oak, and firm savory tannin.",
-        "source": "Goodstein et al. (2014), Am. J. Enol. Vitic. 65(3), 368-376"
+        "note": "Dark blackberry gives way to sustained rotundone black pepper, smoky oak, and firm savory tannin."
       }
     },
     {
@@ -6669,10 +6657,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Piney citrus hops flash first, followed by assertive isohumulone bitterness that grips the back palate for ~90-100 s.",
-        "source": "Pangborn, Lewis & Yamashita (1983), J. Inst. Brewing 89(5), 349-355"
+        "note": "Piney citrus hops flash first, followed by assertive isohumulone bitterness that grips the back palate for ~90-100 s."
       }
     },
     {
@@ -6848,10 +6835,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Snappy Saaz hop bitterness peaks briskly and cleanses the palate within a minute—engineered for high drinkability.",
-        "source": "Pangborn, Lewis & Yamashita (1983), J. Inst. Brewing 89(5), 349-355"
+        "note": "Snappy Saaz hop bitterness peaks briskly and cleanses the palate within a minute—engineered for high drinkability."
       }
     },
     {
@@ -7027,10 +7013,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Nitrogenated creaminess cushions roasted-barley espresso and dry hop bitterness into a smooth, medium-long finish.",
-        "source": "Pangborn, Lewis & Yamashita (1983), J. Inst. Brewing 89(5), 349-355"
+        "note": "Nitrogenated creaminess cushions roasted-barley espresso and dry hop bitterness into a smooth, medium-long finish."
       }
     },
     {
@@ -7399,7 +7384,7 @@
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
       },
       "basicTastes": {
-        "sweet": 28,
+        "sweet": 10,
         "sour": 10,
         "salty": 8,
         "bitter": 22,
@@ -7420,7 +7405,7 @@
         "caramel-burnt-sugar",
         "lemon-zest"
       ],
-      "dosageGuidance": "Sip neat at room temperature with orange and sal de gusano, or use 15-30 mL as a smoky split-base in citrus cocktails and charred-pineapple glazes.",
+      "dosageGuidance": "Sip neat at room temperature with orange and sal de gusano, or use 15-30 mL as a smoky split-base in citrus cocktails and charred-pineapple glazes. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
       "substitutions": [
         {
           "substitute": "Peated Islay Scotch",
@@ -7482,7 +7467,7 @@
       "category": "Spirits & Liqueurs",
       "subcategory": "Bitter Liqueur",
       "flavorProfile": "Bitter chinotto orange peel, ruby grapefruit, gentian-cinchona root and herbaceous spice",
-      "description": "Botanical bitter liqueur balancing intense quinine/gentian bitterness and bittersweet syrup against vivid d-limonene, linalyl acetate, and clove-cinnamon spice.",
+      "description": "Botanical bitter liqueur balancing intense gentian/bitter-orange herbal bitterness and bittersweet syrup against vivid d-limonene, linalyl acetate, and clove-cinnamon spice.",
       "source": {
         "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -7755,7 +7740,7 @@
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
       },
       "basicTastes": {
-        "sweet": 28,
+        "sweet": 10,
         "sour": 10,
         "salty": 18,
         "bitter": 35,
@@ -7776,7 +7761,7 @@
         "cocoa-malty",
         "vanilla-sweet"
       ],
-      "dosageGuidance": "Use by the mist/rinse (2-5 mL) in cocktails like a Penicillin, or sip neat with a drop of water to release phenolics; pairs dramatically with dark chocolate, blue cheese, and smoked salmon.",
+      "dosageGuidance": "Use by the mist/rinse (2-5 mL) in cocktails like a Penicillin, or sip neat with a drop of water to release phenolics; pairs dramatically with dark chocolate, blue cheese, and smoked salmon. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
       "substitutions": [
         {
           "substitute": "Espadín Mezcal",
@@ -7844,7 +7829,7 @@
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
       },
       "basicTastes": {
-        "sweet": 52,
+        "sweet": 22,
         "sour": 12,
         "salty": 0,
         "bitter": 25,
@@ -7866,7 +7851,7 @@
         "clove-spicy",
         "tropical"
       ],
-      "dosageGuidance": "Add to bananas Foster, pineapple glazes, or spiced cakes off-heat (or flambé briefly); in cocktails, pairs seamlessly with lime, ginger, and aromatic bitters.",
+      "dosageGuidance": "Add to bananas Foster, pineapple glazes, or spiced cakes off-heat (or flambé briefly); in cocktails, pairs seamlessly with lime, ginger, and aromatic bitters. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
       "substitutions": [
         {
           "substitute": "Oak-Aged Bourbon",
@@ -8355,10 +8340,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Medium",
-        "note": "Effervescent citric snap hits immediately, followed by crisp, dry cinchona quinine bitterness that fades cleanly over ~75 s.",
-        "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345"
+        "note": "Effervescent citric snap hits immediately, followed by crisp, dry cinchona quinine bitterness that fades cleanly over ~75 s."
       }
     },
     {
@@ -8676,7 +8660,7 @@
       "category": "Spices",
       "subcategory": "Tart & Berry Spices",
       "flavorProfile": "Bright lemony berry tartness, dry floral-woody astringency and ruby-red tang",
-      "description": "Ground dried Rhus coriaria berries combining crisp organic acids (citric/malic) with subtle catechin tannin, alpha-pinene, and beta-caryophyllene.",
+      "description": "Ground dried Rhus coriaria berries whose tartness comes chiefly from malic acid (with secondary citric acid), plus subtle catechin tannin, alpha-pinene, and beta-caryophyllene.",
       "source": {
         "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -8723,7 +8707,7 @@
       "category": "Beverages & Aromatics",
       "subcategory": "Bitters & Extracts",
       "flavorProfile": "Intense clove, cinnamon bark, gentian-cinchona bitterness, cardamom and orange peel",
-      "description": "High-proof concentrated botanical tincture uniting eugenol, cinnamaldehyde, quinine/gentian bitterness, and citrus peel oils—the bartender's salt and pepper.",
+      "description": "High-proof concentrated botanical tincture uniting eugenol, cinnamaldehyde, gentian-root bitterness, and citrus peel oils—the bartender's salt and pepper.",
       "source": {
         "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -9169,10 +9153,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Warm clove pungency paired with mild oral numbing that extends perceived spice persistence well past 2 minutes.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "note": "Warm clove pungency paired with mild oral numbing that extends perceived spice persistence well past 2 minutes."
       }
     },
     {
@@ -9252,7 +9235,7 @@
         "precision": "literature-averaged",
         "finishLabel": "Long",
         "note": "TRPA1 warming spice builds smoothly over ~20 s and leaves a sweet-spicy tingling finish lasting over 2 minutes.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211"
       }
     },
     {
@@ -9532,7 +9515,7 @@
     {
       "id": "geosmin",
       "name": "Geosmin",
-      "chemicalClass": "Sesquiterpenoid alcohol",
+      "chemicalClass": "Degraded sesquiterpene alcohol (norsesquiterpenoid)",
       "casNumber": "19700-21-1",
       "formula": "C12H22O",
       "pubchemCid": 29746,
@@ -9759,7 +9742,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Virtually odorless non-volatile trigeminal irritant (TRPV1 agonist) rather than an odorant; perceptible at sub-ppm taste levels."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Perceptible at sub-ppm taste levels."
       },
       "persistenceCurve": {
         "onsetSeconds": 6,
@@ -9802,7 +9785,7 @@
         "precision": "literature-averaged",
         "finishLabel": "Extended",
         "note": "Delayed TRPV1 chemesthetic onset followed by a long-lasting thermal burn that persists minutes after swallowing; dairy fat and casein accelerate decay.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326; Lawless (1984), Chemical Senses 9(2), 143-155"
+        "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211; Lawless (1984), Chemical Senses 9(2), 143-155"
       }
     },
     {
@@ -9839,7 +9822,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Non-volatile trigeminal taste/heat compound rather than an aroma molecule; delivers dry, lingering pepper bite."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile trigeminal taste/heat compound rather than an aroma molecule; delivers dry, lingering pepper bite."
       },
       "persistenceCurve": {
         "onsetSeconds": 4,
@@ -9882,7 +9865,7 @@
         "precision": "literature-averaged",
         "finishLabel": "Long",
         "note": "Faster onset and shorter persistence than capsaicin, delivering a sharp mid-palate peppery warmth that tapers steadily over 2-3 minutes.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211"
       }
     },
     {
@@ -10904,7 +10887,7 @@
         "warm metallic"
       ],
       "solubility": {
-        "water": "moderate",
+        "water": "low",
         "ethanol": "high",
         "fat": "high",
         "note": "Best extracted by steeping crushed threads in warm water, milk, or white wine before adding to a dish."
@@ -11449,10 +11432,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Short",
-        "note": "Explosive retronasal nasal-sinus flash peaking within 5 s and clearing rapidly in under 30 s—unlike capsaicin's lingering tongue burn.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "note": "Explosive retronasal nasal-sinus flash peaking within 5 s and clearing rapidly in under 30 s—unlike capsaicin's lingering tongue burn."
       }
     },
     {
@@ -11526,7 +11508,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Non-volatile trigeminal pungency compound (TRPV1 agonist) rather than an odorant; drives fresh ginger's zesty bite."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile trigeminal pungency compound (TRPV1 agonist) rather than an odorant; drives fresh ginger's zesty bite."
       },
       "persistenceCurve": {
         "onsetSeconds": 4,
@@ -11566,10 +11548,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Brisk, sharp ginger warmth peaking around 20 s and fading faster than capsaicin while leaving a clean aromatic glow.",
-        "source": "Cliff & Heymann (1993), J. Sensory Studies 8(4), 315-326"
+        "note": "Brisk, sharp ginger warmth peaking around 20 s and fading faster than capsaicin while leaving a clean aromatic glow."
       }
     },
     {
@@ -11606,7 +11587,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Non-volatile pigment and bitter-earthy taste compound rather than a volatile odorant."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile pigment and bitter-earthy taste compound rather than a volatile odorant."
       }
     },
     {
@@ -12062,7 +12043,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Non-volatile bitter taste compound providing dark chocolate's structured, lingering bitterness."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile bitter taste compound providing dark chocolate's structured, lingering bitterness."
       },
       "persistenceCurve": {
         "onsetSeconds": 4,
@@ -12102,10 +12083,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Long",
-        "note": "Milder, rounder xanthine bitterness than caffeine with a slow-fading cocoa finish cushioned by cocoa butter.",
-        "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345"
+        "note": "Milder, rounder xanthine bitterness than caffeine with a slow-fading cocoa finish cushioned by cocoa butter."
       }
     },
     {
@@ -12141,7 +12121,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Non-volatile bitter taste alkaloid; gives coffee and tea clean structural bitterness."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile bitter taste alkaloid; gives coffee and tea clean structural bitterness."
       },
       "persistenceCurve": {
         "onsetSeconds": 3,
@@ -12295,7 +12275,7 @@
       },
       "odorThreshold": {
         "potency": "high",
-        "note": "Odorless non-volatile sour taste acid; brightens perception of volatile citrus terpenes."
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Brightens perception of volatile citrus terpenes."
       },
       "persistenceCurve": {
         "onsetSeconds": 1,
@@ -12335,10 +12315,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Short",
-        "note": "Immediate bright sour spike peaking within 5-7 s and triggering brisk salivation that clears the palate quickly.",
-        "source": "Sowalsky & Noble (1998), Chemical Senses 23(3), 343-349"
+        "note": "Immediate bright sour spike peaking within 5-7 s and triggering brisk salivation that clears the palate quickly."
       }
     },
     {
@@ -12755,7 +12734,7 @@
         "note": "Lipophilic acetate ester formed by yeast esterification of 3-MH; hydrolyzes gradually during warm bottle aging."
       },
       "volatility": {
-        "level": "high",
+        "level": "moderate",
         "boilingPointC": 186,
         "heatNote": "Boiling point 186 °C; cold fermentation and cool storage preserve its electric gooseberry-passionfruit nose."
       },
@@ -12968,7 +12947,7 @@
     },
     {
       "id": "isohumulone",
-      "name": "Isohumulone (cis-Isohumulone)",
+      "name": "Isohumulone",
       "chemicalClass": "Iso-alpha-acid (hop bittering resin)",
       "casNumber": "25522-96-7",
       "formula": "C21H30O5",
@@ -12999,8 +12978,8 @@
         "heatNote": "Non-volatile bitter resin; requires sustained wort boiling (30-60 min) to isomerize from humulone, and degrades under UV light into skunky MBT."
       },
       "odorThreshold": {
-        "potency": "low",
-        "note": "Primarily a gustatory TAS2R bitterant (~5-10 mg/L taste threshold in beer); drives IBU bitterness and foam stability."
+        "potency": "high",
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Primarily a gustatory TAS2R bitterant (~5-10 mg/L taste threshold in beer); drives IBU bitterness and foam stability."
       },
       "persistenceCurve": {
         "onsetSeconds": 3,
@@ -13079,8 +13058,8 @@
         "heatNote": "Non-volatile crystalline alkaloid; survives simmering and syrup reduction without aromatic loss."
       },
       "odorThreshold": {
-        "potency": "low",
-        "note": "Odorless pure bitterant with a very low taste threshold (~8-10 mg/L in water); standard reference bitterant in sensory science."
+        "potency": "high",
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Standard reference bitterant in sensory science."
       },
       "persistenceCurve": {
         "onsetSeconds": 2,
@@ -13320,8 +13299,8 @@
         "heatNote": "Non-volatile polyphenol; higher brewing temperatures and longer steep/maceration times increase extraction and bitterness."
       },
       "odorThreshold": {
-        "potency": "moderate",
-        "note": "Non-volatile gustatory/tactile driver; monomeric catechin skews more bitter than larger oligomeric proanthocyanidins (more astringent)."
+        "potency": "high",
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile gustatory/tactile driver; monomeric catechin skews more bitter than larger oligomeric proanthocyanidins (more astringent)."
       },
       "persistenceCurve": {
         "onsetSeconds": 4,
@@ -13364,7 +13343,7 @@
         "precision": "literature-averaged",
         "finishLabel": "Long",
         "note": "Monomeric flavan-3-ol combines mid-palate bitterness with cumulative salivary-protein astringency that lingers up to 2 minutes in dry wines and teas.",
-        "source": "Peleg & Noble (1999), Food Quality & Preference 10(4-5), 343-347; Noble (1994), Physiology & Behavior 56(6), 1251-1255"
+        "source": "Noble (1994), Physiology & Behavior 56(6), 1251-1255"
       }
     },
     {
@@ -13400,8 +13379,8 @@
         "heatNote": "Non-volatile amino acid (decomposes above ~214 °C); shade-growing tencha preserves high L-theanine by limiting sun-driven conversion to catechins."
       },
       "odorThreshold": {
-        "potency": "moderate",
-        "note": "Odorless taste compound; softens astringency and drives the signature sweet-savory brothiness of ceremonial matcha and gyokuro."
+        "potency": "high",
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Softens astringency and drives the signature sweet-savory brothiness of ceremonial matcha and gyokuro."
       },
       "persistenceCurve": {
         "onsetSeconds": 3,
@@ -13798,8 +13777,8 @@
         "heatNote": "Non-volatile crystalline organic acid; concentrates linearly when wine, verjus, or tamarind reductions simmer."
       },
       "odorThreshold": {
-        "potency": "moderate",
-        "note": "Odorless taste acid; produces sharper, slightly harder-edged sourness than malic or lactic acid, cutting cleanly through rich fats."
+        "potency": "high",
+        "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Produces sharper, slightly harder-edged sourness than malic or lactic acid, cutting cleanly through rich fats."
       },
       "persistenceCurve": {
         "onsetSeconds": 1,
@@ -13839,10 +13818,9 @@
             "intensity": 0
           }
         ],
-        "precision": "literature-averaged",
+        "precision": "typical-estimate",
         "finishLabel": "Short",
-        "note": "Crisp, slightly firmer-edged grape acidity peaking rapidly and lingering a few seconds longer than citric acid in dry wines.",
-        "source": "Sowalsky & Noble (1998), Chemical Senses 23(3), 343-349"
+        "note": "Crisp, slightly firmer-edged grape acidity peaking rapidly and lingering a few seconds longer than citric acid in dry wines."
       }
     }
   ],
@@ -14556,7 +14534,7 @@
         "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
       },
       "parameters": {
-        "temp": "160–185 °C (320–365 °F; sucrose melts ~160 °C)",
+        "temp": "160–185 °C (320–365 °F; caramelization onset ~160 °C; sucrose melts ~186 °C)",
         "time": "5–15 min",
         "phOrSalinity": "Acidic or alkaline catalysts accelerate inversion",
         "thermalMode": "Dry or wet-to-dry conductive heat"
@@ -14738,9 +14716,7 @@
         "butyric-acid",
         "2-heptanone",
         "delta-decalactone",
-        "3-methylbutanal",
-        "tdn",
-        "beta-damascenone"
+        "3-methylbutanal"
       ]
     },
     {
@@ -14829,7 +14805,7 @@
       "parameters": {
         "temp": "70–80 °C (green tea/delicate herbs) / 90–100 °C (black tea/spices)",
         "time": "2–10 min",
-        "solventOrMedium": "Filtered water, milk, or light stock",
+        "solventOrMedium": "Filtered water, milk, or light stock; note: quinine (cinchona bark) needs acidified water (e.g., citric acid) to extract as soluble salts — plain hot-water steeping is inefficient",
         "thermalMode": "Gentle off-boil immersion"
       },
       "relatedCompoundIds": [
@@ -14841,8 +14817,7 @@
         "1-8-cineole",
         "l-theanine",
         "catechin",
-        "linalyl-acetate",
-        "quinine"
+        "linalyl-acetate"
       ]
     },
     {
@@ -14994,14 +14969,14 @@
       "id": "roasting-baking",
       "name": "Roasting & Baking",
       "category": "Thermal",
-      "mechanism": "Dry oven heat (175–230°C) drives simultaneous moisture evaporation, caramelization, and Maillard browning across nuts, roots, grains, and cocoa/coffee beans.",
+      "mechanism": "Dry oven heat (175–232 °C) drives simultaneous moisture evaporation, caramelization, and Maillard browning across nuts, roots, grains, and cocoa/coffee beans.",
       "description": "Concentrates natural sweetness in beets, carrots, and squash while building crackly, nutty crusts on bread and nuts.",
       "source": {
         "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
         "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
       },
       "parameters": {
-        "temp": "175–230 °C (350–450 °F)",
+        "temp": "175–232 °C (350–450 °F)",
         "time": "12–60+ min",
         "thermalMode": "Dry convective / radiant oven heat"
       },
@@ -18202,16 +18177,6 @@
       },
       {
         "foodId": "caper",
-        "compoundId": "allyl-isothiocyanate",
-        "prominence": "primary",
-        "note": "Pungent mustard-like floral-bud zing.",
-        "source": {
-          "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "caper",
         "compoundId": "acetic-acid",
         "prominence": "secondary",
         "note": "Briny-pickled tartness.",
@@ -19003,8 +18968,8 @@
       {
         "foodId": "dry-riesling",
         "compoundId": "tdn",
-        "prominence": "primary",
-        "note": "Signature wet-slate and petrol minerality emerging with sun exposure and bottle age.",
+        "prominence": "secondary",
+        "note": "TDN (petrol/kerosene note) develops mainly with bottle age; low in young dry Riesling and more evident in aged examples.",
         "source": {
           "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
           "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118730720"
@@ -19123,7 +19088,7 @@
       {
         "foodId": "brut-champagne",
         "compoundId": "diacetyl",
-        "prominence": "secondary",
+        "prominence": "trace",
         "note": "Subtle creamy brioche warmth from malolactic/lees contact.",
         "source": {
           "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
@@ -19423,8 +19388,8 @@
       {
         "foodId": "czech-pilsner",
         "compoundId": "2-5-dimethylpyrazine",
-        "prominence": "secondary",
-        "note": "Biscuit and light toasted Pilsner-malt note.",
+        "prominence": "trace",
+        "note": "Trace malt-kilning pyrazine; pale Pilsner malt is lightly kilned, so roasted pyrazines are minor.",
         "source": {
           "name": "Bamforth, Beer: Tap into the Art and Science of Brewing (Oxford Univ. Press)",
           "url": "https://global.oup.com/academic/product/beer-9780195305425"
@@ -19775,16 +19740,6 @@
         "compoundId": "4-ethylphenol",
         "prominence": "trace",
         "note": "Earthy, mineral phenolic depth.",
-        "source": {
-          "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "red-bitter-aperitivo",
-        "compoundId": "quinine",
-        "prominence": "primary",
-        "note": "Sharp cinchona-style bitter backbone balancing sweet syrup.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -20422,16 +20377,6 @@
       },
       {
         "foodId": "tamarind",
-        "compoundId": "2-acetyl-1-pyrroline",
-        "prominence": "trace",
-        "note": "Subtle roasted-sweet nuance in mature pulp.",
-        "source": {
-          "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "tamarind",
         "compoundId": "geraniol",
         "prominence": "trace",
         "note": "Faint fruity-floral lift.",
@@ -20443,8 +20388,8 @@
       {
         "foodId": "sumac",
         "compoundId": "citric-acid",
-        "prominence": "primary",
-        "note": "Bright, dry lemony acidity on ground berry skins.",
+        "prominence": "secondary",
+        "note": "Present, but malic acid is the predominant organic acid of sumac; citric acid is a secondary contributor to its tartness.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -20495,16 +20440,6 @@
         "compoundId": "cinnamaldehyde",
         "prominence": "primary",
         "note": "Warm cassia-cinnamon bark backbone.",
-        "source": {
-          "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "aromatic-bitters",
-        "compoundId": "quinine",
-        "prominence": "primary",
-        "note": "Concentrated bitter-bark structural grip.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -28135,9 +28070,9 @@
       {
         "foodAId": "dry-riesling",
         "foodBId": "ginger",
-        "pairingType": "harmonic",
+        "pairingType": "contrasting",
         "sharedCompoundIds": [],
-        "rationale": "Shared citrus-floral monoterpenes (linalool, citronellol) bridge Dry Riesling to vibrant ginger-scallion dishes.",
+        "rationale": "No shared linked molecules: Dry Riesling's racy acidity and citrus-floral lift cut through and complement ginger's warm, zesty pungency (complementary contrast rather than a molecular match).",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -28590,7 +28525,7 @@
         "foodBId": "sourdough-bread",
         "pairingType": "harmonic",
         "sharedCompoundIds": [],
-        "rationale": "Shared toasty pyrazines and bready malt echo crusty baked bread.",
+        "rationale": "No shared linked molecules: the Pilsner's bready pale-malt character and crisp hop bitterness echo and refresh a tangy, crusty sourdough (a culinary affinity rather than a molecular match).",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -29067,10 +29002,9 @@
         "sharedCompoundIds": [
           "cinnamaldehyde",
           "d-limonene",
-          "eugenol",
-          "quinine"
+          "eugenol"
         ],
-        "rationale": "Classic Milano-Torino duo sharing quinine bitterness, eugenol spice, and sweet-orange peel.",
+        "rationale": "Classic Milano-Torino (Americano/Negroni) duo: shared eugenol and cinnamaldehyde spice and sweet-orange d-limonene peel, with the aperitivo's bitter botanicals balanced by vermouth sweetness.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -29161,10 +29095,9 @@
         "sharedCompoundIds": [
           "cinnamaldehyde",
           "d-limonene",
-          "eugenol",
-          "quinine"
+          "eugenol"
         ],
-        "rationale": "Shared eugenol, cinnamaldehyde, and quinine lock together in stirred classics.",
+        "rationale": "Shared eugenol, cinnamaldehyde, and d-limonene lock together in stirred classics like the Manhattan.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -29785,9 +29718,7 @@
         "foodAId": "tamarind",
         "foodBId": "shrimp",
         "pairingType": "contrasting",
-        "sharedCompoundIds": [
-          "2-acetyl-1-pyrroline"
-        ],
+        "sharedCompoundIds": [],
         "rationale": "Sharp tartaric tang and date-like sweetness anchor Southeast Asian tamarind prawns and pad thai.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
@@ -29892,7 +29823,7 @@
         "foodBId": "bourbon",
         "pairingType": "harmonic",
         "sharedCompoundIds": [],
-        "rationale": "The Old Fashioned pillar: clove eugenol, cinnamon, and gentian-quinine bind bourbon's oak and sugar.",
+        "rationale": "The Old Fashioned pillar: clove eugenol, cinnamon, and gentian bitterness bind bourbon's oak and sugar.",
         "source": {
           "name": "Flavor Thesaurus Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -30027,6 +29958,52 @@
         },
         "tier": "classic",
         "affinityScore": 96
+      },
+      {
+        "foodAId": "london-dry-gin",
+        "foodBId": "lime",
+        "pairingType": "harmonic",
+        "sharedCompoundIds": [
+          "d-limonene"
+        ],
+        "rationale": "The Gimlet and Gin Rickey canon: shared d-limonene citrus ties juniper's piney alpha-pinene to lime's sharp acidity and terpineol lift.",
+        "source": {
+          "name": "Flavor Thesaurus Editorial Curation (classic cocktail canon; Difford's Guide)",
+          "url": "https://www.diffordsguide.com/"
+        },
+        "tier": "classic",
+        "affinityScore": 95
+      },
+      {
+        "foodAId": "london-dry-gin",
+        "foodBId": "sweet-vermouth",
+        "pairingType": "bridge",
+        "sharedCompoundIds": [
+          "d-limonene"
+        ],
+        "rationale": "Negroni and Martinez backbone: d-limonene citrus peel bridges crisp juniper to vermouth's vanilla-spice, bittersweet fortified wine.",
+        "source": {
+          "name": "Flavor Thesaurus Editorial Curation (classic cocktail canon; Difford's Guide)",
+          "url": "https://www.diffordsguide.com/"
+        },
+        "tier": "classic",
+        "affinityScore": 93
+      },
+      {
+        "foodAId": "london-dry-gin",
+        "foodBId": "lemon",
+        "pairingType": "harmonic",
+        "sharedCompoundIds": [
+          "citronellol",
+          "d-limonene"
+        ],
+        "rationale": "Gin Fizz, Tom Collins, French 75 and the Martini twist: shared d-limonene and citronellol amplify gin's citrus botanicals while lemon acid sharpens juniper.",
+        "source": {
+          "name": "Flavor Thesaurus Editorial Curation (classic cocktail canon; Difford's Guide)",
+          "url": "https://www.diffordsguide.com/"
+        },
+        "tier": "classic",
+        "affinityScore": 94
       }
     ]
   }

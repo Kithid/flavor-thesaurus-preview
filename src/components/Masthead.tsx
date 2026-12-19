@@ -12,6 +12,8 @@ const LINKS = [
   { href: "/explore/compare", label: "Compare" },
 ];
 
+const MOBILE_LINKS = LINKS.filter((link) => link.href !== "/search");
+
 export function Masthead({ foodCount }: { foodCount?: number }) {
   const path = usePathname();
   const normalized = path?.replace(/\/$/, "") ?? "";
@@ -38,7 +40,7 @@ export function Masthead({ foodCount }: { foodCount?: number }) {
       </div>
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <div className="mobile-nav-inner">
-          {LINKS.map((link) => (
+          {MOBILE_LINKS.map((link) => (
             <Link key={link.href} href={link.href} aria-current={normalized === link.href ? "page" : undefined}>
               {link.label}
             </Link>
