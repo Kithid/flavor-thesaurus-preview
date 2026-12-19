@@ -12,7 +12,7 @@ const LINKS = [
   { href: "/explore/compare", label: "Compare" },
 ];
 
-export function Masthead() {
+export function Masthead({ foodCount }: { foodCount?: number }) {
   const path = usePathname();
   const normalized = path?.replace(/\/$/, "") ?? "";
   return (
@@ -34,7 +34,7 @@ export function Masthead() {
         <Link href="/search" className="btn btn-ghost mast-search-link" style={{ marginLeft: "auto" }}>
           Search
         </Link>
-        <span className="issue-meta">Vol. 1 · 110 ingredients</span>
+        <span className="issue-meta">Vol. 1 · {foodCount ?? "—"} foods &amp; drinks</span>
       </div>
       <nav className="mobile-nav" aria-label="Mobile navigation">
         <div className="mobile-nav-inner">

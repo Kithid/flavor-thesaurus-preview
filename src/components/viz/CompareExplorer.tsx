@@ -8,8 +8,8 @@ import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
 import { FamilyChip } from "@/components/FamilyChip";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { CustomFields } from "@/components/CustomFields";
-import { RadarChart } from "./RadarChart";
-import type { BridgeSuggestion, CustomFieldValue, FamilyScore, FoodSubstitution, PairingTier, Source } from "@/lib/types";
+import { SensoryFalloffOverlay } from "./SensoryFalloffChart";
+import type { BridgeSuggestion, CustomFieldValue, FamilyScore, FoodSubstitution, PairingTier, PersistenceCurve, Source } from "@/lib/types";
 
 type ComparedCompound = {
   id: string;
@@ -32,6 +32,7 @@ type Item = {
   foods?: { id: string; name: string }[];
   substitutions?: FoodSubstitution[];
   customFields: CustomFieldValue[];
+  persistenceCurve?: PersistenceCurve;
 };
 
 type Catalog = {
@@ -215,13 +216,10 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
       {error ? <p className="compare-error">{error}</p> : null}
       {data?.items && data.items.length >= 2 ? (
         <>
-          <RadarChart
-            series={data.items.map((item) => ({
-              id: item.id,
-              name: item.name,
-              values: WHEEL_ORDER.map((fid) => item.profile.find((p) => p.familyId === fid)?.score ?? 0),
-            }))}
-            onHoverFamily={setHover}
+          <SensoryFalloffOverlay
+            series={data.items
+              .filter((item) => item.persistenceCurve && item.persistenceCurve.points?.length >= 2)
+              .map((item) => ({ id: item.id, name: item.name, curve: item.persistenceCurve! }))}
           />
           <div className="compare-grid" style={{ marginTop: 24 }}>
             {data.items.map((item) => (
@@ -249,6 +247,8 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                     return (
                       <div
                         key={fid}
+                        onMouseEnter={() => setHover(fid)}
+                        onMouseLeave={() => setHover(null)}
                         style={{
                           fontSize: 12.5,
                           background: hover === fid ? "var(--tint)" : "transparent",

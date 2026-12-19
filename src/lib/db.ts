@@ -1,3 +1,5 @@
+import { cleanCurve, isPersistenceCurve } from "./persistence";
+import type { PersistenceCurve } from "./types";
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
@@ -81,7 +83,12 @@ function parseJson<T>(raw: unknown): T | undefined {
 function ensureColumn(database: DatabaseSync, table: string, column: string, definition: string) {
   const cols = database.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
   if (!cols.some((c) => c.name === column)) {
-    database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+    try {
+      database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+    } catch (err) {
+      // Another build worker may have added it concurrently.
+      if (!String((err as Error)?.message ?? err).includes("duplicate column")) throw err;
+    }
   }
 }
 
@@ -120,6 +127,7 @@ function migrate(database: DatabaseSync) {
       source_name TEXT NOT NULL DEFAULT '',
       source_url TEXT NOT NULL DEFAULT '',
       basic_tastes_json TEXT,
+      persistence_curve_json TEXT,
       sensory_overrides_json TEXT,
       direct_flavor_note_ids_json TEXT,
       dosage_guidance TEXT,
@@ -138,7 +146,8 @@ function migrate(database: DatabaseSync) {
       sensory_tags_json TEXT,
       solubility_json TEXT,
       volatility_json TEXT,
-      odor_threshold_json TEXT
+      odor_threshold_json TEXT,
+      persistence_curve_json TEXT
     );
     CREATE TABLE IF NOT EXISTS flavor_notes (
       id TEXT PRIMARY KEY,
@@ -226,6 +235,8 @@ function migrate(database: DatabaseSync) {
 
   // Backward-compatible v1.1 column migrations for existing databases
   ensureColumn(database, "foods", "basic_tastes_json", "TEXT");
+  ensureColumn(database, "foods", "persistence_curve_json", "TEXT");
+  ensureColumn(database, "compounds", "persistence_curve_json", "TEXT");
   ensureColumn(database, "foods", "sensory_overrides_json", "TEXT");
   ensureColumn(database, "foods", "direct_flavor_note_ids_json", "TEXT");
   ensureColumn(database, "foods", "dosage_guidance", "TEXT");
@@ -261,7 +272,7 @@ function seedIfEmpty(database: DatabaseSync) {
       .run("seeded_at", new Date().toISOString());
     database
       .prepare("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)")
-      .run("schema_version", "1.1.0");
+      .run("schema_version", "1.2.0");
     database.exec("COMMIT");
   } catch (err) {
     database.exec("ROLLBACK");
@@ -269,12 +280,21 @@ function seedIfEmpty(database: DatabaseSync) {
   }
 }
 
+function validCurve(c: unknown): c is PersistenceCurve {
+  return isPersistenceCurve(c);
+}
+
+function parseCurve(raw: unknown): PersistenceCurve | undefined {
+  const v = parseJson<PersistenceCurve>(raw);
+  return isPersistenceCurve(v) ? cleanCurve(v) : undefined;
+}
+
 function insertSeed(database: DatabaseSync, seed: SeedFile) {
   const foodStmt = database.prepare(
     `INSERT INTO foods(
       id, name, category, subcategory, flavor_profile, description, source_name, source_url,
-      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json, persistence_curve_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const f of seed.foods) {
     foodStmt.run(
@@ -291,13 +311,14 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       f.directFlavorNoteIds ? JSON.stringify(f.directFlavorNoteIds) : null,
       f.dosageGuidance ?? null,
       f.substitutions ? JSON.stringify(f.substitutions) : null,
+      validCurve(f.persistenceCurve) ? JSON.stringify(f.persistenceCurve) : null,
     );
   }
   const compoundStmt = database.prepare(
     `INSERT INTO compounds(
       id, name, chemical_class, cas_number, formula, pubchem_cid, sensory_descriptors, source_name, source_url,
-      sensory_tags_json, solubility_json, volatility_json, odor_threshold_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      sensory_tags_json, solubility_json, volatility_json, odor_threshold_json, persistence_curve_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const c of seed.compounds) {
     compoundStmt.run(
@@ -314,6 +335,7 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       c.solubility ? JSON.stringify(c.solubility) : null,
       c.volatility ? JSON.stringify(c.volatility) : null,
       c.odorThreshold ? JSON.stringify(c.odorThreshold) : null,
+      validCurve(c.persistenceCurve) ? JSON.stringify(c.persistenceCurve) : null,
     );
   }
   const noteStmt = database.prepare(
@@ -403,6 +425,7 @@ export function mapFood(row: Record<string, unknown>): Food {
     directFlavorNoteIds: parseJson<string[]>(row.direct_flavor_note_ids_json),
     dosageGuidance: row.dosage_guidance == null || row.dosage_guidance === "" ? undefined : String(row.dosage_guidance),
     substitutions: parseJson<FoodSubstitution[]>(row.substitutions_json),
+    persistenceCurve: parseCurve(row.persistence_curve_json),
   };
 }
 
@@ -426,6 +449,7 @@ export function mapCompound(row: Record<string, unknown>): Compound {
     solubility: parseJson<CompoundSolubility>(row.solubility_json),
     volatility: parseJson<CompoundVolatility>(row.volatility_json),
     odorThreshold: parseJson<CompoundOdorThreshold>(row.odor_threshold_json),
+    persistenceCurve: parseCurve(row.persistence_curve_json),
   };
 }
 

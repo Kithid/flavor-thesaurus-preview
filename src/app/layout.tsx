@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import "./globals.css";
 import { Masthead } from "@/components/Masthead";
 import { Footer } from "@/components/Footer";
+import { listFoods } from "@/lib/queries";
 
 export const metadata: Metadata = {
   title: {
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body style={{ "--paper-texture": PAPER_TEXTURE } as CSSProperties}>
         <div className="site-shell">
-          <Masthead />
+          <Masthead foodCount={listFoods().length} />
           <main style={{ flex: 1 }}>{children}</main>
           <Footer />
         </div>

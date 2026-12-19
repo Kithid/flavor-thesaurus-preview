@@ -4,6 +4,8 @@ import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
 import { SourcesFooter } from "@/components/SourcesFooter";
+import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
+import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getCompoundDetail, listCompounds } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     compound.source,
     ...notes.map((n) => n.source),
     ...foods.map((f) => f.source),
+    ...(compound.persistenceCurve?.source ? [{ name: compound.persistenceCurve.source, url: "" }] : []),
   ];
 
   return (
@@ -101,6 +104,8 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
           </div>
         </section>
       ) : null}
+
+      <SensoryFalloffChart curve={compound.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · persistence" idSuffix={compound.id} />
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Flavor notes</p>

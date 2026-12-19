@@ -89,11 +89,21 @@ export function computeMatrixAffinity(
 export function compoundSectionHeading(category: string, subcategory = ""): string {
   const cat = category.toLowerCase();
   const sub = subcategory.toLowerCase();
-  if (sub.includes("spirit") || sub.includes("liquor")) return "Molecules in the spirit";
-  if (sub.includes("wine")) return "Molecules in the wine";
-  if (sub.includes("coffee") || sub.includes("tea") || sub.includes("infusion")) return "Molecules in the infusion";
+  const both = cat + " " + sub;
+  if (cat.includes("non-alcoholic")) return "Molecules in the cup";
+  if (cat === "wine" || cat === "wines") return "Molecules in the glass";
+  if (cat === "beer" || cat === "beers") return "Molecules in the brew";
+  if (cat.includes("spirit") || cat.includes("liqueur")) return "Molecules in the spirit";
+  if (/non-alcoholic|coffee|caffeinated|\btea|matcha|kombucha|verjus|infusion|tisane|cocoa drink|soda|juice/.test(both)) {
+    return "Molecules in the cup";
+  }
+  if (/\bwines?\b|champagne|sparkling|sherry|\bport\b/.test(both)) return "Molecules in the glass";
+  if (/\bbeers?\b|\bales?\b|lager|stout|cider/.test(both)) return "Molecules in the brew";
+  if (/spirit|liqueur|liquor|whiske?y|\bgin\b|\brum\b|tequila|mezcal|brandy|vermouth|bitters|amaro/.test(both)) {
+    return "Molecules in the spirit";
+  }
   if (sub.includes("cacao") || sub.includes("chocolate")) return "Molecules in the roast & cacao";
-  if (cat.includes("ferment") || cat.includes("condiment")) return "Molecules in the ferment";
+  if (cat.includes("ferment") || cat.includes("condiment") || sub.includes("fermented")) return "Molecules in the ferment";
   if (cat.includes("spice")) return "Molecules in the spice";
   if (cat.includes("herb")) return "Molecules in the herb";
   if (cat.includes("dairy")) return "Molecules in the dairy";

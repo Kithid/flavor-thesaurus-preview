@@ -1,6 +1,5 @@
 import { BrowseClient } from "@/components/BrowseClient";
 import { dominantFamilyForFood, listFoods } from "@/lib/queries";
-import { FOOD_CATEGORIES } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Foods" };
@@ -18,8 +17,8 @@ export default function FoodsPage() {
     <div className="editorial section">
       <p className="kicker">Catalog</p>
       <h1 className="page-title">Foods</h1>
-      <p className="dek">One hundred ten ingredients, from berries and alliums to ferments and finishing oils.</p>
-      <BrowseClient items={items} categories={[...FOOD_CATEGORIES]} />
+      <p className="dek">{items.length} foods &amp; drinks, from berries and alliums to ferments, finishing oils, and the bar cart.</p>
+      <BrowseClient items={items} categories={[...new Set(items.map((i) => i.category))].sort((a, b) => a.localeCompare(b))} />
     </div>
   );
 }

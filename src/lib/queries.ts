@@ -1,4 +1,5 @@
 import "server-only";
+import { beveragePresets } from "./presets";
 import * as staticQ from "./staticQueries";
 const USE_STATIC = process.env.NEXT_STATIC_EXPORT === "1";
 import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
@@ -911,6 +912,7 @@ export const CLUSTERS: Record<string, { label: string; foodIds: string[] }> = {
     label: "Sweet kitchen",
     foodIds: ["strawberry", "vanilla-bean", "caramel", "maple-syrup", "honey", "dark-chocolate", "fig"],
   },
+  ...beveragePresets(() => listFoods()),
 };
 
 function clusterFoodIds(cluster: string): string[] {
@@ -996,6 +998,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
         profile: d.profile,
         basicTastes: d.food.basicTastes,
         substitutions: d.food.substitutions,
+        persistenceCurve: d.food.persistenceCurve,
         compounds: d.compounds.map((c) => ({
           ...c.compound!,
           sensoryTags: compoundSensoryTags(c.compound!, notes),
@@ -1041,6 +1044,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
       formula: d.compound.formula,
       casNumber: d.compound.casNumber,
       pubchemCid: d.compound.pubchemCid,
+      persistenceCurve: d.compound.persistenceCurve,
     })),
     sharedFoodIds: sharedFoods,
   };

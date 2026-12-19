@@ -17,6 +17,19 @@ export type FoodSubstitution = {
   note: string;
 };
 
+export type PersistenceCurvePoint = { t: number; intensity: number };
+
+export type PersistenceCurve = {
+  onsetSeconds: number;
+  peakSeconds: number;
+  lingerSeconds: number;
+  points: PersistenceCurvePoint[];
+  precision: "literature-averaged" | "typical-estimate";
+  finishLabel: "Flash" | "Short" | "Medium" | "Long" | "Extended";
+  note: string;
+  source?: string;
+};
+
 export type Food = {
   id: string;
   name: string;
@@ -30,6 +43,7 @@ export type Food = {
   directFlavorNoteIds?: string[];
   dosageGuidance?: string;
   substitutions?: FoodSubstitution[];
+  persistenceCurve?: PersistenceCurve;
 };
 
 export type CompoundSolubility = {
@@ -63,6 +77,7 @@ export type Compound = {
   solubility?: CompoundSolubility;
   volatility?: CompoundVolatility;
   odorThreshold?: CompoundOdorThreshold;
+  persistenceCurve?: PersistenceCurve;
 };
 
 export type FlavorNote = {

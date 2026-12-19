@@ -1,3 +1,5 @@
+import { beveragePresets } from "./presets";
+import { cleanCurve } from "./persistence";
 import seedData from "../../data/seed-data.json";
 import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
 import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit } from "./searchUtils";
@@ -44,8 +46,8 @@ function orderedPair(a: string, b: string): [string, string] {
 }
 
 // Pre-sorted entity arrays (matching SQL ORDER BY)
-const ALL_FOODS: Food[] = [...dataset.foods].sort((a, b) => a.name.localeCompare(b.name));
-const ALL_COMPOUNDS: Compound[] = [...dataset.compounds].sort((a, b) => a.name.localeCompare(b.name));
+const ALL_FOODS: Food[] = dataset.foods.map((f) => ({ ...f, persistenceCurve: cleanCurve(f.persistenceCurve) })).sort((a, b) => a.name.localeCompare(b.name));
+const ALL_COMPOUNDS: Compound[] = dataset.compounds.map((c) => ({ ...c, persistenceCurve: cleanCurve(c.persistenceCurve) })).sort((a, b) => a.name.localeCompare(b.name));
 const ALL_NOTES: FlavorNote[] = [...dataset.flavorNotes].sort(
   (a, b) => a.level - b.level || a.name.localeCompare(b.name),
 );
@@ -700,6 +702,7 @@ export const CLUSTERS: Record<string, { label: string; foodIds: string[] }> = {
     label: "Sweet kitchen",
     foodIds: ["strawberry", "vanilla-bean", "caramel", "maple-syrup", "honey", "dark-chocolate", "fig"],
   },
+  ...beveragePresets(() => ALL_FOODS),
 };
 
 function clusterFoodIds(cluster: string): string[] {
@@ -916,6 +919,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
         profile: d.profile,
         basicTastes: d.food.basicTastes,
         substitutions: d.food.substitutions,
+        persistenceCurve: d.food.persistenceCurve,
         compounds: d.compounds.map((c) => ({
           ...c.compound!,
           sensoryTags: compoundSensoryTags(c.compound!),
@@ -961,6 +965,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
       formula: d.compound.formula,
       casNumber: d.compound.casNumber,
       pubchemCid: d.compound.pubchemCid,
+      persistenceCurve: d.compound.persistenceCurve,
     })),
     sharedFoodIds: sharedFoods,
   };

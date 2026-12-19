@@ -4,6 +4,7 @@ import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
 import { SourcesFooter } from "@/components/SourcesFooter";
+import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getFoodDetail, listFoods } from "@/lib/queries";
 import { compoundSectionHeading } from "@/lib/searchUtils";
@@ -34,6 +35,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
     ...compounds.map((c) => c.source),
     ...pairings.map((p) => p.source),
     ...techniques.map((t) => t.source),
+    ...(food.persistenceCurve?.source ? [{ name: food.persistenceCurve.source, url: "" }] : []),
   ];
 
   const heading = compoundSectionHeading(food.category, food.subcategory);
@@ -105,6 +107,8 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
           ) : null}
         </section>
       ) : null}
+
+      <SensoryFalloffChart curve={food.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · finish" idSuffix={food.id} />
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Aroma compounds</p>

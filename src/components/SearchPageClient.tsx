@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiCatalog, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
-import { ENTITY_LABEL, FOOD_CATEGORIES, type EntityType, type SearchHit } from "@/lib/types";
+import { ENTITY_LABEL, type EntityType, type SearchHit } from "@/lib/types";
 import { FAMILIES, WHEEL_ORDER } from "@/lib/families";
 import { AssetPicture } from "./AssetPicture";
 import { FamilyChip } from "./FamilyChip";
@@ -42,6 +42,7 @@ export function SearchPageClient({
   const [query, setQuery] = useState(spQ);
   const [types, setTypes] = useState<EntityType[]>(["food", "compound", "note", "technique"]);
   const [category, setCategory] = useState("");
+  const [foodCategories, setFoodCategories] = useState<string[]>([]);
   const [family, setFamily] = useState(spFamily);
   const [relatedType, setRelatedType] = useState<EntityType | "">(
     ENTITY_TYPES.has(spRelatedType) ? (spRelatedType as EntityType) : "",
@@ -76,6 +77,8 @@ export function SearchPageClient({
         ...(d.techniques ?? []).map((t) => ({ type: "technique" as const, id: t.id, name: t.name, meta: t.category ?? "Technique" })),
       ];
       setCatalogOptions(opts);
+      const cats = [...new Set((d.foods ?? []).map((f) => f.category).filter((c): c is string => Boolean(c)))];
+      setFoodCategories(cats.sort((a, b) => a.localeCompare(b)));
     };
 
     if (IS_STATIC_EXPORT) {
@@ -207,7 +210,7 @@ export function SearchPageClient({
       <div className="filters" style={{ alignItems: "center" }}>
         <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="">All food categories</option>
-          {FOOD_CATEGORIES.map((c) => (
+          {foodCategories.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>
