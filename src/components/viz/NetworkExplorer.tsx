@@ -10,6 +10,16 @@ import { ENTITY_HREF, type EntityType } from "@/lib/types";
 import { FamilyChip } from "@/components/FamilyChip";
 import { FamilyGlyph, familyShapePath } from "@/components/FamilyGlyph";
 import { PlainCanvas } from "@/components/PlainCanvas";
+import {
+  computeCircularLayout,
+  computeConcentricLayout,
+  computeLayeredLayout,
+  NETWORK_LAYOUT_MODES,
+  parseLayoutMode,
+  type ComputedLayout,
+  type NetworkLayoutMode,
+  type NodePlacement,
+} from "./networkLayouts";
 
 type Node = {
   id: string;
@@ -36,11 +46,21 @@ function edgeEnd(end: string | Node) {
   return typeof end === "string" ? end : end.id;
 }
 
+function truncateLabel(name: string, maxLen: number) {
+  return name.length > maxLen ? `${name.slice(0, maxLen - 1)}…` : name;
+}
+
+function angularDistance(a: number, b: number) {
+  let d = Math.abs(a - b) % (Math.PI * 2);
+  if (d > Math.PI) d = Math.PI * 2 - d;
+  return d;
+}
+
 /**
  * Default label candidates: prioritize Foods first (so food names are legible by default),
  * plus top-degree hub compounds/notes. Collision detection still prevents overlap.
  */
-function defaultLabelIds(nodes: Node[]) {
+function defaultLabelIds(nodes: Node[], mode: NetworkLayoutMode) {
   if (!nodes.length) return new Set<string>();
   const foods = nodes
     .filter((n) => n.entityType === "food")
@@ -50,6 +70,19 @@ function defaultLabelIds(nodes: Node[]) {
     .sort((a, b) => b.degree - a.degree || a.name.localeCompare(b.name));
 
   const out = new Set<string>();
+  if (mode === "circular" || mode === "layered") {
+    // Allow all foods and generous compounds/notes to participate in geometric spacing / collision pass
+    for (const f of foods) out.add(f.id);
+    const otherCap = mode === "layered" ? Math.min(48, others.length) : Math.min(36, Math.max(12, Math.ceil(others.length * 0.55)));
+    for (const o of others.slice(0, otherCap)) out.add(o.id);
+    return out;
+  }
+  if (mode === "concentric") {
+    for (const f of foods) out.add(f.id);
+    const otherCap = Math.min(20, Math.max(8, Math.ceil(others.length * 0.25)));
+    for (const o of others.slice(0, otherCap)) out.add(o.id);
+    return out;
+  }
   const foodCap = foods.length <= 24 ? foods.length : Math.min(28, Math.ceil(foods.length * 0.35));
   for (const f of foods.slice(0, foodCap)) out.add(f.id);
   const otherCap = Math.min(8, Math.max(4, Math.ceil(others.length * 0.08)));
@@ -72,7 +105,12 @@ export function NetworkExplorer({
   const sp = useSearchParams();
   const spFocusType = sp.get("focusType") ?? initialFocusType ?? "";
   const spFocusId = sp.get("focusId") ?? initialFocusId ?? "";
+  const spLayout = parseLayoutMode(sp.get("layout"));
   const svgRef = useRef<SVGSVGElement>(null);
+  const placementRef = useRef<Map<string, NodePlacement>>(new Map());
+  const ringRadiusRef = useRef<number>(300);
+
+  const [layoutMode, setLayoutMode] = useState<NetworkLayoutMode>(spLayout);
   const [types, setTypes] = useState<EntityType[]>(["food", "compound", "note"]);
   const [hops, setHops] = useState(1);
   const [cluster, setCluster] = useState(spFocusId ? "" : "mediterranean");
@@ -87,6 +125,22 @@ export function NetworkExplorer({
   const [tip, setTip] = useState<{ x: number; y: number; node: Node } | null>(null);
   const [showAllLabels, setShowAllLabels] = useState(false);
   const [layoutReady, setLayoutReady] = useState(0);
+
+  useEffect(() => {
+    setLayoutMode(spLayout);
+  }, [spLayout]);
+
+  function changeLayout(next: NetworkLayoutMode) {
+    setTip(null);
+    setHover(null);
+    setLayoutMode(next);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (next === "force") url.searchParams.delete("layout");
+      else url.searchParams.set("layout", next);
+      window.history.replaceState(null, "", url.toString());
+    }
+  }
 
   useEffect(() => {
     setTip(null);
@@ -123,10 +177,10 @@ export function NetworkExplorer({
   }, [types, hops, cluster, focusType, focusId]);
 
   const maxDegree = useMemo(() => Math.max(1, ...nodes.map((n) => n.degree)), [nodes]);
-  const defaultLabels = useMemo(() => defaultLabelIds(nodes), [nodes]);
+  const defaultLabels = useMemo(() => defaultLabelIds(nodes, layoutMode), [nodes, layoutMode]);
   const nodeById = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
 
-  // Connected compounds & paired foods for the selected drawer
+  // Connected compounds, paired foods & notes for the selected drawer
   const selectedConnections = useMemo(() => {
     if (!selected) return { compounds: [] as Node[], foods: [] as Node[], notes: [] as Node[] };
     const compounds: Node[] = [];
@@ -159,13 +213,33 @@ export function NetworkExplorer({
     const height = svgEl.clientHeight || 640;
     const svg = d3.select(svgEl);
     svg.selectAll("*").remove();
+
+    const defs = svg.append("defs");
     const g = svg.append("g");
-    const zoom = d3.zoom<SVGSVGElement, unknown>().scaleExtent([0.3, 4]).on("zoom", (event) => {
+
+    const isForce = layoutMode === "force";
+    const radius = (d: Node) => {
+      if (isForce) {
+        const base = d.entityType === "food" ? 9.5 : d.entityType === "compound" ? 7 : 6;
+        return base + 11 * Math.sqrt(d.degree / maxDegree);
+      }
+      const base = d.entityType === "food" ? 7.2 : d.entityType === "compound" ? 5.6 : 5;
+      return base + 4.4 * Math.sqrt(d.degree / maxDegree);
+    };
+
+    const zoom = d3.zoom<SVGSVGElement, unknown>().scaleExtent([0.25, 4.5]).on("zoom", (event) => {
       g.attr("transform", event.transform.toString());
       const scale = event.transform.k || 1;
-      g.selectAll<SVGTextElement, Node>("text.node-label").attr("font-size", (d) =>
-        (d.entityType === "food" ? 12.5 : 11) / scale,
-      );
+      if (isForce) {
+        g.selectAll<SVGTextElement, Node>("text.node-label").attr("font-size", (d) =>
+          (d.entityType === "food" ? 12.5 : 11) / scale,
+        );
+      } else {
+        const clamped = Math.max(0.68, Math.min(1.8, scale));
+        g.selectAll<SVGTextElement, Node>("text.node-label").attr("font-size", (d) =>
+          (d.entityType === "food" ? 11.2 : 10) / clamped,
+        );
+      }
     });
     svg.call(zoom);
     svg.on("mouseleave", () => {
@@ -174,11 +248,426 @@ export function NetworkExplorer({
     });
 
     const simNodes = nodes.map((n) => ({ ...n }));
-    const simEdges = edges.map((e) => ({ ...e }));
-    const radius = (d: Node) => {
-      const base = d.entityType === "food" ? 9.5 : d.entityType === "compound" ? 7 : 6;
-      return base + 11 * Math.sqrt(d.degree / maxDegree);
+    const simEdges: Edge[] = edges.map((e) => ({
+      ...e,
+      source: edgeEnd(e.source),
+      target: edgeEnd(e.target),
+    }));
+
+    let computed: ComputedLayout | null = null;
+    if (!isForce) {
+      const normalizedEdges = simEdges.map((e) => ({
+        source: String(e.source),
+        target: String(e.target),
+        kind: e.kind,
+        weight: e.weight,
+      }));
+      if (layoutMode === "circular") {
+        computed = computeCircularLayout(simNodes);
+      } else if (layoutMode === "concentric") {
+        computed = computeConcentricLayout(simNodes, normalizedEdges);
+      } else {
+        computed = computeLayeredLayout(simNodes, normalizedEdges);
+      }
+      placementRef.current = computed.positions;
+      ringRadiusRef.current =
+        computed.ringRadius ?? computed.concentricRings?.[0]?.radius ?? 300;
+      for (const n of simNodes) {
+        const pos = computed.positions.get(n.id);
+        if (pos) {
+          n.x = pos.x;
+          n.y = pos.y;
+        }
+      }
+    } else {
+      placementRef.current = new Map();
+    }
+
+    // 1. Background editorial guides for structured layouts
+    const guideLayer = g.append("g").attr("class", "graph-guides");
+    if (computed?.mode === "circular" && computed.familyArcs && computed.ringRadius) {
+      const R = computed.ringRadius;
+      guideLayer
+        .append("circle")
+        .attr("r", R)
+        .attr("fill", "none")
+        .attr("stroke", "#EAE1D3")
+        .attr("stroke-width", 1);
+
+      const arcGen = d3
+        .arc<{ startAngle: number; endAngle: number; innerRadius: number; outerRadius: number }>()
+        .cornerRadius(3);
+
+      for (let i = 0; i < computed.familyArcs.length; i++) {
+        const fa = computed.familyArcs[i];
+        const d3Start = fa.startAngle + Math.PI / 2;
+        const d3End = fa.endAngle + Math.PI / 2;
+        guideLayer
+          .append("path")
+          .attr(
+            "d",
+            arcGen({
+              startAngle: d3Start,
+              endAngle: d3End,
+              innerRadius: fa.innerRadius,
+              outerRadius: fa.outerRadius,
+            }) ?? "",
+          )
+          .attr("fill", fa.primary)
+          .attr("fill-opacity", 0.85);
+
+        // Outer family label along an arc outside the radial node labels
+        const labelR = R + 158;
+        const arcSpan = fa.endAngle - fa.startAngle;
+        const arcLen = arcSpan * labelR;
+        const estWidth = fa.label.length * 6.4 + 10;
+
+        // Subtle outer bracket hairline
+        const bracketGen = d3
+          .arc<{ startAngle: number; endAngle: number; innerRadius: number; outerRadius: number }>();
+        guideLayer
+          .append("path")
+          .attr(
+            "d",
+            bracketGen({
+              startAngle: d3Start,
+              endAngle: d3End,
+              innerRadius: labelR - 11,
+              outerRadius: labelR - 9.5,
+            }) ?? "",
+          )
+          .attr("fill", fa.primary)
+          .attr("fill-opacity", 0.48);
+
+        if (arcLen >= estWidth) {
+          // Curved textPath along the outer arc; flip bottom half so text is always right-side up
+          const isBottom = Math.sin(fa.midAngle) > 0.12;
+          const a0 = isBottom ? fa.endAngle : fa.startAngle;
+          const a1 = isBottom ? fa.startAngle : fa.endAngle;
+          const x0 = labelR * Math.cos(a0);
+          const y0 = labelR * Math.sin(a0);
+          const x1 = labelR * Math.cos(a1);
+          const y1 = labelR * Math.sin(a1);
+          const largeArc = arcSpan > Math.PI ? 1 : 0;
+          const sweep = isBottom ? 0 : 1;
+          const pathId = `circ-fam-arc-${i}`;
+          defs
+            .append("path")
+            .attr("id", pathId)
+            .attr("d", `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${labelR} ${labelR} 0 ${largeArc} ${sweep} ${x1.toFixed(1)} ${y1.toFixed(1)}`);
+
+          guideLayer
+            .append("text")
+            .attr("font-family", "JetBrains Mono, monospace")
+            .attr("font-size", 13)
+            .attr("font-weight", 600)
+            .attr("letter-spacing", "0.08em")
+            .attr("fill", fa.deep)
+            .attr("dy", isBottom ? 8 : -2)
+            .append("textPath")
+            .attr("href", `#${pathId}`)
+            .attr("startOffset", "50%")
+            .attr("text-anchor", "middle")
+            .text(fa.label.toUpperCase());
+        } else if (fa.count >= 2 || arcLen >= 34) {
+          // Compact short family label radially aligned at midAngle
+          const lx = (labelR + 4) * Math.cos(fa.midAngle);
+          const ly = (labelR + 4) * Math.sin(fa.midAngle);
+          const shortName = fa.label.split(" & ")[0].toUpperCase();
+          const onLeft = Math.cos(fa.midAngle) < 0;
+          guideLayer
+            .append("text")
+            .attr("x", lx)
+            .attr("y", ly)
+            .attr("text-anchor", Math.abs(Math.cos(fa.midAngle)) < 0.22 ? "middle" : onLeft ? "end" : "start")
+            .attr("dy", "0.35em")
+            .attr("font-family", "JetBrains Mono, monospace")
+            .attr("font-size", 12)
+            .attr("font-weight", 600)
+            .attr("letter-spacing", "0.06em")
+            .attr("fill", fa.deep)
+            .text(shortName);
+        }
+      }
+    } else if (computed?.mode === "concentric" && computed.concentricRings) {
+      for (const ring of computed.concentricRings) {
+        guideLayer
+          .append("circle")
+          .attr("r", ring.radius)
+          .attr("fill", "none")
+          .attr("stroke", "#D7CCBC")
+          .attr("stroke-width", 1.1)
+          .attr("stroke-dasharray", "4 5");
+
+        const labelText = `${ring.label} (${ring.count})`;
+        const approxW = labelText.length * 7.2 + 20;
+        const lg = guideLayer.append("g").attr("transform", `translate(0, ${-ring.radius})`);
+        lg.append("rect")
+          .attr("x", -approxW / 2)
+          .attr("y", -10.5)
+          .attr("width", approxW)
+          .attr("height", 21)
+          .attr("rx", 10.5)
+          .attr("fill", "#FAF7F2")
+          .attr("stroke", "#DDD3C4")
+          .attr("stroke-width", 1);
+        lg.append("text")
+          .attr("text-anchor", "middle")
+          .attr("dy", "0.35em")
+          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("font-size", 10.5)
+          .attr("font-weight", 600)
+          .attr("letter-spacing", "0.09em")
+          .attr("fill", "#8A7E71")
+          .text(labelText);
+      }
+    } else if (computed?.mode === "layered" && computed.layeredColumns) {
+      for (const col of computed.layeredColumns) {
+        // Vertical column hairline
+        guideLayer
+          .append("line")
+          .attr("x1", col.x)
+          .attr("y1", col.topY - 8)
+          .attr("x2", col.x)
+          .attr("y2", col.bottomY + 8)
+          .attr("stroke", "#EAE1D3")
+          .attr("stroke-width", 1);
+
+        // Column header
+        const headerY = col.topY - 40;
+        guideLayer
+          .append("text")
+          .attr("x", col.x)
+          .attr("y", headerY)
+          .attr("text-anchor", "middle")
+          .attr("font-family", "JetBrains Mono, monospace")
+          .attr("font-size", 13)
+          .attr("font-weight", 600)
+          .attr("letter-spacing", "0.1em")
+          .attr("fill", "#6F6458")
+          .text(`${col.label} · ${col.count}`);
+
+        guideLayer
+          .append("line")
+          .attr("x1", col.x - 74)
+          .attr("y1", headerY + 11)
+          .attr("x2", col.x + 74)
+          .attr("y2", headerY + 11)
+          .attr("stroke", "#DDD3C4")
+          .attr("stroke-width", 1);
+
+        // Subtle family grouping color bars alongside the Food column
+        for (const fb of col.familyBrackets) {
+          guideLayer
+            .append("line")
+            .attr("x1", col.x - 16)
+            .attr("y1", fb.yStart)
+            .attr("x2", col.x - 16)
+            .attr("y2", fb.yEnd)
+            .attr("stroke", fb.color)
+            .attr("stroke-width", 3)
+            .attr("stroke-linecap", "round")
+            .attr("stroke-opacity", 0.78);
+        }
+      }
+    }
+
+    // 2. Edges
+    const defaultEdgeOpacity = (d: Edge) => {
+      const isPair = d.kind.startsWith("pairing-");
+      if (layoutMode === "circular") return isPair ? 0.48 : d.weight >= 3 ? 0.38 : 0.26;
+      if (layoutMode === "concentric" || layoutMode === "layered") return isPair ? 0.5 : d.weight >= 3 ? 0.42 : 0.28;
+      return isPair ? 0.42 : d.weight >= 3 ? 0.55 : 0.38;
     };
+    const defaultEdgeWidth = (d: Edge) => {
+      const isPair = d.kind.startsWith("pairing-");
+      if (layoutMode === "circular") return isPair ? 1.55 : d.weight >= 3 ? 1.25 : 0.95;
+      if (layoutMode === "concentric" || layoutMode === "layered") return isPair ? 1.55 : 0.8 + d.weight * 0.35;
+      return isPair ? 1.8 : 0.6 + d.weight * 0.65;
+    };
+
+    const link = g
+      .append("g")
+      .attr("class", "graph-links")
+      .selectAll("path")
+      .data(simEdges)
+      .join("path")
+      .attr("fill", "none")
+      .attr("stroke", (d) => {
+        if (d.kind.startsWith("pairing-")) return "#B5532F";
+        return d.weight >= 3 ? "#7D6949" : isForce ? "#CFC4B3" : "#A69783";
+      })
+      .attr("stroke-dasharray", (d) => (d.kind.startsWith("pairing-") ? "5 4" : null))
+      .attr("stroke-opacity", (d) => defaultEdgeOpacity(d))
+      .attr("stroke-width", (d) => defaultEdgeWidth(d));
+
+    // 3. Nodes (same 4 distinct editorial shapes across all 4 modes)
+    const node = g
+      .append("g")
+      .attr("class", "graph-nodes")
+      .selectAll<SVGGElement, Node>("g")
+      .data(simNodes)
+      .join("g")
+      .attr("class", "graph-node")
+      .style("cursor", "pointer");
+
+    // Foods: double-ringed solid circle with linen halo + family glyph
+    const foodNodes = node.filter((d) => d.entityType === "food");
+    foodNodes
+      .append("circle")
+      .attr("r", (d) => radius(d) + (isForce ? 3.5 : 2.6))
+      .attr("fill", "#FAF7F2")
+      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#2A211C"))
+      .attr("stroke-width", 1.35)
+      .attr("stroke-opacity", 0.68);
+    foodNodes
+      .append("circle")
+      .attr("r", (d) => radius(d))
+      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].primary : "#EFE8DC"))
+      .attr("stroke", "#FAF7F2")
+      .attr("stroke-width", 1.4);
+    foodNodes
+      .filter((d) => !!d.familyId && d.familyId in FAMILIES)
+      .append("path")
+      .attr("class", "node-glyph")
+      .attr("d", (d) => familyShapePath(FAMILIES[d.familyId as FamilyId].shape))
+      .attr("transform", (d) => {
+        const size = Math.min(13, radius(d) * 1.15);
+        return `translate(${-size / 2},${-size / 2}) scale(${size / 24})`;
+      })
+      .attr("fill", (d) => FAMILIES[d.familyId as FamilyId].deep)
+      .attr("fill-rule", "evenodd")
+      .attr("pointer-events", "none");
+
+    // Compounds: rotated diamond with crisp stroke
+    const compoundNodes = node.filter((d) => d.entityType === "compound");
+    compoundNodes
+      .append("path")
+      .attr("d", (d) => diamondPath(radius(d) + 1.8))
+      .attr("fill", "#FAF7F2");
+    compoundNodes
+      .append("path")
+      .attr("d", (d) => diamondPath(radius(d)))
+      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].tint : "#F4EFE6"))
+      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#5A4E45"))
+      .attr("stroke-width", 1.65);
+
+    // Flavor notes: dashed soft ring
+    const noteNodes = node.filter((d) => d.entityType === "note");
+    noteNodes
+      .append("circle")
+      .attr("r", (d) => radius(d))
+      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].tint : "#EFE8DC"))
+      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#6F6458"))
+      .attr("stroke-width", 1.25)
+      .attr("stroke-dasharray", "3 2");
+
+    // Techniques: rounded square
+    const techNodes = node.filter((d) => d.entityType === "technique");
+    techNodes
+      .append("rect")
+      .attr("x", (d) => -radius(d))
+      .attr("y", (d) => -radius(d))
+      .attr("width", (d) => radius(d) * 2)
+      .attr("height", (d) => radius(d) * 2)
+      .attr("rx", 3)
+      .attr("fill", "#2A211C")
+      .attr("stroke", "#FAF7F2")
+      .attr("stroke-width", 1.5);
+
+    // 4. Mode-aware labels
+    const labelText = node
+      .append("text")
+      .attr("class", "node-label")
+      .text((d) => (layoutMode === "circular" ? truncateLabel(d.name, 22) : layoutMode === "layered" ? truncateLabel(d.name, 26) : d.name))
+      .attr("font-size", (d) => (isForce ? (d.entityType === "food" ? 12.5 : 11) : d.entityType === "food" ? 11.2 : 10))
+      .attr("font-family", "DM Sans, sans-serif")
+      .attr("font-weight", (d) => (d.entityType === "food" ? 600 : 400))
+      .attr("fill", "#2A211C")
+      .attr("stroke", "#FAF7F2")
+      .attr("stroke-width", 3.2)
+      .attr("paint-order", "stroke")
+      .attr("pointer-events", "none")
+      .attr("opacity", (d) => (defaultLabels.has(d.id) ? 1 : 0));
+
+    if (isForce) {
+      labelText.attr("x", (d) => radius(d) + 7).attr("y", 4);
+    } else {
+      labelText.each(function (d) {
+        const el = d3.select(this);
+        const pos = computed?.positions.get(d.id);
+        if (!pos) return;
+        if (pos.labelMode === "radial" && pos.angle !== undefined) {
+          const deg = (pos.angle * 180) / Math.PI;
+          const onLeft = Math.cos(pos.angle) < 0;
+          const offset = layoutMode === "circular" ? 29 : radius(d) + 10;
+          el.attr("transform", `rotate(${onLeft ? deg + 180 : deg}) translate(${onLeft ? -offset : offset}, 0)`)
+            .attr("text-anchor", onLeft ? "end" : "start")
+            .attr("dy", "0.35em");
+        } else if (pos.labelMode === "left") {
+          el.attr("x", -(radius(d) + 24))
+            .attr("y", 4)
+            .attr("text-anchor", "end");
+        } else if (pos.labelMode === "right") {
+          el.attr("x", radius(d) + 10)
+            .attr("y", 4)
+            .attr("text-anchor", "start");
+        } else {
+          el.attr("x", radius(d) + 8)
+            .attr("y", 4)
+            .attr("text-anchor", "start");
+        }
+      });
+    }
+
+    node
+      .on("mouseenter", (event, d) => {
+        setHover(d.id);
+        setTip({ x: event.offsetX, y: event.offsetY, node: d });
+      })
+      .on("mouseleave", () => {
+        setHover(null);
+        setTip(null);
+      })
+      .on("click", (event, d) => {
+        event.stopPropagation();
+        setTip(null);
+        setSelected((cur) => (cur?.id === d.id ? null : d));
+      });
+
+    svg.on("click", () => {
+      setSelected(null);
+      setTip(null);
+    });
+
+    // Fit viewport cleanly (accounting for right-hand desktop legend so nothing sits behind it)
+    const fitBounds = (minX: number, maxX: number, minY: number, maxY: number, maxScale = 1.25) => {
+      const reserveRight = width >= 960 ? 244 : 0;
+      const usableW = Math.max(300, width - reserveRight);
+      const dx = Math.max(1, maxX - minX);
+      const dy = Math.max(1, maxY - minY);
+      const scale = Math.min(maxScale, 0.88 / Math.max(dx / usableW, dy / height));
+      const tx = usableW / 2 - (scale * (minX + maxX)) / 2;
+      const ty = height / 2 - (scale * (minY + maxY)) / 2;
+      svg.call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+    };
+
+    if (!isForce && computed) {
+      const layoutRef = computed;
+      link.attr("d", (d) => layoutRef.edgePath(edgeEnd(d.source), edgeEnd(d.target), d.kind));
+      node.attr("transform", (d) => `translate(${d.x ?? 0},${d.y ?? 0})`);
+      fitBounds(
+        layoutRef.bounds.minX,
+        layoutRef.bounds.maxX,
+        layoutRef.bounds.minY,
+        layoutRef.bounds.maxY,
+        1.15,
+      );
+      setLayoutReady((n) => n + 1);
+      return;
+    }
+
+    // Force-directed simulation (default mode)
     const sim = d3
       .forceSimulation(simNodes as d3.SimulationNodeDatum[])
       .force(
@@ -201,163 +690,25 @@ export function NetworkExplorer({
           .iterations(3),
       );
 
-    const link = g
-      .append("g")
-      .attr("class", "graph-links")
-      .selectAll("path")
-      .data(simEdges)
-      .join("path")
-      .attr("fill", "none")
-      .attr("stroke", (d) => {
-        if (d.kind.startsWith("pairing-")) return "#B5532F";
-        return d.weight >= 3 ? "#8A7752" : "#CFC4B3";
-      })
-      .attr("stroke-dasharray", (d) => (d.kind.startsWith("pairing-") ? "5 4" : null))
-      .attr("stroke-opacity", (d) => (d.kind.startsWith("pairing-") ? 0.42 : d.weight >= 3 ? 0.55 : 0.38))
-      .attr("stroke-width", (d) => (d.kind.startsWith("pairing-") ? 1.8 : 0.6 + d.weight * 0.65));
-
-    const node = g
-      .append("g")
-      .attr("class", "graph-nodes")
-      .selectAll<SVGGElement, Node>("g")
-      .data(simNodes)
-      .join("g")
-      .attr("class", "graph-node")
-      .style("cursor", "pointer")
-      .call(
-        d3
-          .drag<SVGGElement, Node>()
-          .on("start", (event, d) => {
-            setTip(null);
-            if (!event.active) sim.alphaTarget(0.2).restart();
-            d.fx = d.x;
-            d.fy = d.y;
-          })
-          .on("drag", (event, d) => {
-            d.fx = event.x;
-            d.fy = event.y;
-          })
-          .on("end", (event, d) => {
-            if (!event.active) sim.alphaTarget(0);
-            d.fx = null;
-            d.fy = null;
-          }) as never,
-      );
-
-    // Distinct shapes per entityType:
-    // 1. Foods: double-ringed solid circle with crisp linen halo + family glyph
-    const foodNodes = node.filter((d) => d.entityType === "food");
-    foodNodes
-      .append("circle")
-      .attr("r", (d) => radius(d) + 3.5)
-      .attr("fill", "#FAF7F2")
-      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#2A211C"))
-      .attr("stroke-width", 1.4)
-      .attr("stroke-opacity", 0.65);
-    foodNodes
-      .append("circle")
-      .attr("r", (d) => radius(d))
-      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].primary : "#EFE8DC"))
-      .attr("stroke", "#FAF7F2")
-      .attr("stroke-width", 1.6);
-    foodNodes
-      .filter((d) => !!d.familyId && d.familyId in FAMILIES)
-      .append("path")
-      .attr("class", "node-glyph")
-      .attr("d", (d) => familyShapePath(FAMILIES[d.familyId as FamilyId].shape))
-      .attr("transform", (d) => {
-        const size = Math.min(15, radius(d) * 1.15);
-        return `translate(${-size / 2},${-size / 2}) scale(${size / 24})`;
-      })
-      .attr("fill", (d) => FAMILIES[d.familyId as FamilyId].deep)
-      .attr("fill-rule", "evenodd")
-      .attr("pointer-events", "none");
-
-    // 2. Compounds: rotated diamond with crisp stroke
-    const compoundNodes = node.filter((d) => d.entityType === "compound");
-    compoundNodes
-      .append("path")
-      .attr("d", (d) => diamondPath(radius(d) + 2))
-      .attr("fill", "#FAF7F2");
-    compoundNodes
-      .append("path")
-      .attr("d", (d) => diamondPath(radius(d)))
-      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].tint : "#F4EFE6"))
-      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#5A4E45"))
-      .attr("stroke-width", 1.75);
-
-    // 3. Flavor notes: dashed soft ring
-    const noteNodes = node.filter((d) => d.entityType === "note");
-    noteNodes
-      .append("circle")
-      .attr("r", (d) => radius(d))
-      .attr("fill", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].tint : "#EFE8DC"))
-      .attr("stroke", (d) => (d.familyId && d.familyId in FAMILIES ? FAMILIES[d.familyId as FamilyId].deep : "#6F6458"))
-      .attr("stroke-width", 1.25)
-      .attr("stroke-dasharray", "3 2");
-
-    // 4. Techniques: rounded square
-    const techNodes = node.filter((d) => d.entityType === "technique");
-    techNodes
-      .append("rect")
-      .attr("x", (d) => -radius(d))
-      .attr("y", (d) => -radius(d))
-      .attr("width", (d) => radius(d) * 2)
-      .attr("height", (d) => radius(d) * 2)
-      .attr("rx", 3)
-      .attr("fill", "#2A211C")
-      .attr("stroke", "#FAF7F2")
-      .attr("stroke-width", 1.5);
-
-    node
-      .append("text")
-      .attr("class", "node-label")
-      .text((d) => d.name)
-      .attr("x", (d) => radius(d) + 7)
-      .attr("y", 4)
-      .attr("font-size", (d) => (d.entityType === "food" ? 12.5 : 11))
-      .attr("font-family", "DM Sans, sans-serif")
-      .attr("font-weight", (d) => (d.entityType === "food" ? 600 : 400))
-      .attr("fill", "#2A211C")
-      .attr("stroke", "#FAF7F2")
-      .attr("stroke-width", 3.5)
-      .attr("paint-order", "stroke")
-      .attr("opacity", (d) => (defaultLabels.has(d.id) ? 1 : 0));
-
-    node
-      .on("mouseenter", (event, d) => {
-        setHover(d.id);
-        setTip({ x: event.offsetX, y: event.offsetY, node: d });
-      })
-      .on("mouseleave", () => {
-        setHover(null);
-        setTip(null);
-      })
-      .on("click", (event, d) => {
-        event.stopPropagation();
-        setTip(null);
-        setSelected((cur) => (cur?.id === d.id ? null : d));
-      });
-
-    svg.on("click", () => {
-      setSelected(null);
-      setTip(null);
-    });
-
-    const fit = () => {
-      const xs = simNodes.map((d) => d.x ?? 0);
-      const ys = simNodes.map((d) => d.y ?? 0);
-      const minX = Math.min(...xs);
-      const maxX = Math.max(...xs);
-      const minY = Math.min(...ys);
-      const maxY = Math.max(...ys);
-      const dx = Math.max(1, maxX - minX);
-      const dy = Math.max(1, maxY - minY);
-      const scale = Math.min(1.25, 0.85 / Math.max(dx / width, dy / height));
-      const tx = width / 2 - (scale * (minX + maxX)) / 2;
-      const ty = height / 2 - (scale * (minY + maxY)) / 2;
-      svg.call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
-    };
+    node.call(
+      d3
+        .drag<SVGGElement, Node>()
+        .on("start", (event, d) => {
+          setTip(null);
+          if (!event.active) sim.alphaTarget(0.2).restart();
+          d.fx = d.x;
+          d.fy = d.y;
+        })
+        .on("drag", (event, d) => {
+          d.fx = event.x;
+          d.fy = event.y;
+        })
+        .on("end", (event, d) => {
+          if (!event.active) sim.alphaTarget(0);
+          d.fx = null;
+          d.fy = null;
+        }) as never,
+    );
 
     const renderPositions = () => {
       link.attr("d", (d) => {
@@ -375,7 +726,9 @@ export function NetworkExplorer({
     sim.stop();
     for (let i = 0; i < 160; i++) sim.tick();
     renderPositions();
-    fit();
+    const xs = simNodes.map((d) => d.x ?? 0);
+    const ys = simNodes.map((d) => d.y ?? 0);
+    fitBounds(Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys), 1.25);
     setLayoutReady((n) => n + 1);
 
     sim.on("tick", renderPositions);
@@ -389,13 +742,19 @@ export function NetworkExplorer({
       cancelled = true;
       sim.stop();
     };
-  }, [nodes, edges, maxDegree, defaultLabels]);
+  }, [nodes, edges, maxDegree, defaultLabels, layoutMode]);
 
   // Highlight neighborhood for BOTH hover and clicked selection (highlighting compounds AND paired foods)
   useEffect(() => {
     const svgEl = svgRef.current;
     if (!svgEl) return;
     const activeId = hover ?? selected?.id ?? null;
+    const activeNode = activeId ? nodeById.get(activeId) ?? null : null;
+    const activeColor =
+      activeNode?.familyId && activeNode.familyId in FAMILIES
+        ? FAMILIES[activeNode.familyId as FamilyId].deep
+        : "#B5532F";
+
     const neighbor = new Set<string>();
     if (activeId) {
       neighbor.add(activeId);
@@ -418,24 +777,47 @@ export function NetworkExplorer({
 
     d3.select(svgEl)
       .selectAll<SVGPathElement, Edge>("g.graph-links path")
+      .attr("stroke", (d) => {
+        const isPair = d.kind.startsWith("pairing-");
+        if (activeId) {
+          const s = edgeEnd(d.source);
+          const t = edgeEnd(d.target);
+          if (s === activeId || t === activeId) {
+            return isPair ? "#B5532F" : activeColor;
+          }
+        }
+        if (isPair) return "#B5532F";
+        return d.weight >= 3 ? "#7D6949" : layoutMode === "force" ? "#CFC4B3" : "#A69783";
+      })
       .attr("stroke-opacity", (d) => {
         const isPair = d.kind.startsWith("pairing-");
-        const base = isPair ? 0.45 : d.weight >= 3 ? 0.55 : 0.38;
+        const base =
+          layoutMode === "circular"
+            ? isPair ? 0.48 : d.weight >= 3 ? 0.38 : 0.26
+            : layoutMode === "concentric" || layoutMode === "layered"
+              ? isPair ? 0.5 : d.weight >= 3 ? 0.42 : 0.28
+              : isPair ? 0.45 : d.weight >= 3 ? 0.55 : 0.38;
         if (!activeId) return base;
         const s = edgeEnd(d.source);
         const t = edgeEnd(d.target);
-        return s === activeId || t === activeId ? Math.max(0.82, base) : 0.05;
+        return s === activeId || t === activeId ? 0.92 : layoutMode === "force" ? 0.05 : 0.035;
       })
       .attr("stroke-width", (d) => {
         const isPair = d.kind.startsWith("pairing-");
-        const baseW = isPair ? 1.8 : 0.6 + d.weight * 0.65;
+        const baseW =
+          layoutMode === "circular"
+            ? isPair ? 1.35 : d.weight >= 3 ? 1.15 : 0.85
+            : layoutMode === "concentric" || layoutMode === "layered"
+              ? isPair ? 1.45 : 0.7 + d.weight * 0.35
+              : isPair ? 1.8 : 0.6 + d.weight * 0.65;
         if (!activeId) return baseW;
         const s = edgeEnd(d.source);
         const t = edgeEnd(d.target);
-        return s === activeId || t === activeId ? baseW + 1.1 : baseW;
+        return s === activeId || t === activeId ? Math.max(2.2, baseW + 1.05) : baseW;
       });
 
     const scale = d3.zoomTransform(svgEl).k || 1;
+    const clampedScale = Math.max(0.68, Math.min(1.8, scale));
     const labels = d3.select(svgEl).selectAll<SVGTextElement, Node>("text.node-label");
     labels
       .attr("opacity", (d) => {
@@ -446,10 +828,18 @@ export function NetworkExplorer({
         return defaultLabels.has(d.id) ? 1 : 0;
       })
       .attr("font-family", (d) => (focusedId && d.id === focusedId ? "Fraunces, serif" : "DM Sans, sans-serif"))
-      .attr("font-size", (d) => ((focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale));
+      .attr("font-size", (d) => {
+        if (layoutMode === "force") {
+          return (focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale;
+        }
+        return (focusedId && d.id === focusedId ? 13 : d.entityType === "food" ? 11.2 : 10) / clampedScale;
+      });
 
     if (!showAllLabels) {
-      const placed: DOMRect[] = [];
+      const placedRects: DOMRect[] = [];
+      const placedRadialAngles: number[] = [];
+      const radialScreenRadius = ringRadiusRef.current * scale;
+
       const ranked = labels
         .filter((d) => {
           if (focusedId && d.id === focusedId) return true;
@@ -467,27 +857,44 @@ export function NetworkExplorer({
             n.degree;
           return score(db) - score(da);
         });
+
       for (const el of ranked) {
         const d = d3.select(el).datum() as Node;
+        const pinned = focusedId === d.id || activeId === d.id;
+        const pos = placementRef.current.get(d.id);
+
+        if (pos?.labelMode === "radial" && pos.angle !== undefined) {
+          // Angular spacing check for radial labels (accurate at 45-degree diagonals!)
+          const minArcPx = activeId ? 10 : 12.5;
+          const hits = placedRadialAngles.some(
+            (a) => angularDistance(a, pos.angle!) * radialScreenRadius < minArcPx,
+          );
+          if (hits && !pinned) {
+            el.setAttribute("opacity", "0");
+          } else {
+            placedRadialAngles.push(pos.angle);
+          }
+          continue;
+        }
+
         const box = el.getBoundingClientRect();
         if (box.width === 0 && box.height === 0) continue;
-        const padded = new DOMRect(box.x - 3, box.y - 2, box.width + 6, box.height + 4);
-        const hits = placed.some(
+        const padded = new DOMRect(box.x - 3, box.y - 1.5, box.width + 6, box.height + 3);
+        const hits = placedRects.some(
           (other) =>
             padded.x < other.x + other.width &&
             padded.x + padded.width > other.x &&
             padded.y < other.y + other.height &&
             padded.y + padded.height > other.y,
         );
-        const pinned = focusedId === d.id || activeId === d.id;
         if (hits && !pinned) {
           el.setAttribute("opacity", "0");
         } else {
-          placed.push(padded);
+          placedRects.push(padded);
         }
       }
     }
-  }, [hover, edges, showAllLabels, selected, focusType, focusId, defaultLabels, nodes, layoutReady]);
+  }, [hover, edges, showAllLabels, selected, focusType, focusId, defaultLabels, nodes, layoutReady, layoutMode, nodeById]);
 
   function searchFocus() {
     setTip(null);
@@ -527,10 +934,27 @@ export function NetworkExplorer({
         <p className="kicker">View 1</p>
         <h1 className="page-title">Network graph</h1>
       </div>
-      <div className="toolbar">
+      <div className="toolbar network-toolbar">
+        <div className="segmented-control" role="group" aria-label="Network layout mode">
+          {NETWORK_LAYOUT_MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className="segmented-btn"
+              aria-pressed={layoutMode === m.id}
+              title={m.description}
+              onClick={() => changeLayout(m.id)}
+            >
+              <span className="segmented-label-full">{m.label}</span>
+              <span className="segmented-label-short">{m.shortLabel}</span>
+            </button>
+          ))}
+        </div>
+        <span className="toolbar-sep" aria-hidden="true" />
         {(Object.keys(TYPE_LABEL) as EntityType[]).map((t) => (
           <button
             key={t}
+            type="button"
             className="pill"
             aria-pressed={types.includes(t)}
             onClick={() => {
@@ -552,14 +976,15 @@ export function NetworkExplorer({
           <option value={2}>2 hops</option>
         </select>
         <input
-          className="field"
+          className="field network-focus-input"
           placeholder="Search to focus…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") searchFocus(); }}
         />
-        <button className="btn btn-secondary" onClick={searchFocus}>Focus</button>
+        <button type="button" className="btn btn-secondary" onClick={searchFocus}>Focus</button>
         <button
+          type="button"
           className="pill"
           aria-pressed={showAllLabels}
           onClick={() => setShowAllLabels((v) => !v)}
@@ -567,14 +992,21 @@ export function NetworkExplorer({
           All labels
         </button>
         <button
+          type="button"
           className="btn btn-ghost"
-          onClick={() => { setTip(null); setSelected(null); setFocusId(""); setCluster("mediterranean"); setShowAllLabels(false); }}
+          onClick={() => {
+            setTip(null);
+            setSelected(null);
+            setFocusId("");
+            setCluster("mediterranean");
+            setShowAllLabels(false);
+          }}
         >
           Reset
         </button>
       </div>
       <div className="network-stage" style={{ position: "relative" }}>
-        <svg ref={svgRef} width="100%" height="72vh" role="img" aria-label="Flavor network graph" />
+        <svg ref={svgRef} width="100%" height="72vh" role="img" aria-label={`Flavor network graph (${layoutMode} layout)`} />
         {tip ? (
           <div className="network-tip" style={{ left: tip.x + 12, top: tip.y + 12 }}>
             <strong>{tip.node.name}</strong>
@@ -624,13 +1056,14 @@ export function NetworkExplorer({
           <aside className="drawer drawer-stage">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
               <p className="kicker" style={{ margin: 0 }}>{selected.entityType}</p>
-              <button className="btn btn-ghost" style={{ padding: "4px 10px" }} onClick={() => setSelected(null)}>Close ×</button>
+              <button type="button" className="btn btn-ghost" style={{ padding: "4px 10px" }} onClick={() => setSelected(null)}>Close ×</button>
             </div>
             <h2 className="page-title" style={{ fontSize: 32, margin: "6px 0 10px" }}>{selected.name}</h2>
             <FamilyChip familyId={selected.familyId} />
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
               <Link className="btn btn-primary" href={ENTITY_HREF[selected.entityType](selected.entityId)}>Open entry</Link>
               <button
+                type="button"
                 className="btn btn-secondary"
                 onClick={() => { setTip(null); setFocusType(selected.entityType); setFocusId(selected.entityId); setCluster(""); }}
               >
@@ -663,6 +1096,18 @@ export function NetworkExplorer({
                   {selectedConnections.compounds.map((c) => (
                     <button key={c.id} type="button" className="chip chip-mono" style={{ cursor: "pointer" }} onClick={() => setSelected(c)}>
                       {c.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {selectedConnections.notes.length > 0 ? (
+              <div style={{ marginTop: 16 }}>
+                <p className="kicker" style={{ marginBottom: 6 }}>Flavor notes ({selectedConnections.notes.length})</p>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {selectedConnections.notes.map((n) => (
+                    <button key={n.id} type="button" className="pill" onClick={() => setSelected(n)}>
+                      {n.name}
                     </button>
                   ))}
                 </div>
