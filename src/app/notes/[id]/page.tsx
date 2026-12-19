@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
-import { SourceCite } from "@/components/SourceCite";
+import { SourcesFooter } from "@/components/SourcesFooter";
 import { getNoteDetail, listNotes } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +16,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
   const detail = getNoteDetail(id);
   if (!detail) notFound();
   const { note, parent, children, compounds, foods, familyId, customFields } = detail;
+
+  const allSources = [note.source, ...compounds.map((c) => c.source)];
+
   return (
     <div className="editorial section">
       <p className="kicker">{note.level === 1 ? "Root flavor family" : "Flavor sub-note"}</p>
@@ -26,7 +29,6 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
         {parent ? <Link href={`/notes/${parent.id}`}>Parent: {parent.name}</Link> : null}
         <Link href={`/search?family=${familyId ?? note.id}`}>Foods in this family</Link>
       </div>
-      <SourceCite source={note.source} />
       {children.length ? (
         <section style={{ marginTop: 40 }}>
           <h2>Sub-notes</h2>
@@ -38,23 +40,6 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
       <section style={{ marginTop: 40 }}>
-        <h2>Contributing compounds</h2>
-        <table className="table">
-          <thead><tr><th>Compound</th><th>Intensity</th></tr></thead>
-          <tbody>
-            {compounds.map((row) => (
-              <tr key={`${row.compoundId}-${row.flavorNoteId}`}>
-                <td>
-                  <Link href={`/compounds/${row.compoundId}`}>{row.compound?.name}</Link>
-                  <SourceCite source={row.source} />
-                </td>
-                <td><span className={`badge badge-${row.intensity}`}>{row.intensity}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-      <section style={{ marginTop: 40 }}>
         <h2>Foods that carry this note</h2>
         <div className="filters">
           {foods.map((food) => (
@@ -62,7 +47,24 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
           ))}
         </div>
       </section>
+      <section style={{ marginTop: 40 }}>
+        <h2>Contributing compounds</h2>
+        <div className="table-scroll">
+          <table className="table">
+            <thead><tr><th>Compound</th><th>Intensity</th></tr></thead>
+            <tbody>
+              {compounds.map((row) => (
+                <tr key={`${row.compoundId}-${row.flavorNoteId}`}>
+                  <td><Link href={`/compounds/${row.compoundId}`}>{row.compound?.name}</Link></td>
+                  <td><span className={`badge badge-${row.intensity}`}>{row.intensity}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <CustomFields fields={customFields} />
+      <SourcesFooter sources={allSources} />
     </div>
   );
 }

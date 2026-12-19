@@ -15,14 +15,14 @@ const GROUPS: { type: SearchHit["type"]; label: string }[] = [
 ];
 
 function highlight(text: string, q: string) {
-  if (!q) return text;
-  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  if (!q.trim()) return text;
+  const i = text.toLowerCase().indexOf(q.trim().toLowerCase());
   if (i < 0) return text;
   return (
     <>
       {text.slice(0, i)}
-      <span className="mark">{text.slice(i, i + q.length)}</span>
-      {text.slice(i + q.length)}
+      <span className="mark">{text.slice(i, i + q.trim().length)}</span>
+      {text.slice(i + q.trim().length)}
     </>
   );
 }
@@ -75,7 +75,7 @@ export function SearchBar({
         .then((r) => r.json())
         .then((d) => setHits(d.hits ?? []))
         .catch(() => setHits([]));
-    }, 120);
+    }, 100);
     return () => clearTimeout(t);
   }, [q]);
 
@@ -96,7 +96,11 @@ export function SearchBar({
       return;
     }
     if (compare && (hit.type === "food" || hit.type === "compound")) {
-      router.push(`/explore/compare?kind=${hit.type}&ids=${hit.id}`);
+      router.push(
+        hit.type === "food"
+          ? `/explore/compare?foods=${hit.id}`
+          : `/explore/compare?kind=compound&ids=${hit.id}`,
+      );
     } else {
       router.push(hit.href);
     }
@@ -112,7 +116,7 @@ export function SearchBar({
         ref={input}
         value={q}
         autoFocus={autoFocus}
-        placeholder={compact ? "Search…" : "Search ingredients or flavors…"}
+        placeholder={compact ? "Search…" : "Search ingredients, compounds, or flavors…"}
         aria-label="Search the Flavor Thesaurus"
         onFocus={() => setOpen(true)}
         onChange={(e) => {
@@ -138,50 +142,60 @@ export function SearchBar({
       {!compact ? <span className="kbd">⌘K</span> : null}
       {open && q.trim() ? (
         <div className="dropdown" role="listbox">
-          {GROUPS.map((group) => {
-            const rows = flat.filter((h) => h.type === group.type);
-            if (!rows.length) return null;
-            return (
-              <div className="drop-group" key={group.type}>
-                <h4 className="kicker">{group.label}</h4>
-                {rows.map((hit) => {
-                  const idx = flat.indexOf(hit);
-                  return (
-                    <a
-                      key={`${hit.type}-${hit.id}`}
-                      href={hit.href}
-                      className={`drop-row ${idx === active ? "active" : ""}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        go(hit, e.shiftKey);
-                      }}
-                    >
-                      <span>
-                        {hit.type === "food" ? (
-                          <strong style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 500 }}>
-                            {highlight(hit.name, q)}
-                          </strong>
-                        ) : (
-                          <span>{highlight(hit.name, q)}</span>
-                        )}
-                        <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>{hit.subtitle}</div>
-                      </span>
-                      <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        {hit.familyId ? <FamilyGlyph familyId={hit.familyId} /> : null}
-                        {hit.formula ? (
-                          <span className="mono" style={{ fontSize: 12, color: "var(--ink-3)" }}>
-                            <Formula value={hit.formula} /> {hit.casNumber}
-                          </span>
-                        ) : null}
-                      </span>
-                    </a>
-                  );
-                })}
-              </div>
-            );
-          })}
-          <div style={{ padding: "10px 16px", fontSize: 12.5, color: "var(--ink-3)" }}>
-            ↵ open · ⇧↵ add to comparison ·{" "}
+          {flat.length === 0 ? (
+            <div style={{ padding: "14px 16px", fontSize: 13.5, color: "var(--ink-3)" }}>
+              No matches for “{q.trim()}”. Try Linalool, Saffron, Ginger, or Maillard.
+            </div>
+          ) : (
+            GROUPS.map((group) => {
+              const rows = flat.filter((h) => h.type === group.type);
+              if (!rows.length) return null;
+              return (
+                <div className="drop-group" key={group.type}>
+                  <h4 className="kicker">{group.label}</h4>
+                  {rows.map((hit) => {
+                    const idx = flat.indexOf(hit);
+                    return (
+                      <a
+                        key={`${hit.type}-${hit.id}`}
+                        href={hit.href}
+                        className={`drop-row ${idx === active ? "active" : ""}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          go(hit, e.shiftKey);
+                        }}
+                      >
+                        <span>
+                          {hit.type === "food" ? (
+                            <strong style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 500 }}>
+                              {highlight(hit.name, q)}
+                            </strong>
+                          ) : (
+                            <span>{highlight(hit.name, q)}</span>
+                          )}
+                          <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
+                            {hit.type === "compound" && hit.sensoryTags?.length
+                              ? hit.sensoryTags.slice(0, 3).join(" · ")
+                              : hit.subtitle}
+                          </div>
+                        </span>
+                        <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          {hit.familyId ? <FamilyGlyph familyId={hit.familyId} /> : null}
+                          {hit.formula ? (
+                            <span className="mono" style={{ fontSize: 12, color: "var(--ink-3)" }}>
+                              <Formula value={hit.formula} />
+                            </span>
+                          ) : null}
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              );
+            })
+          )}
+          <div style={{ padding: "10px 16px", fontSize: 12.5, color: "var(--ink-3)", borderTop: "1px solid var(--hairline)" }}>
+            ↑↓ navigate · ↵ open · Shift+↵ compare ·{" "}
             <a href={`/search?q=${encodeURIComponent(q.trim())}`}>See all results</a>
           </div>
         </div>

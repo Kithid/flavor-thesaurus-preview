@@ -14,6 +14,7 @@ const LINKS = [
 
 export function Masthead() {
   const path = usePathname();
+  const normalized = path?.replace(/\/$/, "") ?? "";
   return (
     <header className="masthead">
       <div className="wrap masthead-inner">
@@ -22,7 +23,7 @@ export function Masthead() {
         </Link>
         <nav className="nav" aria-label="Primary">
           {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={path?.replace(/\/$/, "") === link.href ? "page" : undefined}>
+            <Link key={link.href} href={link.href} aria-current={normalized === link.href ? "page" : undefined}>
               {link.label}
             </Link>
           ))}
@@ -35,6 +36,15 @@ export function Masthead() {
         </Link>
         <span className="issue-meta">Vol. 1 · 110 ingredients</span>
       </div>
+      <nav className="mobile-nav" aria-label="Mobile navigation">
+        <div className="mobile-nav-inner">
+          {LINKS.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={normalized === link.href ? "page" : undefined}>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
     </header>
   );
 }

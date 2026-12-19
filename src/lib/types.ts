@@ -2,6 +2,21 @@ export type Source = { name: string; url: string };
 
 export type EntityType = "food" | "compound" | "note" | "technique";
 
+export type BasicTastes = {
+  sweet: number;
+  sour: number;
+  salty: number;
+  bitter: number;
+  umami: number;
+  pungent: number;
+};
+
+export type FoodSubstitution = {
+  substitute: string;
+  foodId?: string;
+  note: string;
+};
+
 export type Food = {
   id: string;
   name: string;
@@ -10,6 +25,29 @@ export type Food = {
   flavorProfile: string;
   description: string;
   source: Source;
+  basicTastes?: BasicTastes;
+  sensoryOverrides?: Record<string, number>;
+  directFlavorNoteIds?: string[];
+  dosageGuidance?: string;
+  substitutions?: FoodSubstitution[];
+};
+
+export type CompoundSolubility = {
+  water: string | number;
+  ethanol: string | number;
+  fat: string | number;
+  note?: string;
+};
+
+export type CompoundVolatility = {
+  level: string;
+  boilingPointC?: number | string;
+  heatNote: string;
+};
+
+export type CompoundOdorThreshold = {
+  potency: string;
+  note: string;
 };
 
 export type Compound = {
@@ -21,6 +59,10 @@ export type Compound = {
   pubchemCid: number | null;
   sensoryDescriptors: string[];
   source: Source;
+  sensoryTags?: string[];
+  solubility?: CompoundSolubility;
+  volatility?: CompoundVolatility;
+  odorThreshold?: CompoundOdorThreshold;
 };
 
 export type FlavorNote = {
@@ -32,6 +74,14 @@ export type FlavorNote = {
   source: Source;
 };
 
+export type TechniqueParameters = {
+  temp?: string;
+  time?: string;
+  phOrSalinity?: string;
+  solventOrMedium?: string;
+  thermalMode?: string;
+};
+
 export type Technique = {
   id: string;
   name: string;
@@ -39,6 +89,8 @@ export type Technique = {
   mechanism: string;
   description: string;
   source: Source;
+  parameters?: TechniqueParameters;
+  relatedCompoundIds?: string[];
 };
 
 export type FoodCompound = {
@@ -63,6 +115,8 @@ export type FoodTechnique = {
   source: Source;
 };
 
+export type PairingTier = "classic" | "unexpected" | "bridge";
+
 export type FoodPairing = {
   foodAId: string;
   foodBId: string;
@@ -70,6 +124,8 @@ export type FoodPairing = {
   sharedCompoundIds: string[];
   rationale: string;
   source: Source;
+  tier?: PairingTier;
+  affinityScore?: number;
 };
 
 export type CustomFieldType = "text" | "tags" | "number" | "rating" | "link" | "note";
@@ -108,7 +164,20 @@ export type SearchHit = {
   familyId?: string | null;
   formula?: string;
   casNumber?: string;
+  sensoryTags?: string[];
   href: string;
+};
+
+export type BridgeSuggestion = {
+  foodId: string;
+  name: string;
+  familyId: string | null;
+  reason: string;
+  score: number;
+  sharedWithA: string[];
+  sharedWithB: string[];
+  pairedWithA: boolean;
+  pairedWithB: boolean;
 };
 
 export const FOOD_CATEGORIES = [

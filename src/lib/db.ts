@@ -3,8 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type {
+  BasicTastes,
   Compound,
   CompoundFlavorNote,
+  CompoundOdorThreshold,
+  CompoundSolubility,
+  CompoundVolatility,
   CustomFieldDef,
   CustomFieldType,
   CustomFieldValue,
@@ -13,9 +17,12 @@ import type {
   Food,
   FoodCompound,
   FoodPairing,
+  FoodSubstitution,
   FoodTechnique,
+  PairingTier,
   Source,
   Technique,
+  TechniqueParameters,
 } from "./types";
 
 type SeedFile = {
@@ -62,11 +69,28 @@ function src(row: Record<string, unknown>): Source {
   };
 }
 
+function parseJson<T>(raw: unknown): T | undefined {
+  if (raw == null || raw === "") return undefined;
+  try {
+    return JSON.parse(String(raw)) as T;
+  } catch {
+    return undefined;
+  }
+}
+
+function ensureColumn(database: DatabaseSync, table: string, column: string, definition: string) {
+  const cols = database.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  if (!cols.some((c) => c.name === column)) {
+    database.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
+}
+
 export function getDb(): DatabaseSync {
   if (db) return db;
   const dir = dataDir();
   fs.mkdirSync(dir, { recursive: true });
   db = new DatabaseSync(dbPath());
+  db.exec("PRAGMA busy_timeout = 15000;");
   db.exec("PRAGMA journal_mode = WAL;");
   db.exec("PRAGMA foreign_keys = ON;");
   migrate(db);
@@ -94,7 +118,12 @@ function migrate(database: DatabaseSync) {
       flavor_profile TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
       source_name TEXT NOT NULL DEFAULT '',
-      source_url TEXT NOT NULL DEFAULT ''
+      source_url TEXT NOT NULL DEFAULT '',
+      basic_tastes_json TEXT,
+      sensory_overrides_json TEXT,
+      direct_flavor_note_ids_json TEXT,
+      dosage_guidance TEXT,
+      substitutions_json TEXT
     );
     CREATE TABLE IF NOT EXISTS compounds (
       id TEXT PRIMARY KEY,
@@ -105,7 +134,11 @@ function migrate(database: DatabaseSync) {
       pubchem_cid INTEGER,
       sensory_descriptors TEXT NOT NULL DEFAULT '[]',
       source_name TEXT NOT NULL DEFAULT '',
-      source_url TEXT NOT NULL DEFAULT ''
+      source_url TEXT NOT NULL DEFAULT '',
+      sensory_tags_json TEXT,
+      solubility_json TEXT,
+      volatility_json TEXT,
+      odor_threshold_json TEXT
     );
     CREATE TABLE IF NOT EXISTS flavor_notes (
       id TEXT PRIMARY KEY,
@@ -123,7 +156,9 @@ function migrate(database: DatabaseSync) {
       mechanism TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
       source_name TEXT NOT NULL DEFAULT '',
-      source_url TEXT NOT NULL DEFAULT ''
+      source_url TEXT NOT NULL DEFAULT '',
+      parameters_json TEXT,
+      related_compound_ids_json TEXT
     );
     CREATE TABLE IF NOT EXISTS food_compounds (
       food_id TEXT NOT NULL,
@@ -158,6 +193,8 @@ function migrate(database: DatabaseSync) {
       rationale TEXT NOT NULL DEFAULT '',
       source_name TEXT NOT NULL DEFAULT '',
       source_url TEXT NOT NULL DEFAULT '',
+      tier TEXT,
+      affinity_score REAL,
       PRIMARY KEY (food_a_id, food_b_id)
     );
     CREATE TABLE IF NOT EXISTS custom_field_defs (
@@ -186,6 +223,24 @@ function migrate(database: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_cfn_note ON compound_flavor_notes(flavor_note_id);
     CREATE INDEX IF NOT EXISTS idx_ft_tech ON food_techniques(technique_id);
   `);
+
+  // Backward-compatible v1.1 column migrations for existing databases
+  ensureColumn(database, "foods", "basic_tastes_json", "TEXT");
+  ensureColumn(database, "foods", "sensory_overrides_json", "TEXT");
+  ensureColumn(database, "foods", "direct_flavor_note_ids_json", "TEXT");
+  ensureColumn(database, "foods", "dosage_guidance", "TEXT");
+  ensureColumn(database, "foods", "substitutions_json", "TEXT");
+
+  ensureColumn(database, "compounds", "sensory_tags_json", "TEXT");
+  ensureColumn(database, "compounds", "solubility_json", "TEXT");
+  ensureColumn(database, "compounds", "volatility_json", "TEXT");
+  ensureColumn(database, "compounds", "odor_threshold_json", "TEXT");
+
+  ensureColumn(database, "food_pairings", "tier", "TEXT");
+  ensureColumn(database, "food_pairings", "affinity_score", "REAL");
+
+  ensureColumn(database, "techniques", "parameters_json", "TEXT");
+  ensureColumn(database, "techniques", "related_compound_ids_json", "TEXT");
 }
 
 function seedIfEmpty(database: DatabaseSync) {
@@ -193,15 +248,20 @@ function seedIfEmpty(database: DatabaseSync) {
   if (Number(row.n) > 0) return;
   const raw = fs.readFileSync(seedPath(), "utf8");
   const seed = JSON.parse(raw) as SeedFile;
-  database.exec("BEGIN");
+  database.exec("BEGIN IMMEDIATE");
   try {
+    const check = database.prepare("SELECT COUNT(*) AS n FROM foods").get() as { n: number };
+    if (Number(check.n) > 0) {
+      database.exec("COMMIT");
+      return;
+    }
     insertSeed(database, seed);
     database
       .prepare("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)")
       .run("seeded_at", new Date().toISOString());
     database
       .prepare("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)")
-      .run("schema_version", "1.0.0");
+      .run("schema_version", "1.1.0");
     database.exec("COMMIT");
   } catch (err) {
     database.exec("ROLLBACK");
@@ -211,8 +271,10 @@ function seedIfEmpty(database: DatabaseSync) {
 
 function insertSeed(database: DatabaseSync, seed: SeedFile) {
   const foodStmt = database.prepare(
-    `INSERT INTO foods(id, name, category, subcategory, flavor_profile, description, source_name, source_url)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO foods(
+      id, name, category, subcategory, flavor_profile, description, source_name, source_url,
+      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const f of seed.foods) {
     foodStmt.run(
@@ -224,11 +286,18 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       f.description,
       f.source.name,
       f.source.url,
+      f.basicTastes ? JSON.stringify(f.basicTastes) : null,
+      f.sensoryOverrides ? JSON.stringify(f.sensoryOverrides) : null,
+      f.directFlavorNoteIds ? JSON.stringify(f.directFlavorNoteIds) : null,
+      f.dosageGuidance ?? null,
+      f.substitutions ? JSON.stringify(f.substitutions) : null,
     );
   }
   const compoundStmt = database.prepare(
-    `INSERT INTO compounds(id, name, chemical_class, cas_number, formula, pubchem_cid, sensory_descriptors, source_name, source_url)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO compounds(
+      id, name, chemical_class, cas_number, formula, pubchem_cid, sensory_descriptors, source_name, source_url,
+      sensory_tags_json, solubility_json, volatility_json, odor_threshold_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const c of seed.compounds) {
     compoundStmt.run(
@@ -241,6 +310,10 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       JSON.stringify(c.sensoryDescriptors ?? []),
       c.source.name,
       c.source.url,
+      c.sensoryTags ? JSON.stringify(c.sensoryTags) : null,
+      c.solubility ? JSON.stringify(c.solubility) : null,
+      c.volatility ? JSON.stringify(c.volatility) : null,
+      c.odorThreshold ? JSON.stringify(c.odorThreshold) : null,
     );
   }
   const noteStmt = database.prepare(
@@ -251,11 +324,23 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
     noteStmt.run(n.id, n.name, n.level, n.parentId, n.description, n.source.name, n.source.url);
   }
   const techStmt = database.prepare(
-    `INSERT INTO techniques(id, name, category, mechanism, description, source_name, source_url)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO techniques(
+      id, name, category, mechanism, description, source_name, source_url,
+      parameters_json, related_compound_ids_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const t of seed.techniques) {
-    techStmt.run(t.id, t.name, t.category, t.mechanism, t.description, t.source.name, t.source.url);
+    techStmt.run(
+      t.id,
+      t.name,
+      t.category,
+      t.mechanism,
+      t.description,
+      t.source.name,
+      t.source.url,
+      t.parameters ? JSON.stringify(t.parameters) : null,
+      t.relatedCompoundIds ? JSON.stringify(t.relatedCompoundIds) : null,
+    );
   }
   const fcStmt = database.prepare(
     `INSERT INTO food_compounds(food_id, compound_id, prominence, note, source_name, source_url)
@@ -279,8 +364,10 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
     ftStmt.run(r.foodId, r.techniqueId, r.effect, r.source.name, r.source.url);
   }
   const pairStmt = database.prepare(
-    `INSERT INTO food_pairings(food_a_id, food_b_id, pairing_type, shared_compound_ids, rationale, source_name, source_url)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO food_pairings(
+      food_a_id, food_b_id, pairing_type, shared_compound_ids, rationale, source_name, source_url,
+      tier, affinity_score
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const r of seed.relationships.foodPairings) {
     const [a, b] = orderedPair(r.foodAId, r.foodBId);
@@ -292,6 +379,8 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       r.rationale,
       r.source.name,
       r.source.url,
+      r.tier ?? null,
+      typeof r.affinityScore === "number" ? r.affinityScore : null,
     );
   }
 }
@@ -309,6 +398,11 @@ export function mapFood(row: Record<string, unknown>): Food {
     flavorProfile: String(row.flavor_profile ?? ""),
     description: String(row.description ?? ""),
     source: src(row),
+    basicTastes: parseJson<BasicTastes>(row.basic_tastes_json),
+    sensoryOverrides: parseJson<Record<string, number>>(row.sensory_overrides_json),
+    directFlavorNoteIds: parseJson<string[]>(row.direct_flavor_note_ids_json),
+    dosageGuidance: row.dosage_guidance == null || row.dosage_guidance === "" ? undefined : String(row.dosage_guidance),
+    substitutions: parseJson<FoodSubstitution[]>(row.substitutions_json),
   };
 }
 
@@ -328,6 +422,10 @@ export function mapCompound(row: Record<string, unknown>): Compound {
     pubchemCid: row.pubchem_cid == null ? null : Number(row.pubchem_cid),
     sensoryDescriptors: descriptors,
     source: src(row),
+    sensoryTags: parseJson<string[]>(row.sensory_tags_json),
+    solubility: parseJson<CompoundSolubility>(row.solubility_json),
+    volatility: parseJson<CompoundVolatility>(row.volatility_json),
+    odorThreshold: parseJson<CompoundOdorThreshold>(row.odor_threshold_json),
   };
 }
 
@@ -350,6 +448,8 @@ export function mapTechnique(row: Record<string, unknown>): Technique {
     mechanism: String(row.mechanism ?? ""),
     description: String(row.description ?? ""),
     source: src(row),
+    parameters: parseJson<TechniqueParameters>(row.parameters_json),
+    relatedCompoundIds: parseJson<string[]>(row.related_compound_ids_json),
   };
 }
 
@@ -388,6 +488,8 @@ export function mapPairing(row: Record<string, unknown>): FoodPairing {
   } catch {
     shared = [];
   }
+  const tierVal = row.tier == null || row.tier === "" ? undefined : (String(row.tier) as PairingTier);
+  const affinityVal = row.affinity_score == null ? undefined : Number(row.affinity_score);
   return {
     foodAId: String(row.food_a_id),
     foodBId: String(row.food_b_id),
@@ -395,6 +497,8 @@ export function mapPairing(row: Record<string, unknown>): FoodPairing {
     sharedCompoundIds: shared,
     rationale: String(row.rationale ?? ""),
     source: src(row),
+    tier: tierVal,
+    affinityScore: Number.isFinite(affinityVal) ? affinityVal : undefined,
   };
 }
 

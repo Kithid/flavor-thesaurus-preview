@@ -1,16 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiCatalog, apiCompare, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import Link from "next/link";
 import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
 import { FamilyChip } from "@/components/FamilyChip";
-import { Formula } from "@/components/Formula";
+import { FamilyGlyph } from "@/components/FamilyGlyph";
 import { CustomFields } from "@/components/CustomFields";
-import { SourceCite } from "@/components/SourceCite";
 import { RadarChart } from "./RadarChart";
-import type { CustomFieldValue, FamilyScore, Source } from "@/lib/types";
+import type { BridgeSuggestion, CustomFieldValue, FamilyScore, FoodSubstitution, PairingTier, Source } from "@/lib/types";
+
+type ComparedCompound = {
+  id: string;
+  name: string;
+  formula: string;
+  casNumber: string;
+  sensoryTags?: string[];
+  sensoryDescriptors?: string[];
+};
 
 type Item = {
   id: string;
@@ -19,9 +27,10 @@ type Item = {
   dek: string;
   familyId: string | null;
   profile: FamilyScore[];
-  compounds: { id: string; name: string; formula: string; casNumber: string }[];
+  compounds: ComparedCompound[];
   techniques?: { id: string; name: string }[];
   foods?: { id: string; name: string }[];
+  substitutions?: FoodSubstitution[];
   customFields: CustomFieldValue[];
 };
 
@@ -32,10 +41,13 @@ type Catalog = {
 
 export function CompareExplorer({ initialKind, initialIds }: { initialKind?: string; initialIds?: string }) {
   const sp = useSearchParams();
-  const spKind = sp.get("kind") ?? initialKind;
-  const spIds = sp.get("ids") ?? initialIds;
+  const spFoods = sp.get("foods");
+  const spKind = spFoods ? "food" : (sp.get("kind") ?? initialKind);
+  const spIds = spFoods ?? sp.get("ids") ?? initialIds;
   const [kind, setKind] = useState<"food" | "compound">(spKind === "compound" ? "compound" : "food");
-  const [ids, setIds] = useState((spIds ?? (spKind === "compound" ? "vanillin,linalool" : "strawberry,sweet-basil")).split(",").filter(Boolean));
+  const [ids, setIds] = useState(
+    (spIds ?? (spKind === "compound" ? "vanillin,linalool" : "strawberry,sweet-basil")).split(",").filter(Boolean),
+  );
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -45,8 +57,9 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
     pairings?: {
       a: string;
       b: string;
-      pairing: { pairingType: string; rationale: string; source: Source } | null;
+      pairing: { pairingType: string; tier?: PairingTier; affinityScore?: number; rationale: string; source: Source } | null;
       shared: { id: string; name: string }[];
+      bridges?: BridgeSuggestion[];
     }[];
   } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -61,6 +74,24 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
       .then((r) => r.json())
       .then((d) => setCatalog({ foods: d.foods ?? [], compounds: d.compounds ?? [] }));
   }, []);
+
+  // Sync URL query params (?foods=id1,id2 for foods, ?kind=compound&ids=... for compounds)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (kind === "food") {
+      url.searchParams.delete("kind");
+      url.searchParams.delete("ids");
+      if (ids.length) url.searchParams.set("foods", ids.join(","));
+      else url.searchParams.delete("foods");
+    } else {
+      url.searchParams.delete("foods");
+      url.searchParams.set("kind", "compound");
+      if (ids.length) url.searchParams.set("ids", ids.join(","));
+      else url.searchParams.delete("ids");
+    }
+    window.history.replaceState(null, "", url.toString());
+  }, [kind, ids]);
 
   useEffect(() => {
     if (ids.length < 2) {
@@ -90,13 +121,34 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
       });
   }, [kind, ids]);
 
+  // Shared union of active families across all compared cards, sorted highest max score first
+  const alignedFamilyIds = useMemo(() => {
+    if (!data?.items?.length) return [] as FamilyId[];
+    const maxByFamily = new Map<FamilyId, number>();
+    for (const fid of WHEEL_ORDER) {
+      let m = 0;
+      for (const item of data.items) {
+        const score = item.profile.find((p) => p.familyId === fid)?.score ?? 0;
+        if (score > m) m = score;
+      }
+      if (m > 0.005) maxByFamily.set(fid, m);
+    }
+    return [...maxByFamily.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .map(([fid]) => fid);
+  }, [data]);
+
   const shared = new Set(data?.sharedCompoundIds ?? []);
   const nameOf = (id: string) => data?.items.find((item) => item.id === id)?.name ?? id;
 
   function resolveDraft(value: string) {
     const needle = value.trim().toLowerCase();
     const pool = kind === "food" ? catalog?.foods ?? [] : catalog?.compounds ?? [];
-    return pool.find((item) => item.id === needle || item.name.toLowerCase() === needle) ?? null;
+    return (
+      pool.find((item) => item.id === needle || item.name.toLowerCase() === needle) ??
+      pool.find((item) => item.name.toLowerCase().startsWith(needle)) ??
+      null
+    );
   }
 
   function addDraft() {
@@ -118,6 +170,12 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
     setError("");
   }
 
+  function addById(newId: string) {
+    if (ids.includes(newId) || ids.length >= 4) return;
+    setIds([...ids, newId]);
+    setError("");
+  }
+
   return (
     <div className="editorial section">
       <p className="kicker">Side-by-side comparison</p>
@@ -127,7 +185,8 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
         <button className="pill" aria-pressed={kind === "compound"} onClick={() => { setKind("compound"); setIds(["linalool", "geraniol"]); setError(""); }}>Compounds</button>
         <input
           className="field"
-          placeholder="Add id or name, e.g. tomato"
+          style={{ minWidth: 236, flex: "0 1 280px" }}
+          placeholder={kind === "food" ? "Add ingredient, e.g. tomato" : "Add compound, e.g. vanillin"}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -164,67 +223,202 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             }))}
             onHoverFamily={setHover}
           />
-          <div className="compare-grid">
+          <div className="compare-grid" style={{ marginTop: 24 }}>
             {data.items.map((item) => (
               <article className="dossier" key={item.id}>
                 <div
                   className="dossier-bar"
-                  style={{ background: item.familyId && item.familyId in FAMILIES ? FAMILIES[item.familyId as FamilyId].primary : "var(--rule)" }}
+                  style={{
+                    background: item.familyId && item.familyId in FAMILIES ? FAMILIES[item.familyId as FamilyId].primary : "var(--accent)",
+                  }}
                 />
                 <p className="kicker">{item.kicker}</p>
-                <h2 className="page-title" style={{ fontSize: 36 }}>{item.name}</h2>
-                <p className="dek" style={{ fontSize: 18 }}>{item.dek}</p>
+                <h2 style={{ margin: "4px 0 8px" }}>
+                  <Link href={kind === "food" ? `/foods/${item.id}` : `/compounds/${item.id}`}>{item.name}</Link>
+                </h2>
+                <p style={{ color: "var(--ink-2)", fontSize: 14.5 }}>{item.dek}</p>
                 <FamilyChip familyId={item.familyId} />
-                <div style={{ marginTop: 16, display: "grid", gap: 6 }}>
-                  {item.profile.filter((p) => p.score > 0).map((p) => (
-                    <div key={p.familyId} style={{ opacity: hover && hover !== p.familyId ? 0.4 : 1 }}>
-                      <FamilyChip familyId={p.familyId} />
-                      <div style={{ height: 6, background: "var(--paper-sunk)", marginTop: 4 }}>
-                        <div
-                          style={{
-                            width: `${p.score * 100}%`,
-                            height: "100%",
-                            background: p.familyId in FAMILIES ? FAMILIES[p.familyId as FamilyId].primary : "var(--accent)",
-                          }}
-                        />
+
+                <p className="kicker" style={{ marginTop: 20 }}>Aligned flavor profile</p>
+                <div style={{ display: "grid", gap: 6 }}>
+                  {alignedFamilyIds.map((fid) => {
+                    const entry = item.profile.find((p) => p.familyId === fid);
+                    const score = entry?.score ?? 0;
+                    const pct = Math.round(score * 100);
+                    const fam = FAMILIES[fid];
+                    return (
+                      <div
+                        key={fid}
+                        style={{
+                          fontSize: 12.5,
+                          background: hover === fid ? "var(--tint)" : "transparent",
+                          borderRadius: 4,
+                          padding: "2px 4px",
+                          opacity: pct > 0 ? 1 : 0.45,
+                        }}
+                      >
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+                            <FamilyGlyph familyId={fid} size={13} />
+                            <span>{fam.name}</span>
+                          </span>
+                          <span className="tnum">{pct > 0 ? pct : "—"}</span>
+                        </div>
+                        <div style={{ height: 5, background: "var(--paper-sunk)", borderRadius: 99, marginTop: 3 }}>
+                          <div
+                            style={{
+                              width: `${pct}%`,
+                              height: "100%",
+                              background: fam.primary,
+                              borderRadius: 99,
+                            }}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
-                <p className="kicker" style={{ marginTop: 16 }}>Compounds</p>
-                <ul>
-                  {item.compounds.map((c) => (
-                    <li key={c.id} className="mono" style={{ fontWeight: shared.has(c.id) ? 600 : 400, background: shared.has(c.id) ? "var(--accent-tint)" : "transparent" }}>
-                      <Link href={`/compounds/${c.id}`}>{c.name}</Link> <Formula value={c.formula} /> {c.casNumber}
-                    </li>
-                  ))}
+
+                <p className="kicker" style={{ marginTop: 20 }}>Key aromatic compounds</p>
+                <ul className="compare-compound-list">
+                  {item.compounds.map((c) => {
+                    const tags = (c.sensoryTags?.length ? c.sensoryTags : c.sensoryDescriptors ?? []).slice(0, 3);
+                    const isShared = shared.has(c.id);
+                    return (
+                      <li
+                        key={c.id}
+                        style={{
+                          fontWeight: isShared ? 600 : 400,
+                          background: isShared ? "var(--accent-tint)" : "transparent",
+                          padding: "4px 6px",
+                          borderRadius: 6,
+                        }}
+                      >
+                        <Link href={`/compounds/${c.id}`}>{c.name}</Link>
+                        {tags.length ? (
+                          <span style={{ display: "block", fontSize: 12, color: "var(--ink-3)", fontWeight: 400 }}>
+                            {tags.join(" · ")}
+                          </span>
+                        ) : null}
+                      </li>
+                    );
+                  })}
                 </ul>
+
                 {item.techniques?.length ? (
                   <>
                     <p className="kicker">Techniques</p>
-                    <p>{item.techniques.map((t) => t.name).join(" · ")}</p>
+                    <p style={{ fontSize: 14 }}>{item.techniques.map((t) => t.name).join(" · ")}</p>
                   </>
                 ) : null}
+
+                {item.substitutions?.length ? (
+                  <>
+                    <p className="kicker">Substitutions</p>
+                    <ul style={{ paddingLeft: 18, fontSize: 13.5, margin: "4px 0 0" }}>
+                      {item.substitutions.map((s, idx) => (
+                        <li key={idx}>
+                          {s.foodId ? <Link href={`/foods/${s.foodId}`}>{s.substitute}</Link> : <strong>{s.substitute}</strong>}
+                          {" — "}{s.note}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
+
                 <CustomFields fields={item.customFields} />
               </article>
             ))}
           </div>
-          {data.pairings?.map((p) => (
-            <div className="card" key={`${p.a}-${p.b}`} style={{ marginTop: 16 }}>
-              <h3>{nameOf(p.a)} × {nameOf(p.b)}</h3>
-              {p.pairing ? (
-                <>
-                  <p><span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span> {p.pairing.rationale}</p>
-                  <SourceCite source={p.pairing.source} />
-                </>
-              ) : (
-                <p>No curated pairing note. Shared molecules: {p.shared.map((c) => c.name).join(", ") || "none"}.</p>
-              )}
-            </div>
-          ))}
+
+          {data.pairings?.map((p) => {
+            const itemA = data.items.find((i) => i.id === p.a);
+            const itemB = data.items.find((i) => i.id === p.b);
+            const subs = [
+              ...(itemA?.substitutions ?? []).map((s) => ({ forFood: itemA!.name, ...s })),
+              ...(itemB?.substitutions ?? []).map((s) => ({ forFood: itemB!.name, ...s })),
+            ];
+            return (
+              <div className="card" key={`${p.a}-${p.b}`} style={{ marginTop: 16 }}>
+                <h3 style={{ marginTop: 0 }}>{nameOf(p.a)} × {nameOf(p.b)}</h3>
+                {p.pairing ? (
+                  <p>
+                    <span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span>{" "}
+                    {p.pairing.tier ? (
+                      <span className="badge" style={{ background: "var(--tint)", color: "var(--ink)", marginRight: 6 }}>
+                        {p.pairing.tier}
+                      </span>
+                    ) : null}
+                    {typeof p.pairing.affinityScore === "number" ? (
+                      <span className="tnum" style={{ fontSize: 13, color: "var(--ink-3)", marginRight: 8 }}>
+                        Affinity {p.pairing.affinityScore}/100
+                      </span>
+                    ) : null}
+                    {p.pairing.rationale}
+                  </p>
+                ) : (
+                  <>
+                    <p style={{ color: "var(--ink-2)" }}>
+                      No direct curated pairing between {nameOf(p.a)} and {nameOf(p.b)}.{" "}
+                      Shared molecules: {p.shared.map((c) => c.name).join(", ") || "none"}.
+                    </p>
+                    {p.bridges && p.bridges.length > 0 ? (
+                      <div style={{ marginTop: 14 }}>
+                        <p className="kicker" style={{ marginBottom: 8 }}>Suggested bridge ingredients</p>
+                        <div className="grid-2" style={{ gap: 10 }}>
+                          {p.bridges.map((b) => (
+                            <div
+                              key={b.foodId}
+                              style={{
+                                border: "1px solid var(--hairline)",
+                                borderRadius: 8,
+                                padding: "10px 12px",
+                                background: "var(--canvas)",
+                              }}
+                            >
+                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
+                                <Link href={`/foods/${b.foodId}`} style={{ fontWeight: 600 }}>
+                                  {b.name}
+                                </Link>
+                                {ids.length < 4 && !ids.includes(b.foodId) ? (
+                                  <button
+                                    type="button"
+                                    className="pill"
+                                    style={{ padding: "2px 8px", fontSize: 12 }}
+                                    onClick={() => addById(b.foodId)}
+                                  >
+                                    + Add bridge
+                                  </button>
+                                ) : null}
+                              </div>
+                              <p style={{ fontSize: 12.5, color: "var(--ink-3)", margin: "4px 0 0" }}>{b.reason}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+                    {subs.length > 0 ? (
+                      <div style={{ marginTop: 14 }}>
+                        <p className="kicker" style={{ marginBottom: 6 }}>Substitution notes</p>
+                        <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "var(--ink-2)" }}>
+                          {subs.slice(0, 4).map((s, idx) => (
+                            <li key={idx}>
+                              For <strong>{s.forFood}</strong>:{" "}
+                              {s.foodId ? <Link href={`/foods/${s.foodId}`}>{s.substitute}</Link> : <strong>{s.substitute}</strong>}
+                              {" — "}{s.note}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            );
+          })}
         </>
       ) : (
-        <p>Choose at least two entries.</p>
+        <p style={{ color: "var(--ink-3)" }}>Choose at least two entries to compare side by side.</p>
       )}
     </div>
   );

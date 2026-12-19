@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
-import { SourceCite } from "@/components/SourceCite";
+import { SourcesFooter } from "@/components/SourcesFooter";
 import { getCompoundDetail, listCompounds } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -21,11 +21,27 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     ? `https://pubchem.ncbi.nlm.nih.gov/compound/${compound.pubchemCid}`
     : compound.source.url;
 
+  const hasExtractionCard = Boolean(compound.solubility || compound.volatility || compound.odorThreshold);
+  const allSources = [
+    compound.source,
+    ...notes.map((n) => n.source),
+    ...foods.map((f) => f.source),
+  ];
+
   return (
     <div className="editorial section">
       <p className="kicker">{compound.chemicalClass}</p>
       <h1 className="page-title">{compound.name}</h1>
       <p className="dek">{compound.sensoryDescriptors.join(" · ")}</p>
+
+      {compound.sensoryTags && compound.sensoryTags.length > 0 ? (
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 16px" }}>
+          {compound.sensoryTags.map((tag) => (
+            <span key={tag} className="pill" style={{ cursor: "default" }}>{tag}</span>
+          ))}
+        </div>
+      ) : null}
+
       <div className="meta-row">
         <FamilyChip familyId={dominantFamily} />
         <span className="chip chip-mono"><Formula value={compound.formula} /></span>
@@ -41,44 +57,89 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
         {" · "}
         <Link href={`/search?relatedType=compound&relatedId=${compound.id}`}>Find related entries</Link>
       </p>
-      <SourceCite source={compound.source} />
+
+      {/* Extraction & Heat Card */}
+      {hasExtractionCard ? (
+        <section className="card" style={{ marginTop: 28, padding: "20px 22px" }}>
+          <p className="kicker" style={{ marginTop: 0 }}>Extraction &amp; Heat</p>
+          <h2 style={{ margin: "4px 0 16px", fontSize: 24 }}>How it behaves in the kitchen &amp; bar</h2>
+          <div className="grid-3" style={{ gap: 16 }}>
+            {compound.solubility ? (
+              <div className="param-box">
+                <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>Solubility</p>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+                  <span className="chip">Water: <strong>{String(compound.solubility.water)}</strong></span>
+                  <span className="chip">Ethanol: <strong>{String(compound.solubility.ethanol)}</strong></span>
+                  <span className="chip">Fat: <strong>{String(compound.solubility.fat)}</strong></span>
+                </div>
+                {compound.solubility.note ? (
+                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.solubility.note}</p>
+                ) : null}
+              </div>
+            ) : null}
+            {compound.volatility ? (
+              <div className="param-box">
+                <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>Volatility &amp; Boiling Point</p>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
+                  <span className="chip">Level: <strong>{compound.volatility.level}</strong></span>
+                  {compound.volatility.boilingPointC != null ? (
+                    <span className="chip chip-mono">{compound.volatility.boilingPointC} °C</span>
+                  ) : null}
+                </div>
+                <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.volatility.heatNote}</p>
+              </div>
+            ) : null}
+            {compound.odorThreshold ? (
+              <div className="param-box">
+                <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>Odor Threshold / Potency</p>
+                <div style={{ marginBottom: 8 }}>
+                  <span className="chip">Potency: <strong>{compound.odorThreshold.potency}</strong></span>
+                </div>
+                <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Flavor notes</p>
         <h2>How it smells and tastes</h2>
-        <table className="table">
-          <thead><tr><th>Note</th><th>Intensity</th></tr></thead>
-          <tbody>
-            {notes.map((row) => (
-              <tr key={row.flavorNoteId}>
-                <td>
-                  <Link href={`/notes/${row.flavorNoteId}`}>{row.note?.name}</Link>
-                  <SourceCite source={row.source} />
-                </td>
-                <td><span className={`badge badge-${row.intensity}`}>{row.intensity}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="table">
+            <thead><tr><th>Note</th><th>Intensity</th></tr></thead>
+            <tbody>
+              {notes.map((row) => (
+                <tr key={row.flavorNoteId}>
+                  <td><Link href={`/notes/${row.flavorNoteId}`}>{row.note?.name}</Link></td>
+                  <td><span className={`badge badge-${row.intensity}`}>{row.intensity}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Foods</p>
         <h2>Where it appears</h2>
-        <table className="table">
-          <thead><tr><th>Food</th><th>Prominence</th><th>Note</th></tr></thead>
-          <tbody>
-            {foods.map((row) => (
-              <tr key={row.foodId}>
-                <td><Link href={`/foods/${row.foodId}`}>{row.food?.name}</Link></td>
-                <td><span className={`badge badge-${row.prominence}`}>{row.prominence}</span></td>
-                <td>{row.note}<SourceCite source={row.source} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="table">
+            <thead><tr><th>Food</th><th>Prominence</th><th>Note</th></tr></thead>
+            <tbody>
+              {foods.map((row) => (
+                <tr key={row.foodId}>
+                  <td><Link href={`/foods/${row.foodId}`}>{row.food?.name}</Link></td>
+                  <td><span className={`badge badge-${row.prominence}`}>{row.prominence}</span></td>
+                  <td>{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <CustomFields fields={customFields} />
+      <SourcesFooter sources={allSources} />
     </div>
   );
 }

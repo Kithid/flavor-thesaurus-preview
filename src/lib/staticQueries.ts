@@ -1,6 +1,8 @@
 import seedData from "../../data/seed-data.json";
 import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
+import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit } from "./searchUtils";
 import type {
+  BridgeSuggestion,
   Compound,
   CompoundFlavorNote,
   CustomFieldValue,
@@ -101,6 +103,17 @@ for (const row of FP_ALL) {
   FP_BY_FOOD.get(row.foodBId)!.push(row);
 }
 
+function compoundSensoryTags(compound: Compound): string[] {
+  if (compound.sensoryTags && compound.sensoryTags.length > 0) return compound.sensoryTags;
+  if (compound.sensoryDescriptors && compound.sensoryDescriptors.length > 0) {
+    return compound.sensoryDescriptors.slice(0, 4);
+  }
+  return (CFN_BY_COMPOUND.get(compound.id) ?? [])
+    .map((l) => NOTE_BY_ID.get(l.flavorNoteId)?.name)
+    .filter((v): v is string => !!v)
+    .slice(0, 4);
+}
+
 export function staticCounts() {
   return {
     foods: ALL_FOODS.length,
@@ -118,14 +131,9 @@ export function listFoods(filters?: { category?: string; q?: string; family?: st
   let rows = ALL_FOODS;
   if (filters?.category) rows = rows.filter((f) => f.category === filters.category);
   if (filters?.q) {
-    const q = filters.q.toLowerCase();
-    rows = rows.filter(
-      (f) =>
-        f.name.toLowerCase().includes(q) ||
-        f.flavorProfile.toLowerCase().includes(q) ||
-        f.description.toLowerCase().includes(q) ||
-        f.category.toLowerCase().includes(q) ||
-        f.subcategory.toLowerCase().includes(q),
+    const q = filters.q;
+    rows = rows.filter((f) =>
+      matchesWordQuery(`${f.name} ${f.flavorProfile} ${f.description} ${f.category} ${f.subcategory}`, q),
     );
   }
   if (filters?.family) {
@@ -138,14 +146,12 @@ export function listFoods(filters?: { category?: string; q?: string; family?: st
 export function listCompounds(filters?: { q?: string; family?: string; foodId?: string }): Compound[] {
   let rows = ALL_COMPOUNDS;
   if (filters?.q) {
-    const q = filters.q.toLowerCase();
-    rows = rows.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.formula.toLowerCase().includes(q) ||
-        c.casNumber.toLowerCase().includes(q) ||
-        c.chemicalClass.toLowerCase().includes(q) ||
-        c.sensoryDescriptors.some((d) => d.toLowerCase().includes(q)),
+    const q = filters.q;
+    rows = rows.filter((c) =>
+      matchesWordQuery(
+        `${c.name} ${c.formula} ${c.casNumber} ${c.chemicalClass} ${(c.sensoryTags ?? []).join(" ")} ${c.sensoryDescriptors.join(" ")}`,
+        q,
+      ),
     );
   }
   if (filters?.foodId) {
@@ -166,10 +172,8 @@ export function listNotes(filters?: { q?: string; family?: string; level?: numbe
     rows = rows.filter((n) => n.id === filters.family || n.parentId === filters.family);
   }
   if (filters?.q) {
-    const q = filters.q.toLowerCase();
-    rows = rows.filter(
-      (n) => n.name.toLowerCase().includes(q) || n.description.toLowerCase().includes(q),
-    );
+    const q = filters.q;
+    rows = rows.filter((n) => matchesWordQuery(`${n.name} ${n.description}`, q));
   }
   return rows;
 }
@@ -182,13 +186,9 @@ export function listTechniques(filters?: { q?: string; category?: string; foodId
     rows = rows.filter((t) => ids.has(t.id));
   }
   if (filters?.q) {
-    const q = filters.q.toLowerCase();
-    rows = rows.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.description.toLowerCase().includes(q) ||
-        t.mechanism.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q),
+    const q = filters.q;
+    rows = rows.filter((t) =>
+      matchesWordQuery(`${t.name} ${t.description} ${t.mechanism} ${t.category}`, q),
     );
   }
   return rows;
@@ -224,48 +224,37 @@ export function rootFamilyId(noteId: string, notes = NOTE_BY_ID): FamilyId | nul
 
 export function compoundIdsForFamily(familyId: string): string[] {
   const noteIds = ALL_NOTES.filter((n) => n.id === familyId || n.parentId === familyId).map((n) => n.id);
-  const ids = new Set<string>();
-  for (const noteId of noteIds) {
-    for (const link of CFN_BY_NOTE.get(noteId) ?? []) ids.add(link.compoundId);
+  const out = new Set<string>();
+  for (const nid of noteIds) {
+    for (const link of CFN_BY_NOTE.get(nid) ?? []) out.add(link.compoundId);
   }
-  return [...ids];
+  return [...out];
 }
 
 export function foodIdsForFamily(familyId: string): string[] {
-  const compoundIds = compoundIdsForFamily(familyId);
-  const ids = new Set<string>();
-  for (const cid of compoundIds) {
-    for (const link of FC_BY_COMPOUND.get(cid) ?? []) ids.add(link.foodId);
+  const cids = compoundIdsForFamily(familyId);
+  const out = new Set<string>();
+  for (const cid of cids) {
+    for (const link of FC_BY_COMPOUND.get(cid) ?? []) out.add(link.foodId);
   }
-  return [...ids];
+  return [...out];
 }
 
-const DOMINANT_FOOD_CACHE = new Map<string, FamilyId | null>();
 export function dominantFamilyForFood(foodId: string): FamilyId | null {
-  if (DOMINANT_FOOD_CACHE.has(foodId)) return DOMINANT_FOOD_CACHE.get(foodId)!;
   const profile = flavorProfile("food", foodId);
   const top = [...profile].sort((a, b) => b.score - a.score)[0];
-  const res = top && top.score > 0 && isFamilyId(top.familyId) ? top.familyId : null;
-  DOMINANT_FOOD_CACHE.set(foodId, res);
-  return res;
+  return top && top.score > 0 && isFamilyId(top.familyId) ? top.familyId : null;
 }
 
-const DOMINANT_COMPOUND_CACHE = new Map<string, FamilyId | null>();
 export function dominantFamilyForCompound(compoundId: string): FamilyId | null {
-  if (DOMINANT_COMPOUND_CACHE.has(compoundId)) return DOMINANT_COMPOUND_CACHE.get(compoundId)!;
   const links = [...(CFN_BY_COMPOUND.get(compoundId) ?? [])].sort(
     (a, b) => INTENSITY_WEIGHT[b.intensity] - INTENSITY_WEIGHT[a.intensity],
   );
-  let res: FamilyId | null = null;
   for (const link of links) {
     const root = rootFamilyId(link.flavorNoteId);
-    if (root) {
-      res = root;
-      break;
-    }
+    if (root) return root;
   }
-  DOMINANT_COMPOUND_CACHE.set(compoundId, res);
-  return res;
+  return null;
 }
 
 export function flavorProfile(kind: "food" | "compound", id: string): FamilyScore[] {
@@ -279,8 +268,7 @@ export function flavorProfile(kind: "food" | "compound", id: string): FamilyScor
 
   const add = (compoundId: string, compoundWeight: number) => {
     const compound = COMPOUND_BY_ID.get(compoundId);
-    const links = CFN_BY_COMPOUND.get(compoundId) ?? [];
-    for (const link of links) {
+    for (const link of CFN_BY_COMPOUND.get(compoundId) ?? []) {
       const note = NOTE_BY_ID.get(link.flavorNoteId);
       const root = rootFamilyId(link.flavorNoteId);
       if (!note || !root) continue;
@@ -292,21 +280,32 @@ export function flavorProfile(kind: "food" | "compound", id: string): FamilyScor
     }
   };
 
+  let overrides: Record<string, number> | undefined;
   if (kind === "food") {
-    for (const link of FC_BY_FOOD.get(id) ?? []) {
-      add(link.compoundId, PROMINENCE_WEIGHT[link.prominence] ?? 1);
-    }
+    overrides = FOOD_BY_ID.get(id)?.sensoryOverrides;
+    for (const link of FC_BY_FOOD.get(id) ?? []) add(link.compoundId, PROMINENCE_WEIGHT[link.prominence] ?? 1);
   } else {
     add(id, 3);
   }
 
   const max = Math.max(1, ...[...scores.values()].map((s) => s.score));
+  const hasOverrides = Boolean(overrides && Object.keys(overrides).length > 0);
+
   return WHEEL_ORDER.map((familyId) => {
     const bucket = scores.get(familyId)!;
+    let finalScore = bucket.score / max;
+    if (hasOverrides && overrides) {
+      if (Object.prototype.hasOwnProperty.call(overrides, familyId)) {
+        const rawVal = Number(overrides[familyId]);
+        finalScore = Number.isFinite(rawVal) ? Math.max(0, Math.min(100, rawVal)) / 100 : 0;
+      } else {
+        finalScore = 0;
+      }
+    }
     return {
       familyId,
       name: FAMILIES[familyId].name,
-      score: bucket.score / max,
+      score: finalScore,
       notes: [...bucket.notes.entries()]
         .map(([noteId, score]) => ({
           id: noteId,
@@ -375,10 +374,10 @@ export function getCompoundDetail(id: string) {
 export function getNoteDetail(id: string) {
   const note = getNote(id);
   if (!note) return null;
-  const children =
-    note.level === 1 ? listNotes({ family: note.id }).filter((n) => n.level === 2) : [];
+  const children = note.level === 1 ? listNotes({ family: note.id }).filter((n) => n.level === 2) : [];
   const parent = note.parentId ? getNote(note.parentId) : null;
   const noteIds = note.level === 1 ? [note.id, ...children.map((c) => c.id)] : [note.id];
+  const noteIdSet = new Set(noteIds);
   const compoundLinks: CompoundFlavorNote[] = [];
   for (const nid of noteIds) {
     for (const link of CFN_BY_NOTE.get(nid) ?? []) compoundLinks.push(link);
@@ -386,12 +385,21 @@ export function getNoteDetail(id: string) {
   const compounds = compoundLinks
     .map((link) => ({ ...link, compound: getCompound(link.compoundId) }))
     .filter((x) => x.compound);
-  const compoundIds = [...new Set(compoundLinks.map((l) => l.compoundId))];
-  const foodIdSet = new Set<string>();
-  for (const cid of compoundIds) {
-    for (const link of FC_BY_COMPOUND.get(cid) ?? []) foodIdSet.add(link.foodId);
+
+  // Prefer directFlavorNoteIds when populated; fall back to compound rollups only if none match
+  const directMatchedFoods = ALL_FOODS.filter(
+    (f) => f.directFlavorNoteIds?.some((nid) => noteIdSet.has(nid)),
+  );
+  let foods: Food[];
+  if (directMatchedFoods.length > 0) {
+    foods = directMatchedFoods;
+  } else {
+    const foodIdSet = new Set<string>();
+    for (const l of compoundLinks) {
+      for (const fc of FC_BY_COMPOUND.get(l.compoundId) ?? []) foodIdSet.add(fc.foodId);
+    }
+    foods = [...foodIdSet].map((fid) => getFood(fid)).filter((f): f is Food => !!f);
   }
-  const foods = [...foodIdSet].map((fid) => getFood(fid)).filter((f): f is Food => !!f);
   return {
     note,
     parent,
@@ -409,17 +417,21 @@ export function getTechniqueDetail(id: string) {
   const foods = (FT_BY_TECHNIQUE.get(id) ?? [])
     .map((link) => ({ ...link, food: getFood(link.foodId) }))
     .filter((x) => x.food);
+  const relatedCompounds = (technique.relatedCompoundIds ?? [])
+    .map((cid) => getCompound(cid))
+    .filter((c): c is Compound => !!c);
   return {
     technique,
     foods,
+    relatedCompounds,
     customFields: [] as CustomFieldValue[],
   };
 }
 
 export function sharedCompounds(foodA: string, foodB: string) {
   const a = new Set((FC_BY_FOOD.get(foodA) ?? []).map((r) => r.compoundId));
-  const b = (FC_BY_FOOD.get(foodB) ?? []).map((r) => r.compoundId);
-  return b
+  return (FC_BY_FOOD.get(foodB) ?? [])
+    .map((r) => r.compoundId)
     .filter((id) => a.has(id))
     .map((id) => getCompound(id))
     .filter((c): c is Compound => !!c);
@@ -428,6 +440,113 @@ export function sharedCompounds(foodA: string, foodB: string) {
 export function getPairing(foodA: string, foodB: string) {
   const [a, b] = orderedPair(foodA, foodB);
   return FP_BY_PAIR.get(`${a}::${b}`) ?? null;
+}
+
+function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSuggestion[] {
+  const compoundsA = new Set((FC_BY_FOOD.get(foodAId) ?? []).map((r) => r.compoundId));
+  const compoundsB = new Set((FC_BY_FOOD.get(foodBId) ?? []).map((r) => r.compoundId));
+  const pairedWithA = new Set(
+    (FP_BY_FOOD.get(foodAId) ?? []).map((p) => (p.foodAId === foodAId ? p.foodBId : p.foodAId)),
+  );
+  const pairedWithB = new Set(
+    (FP_BY_FOOD.get(foodBId) ?? []).map((p) => (p.foodAId === foodBId ? p.foodBId : p.foodAId)),
+  );
+
+  const candidates: BridgeSuggestion[] = [];
+  for (const f of ALL_FOODS) {
+    if (f.id === foodAId || f.id === foodBId) continue;
+    const isPairedA = pairedWithA.has(f.id);
+    const isPairedB = pairedWithB.has(f.id);
+    const fComps = (FC_BY_FOOD.get(f.id) ?? []).map((r) => r.compoundId);
+    const sharedA = fComps
+      .filter((cid) => compoundsA.has(cid))
+      .map((cid) => COMPOUND_BY_ID.get(cid)?.name ?? cid);
+    const sharedB = fComps
+      .filter((cid) => compoundsB.has(cid))
+      .map((cid) => COMPOUND_BY_ID.get(cid)?.name ?? cid);
+
+    const connectsA = isPairedA || sharedA.length > 0;
+    const connectsB = isPairedB || sharedB.length > 0;
+    if (!connectsA || !connectsB) continue;
+
+    const score =
+      (isPairedA ? 35 : 0) +
+      (isPairedB ? 35 : 0) +
+      Math.min(15, sharedA.length * 6) +
+      Math.min(15, sharedB.length * 6);
+
+    const parts: string[] = [];
+    if (isPairedA && isPairedB) {
+      parts.push("Directly paired with both ingredients");
+    } else if (isPairedA) {
+      parts.push(`Paired with the first & shares ${sharedB.slice(0, 2).join(", ")} with the second`);
+    } else if (isPairedB) {
+      parts.push(`Paired with the second & shares ${sharedA.slice(0, 2).join(", ")} with the first`);
+    } else {
+      parts.push(`Shares ${sharedA.slice(0, 2).join(", ")} & ${sharedB.slice(0, 2).join(", ")} across both`);
+    }
+
+    candidates.push({
+      foodId: f.id,
+      name: f.name,
+      familyId: dominantFamilyForFood(f.id),
+      reason: parts.join(" · "),
+      score,
+      sharedWithA: sharedA.slice(0, 3),
+      sharedWithB: sharedB.slice(0, 3),
+      pairedWithA: isPairedA,
+      pairedWithB: isPairedB,
+    });
+  }
+
+  if (candidates.length < 3) {
+    const profA = flavorProfile("food", foodAId).filter((p) => p.score >= 0.35);
+    const profB = flavorProfile("food", foodBId).filter((p) => p.score >= 0.35);
+    const topFamA = new Map(profA.map((p) => [p.familyId, p.name]));
+    const topFamB = new Map(profB.map((p) => [p.familyId, p.name]));
+    const existing = new Set(candidates.map((c) => c.foodId));
+
+    for (const f of ALL_FOODS) {
+      if (f.id === foodAId || f.id === foodBId || existing.has(f.id)) continue;
+      const isPairedA = pairedWithA.has(f.id);
+      const isPairedB = pairedWithB.has(f.id);
+      if (!isPairedA && !isPairedB) continue;
+      const fProf = flavorProfile("food", f.id).filter((p) => p.score >= 0.3);
+      if (isPairedA) {
+        const sharedFam = fProf.find((p) => topFamB.has(p.familyId));
+        if (sharedFam) {
+          candidates.push({
+            foodId: f.id,
+            name: f.name,
+            familyId: dominantFamilyForFood(f.id),
+            reason: `Paired with the first & bridges into the second's ${topFamB.get(sharedFam.familyId)} register`,
+            score: 28 + Math.round(sharedFam.score * 20),
+            sharedWithA: [],
+            sharedWithB: [],
+            pairedWithA: true,
+            pairedWithB: false,
+          });
+        }
+      } else if (isPairedB) {
+        const sharedFam = fProf.find((p) => topFamA.has(p.familyId));
+        if (sharedFam) {
+          candidates.push({
+            foodId: f.id,
+            name: f.name,
+            familyId: dominantFamilyForFood(f.id),
+            reason: `Paired with the second & bridges into the first's ${topFamA.get(sharedFam.familyId)} register`,
+            score: 28 + Math.round(sharedFam.score * 20),
+            sharedWithA: [],
+            sharedWithB: [],
+            pairedWithA: false,
+            pairedWithB: true,
+          });
+        }
+      }
+    }
+  }
+
+  return candidates.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, 4);
 }
 
 export function searchCatalog(opts: {
@@ -439,7 +558,7 @@ export function searchCatalog(opts: {
   relatedId?: string;
   techniqueCategory?: string;
 }): SearchHit[] {
-  const q = (opts.q ?? "").trim().toLowerCase();
+  const q = (opts.q ?? "").trim();
   const types = opts.types?.length ? opts.types : (["food", "compound", "note", "technique"] as EntityType[]);
   const hits: SearchHit[] = [];
 
@@ -473,7 +592,7 @@ export function searchCatalog(opts: {
     }
   }
 
-  const matches = (text: string) => !q || text.toLowerCase().includes(q);
+  const matches = (text: string) => matchesWordQuery(text, q);
 
   if (types.includes("food")) {
     for (const food of listFoods({ category: opts.category, family: opts.family })) {
@@ -481,11 +600,8 @@ export function searchCatalog(opts: {
         continue;
       }
       if (opts.relatedType && !relatedFoodIds.size && opts.relatedType !== "food") continue;
-      const blob = `${food.name} ${food.category} ${food.subcategory} ${food.flavorProfile} ${food.description}`;
-      if (!matches(blob) && !(opts.relatedType && relatedFoodIds.has(food.id))) continue;
-      if (q && !matches(blob) && opts.relatedType) {
-        // keep related foods even if text doesn't match when browsing a related entity
-      } else if (!matches(blob)) continue;
+      const primary = `${food.name} ${food.id} ${food.category} ${food.subcategory} ${food.flavorProfile}`;
+      if (q && !matchesEntityQuery(primary, food.description, q)) continue;
       hits.push({
         type: "food",
         id: food.id,
@@ -501,8 +617,8 @@ export function searchCatalog(opts: {
     for (const compound of listCompounds({ family: opts.family })) {
       if (opts.relatedType && relatedCompoundIds.size && !relatedCompoundIds.has(compound.id)) continue;
       if (opts.relatedType && !relatedCompoundIds.size && opts.relatedType !== "compound") continue;
-      const blob = `${compound.name} ${compound.formula} ${compound.casNumber} ${compound.chemicalClass} ${compound.sensoryDescriptors.join(" ")}`;
-      if (!matches(blob) && !(opts.relatedType && relatedCompoundIds.has(compound.id) && !q)) continue;
+      const tags = compoundSensoryTags(compound);
+      const blob = `${compound.name} ${compound.id} ${compound.formula} ${compound.casNumber} ${compound.chemicalClass} ${tags.join(" ")} ${compound.sensoryDescriptors.join(" ")}`;
       if (q && !matches(blob)) continue;
       hits.push({
         type: "compound",
@@ -512,6 +628,7 @@ export function searchCatalog(opts: {
         familyId: dominantFamilyForCompound(compound.id),
         formula: compound.formula,
         casNumber: compound.casNumber,
+        sensoryTags: tags,
         href: ENTITY_HREF.compound(compound.id),
       });
     }
@@ -523,7 +640,7 @@ export function searchCatalog(opts: {
         continue;
       }
       if (opts.relatedType && !relatedNoteIds.size && opts.relatedType !== "note") continue;
-      const blob = `${note.name} ${note.description}`;
+      const blob = `${note.name} ${note.id} ${note.description}`;
       if (q && !matches(blob)) continue;
       hits.push({
         type: "note",
@@ -540,7 +657,7 @@ export function searchCatalog(opts: {
     for (const technique of listTechniques({ category: opts.techniqueCategory })) {
       if (opts.relatedType && relatedTechniqueIds.size && !relatedTechniqueIds.has(technique.id)) continue;
       if (opts.relatedType && !relatedTechniqueIds.size && opts.relatedType !== "technique") continue;
-      const blob = `${technique.name} ${technique.category} ${technique.mechanism} ${technique.description}`;
+      const blob = `${technique.name} ${technique.id} ${technique.category} ${technique.mechanism} ${technique.description}`;
       if (q && !matches(blob)) continue;
       hits.push({
         type: "technique",
@@ -554,9 +671,9 @@ export function searchCatalog(opts: {
 
   if (q) {
     hits.sort((a, b) => {
-      const as = a.name.toLowerCase().startsWith(q) ? 0 : 1;
-      const bs = b.name.toLowerCase().startsWith(q) ? 0 : 1;
-      return as - bs || a.name.localeCompare(b.name);
+      const ra = rankSearchHit(a, q);
+      const rb = rankSearchHit(b, q);
+      return ra - rb || a.name.localeCompare(b.name);
     });
   }
   return hits;
@@ -659,9 +776,9 @@ export function graphData(opts: {
       maybeEdge(`food:${row.foodId}`, `technique:${row.techniqueId}`, "food-technique", 1);
     }
   }
-  if (types.has("food") && !types.has("compound")) {
+  if (types.has("food")) {
     for (const row of FP_ALL) {
-      maybeEdge(`food:${row.foodAId}`, `food:${row.foodBId}`, row.pairingType, row.sharedCompoundIds.length + 1);
+      maybeEdge(`food:${row.foodAId}`, `food:${row.foodBId}`, `pairing-${row.pairingType}`, row.sharedCompoundIds.length + 2);
     }
   }
   if (types.has("note")) {
@@ -747,6 +864,7 @@ export function matrixData(foodIds: string[]) {
           rowId,
           colId,
           sharedCount: compoundSets.get(rowId)?.size ?? 0,
+          affinityScore: 100,
           shared: [...(compoundSets.get(rowId) ?? [])].map((cid) => getCompound(cid)).filter(Boolean),
           pairing: null,
           self: true,
@@ -754,12 +872,14 @@ export function matrixData(foodIds: string[]) {
       }
       const a = compoundSets.get(rowId) ?? new Set();
       const sharedIds = [...(compoundSets.get(colId) ?? [])].filter((cid) => a.has(cid));
+      const pairing = getPairing(rowId, colId);
       return {
         rowId,
         colId,
         sharedCount: sharedIds.length,
+        affinityScore: computeMatrixAffinity(sharedIds.length, pairing),
         shared: sharedIds.map((cid) => getCompound(cid)).filter(Boolean),
-        pairing: getPairing(rowId, colId),
+        pairing,
         self: false,
       };
     }),
@@ -794,19 +914,28 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
         description: d.food.description,
         familyId: d.dominantFamily,
         profile: d.profile,
-        compounds: d.compounds.map((c) => c.compound!),
+        basicTastes: d.food.basicTastes,
+        substitutions: d.food.substitutions,
+        compounds: d.compounds.map((c) => ({
+          ...c.compound!,
+          sensoryTags: compoundSensoryTags(c.compound!),
+        })),
         techniques: d.techniques.map((t) => t.technique!),
         customFields: d.customFields,
         source: d.food.source,
       })),
       sharedCompoundIds: sharedIds,
       pairings: items.flatMap((a, i) =>
-        items.slice(i + 1).map((b) => ({
-          a: a.food.id,
-          b: b.food.id,
-          pairing: getPairing(a.food.id, b.food.id),
-          shared: sharedCompounds(a.food.id, b.food.id),
-        })),
+        items.slice(i + 1).map((b) => {
+          const pairing = getPairing(a.food.id, b.food.id);
+          return {
+            a: a.food.id,
+            b: b.food.id,
+            pairing,
+            shared: sharedCompounds(a.food.id, b.food.id),
+            bridges: pairing ? [] : computeBridgeSuggestions(a.food.id, b.food.id),
+          };
+        }),
       ),
     };
   }
@@ -820,11 +949,11 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
       id: d.compound.id,
       name: d.compound.name,
       kicker: d.compound.chemicalClass,
-      dek: d.compound.sensoryDescriptors.join(", "),
+      dek: (d.compound.sensoryTags?.length ? d.compound.sensoryTags : d.compound.sensoryDescriptors).join(", "),
       description: d.compound.formula,
       familyId: d.dominantFamily,
       profile: d.profile,
-      compounds: [d.compound],
+      compounds: [{ ...d.compound, sensoryTags: compoundSensoryTags(d.compound) }],
       foods: d.foods.map((f) => f.food!),
       notes: d.notes.map((n) => n.note!),
       customFields: d.customFields,
@@ -901,14 +1030,14 @@ export function featuredStories() {
     .filter((x) => x != null);
 }
 
-// API-shaped helpers for client components in static export mode
+// API-shaped helpers for static export client components
 export function apiSearch(opts: Parameters<typeof searchCatalog>[0]) {
   const hits = searchCatalog(opts);
   return { hits: hits.slice(0, 200), total: hits.length };
 }
 
 export function apiCatalog() {
-  return { ...catalogIndex(), families: familyBrowse() };
+  return catalogIndex();
 }
 
 export function apiGraph(opts: Parameters<typeof graphData>[0]) {
@@ -919,11 +1048,10 @@ export function apiProfile(kind: "food" | "compound", id: string) {
   const entity = kind === "food" ? getFood(id) : getCompound(id);
   if (!entity) return null;
   return {
-    kind,
     entity,
     profile: flavorProfile(kind, id),
     foods: ALL_FOODS.map((f) => ({ id: f.id, name: f.name })),
-    compounds: ALL_COMPOUNDS.map((c) => ({ id: c.id, name: c.name, formula: c.formula })),
+    compounds: ALL_COMPOUNDS.map((c) => ({ id: c.id, name: c.name })),
   };
 }
 
@@ -939,8 +1067,5 @@ export function apiMatrix(opts: { ids?: string[]; preset?: string }) {
 }
 
 export function apiCompare(kind: "food" | "compound", ids: string[]) {
-  if (ids.length < 2) {
-    throw new Error("Choose 2 to 4 entities.");
-  }
   return compareEntities(kind, ids);
 }

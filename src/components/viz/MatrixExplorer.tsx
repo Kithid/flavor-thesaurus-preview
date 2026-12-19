@@ -6,17 +6,17 @@ import { apiMatrix, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import Link from "next/link";
 import { AFFINITY_RAMP, RAMP_TEXT, FAMILIES, rampStep, type FamilyId } from "@/lib/families";
 import { Formula } from "@/components/Formula";
-import { SourceCite } from "@/components/SourceCite";
 import { PlainCanvas } from "@/components/PlainCanvas";
-import type { Source } from "@/lib/types";
+import type { PairingTier, Source } from "@/lib/types";
 
 type Food = { id: string; name: string; familyId?: string | null; category: string };
 type Cell = {
   rowId: string;
   colId: string;
   sharedCount: number;
+  affinityScore: number;
   shared: { id: string; name: string; formula: string; casNumber: string }[];
-  pairing: { pairingType: string; rationale: string; source: Source } | null;
+  pairing: { pairingType: string; tier?: PairingTier; affinityScore?: number; rationale: string; source: Source } | null;
   self: boolean;
 };
 
@@ -63,14 +63,15 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
   const ordered = useMemo(() => {
     const copy = [...foods];
     const affinity = (id: string) =>
-      cells.flat().filter((c) => !c.self && (c.rowId === id || c.colId === id)).reduce((sum, c) => sum + c.sharedCount, 0);
+      cells
+        .flat()
+        .filter((c) => !c.self && (c.rowId === id || c.colId === id))
+        .reduce((sum, c) => sum + (c.affinityScore ?? 0), 0);
     if (sort === "az") copy.sort((a, b) => a.name.localeCompare(b.name));
     else if (sort === "affinity") copy.sort((a, b) => affinity(b.id) - affinity(a.id) || a.name.localeCompare(b.name));
     else copy.sort((a, b) => (a.familyId ?? "").localeCompare(b.familyId ?? "") || a.name.localeCompare(b.name));
     return copy;
   }, [foods, cells, sort]);
-
-  const max = Math.max(1, ...cells.flat().filter((c) => !c.self).map((c) => c.sharedCount));
 
   return (
     <div className="explore-shell canvas-plain">
@@ -105,7 +106,10 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
       </div>
       <div className="wrap" style={{ padding: "24px 0 48px" }}>
         <p className="kicker">Pairing matrix</p>
-        <h1 className="page-title">Shared molecules, at a glance</h1>
+        <h1 className="page-title">Culinary &amp; molecular affinity, at a glance</h1>
+        <p className="score-caption" style={{ marginBottom: 4 }}>
+          Each cell scores combined culinary pairing strength and shared volatile compounds (0–100). Click any cell to inspect.
+        </p>
         <div className="matrix-scroll">
           <table>
             <thead>
@@ -113,15 +117,17 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                 <th />
                 {ordered.map((f) => (
                   <th key={f.id} className={hover?.col === f.id ? "is-hot" : undefined}>
-                    <span className="matrix-col-label">
-                      <span
-                        className="matrix-family-bar"
-                        style={{
-                          background: f.familyId && f.familyId in FAMILIES ? FAMILIES[f.familyId as FamilyId].primary : "#CFC4B3",
-                        }}
-                      />
-                      {f.name}
-                    </span>
+                    <div className="matrix-col-wrap">
+                      <span className="matrix-col-label">
+                        <span
+                          className="matrix-family-bar"
+                          style={{
+                            background: f.familyId && f.familyId in FAMILIES ? FAMILIES[f.familyId as FamilyId].primary : "#CFC4B3",
+                          }}
+                        />
+                        {f.name}
+                      </span>
+                    </div>
                   </th>
                 ))}
               </tr>
@@ -140,10 +146,11 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                   </th>
                   {ordered.map((col) => {
                     const cell = lookup(row.id, col.id);
-                    const step = cell?.self ? 0 : rampStep(cell?.sharedCount ?? 0, max);
-                    const empty = !cell || (!cell.self && cell.sharedCount === 0 && !cell.pairing);
-                    const mark = cell?.pairing?.pairingType === "contrasting" || cell?.pairing?.pairingType === "bridge"
-                      ? cell.pairing.pairingType
+                    const score = cell?.self ? 0 : (cell?.affinityScore ?? 0);
+                    const step = cell?.self ? 0 : rampStep(score, 100);
+                    const empty = !cell || (!cell.self && score === 0);
+                    const mark = cell?.pairing
+                      ? (cell.pairing.pairingType as "harmonic" | "contrasting" | "bridge")
                       : null;
                     const hot = hover && (hover.row === row.id || hover.col === col.id);
                     return (
@@ -156,15 +163,17 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                         <button
                           className={`matrix-cell ${active?.rowId === row.id && active?.colId === col.id ? "active" : ""}`}
                           style={{
-                            background: empty
-                              ? "repeating-linear-gradient(45deg, #FFFDF9, #FFFDF9 4px, #E4DCCF 4px, #E4DCCF 5px)"
-                              : AFFINITY_RAMP[step],
-                            color: RAMP_TEXT[step],
+                            background: cell?.self
+                              ? "var(--paper-sunk)"
+                              : empty
+                                ? "repeating-linear-gradient(45deg, #FFFDF9, #FFFDF9 4px, #E4DCCF 4px, #E4DCCF 5px)"
+                                : AFFINITY_RAMP[step],
+                            color: cell?.self ? "var(--ink-3)" : RAMP_TEXT[step],
                           }}
                           onClick={() => cell && setActive(cell)}
-                          title={`${row.name} × ${col.name}${mark ? ` · ${mark}` : ""}`}
+                          title={`${row.name} × ${col.name} · Affinity ${score}/100 · ${cell?.sharedCount ?? 0} shared compounds${mark ? ` · ${mark} pairing` : ""}`}
                         >
-                          {cell && !cell.self ? cell.sharedCount : ""}
+                          {cell && !cell.self ? (score > 0 ? score : "·") : "—"}
                           {mark ? <span className={`matrix-mark matrix-mark-${mark}`} aria-label={mark} /> : null}
                         </button>
                       </td>
@@ -176,39 +185,60 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
           </table>
         </div>
         <div className="matrix-legend">
-          {AFFINITY_RAMP.map((hex, i) => (
-            <span key={hex} style={{ width: 28, height: 16, background: hex, border: "1px solid var(--hairline)" }} title={`${i} shared compounds`} />
-          ))}
-          <span>Shared-compound count, from fewer overlaps to more</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+            {AFFINITY_RAMP.map((hex, i) => (
+              <span key={hex} style={{ width: 24, height: 14, background: hex, border: "1px solid var(--hairline)" }} title={`Affinity tier ${i}`} />
+            ))}
+          </div>
+          <span>Combined culinary + molecular affinity (0–100)</span>
+          <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-harmonic" /> Harmonic pair</span>
           <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-contrasting" /> Contrasting pair</span>
           <span className="matrix-legend-mark"><i className="matrix-mark matrix-mark-bridge" /> Bridge pair</span>
         </div>
         {active ? (
-          <div className="card" style={{ marginTop: 24, maxWidth: 420 }}>
-            <h3>
+          <div className="card" style={{ marginTop: 24, maxWidth: 480 }}>
+            <h3 style={{ marginTop: 0 }}>
               {foods.find((f) => f.id === active.rowId)?.name} × {foods.find((f) => f.id === active.colId)?.name}
             </h3>
-            <p className="data" style={{ fontSize: 40 }}>{active.sharedCount}</p>
-            <p className="score-caption">Shared-compound count</p>
+            <div style={{ display: "flex", gap: 24, alignItems: "baseline", marginBottom: 12 }}>
+              <div>
+                <p className="data" style={{ fontSize: 36, margin: 0 }}>{active.self ? "—" : active.affinityScore}</p>
+                <p className="score-caption" style={{ margin: 0 }}>Combined affinity / 100</p>
+              </div>
+              <div>
+                <p className="data" style={{ fontSize: 28, margin: 0, color: "var(--ink-2)" }}>{active.sharedCount}</p>
+                <p className="score-caption" style={{ margin: 0 }}>Shared volatile molecules</p>
+              </div>
+            </div>
             {active.pairing ? (
-              <>
-                <p>
-                  <span className={`badge badge-${active.pairing.pairingType}`}>{active.pairing.pairingType}</span>{" "}
-                  {active.pairing.rationale}
-                </p>
-                <SourceCite source={active.pairing.source} />
-              </>
+              <p>
+                <span className={`badge badge-${active.pairing.pairingType}`}>{active.pairing.pairingType}</span>{" "}
+                {active.pairing.tier ? (
+                  <span className="badge" style={{ background: "var(--tint)", color: "var(--ink)", marginRight: 6 }}>
+                    {active.pairing.tier}
+                  </span>
+                ) : null}
+                {active.pairing.rationale}
+              </p>
             ) : (
-              <p style={{ color: "var(--ink-3)" }}>No curated pairing note; overlap is computed from shared compounds.</p>
+              <p style={{ color: "var(--ink-3)" }}>
+                {active.sharedCount > 0
+                  ? "Affinity scored from shared aromatic compounds (no curated culinary pairing note yet)."
+                  : "No curated pairing or shared volatile compounds recorded."}
+              </p>
             )}
-            <ul>
-              {active.shared.map((c) => (
-                <li key={c.id} className="mono">
-                  <Link href={`/compounds/${c.id}`}>{c.name}</Link> · <Formula value={c.formula} /> · {c.casNumber}
-                </li>
-              ))}
-            </ul>
-            <Link href={`/explore/compare?kind=food&ids=${active.rowId},${active.colId}`}>Compare side by side →</Link>
+            {active.shared.length ? (
+              <ul style={{ paddingLeft: 18 }}>
+                {active.shared.map((c) => (
+                  <li key={c.id} className="mono" style={{ fontSize: 13.5 }}>
+                    <Link href={`/compounds/${c.id}`}>{c.name}</Link> · <Formula value={c.formula} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {!active.self ? (
+              <Link href={`/explore/compare?foods=${active.rowId},${active.colId}`}>Compare side by side →</Link>
+            ) : null}
           </div>
         ) : null}
       </div>

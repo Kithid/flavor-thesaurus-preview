@@ -1,10 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
-import { SourceCite } from "@/components/SourceCite";
+import { SourcesFooter } from "@/components/SourcesFooter";
 import { getTechniqueDetail, listTechniques } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
+
+const PARAM_LABELS: Array<{ key: "temp" | "time" | "phOrSalinity" | "solventOrMedium" | "thermalMode"; label: string }> = [
+  { key: "temp", label: "Temperature" },
+  { key: "time", label: "Time" },
+  { key: "phOrSalinity", label: "pH / Salinity" },
+  { key: "solventOrMedium", label: "Solvent / Medium" },
+  { key: "thermalMode", label: "Thermal Mode" },
+];
 
 export function generateStaticParams() {
   return listTechniques().map((item) => ({ id: item.id }));
@@ -14,32 +22,74 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
   const { id } = await params;
   const detail = getTechniqueDetail(id);
   if (!detail) notFound();
-  const { technique, foods, customFields } = detail;
+  const { technique, foods, relatedCompounds, customFields } = detail;
+
+  const populatedParams = PARAM_LABELS.filter(({ key }) => Boolean(technique.parameters?.[key]));
+  const allSources = [technique.source, ...foods.map((f) => f.source)];
+
   return (
     <div className="editorial section">
       <p className="kicker">{technique.category}</p>
       <h1 className="page-title">{technique.name}</h1>
       <p className="dek">{technique.description}</p>
       <p style={{ maxWidth: "68ch" }}>{technique.mechanism}</p>
-      <SourceCite source={technique.source} />
-      <p>
-        <Link href={`/search?relatedType=technique&relatedId=${technique.id}`}>Foods transformed by this technique</Link>
+
+      {/* Operational Parameters Grid */}
+      {populatedParams.length > 0 ? (
+        <section className="card" style={{ marginTop: 28, padding: "20px 22px" }}>
+          <p className="kicker" style={{ marginTop: 0 }}>Operational parameters</p>
+          <div className="params-grid">
+            {populatedParams.map(({ key, label }) => (
+              <div key={key} className="param-box">
+                <div style={{ fontSize: 12, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>
+                  {label}
+                </div>
+                <div style={{ fontSize: 15, fontWeight: 500, color: "var(--ink)" }}>
+                  {technique.parameters?.[key]}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Key Compounds Generated / Extracted */}
+      {relatedCompounds && relatedCompounds.length > 0 ? (
+        <section style={{ marginTop: 32 }}>
+          <p className="kicker">Key molecules</p>
+          <h2 style={{ marginTop: 4 }}>Compounds formed or extracted</h2>
+          <div className="filters">
+            {relatedCompounds.map((c) => (
+              <Link key={c.id} href={`/compounds/${c.id}`} className="pill">
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <p style={{ marginTop: 24 }}>
+        <Link href={`/search?relatedType=technique&relatedId=${technique.id}`}>Foods transformed by this technique →</Link>
       </p>
+
       <section style={{ marginTop: 40 }}>
         <h2>Linked foods</h2>
-        <table className="table">
-          <thead><tr><th>Food</th><th>Transformation</th></tr></thead>
-          <tbody>
-            {foods.map((row) => (
-              <tr key={row.foodId}>
-                <td><Link href={`/foods/${row.foodId}`}>{row.food?.name}</Link></td>
-                <td>{row.effect}<SourceCite source={row.source} /></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-scroll">
+          <table className="table">
+            <thead><tr><th>Food</th><th>Transformation</th></tr></thead>
+            <tbody>
+              {foods.map((row) => (
+                <tr key={row.foodId}>
+                  <td><Link href={`/foods/${row.foodId}`}>{row.food?.name}</Link></td>
+                  <td>{row.effect}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
       <CustomFields fields={customFields} />
+      <SourcesFooter sources={allSources} />
     </div>
   );
 }

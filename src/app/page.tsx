@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AssetPicture } from "@/components/AssetPicture";
 import { SearchBar } from "@/components/SearchBar";
-import { FamilyGlyph } from "@/components/FamilyGlyph";
+import { FamilyStrip } from "@/components/FamilyStrip";
 import { Formula } from "@/components/Formula";
 import { familyBrowse, featuredStories, getCounts } from "@/lib/queries";
 import { FAMILIES, type FamilyId } from "@/lib/families";
@@ -167,21 +167,8 @@ export default function HomePage() {
         <div className="editorial">
           <p className="kicker">Fifteen root families</p>
           <h2>Browse by flavor</h2>
-          <div className="family-strip" style={{ marginTop: 24 }}>
-            {families.map((family) => (
-              <Link
-                key={family.id}
-                href={`/notes/${family.id}`}
-                className="family-tile"
-                style={{ background: family.tint, color: family.deep }}
-              >
-                <FamilyGlyph familyId={family.id} size={22} title={family.name} />
-                <div>
-                  <div style={{ fontFamily: "var(--font-display)", fontSize: 20 }}>{family.name}</div>
-                  <div style={{ fontSize: 12.5 }}>{family.foodCount} foods</div>
-                </div>
-              </Link>
-            ))}
+          <div style={{ marginTop: 20 }}>
+            <FamilyStrip families={families} />
           </div>
         </div>
       </section>
