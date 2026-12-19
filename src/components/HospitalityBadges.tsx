@@ -1,3 +1,4 @@
+import { allergenLabel, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
 import type { BeverageStructure, CulinaryStructure, HospitalityMeta } from "@/lib/types";
 
 function fmtVal(v: unknown, suffix = ""): string | null {
@@ -68,7 +69,7 @@ export function HospitalityBadges({
     if (heat) culItems.push({ label: "Heat", value: prettyTag(heat) });
   }
 
-  const allergens = (hospitalityMeta?.allergens ?? []).filter(Boolean);
+  const allergens = normalizeAllergenList(hospitalityMeta?.allergens);
   const dietary = ((hospitalityMeta?.dietaryTags as string[] | undefined) ?? hospitalityMeta?.dietary ?? []).filter(Boolean);
   const stations = ((hospitalityMeta?.departments as string[] | undefined) ?? hospitalityMeta?.stations ?? hospitalityMeta?.serviceTags ?? []).filter(Boolean);
 
@@ -108,11 +109,11 @@ export function HospitalityBadges({
 
       {(allergens.length > 0 || dietary.length > 0 || stations.length > 0) ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label">Service &amp; allergens</span>
+          <span className="hospitality-row-label" title={EU_ALLERGEN_SOURCE}>Service &amp; allergens (EU 14)</span>
           <div className="hospitality-pills">
             {allergens.map((a) => (
-              <span key={`all-${a}`} className="hosp-tag hosp-tag--allergen" title="Allergen">
-                <span aria-hidden="true">!</span> {prettyTag(a)}
+              <span key={`all-${a}`} className="hosp-tag hosp-tag--allergen" title={"Allergen: " + EU_ALLERGEN_SOURCE}>
+                <span aria-hidden="true">!</span> {allergenLabel(a)}
               </span>
             ))}
             {dietary.map((d) => (

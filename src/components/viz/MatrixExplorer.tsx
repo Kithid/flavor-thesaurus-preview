@@ -1,5 +1,6 @@
 "use client";
 
+import { EU_ALLERGENS, EU_ALLERGEN_SOURCE, normalizeAllergen } from "@/lib/allergens";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -39,34 +40,6 @@ type AsymmetricPresetMeta = {
   rowIds: string[];
   colIds: string[];
 };
-
-const BIG_9_ALLERGENS = [
-  "Dairy",
-  "Eggs",
-  "Fish",
-  "Shellfish",
-  "Tree Nuts",
-  "Peanuts",
-  "Wheat / Gluten",
-  "Soy",
-  "Sesame",
-  "Sulfites",
-] as const;
-
-function normalizeAllergen(a: string): string {
-  const low = a.toLowerCase();
-  if (low.includes("dairy") || low.includes("milk")) return "dairy";
-  if (low.includes("egg")) return "eggs";
-  if (low.includes("shellfish") || low.includes("crustacean") || low.includes("mollusk")) return "shellfish";
-  if (low.includes("fish")) return "fish";
-  if (low.includes("tree") || low.includes("nut")) return "tree nuts";
-  if (low.includes("peanut")) return "peanuts";
-  if (low.includes("wheat") || low.includes("gluten")) return "wheat / gluten";
-  if (low.includes("soy")) return "soy";
-  if (low.includes("sesame")) return "sesame";
-  if (low.includes("sulfit")) return "sulfites";
-  return low;
-}
 
 function GroupedTypeahead({
   placeholder,
@@ -591,17 +564,18 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
           </div>
 
           <div className="matrix-toolbar-row matrix-filter-bar">
-            <span className="matrix-filter-label">Exclude allergens:</span>
-            {BIG_9_ALLERGENS.map((al) => (
+            <span className="matrix-filter-label" title={EU_ALLERGEN_SOURCE}>Exclude allergens (EU 14):</span>
+            {EU_ALLERGENS.map((al) => (
               <button
-                key={al}
+                key={al.id}
                 type="button"
                 className="pill pill-sm"
-                aria-pressed={excludedAllergens.includes(al)}
-                onClick={() => toggleAllergen(al)}
+                data-allergen={al.id}
+                aria-pressed={excludedAllergens.includes(al.id)}
+                onClick={() => toggleAllergen(al.id)}
               >
-                {excludedAllergens.includes(al) ? "✕ " : ""}
-                {al}
+                {excludedAllergens.includes(al.id) ? "✕ " : ""}
+                {al.label}
               </button>
             ))}
           </div>
