@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import type { CSSProperties } from "react";
+import "./globals.css";
+import { Masthead } from "@/components/Masthead";
+import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Flavor Thesaurus",
+    template: "%s · Flavor Thesaurus",
+  },
+  description:
+    "A field guide to flavor: foods, aroma compounds, sensory notes, and culinary techniques, with traceable sources.",
+};
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+const PAPER_TEXTURE = IS_STATIC
+  ? `url("${BASE_PATH}/assets/texture-warm-paper.webp") repeat`
+  : `url("${BASE_PATH}/assets/texture-warm-paper.webp") repeat, url("${BASE_PATH}/assets/texture-warm-paper.png") repeat`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50;1,9..144,300..700,50&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body style={{ "--paper-texture": PAPER_TEXTURE } as CSSProperties}>
+        <div className="site-shell">
+          <Masthead />
+          <main style={{ flex: 1 }}>{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}
