@@ -5,6 +5,8 @@ import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
+import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
+import { computeCompoundReceptorProfile } from "@/lib/receptors";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getCompoundDetail, listCompounds } from "@/lib/queries";
 
@@ -19,6 +21,8 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
   const detail = getCompoundDetail(id);
   if (!detail) notFound();
   const { compound, foods, notes, dominantFamily, customFields } = detail;
+  const receptorProfile = computeCompoundReceptorProfile(compound);
+  const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
   const pubchem = compound.pubchemCid
     ? `https://pubchem.ncbi.nlm.nih.gov/compound/${compound.pubchemCid}`
     : compound.source.url;
@@ -29,6 +33,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     ...notes.map((n) => n.source),
     ...foods.map((f) => f.source),
     ...(compound.persistenceCurve?.source ? [{ name: compound.persistenceCurve.source, url: "" }] : []),
+    ...receptorProfile.activations.filter((a) => a.source).map((a) => ({ name: a.source!, url: "" })),
   ];
 
   return (
@@ -131,7 +136,25 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
         </section>
       ) : null}
 
-      <SensoryFalloffChart curve={compound.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · persistence" idSuffix={compound.id} />
+      <div
+        className={compound.persistenceCurve ? "sensory-pair-grid" : "sensory-pair-grid sensory-pair-grid--single"}
+      >
+        {compound.persistenceCurve ? (
+          <SensoryFalloffChart
+            curve={compound.persistenceCurve}
+            accent={accentColor}
+            title="Sensory falloff · persistence"
+            idSuffix={compound.id}
+          />
+        ) : null}
+        <TongueReceptorChart
+          profile={receptorProfile}
+          mode="compound"
+          accent={accentColor}
+          standalone={!compound.persistenceCurve}
+          idSuffix={compound.id}
+        />
+      </div>
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Flavor notes</p>

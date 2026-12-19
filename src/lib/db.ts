@@ -9,6 +9,8 @@ import type {
   Compound,
   CompoundFlavorNote,
   CompoundOdorThreshold,
+  CompoundReceptorTarget,
+  ReceptorId,
   CompoundSolubility,
   CompoundVolatility,
   CustomFieldDef,
@@ -131,7 +133,8 @@ function migrate(database: DatabaseSync) {
       sensory_overrides_json TEXT,
       direct_flavor_note_ids_json TEXT,
       dosage_guidance TEXT,
-      substitutions_json TEXT
+      substitutions_json TEXT,
+      receptor_overrides_json TEXT
     );
     CREATE TABLE IF NOT EXISTS compounds (
       id TEXT PRIMARY KEY,
@@ -147,7 +150,8 @@ function migrate(database: DatabaseSync) {
       solubility_json TEXT,
       volatility_json TEXT,
       odor_threshold_json TEXT,
-      persistence_curve_json TEXT
+      persistence_curve_json TEXT,
+      receptors_json TEXT
     );
     CREATE TABLE IF NOT EXISTS flavor_notes (
       id TEXT PRIMARY KEY,
@@ -246,6 +250,8 @@ function migrate(database: DatabaseSync) {
   ensureColumn(database, "compounds", "solubility_json", "TEXT");
   ensureColumn(database, "compounds", "volatility_json", "TEXT");
   ensureColumn(database, "compounds", "odor_threshold_json", "TEXT");
+  ensureColumn(database, "foods", "receptor_overrides_json", "TEXT");
+  ensureColumn(database, "compounds", "receptors_json", "TEXT");
 
   ensureColumn(database, "food_pairings", "tier", "TEXT");
   ensureColumn(database, "food_pairings", "affinity_score", "REAL");
@@ -293,8 +299,8 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
   const foodStmt = database.prepare(
     `INSERT INTO foods(
       id, name, category, subcategory, flavor_profile, description, source_name, source_url,
-      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json, persistence_curve_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json, persistence_curve_json, receptor_overrides_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const f of seed.foods) {
     foodStmt.run(
@@ -312,13 +318,14 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       f.dosageGuidance ?? null,
       f.substitutions ? JSON.stringify(f.substitutions) : null,
       validCurve(f.persistenceCurve) ? JSON.stringify(f.persistenceCurve) : null,
+      f.receptorOverrides ? JSON.stringify(f.receptorOverrides) : null,
     );
   }
   const compoundStmt = database.prepare(
     `INSERT INTO compounds(
       id, name, chemical_class, cas_number, formula, pubchem_cid, sensory_descriptors, source_name, source_url,
-      sensory_tags_json, solubility_json, volatility_json, odor_threshold_json, persistence_curve_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      sensory_tags_json, solubility_json, volatility_json, odor_threshold_json, persistence_curve_json, receptors_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const c of seed.compounds) {
     compoundStmt.run(
@@ -336,6 +343,7 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       c.volatility ? JSON.stringify(c.volatility) : null,
       c.odorThreshold ? JSON.stringify(c.odorThreshold) : null,
       validCurve(c.persistenceCurve) ? JSON.stringify(c.persistenceCurve) : null,
+      c.receptors ? JSON.stringify(c.receptors) : null,
     );
   }
   const noteStmt = database.prepare(
@@ -426,6 +434,7 @@ export function mapFood(row: Record<string, unknown>): Food {
     dosageGuidance: row.dosage_guidance == null || row.dosage_guidance === "" ? undefined : String(row.dosage_guidance),
     substitutions: parseJson<FoodSubstitution[]>(row.substitutions_json),
     persistenceCurve: parseCurve(row.persistence_curve_json),
+    receptorOverrides: parseJson<Partial<Record<ReceptorId, number>>>(row.receptor_overrides_json),
   };
 }
 
@@ -450,6 +459,7 @@ export function mapCompound(row: Record<string, unknown>): Compound {
     volatility: parseJson<CompoundVolatility>(row.volatility_json),
     odorThreshold: parseJson<CompoundOdorThreshold>(row.odor_threshold_json),
     persistenceCurve: parseCurve(row.persistence_curve_json),
+    receptors: parseJson<CompoundReceptorTarget[]>(row.receptors_json),
   };
 }
 

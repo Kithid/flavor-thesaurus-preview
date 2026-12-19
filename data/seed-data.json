@@ -1,7 +1,7 @@
 {
   "meta": {
-    "schemaVersion": "1.2.2",
-    "generatedAt": "2026-12-19T20:45:00Z",
+    "schemaVersion": "1.3.0",
+    "generatedAt": "2026-12-19T22:10:00Z",
     "description": "Verified starter dataset for the Flavor Thesaurus public web app.",
     "licenseNote": "Original editorial curation with public-domain chemical identifiers verified live via NCBI PubChem PUG REST API. No verbatim text or bulk tables copied from NC-licensed or proprietary databases.",
     "verification": {
@@ -21,8 +21,8 @@
       "foodTechniques": 262,
       "foodPairings": 349
     },
-    "version": "1.2.2",
-    "notes": "v1.2.2 hardening pass: applied all 20 findings of fact-check-v121 (persistence-curve citation corrections/downgrades, removed 4 dubious compound links, technique fixes, tastant odorThreshold standardization, beverage taxonomy unification, spirit sweetness recalibration) and added 3 classic London Dry Gin pairings (lime, lemon, sweet vermouth). v1.2.0 expansion (100% backward-compatible with v1.1.0): added 37 new foods & beverages (10 Wines, 8 Beers, 7 Spirits & Liqueurs, 6 Non-Alcoholic Beverages, 6 Kitchen/Bar Staples), 16 PubChem-verified beverage/staple compounds, rich beverage-food cross-pairings, and sensory falloff persistenceCurves on 42 compounds and 56 foods & beverages.",
+    "version": "1.3.0",
+    "notes": "v1.3.0 Tongue & Taste Receptor Chart enrichment (100% backward-compatible with v1.2.2): added verified compounds[].receptors[] across all 86 compounds (25 direct oral/chemesthetic/astringency targets with PMID/DOI primary citations + 61 explicit retronasal olfactory OR tags) and curated foods[].receptorOverrides on 20 edge-case entries (ethanol-potentiated TRPV1 warmth on spiced spirits/vermouths, calibrated polyphenol PRP-Astringency on wines/teas/chocolate/walnut, and culinary herb/fruit cleanup). v1.2.2 hardening pass: applied all 20 findings of fact-check-v121 (persistence-curve citation corrections/downgrades, removed 4 dubious compound links, technique fixes, tastant odorThreshold standardization, beverage taxonomy unification, spirit sweetness recalibration) and added 3 classic London Dry Gin pairings (lime, lemon, sweet vermouth). v1.2.0 expansion (100% backward-compatible with v1.1.0): added 37 new foods & beverages (10 Wines, 8 Beers, 7 Spirits & Liqueurs, 6 Non-Alcoholic Beverages, 6 Kitchen/Bar Staples), 16 PubChem-verified beverage/staple compounds, rich beverage-food cross-pairings, and sensory falloff persistenceCurves on 42 compounds and 56 foods & beverages.",
     "persistenceCurves": {
       "compounds": 42,
       "compoundsLiteratureAveraged": 8,
@@ -30,6 +30,12 @@
       "foods": 56,
       "foodsLiteratureAveraged": 0,
       "foodsTypicalEstimate": 56
+    },
+    "receptors": {
+      "compoundsTagged": 86,
+      "directOralChemestheticCompounds": 25,
+      "retronasalOlfactoryCompounds": 61,
+      "foodsWithReceptorOverrides": 20
     }
   },
   "foods": [
@@ -612,7 +618,11 @@
           "foodId": "pear",
           "note": "Provides isoamyl-acetate orchard sweetness in lighter batters and smoothies."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPA1": 0,
+        "TRPV3": 0
+      }
     },
     {
       "id": "raspberry",
@@ -702,7 +712,11 @@
           "foodId": "fig",
           "note": "Deep jammy richness for savory meats and cheese plates."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPA1": 0,
+        "TRPV3": 0
+      }
     },
     {
       "id": "pineapple",
@@ -1506,7 +1520,11 @@
           "foodId": "parsley",
           "note": "Bright green freshness—pair with a pinch of mint or oregano for complexity."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPA1": 18,
+        "TRPV3": 20
+      }
     },
     {
       "id": "rosemary",
@@ -1917,7 +1935,12 @@
           "foodId": "oregano",
           "note": "Small pinch of dried oregano provides warm phenolic lift in tomato braises."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPM8": 30,
+        "TRPA1": 12,
+        "TRPV3": 14
+      }
     },
     {
       "id": "parsley",
@@ -2718,7 +2741,10 @@
           "foodId": "saffron",
           "note": "Delivers golden color and floral luxury in rice and light broths."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPM8": 0
+      }
     },
     {
       "id": "chili-pepper",
@@ -3870,7 +3896,10 @@
           "foodId": "hazelnut",
           "note": "Rich, rounded nuttiness for salads with beets, figs, or blue cheese."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "PRP-Astringency": 55
+      }
     },
     {
       "id": "sesame-seed",
@@ -4088,7 +4117,10 @@
           "substitute": "Rye bread",
           "note": "Deeper earthy-tangy crumb for smoked fish and aged cheeses."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPA1": 0
+      }
     },
     {
       "id": "oats",
@@ -4756,6 +4788,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Slow-melting cocoa butter releases roasted pyrazines gradually while theobromine and catechin tannins sustain a long, dry cocoa finish."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 68
       }
     },
     {
@@ -5114,6 +5149,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Malty floral aroma leads into crisp catechin astringency and clean caffeine bitterness over a medium finish."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 78
       }
     },
     {
@@ -5200,6 +5238,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Fresh vegetal top notes balance sweet L-theanine and light catechin grip on a clean medium finish."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 65
       }
     },
     {
@@ -5289,6 +5330,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Full-bodied red wine finish driven by prolonged catechin astringency and oak-extracted phenolics after initial berry fruit fades."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 72
       }
     },
     {
@@ -5595,7 +5639,10 @@
           "substitute": "Avocado oil",
           "note": "Neutral-fruity high-smoke-point oil for searing (lacks peppery finish)."
         }
-      ]
+      ],
+      "receptorOverrides": {
+        "TRPA1": 45
+      }
     },
     {
       "id": "toasted-sesame-oil",
@@ -6217,6 +6264,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Dark blackberry gives way to sustained rotundone black pepper, smoky oak, and firm savory tannin."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 78
       }
     },
     {
@@ -6571,6 +6621,10 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Viscous sweet-oxidative matrix carries roasted walnut, dried fig, and sotolon warmth well past two minutes."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 35,
+        "TRPV1": 35
       }
     },
     {
@@ -7548,6 +7602,11 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Vivid bitter-orange peel opens over sweet syrup before intense gentian-quinine bitterness anchors a long dry finish."
+      },
+      "receptorOverrides": {
+        "TRPV1": 28,
+        "TRPA1": 24,
+        "TRPV3": 18
       }
     },
     {
@@ -7638,6 +7697,11 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Caramelized orange and vanilla lead smoothly into a lingering spiced-wormwood bittersweet finish."
+      },
+      "receptorOverrides": {
+        "TRPV1": 22,
+        "TRPA1": 20,
+        "TRPV3": 16
       }
     },
     {
@@ -7726,6 +7790,11 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Crisp white-wine acidity and alpine botanicals peak cleanly and taper into a dry, lightly bitter medium finish."
+      },
+      "receptorOverrides": {
+        "TRPV1": 22,
+        "TRPA1": 20,
+        "TRPV3": 24
       }
     },
     {
@@ -7905,6 +7974,11 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Molasses sweetness and tropical banana esters open warmly into a long charred-oak vanillin and clove finish."
+      },
+      "receptorOverrides": {
+        "TRPV1": 52,
+        "TRPA1": 24,
+        "TRPV3": 18
       }
     },
     {
@@ -7993,6 +8067,9 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Vibrant grassy aroma gives way to velvety L-theanine umami and lingering green-tea catechin crispness."
+      },
+      "receptorOverrides": {
+        "PRP-Astringency": 52
       }
     },
     {
@@ -8788,6 +8865,10 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Concentrated clove eugenol, cinnamon, and gentian-quinine bitterness extend cocktail finishes well past two minutes."
+      },
+      "receptorOverrides": {
+        "TRPV1": 58,
+        "TRPM8": 16
       }
     },
     {
@@ -8916,7 +8997,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Low-volatility phenolic aldehyde; unfolds gradually on the mid-to-back palate and lingers warmly for over a minute."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal vanilla & sweet cream aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (phenolic aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "d-limonene",
@@ -8996,7 +9088,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Flash",
         "note": "Highly volatile citrus-peel monoterpene; flashes immediately on the nose and front palate before dissipating within 20 s."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet orange & citrus peel aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "linalool",
@@ -9076,7 +9179,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Fragrant floral-citrus monoterpene alcohol; blooms smoothly on the mid-palate with a clean ~40 s fade."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal floral & bergamot aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "eugenol",
@@ -9156,7 +9270,31 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Warm clove pungency paired with mild oral numbing that extends perceived spice persistence well past 2 minutes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Warm, slightly numbing clove pungency",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Phenylpropanoid agonist of trigeminal TRPA1 channels that contributes clove's pungent aromatic bite (followed by mild local desensitization at high doses) alongside rich retronasal spice.",
+          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        },
+        {
+          "receptor": "TRPV3",
+          "pathway": "chemesthetic",
+          "sensation": "Gentle warm-spice oral glow",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Activates warmth-sensitive TRPV3 channels in oral epithelium and trigeminal pathways, reinforcing clove's enveloping warmth.",
+          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+        }
+      ]
     },
     {
       "id": "cinnamaldehyde",
@@ -9236,7 +9374,20 @@
         "finishLabel": "Long",
         "note": "TRPA1 warming spice builds smoothly over ~20 s and leaves a sweet-spicy tingling finish lasting over 2 minutes.",
         "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Sweet-hot cinnamon tingle & spice bite",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Selective electrophilic agonist of trigeminal TRPA1 channels, delivering cinnamon's signature warm-tingling mouthfeel alongside its sweet woody retronasal aroma.",
+          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        }
+      ]
     },
     {
       "id": "2-acetyl-1-pyrroline",
@@ -9274,7 +9425,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb powerhouse; tiny concentrations define fresh baguette crust and basmati rice."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal popcorn & jasmine rice aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (pyrroline) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "sotolon",
@@ -9354,7 +9516,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Ultra-potent maple-fenugreek lactone; builds slowly and lingers for over two minutes in Fino Sherry, Tawny Port, and maple."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal maple syrup & fenugreek aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (furanone / lactone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "furaneol",
@@ -9392,7 +9565,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb sweet-jammy impact; defines ripe strawberry and pineapple caramel notes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal strawberry jam & caramel aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (furanone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "beta-ionone",
@@ -9430,7 +9614,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb threshold (though ~20–30% of people carry partial anosmia to it)."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal violet & raspberry aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (norisoprenoid ketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "alpha-pinene",
@@ -9510,7 +9705,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Brisk pine-juniper top note; immediate resinous lift in gin and West Coast IPA with crisp clearance."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal pine needle & resinous aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "geosmin",
@@ -9590,7 +9796,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Trace-potent damp-earth terpene; tenaciously persistent on the retronasal finish of beetroot and earthy wines."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal damp earth & beetroot aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (degraded sesquiterpene alcohol (norsesquiterpenoid)) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "allicin",
@@ -9669,7 +9886,32 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Pungent raw-garlic thiosulfinate; strikes briskly and leaves a persistent sulfurous-pungent tail."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Sharp, biting raw-garlic pungency",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa",
+            "soft-palate"
+          ],
+          "note": "Reactive thiosulfinate formed when garlic is crushed; potently activates trigeminal TRPA1 channels via covalent cysteine modification, producing raw allium sting and sulfurous retronasal lift.",
+          "source": "Bautista et al. (2005), PNAS 102(34):12248-12252 (PMID: 16103371, DOI: 10.1073/pnas.0505356102)"
+        },
+        {
+          "receptor": "TRPV1",
+          "pathway": "chemesthetic",
+          "sensation": "Secondary burning warmth of raw garlic",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Also activates TRPV1 vanilloid receptors on trigeminal nociceptors at higher raw-garlic concentrations, reinforcing its lingering oral burn.",
+          "source": "Bautista et al. (2005), PNAS 102(34):12248-12252 (PMID: 16103371, DOI: 10.1073/pnas.0505356102)"
+        }
+      ]
     },
     {
       "id": "diallyl-disulfide",
@@ -9706,7 +9948,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Potent low-ppb savory allium character that dominates cooked garlic dishes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal cooked garlic & roasted allium aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (organosulfur compound) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "capsaicin",
@@ -9786,7 +10039,20 @@
         "finishLabel": "Extended",
         "note": "Delayed TRPV1 chemesthetic onset followed by a long-lasting thermal burn that persists minutes after swallowing; dairy fat and casein accelerate decay.",
         "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211; Lawless (1984), Chemical Senses 9(2), 143-155"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV1",
+          "pathway": "chemesthetic",
+          "sensation": "Intense, sustained chili heat & burn",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Prototypical agonist of the heat-gated vanilloid cation channel TRPV1 on trigeminal nociceptors across the tongue and oral mucosa; fat-soluble and slow to clear, creating prolonged warmth.",
+          "source": "Caterina et al. (1997), Nature 389(6653):816-824 (PMID: 9349813, DOI: 10.1038/39807)"
+        }
+      ]
     },
     {
       "id": "piperine",
@@ -9866,7 +10132,20 @@
         "finishLabel": "Long",
         "note": "Faster onset and shorter persistence than capsaicin, delivering a sharp mid-palate peppery warmth that tapers steadily over 2-3 minutes.",
         "source": "Cliff & Heymann (1993), Journal of Sensory Studies 8(3), 201-211"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV1",
+          "pathway": "chemesthetic",
+          "sensation": "Dry, sharp black-pepper warmth",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Directly activates human TRPV1 cation channels on oral trigeminal fibers with lower potency and faster desensitization than capsaicin, yielding black pepper's brisk, surface-level bite.",
+          "source": "McNamara et al. (2005), Br J Pharmacol 144(6):781-790 (PMID: 15685214, DOI: 10.1038/sj.bjp.0706040)"
+        }
+      ]
     },
     {
       "id": "benzaldehyde",
@@ -9903,7 +10182,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Clean, recognizable marzipan-cherry aroma at moderate concentrations."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal bitter almond & marzipan aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (aromatic aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "isoamyl-acetate",
@@ -9982,7 +10272,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Flash",
         "note": "Volatile banana-pear fermentation ester; delivers an instant aromatic pop that clears quickly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal ripe banana & pear drop aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "hexanal",
@@ -10019,7 +10320,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb green-leaf sharpness; fresh in EVOO and apples, rancid at excessive levels in stale oils."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal cut grass & green apple aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (aliphatic aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "cis-3-hexenol",
@@ -10056,7 +10368,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Distinctive low-ppb fresh-green brightness that signals rawness and garden freshness."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal crushed leaf & fresh grass aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (green leaf alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "1-octen-3-ol",
@@ -10093,7 +10416,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb threshold; instantly evokes raw and sautéed mushrooms even in trace quantities."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal fresh mushroom & forest floor aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (unsaturated alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "guaiacol",
@@ -10173,7 +10507,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Sticky hardwood-smoke phenol; adheres to oral mucosa and persists through a long smoky aftertaste."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal wood smoke & hearth fire aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (methoxyphenol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "4-ethylguaiacol",
@@ -10211,7 +10556,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb spicy-smoky depth characteristic of brewed soy sauce, miso, and charred oak."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal clove smoke & fermented soy aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (methoxyphenol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "methional",
@@ -10248,7 +10604,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb potency; tiny amounts transform flat stocks and potatoes into rich savory dishes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal baked potato & savory broth aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (sulfur aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "diacetyl",
@@ -10327,7 +10694,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Creamy cultured-butter ketone; coats the mid-palate gently and lingers ~50 s in oaked Chardonnay and brown butter."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal rich butter & cultured cream aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (diketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "butyric-acid",
@@ -10364,7 +10742,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Assertive tangy-cheesy note; pleasant in Parmigiano and cultured butter, sharp if isolated."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal aged cheese & cultured butter aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (short-chain fatty acid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "ethyl-butyrate",
@@ -10443,7 +10832,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Flash",
         "note": "Ultra-volatile tropical-pineapple top note that flashes brightly on first sip and fades rapidly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal juicy pineapple & ripe mango aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "methyl-salicylate",
@@ -10480,7 +10880,20 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Distinctive cooling-sweet wintergreen character; use sparingly to avoid medicinal dominance."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Crisp wintergreen tingle",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Phenolic ester that activates trigeminal TRPA1 channels to produce a brisk, medicinal wintergreen tingle alongside its sweet minty retronasal aroma.",
+          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        }
+      ]
     },
     {
       "id": "thymol",
@@ -10517,7 +10930,31 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Assertive warm-herbal potency; anchors Mediterranean stocks and roasted meats."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV3",
+          "pathway": "chemesthetic",
+          "sensation": "Savory, warming thyme tingle",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Structural isomer of carvacrol that robustly activates warmth-sensitive TRPV3 channels, lending thyme its gently warming, savory phenolic presence alongside retronasal herbal aroma.",
+          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+        },
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Mild pungent herbal prickle",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Co-activates trigeminal TRPA1 channels, contributing a crisp, slightly antiseptic herbal edge.",
+          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+        }
+      ]
     },
     {
       "id": "carvacrol",
@@ -10554,7 +10991,31 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Potent peppery-herbal warmth; dried oregano concentrates it noticeably."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV3",
+          "pathway": "chemesthetic",
+          "sensation": "Warm, pungent oregano herbal tingle",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Potent agonist of warmth-sensitive TRPV3 channels in oral epithelium and trigeminal mucosa, giving oregano its characteristic warm, mouth-coating herbal bite alongside retronasal aroma.",
+          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+        },
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Sharp phenolic herb edge",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Co-activates trigeminal TRPA1 channels at culinary concentrations, adding a brisk peppery edge to fresh and dried oregano.",
+          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+        }
+      ]
     },
     {
       "id": "menthol",
@@ -10634,7 +11095,20 @@
         "finishLabel": "Long",
         "note": "TRPM8 cooling builds briskly over 15-25 s and lingers strongly in retronasal airflow and oral mucosa for 2-3 minutes.",
         "source": "Cliff & Green (1994), Physiology & Behavior 56(5), 1021-1029"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPM8",
+          "pathway": "chemesthetic",
+          "sensation": "Crisp, icy peppermint cooling",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Canonical agonist of the cold-sensitive TRPM8 cation channel on trigeminal fibers, shifting its thermal threshold upward so room-temperature saliva feels cold; also strongly aromatic retronasally.",
+          "source": "McKemy et al. (2002), Nature 416(6876):52-58 (PMID: 11882888, DOI: 10.1038/nature719); Peier et al. (2002), Cell 108(5):705-715 (PMID: 11893340, DOI: 10.1016/s0092-8674(02)00652-9)"
+        }
+      ]
     },
     {
       "id": "geraniol",
@@ -10713,7 +11187,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Sweet rose-citrus terpene alcohol that persists slightly longer than limonene in floral hops and elderflower."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet rose & geranium aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "citral",
@@ -10750,7 +11235,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb character-impact lemon aroma; far more potent than d-limonene."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal lemon zest & lemongrass aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "anethole",
@@ -10788,7 +11284,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Sweet-aromatic potency (~13× sweeter perceptually than sucrose in aroma impression)."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet anise & fennel aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (phenylpropanoid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "estragole",
@@ -10825,7 +11332,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Refined green-anise lift perceptible at low concentrations."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal tarragon & sweet basil aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (phenylpropanoid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "cuminaldehyde",
@@ -10862,7 +11380,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Immediate, unmistakable earthy-warm cumin signature."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal warm cumin & earthy spice aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "safranal",
@@ -10942,7 +11471,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Honeyed, metallic-floral saffron aldehyde with slow bloom and a long aromatic retronasal trail."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal saffron & honeyed hay aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (apocarotenoid aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "rotundone",
@@ -11021,7 +11561,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "High-impact black-pepper sesquiterpene; unfolds on the mid-palate and anchors Syrah's long peppery finish."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal cracked pepper & woody spice aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (sesquiterpene ketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-isobutyl-3-methoxypyrazine",
@@ -11058,7 +11609,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Parts-per-trillion threshold (~2 ng/L); one of the most potent green-vegetal odorants in food."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal green bell pepper & vegetal aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (methoxypyrazine) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "dimethyl-sulfide",
@@ -11096,7 +11658,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb threshold; luscious sweet-corn and sea-brine at trace levels, sulfurous if excessive."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet corn & oyster brine aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (organosulfur compound) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "lenthionine",
@@ -11133,7 +11706,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb umami-fungal depth; just a few dried shiitake caps perfume an entire stock."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal shiitake & savory sulfur aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (cyclic organosulfur) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-phenylethanol",
@@ -11170,7 +11754,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Soft, rounded rose-honey floral note that blends harmoniously without cloying."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal rose petal & honeyed floral aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (aromatic alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "gamma-decalactone",
@@ -11207,7 +11802,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb juicy stone-fruit richness."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal ripe peach & apricot aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (lactone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "delta-decalactone",
@@ -11244,7 +11850,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Lush, rounded creamy-lactonic mouthfeel aroma."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet cream & coconut milk aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (lactone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "maltol",
@@ -11281,7 +11898,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Sweet-toasty aroma enhancer that amplifies fruit and chocolate sweetness."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal cotton candy & toasted malt aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (pyranone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-5-dimethylpyrazine",
@@ -11318,7 +11946,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Classic warm roasted-nutty backbone across toasted grains, cocoa, and seared proteins."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal roasted peanut & toasted cocoa aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (alkylpyrazine) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-acetylthiazole",
@@ -11356,7 +11995,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb roasted-savory depth bridging seared meats, toasted sesame, and crusty bread."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal roasted meat & popcorn aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (thiazole) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "allyl-isothiocyanate",
@@ -11435,7 +12085,21 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Explosive retronasal nasal-sinus flash peaking within 5 s and clearing rapidly in under 30 s—unlike capsaicin's lingering tongue burn."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Explosive mustard & wasabi nasal heat",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa",
+            "soft-palate"
+          ],
+          "note": "Volatile electrophile that covalently activates TRPA1 channels on oral and nasopharyngeal trigeminal nerves, producing rapid, water-soluble sinus-clearing pungency that dissipates much faster than capsaicin.",
+          "source": "Jordt et al. (2004), Nature 427(6971):260-265 (PMID: 14712238, DOI: 10.1038/nature02282); Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        }
+      ]
     },
     {
       "id": "zingerone",
@@ -11472,7 +12136,31 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Mellow, sweet-spicy warmth with gentler pungency than raw 6-gingerol."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV1",
+          "pathway": "chemesthetic",
+          "sensation": "Gentle, sweet-spiced cooked-ginger warmth",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Formed from 6-gingerol during cooking and drying; retains mild vanilloid TRPV1 agonism with substantially softer heat than fresh gingerol while contributing warm sweet-spiced retronasal aroma.",
+          "source": "Dedov et al. (2002), Br J Pharmacol 137(6):793-798 (PMID: 12411409, DOI: 10.1038/sj.bjp.0704925)"
+        },
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Mild tingling spice nuance",
+          "potency": "trace",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Exhibits weak auxiliary activation of trigeminal TRPA1 channels at higher concentrations, complementing its gentle TRPV1 warmth.",
+          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        }
+      ]
     },
     {
       "id": "6-gingerol",
@@ -11551,7 +12239,20 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Brisk, sharp ginger warmth peaking around 20 s and fading faster than capsaicin while leaving a clean aromatic glow."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPV1",
+          "pathway": "chemesthetic",
+          "sensation": "Zesty, radiant fresh-ginger heat",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Vanilloid-motif phenolic ketone in fresh ginger that directly activates TRPV1 channels on trigeminal sensory neurons, producing bright, warming pungency.",
+          "source": "Dedov et al. (2002), Br J Pharmacol 137(6):793-798 (PMID: 12411409, DOI: 10.1038/sj.bjp.0704925)"
+        }
+      ]
     },
     {
       "id": "curcumin",
@@ -11588,7 +12289,18 @@
       "odorThreshold": {
         "potency": "high",
         "note": "Non-volatile tastant/trigeminal compound (no odor threshold); potency reflects taste/chemesthetic detection. Non-volatile pigment and bitter-earthy taste compound rather than a volatile odorant."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal earthy turmeric & warm bitter aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (curcuminoid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "myristicin",
@@ -11625,7 +12337,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Warm, velvety spice backbone; grate fresh and dose lightly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal nutmeg & warm woody aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (phenylpropanoid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "carvone",
@@ -11663,7 +12386,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Clean, unmistakable herbal-minty or caraway-dill punch at low concentrations."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal spearmint & caraway aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene ketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "1-8-cineole",
@@ -11701,7 +12435,20 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Crisp, penetrating cooling-herbal note that cuts heavy meats and sweet creams."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TRPM8",
+          "pathway": "chemesthetic",
+          "sensation": "Camphoraceous eucalyptus & cardamom coolness",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Moderate agonist of cold-sensitive TRPM8 channels (lower potency than menthol) and a natural antagonist of human TRPA1, delivering clean, resinous cooling without harsh nasal burn; also active retronasally.",
+          "source": "Takaishi et al. (2012), Mol Pain 8:86 (PMID: 23192000, DOI: 10.1186/1744-8069-8-86)"
+        }
+      ]
     },
     {
       "id": "beta-caryophyllene",
@@ -11738,7 +12485,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Subtle, dry woody-spicy base note that bridges herbs, spices, and hops."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal woody spice & clove pepper aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (sesquiterpene) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "alpha-humulene",
@@ -11775,7 +12533,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Refined woody-hoppy herbal note characteristic of noble hops and sage."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal hoppy & woody herbal aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (sesquiterpene) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-furfurylthiol",
@@ -11854,7 +12623,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Trace-potent roasted-coffee thiol; saturates retronasal perception quickly and lingers through a dark-roast finish."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal roasted coffee & roasty sulfur aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (furan thiol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "syringol",
@@ -11933,7 +12713,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Sweet hardwood-hearth phenol lingering warmly alongside guaiacol in mezcal, Scotch, and smoked paprika."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet wood smoke & campfire aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (dimethoxyphenol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "glutamic-acid",
@@ -11970,7 +12761,29 @@
       "odorThreshold": {
         "potency": "high",
         "note": "Non-volatile taste compound (umami receptor T1R1/T1R3 agonist) rather than an odorant; synergizes dramatically with IMP."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "T1R1/T1R3",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS1R1",
+            "TAS1R3",
+            "mGluR1",
+            "mGluR4"
+          ],
+          "sensation": "Pure, mouth-filling savory umami",
+          "potency": "primary",
+          "primaryRegions": [
+            "fungiform",
+            "foliate",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Primary endogenous ligand for the heterodimeric T1R1/T1R3 umami GPCR and taste-specific truncated mGluR4/mGluR1 across all taste-bud regions; dramatically amplified by 5'-ribonucleotides (IMP, GMP).",
+          "source": "Nelson et al. (2002), Nature 416(6877):199-202 (PMID: 11894099, DOI: 10.1038/nature726); Chaudhari et al. (2000), Nat Neurosci 3(2):113-119 (PMID: 10649565, DOI: 10.1038/72053)"
+        }
+      ]
     },
     {
       "id": "inosine-monophosphate",
@@ -12007,7 +12820,27 @@
       "odorThreshold": {
         "potency": "high",
         "note": "Non-volatile umami taste synergist rather than an odorant."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "T1R1/T1R3",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS1R1",
+            "TAS1R3"
+          ],
+          "sensation": "Synergistic meaty umami amplification",
+          "potency": "primary",
+          "primaryRegions": [
+            "fungiform",
+            "foliate",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Positive allosteric modulator of the T1R1/T1R3 Venus flytrap domain; stabilizes L-glutamate binding to multiply perceived umami intensity several-fold in broths, cured meats, and dashi.",
+          "source": "Nelson et al. (2002), Nature 416(6877):199-202 (PMID: 11894099, DOI: 10.1038/nature726)"
+        }
+      ]
     },
     {
       "id": "theobromine",
@@ -12086,7 +12919,23 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "Milder, rounder xanthine bitterness than caffeine with a slow-fading cocoa finish cushioned by cocoa butter."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TAS2R",
+          "pathway": "gustatory",
+          "sensation": "Dry, lingering dark-cocoa bitterness",
+          "potency": "secondary",
+          "primaryRegions": [
+            "circumvallate",
+            "foliate",
+            "fungiform",
+            "soft-palate"
+          ],
+          "note": "Primary methylxanthine alkaloid of cacao; activates human TAS2R bitter receptors with a broader, slower-fading dry bitterness than caffeine.",
+          "source": "Meyerhof et al. (2010), Chem Senses 35(2):157-170 (PMID: 20022913, DOI: 10.1093/chemse/bjp092)"
+        }
+      ]
     },
     {
       "id": "caffeine",
@@ -12165,7 +13014,30 @@
         "finishLabel": "Long",
         "note": "Slightly slower onset and longer bitter tail than quinine at equi-intense levels, anchoring the dry finish of coffee and matcha.",
         "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TAS2R",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS2R7",
+            "TAS2R10",
+            "TAS2R14",
+            "TAS2R43",
+            "TAS2R46"
+          ],
+          "sensation": "Crisp, structural coffee & tea bitterness",
+          "potency": "primary",
+          "primaryRegions": [
+            "circumvallate",
+            "foliate",
+            "fungiform",
+            "soft-palate"
+          ],
+          "note": "Methylxanthine alkaloid activating five human TAS2R bitter GPCRs on Type II taste cells across all papillae, with dense circumvallate expression shaping the lingering finish of coffee and tea.",
+          "source": "Meyerhof et al. (2010), Chem Senses 35(2):157-170 (PMID: 20022913, DOI: 10.1093/chemse/bjp092)"
+        }
+      ]
     },
     {
       "id": "lactic-acid",
@@ -12202,7 +13074,23 @@
       "odorThreshold": {
         "potency": "high",
         "note": "Virtually odorless non-volatile sour taste acid with rounder, creamier perception than vinegar."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OTOP1",
+          "pathway": "gustatory",
+          "sensation": "Smooth, rounded cultured tang",
+          "potency": "primary",
+          "primaryRegions": [
+            "foliate",
+            "fungiform",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Fermentation-derived alpha-hydroxy acid activating OTOP1 proton channels with a softer, creamier perceived acid curve than volatile acetic acid.",
+          "source": "Tu et al. (2018), Science 359(6379):1047-1050 (PMID: 29371428, DOI: 10.1126/science.aao3264); Teng et al. (2019), Curr Biol 29(21):3647-3656.e5 (PMID: 31543453, DOI: 10.1016/j.cub.2019.08.077)"
+        }
+      ]
     },
     {
       "id": "acetic-acid",
@@ -12239,7 +13127,35 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Both a sharp sour taste and a pungent volatile aroma that lifts heavy dishes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OTOP1",
+          "pathway": "gustatory",
+          "sensation": "Sharp, piercing vinegar sourness",
+          "potency": "primary",
+          "primaryRegions": [
+            "foliate",
+            "fungiform",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Volatile carboxylic acid that readily crosses membranes and drives rapid proton influx through OTOP1 channels in Type III sour taste cells.",
+          "source": "Tu et al. (2018), Science 359(6379):1047-1050 (PMID: 29371428, DOI: 10.1126/science.aao3264); Teng et al. (2019), Curr Biol 29(21):3647-3656.e5 (PMID: 31543453, DOI: 10.1016/j.cub.2019.08.077)"
+        },
+        {
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Pungent nasal & oral vinegar sting",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa",
+            "soft-palate"
+          ],
+          "note": "Volatile acetic acid vapor stimulates trigeminal TRPA1 nerve endings in the oral and nasopharyngeal mucosa, giving vinegars their sharp retronasal lift alongside OTOP1 sourness.",
+          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+        }
+      ]
     },
     {
       "id": "citric-acid",
@@ -12318,7 +13234,23 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Immediate bright sour spike peaking within 5-7 s and triggering brisk salivation that clears the palate quickly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OTOP1",
+          "pathway": "gustatory",
+          "sensation": "Bright, crisp citrus sourness",
+          "potency": "primary",
+          "primaryRegions": [
+            "foliate",
+            "fungiform",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Weak organic acid whose free protons (H+) and protonated species enter Type III sour taste cells via the proton-selective OTOP1 ion channel across all taste-bud papillae.",
+          "source": "Tu et al. (2018), Science 359(6379):1047-1050 (PMID: 29371428, DOI: 10.1126/science.aao3264); Teng et al. (2019), Curr Biol 29(21):3647-3656.e5 (PMID: 31543453, DOI: 10.1016/j.cub.2019.08.077)"
+        }
+      ]
     },
     {
       "id": "3-methylbutanal",
@@ -12356,7 +13288,18 @@
       "odorThreshold": {
         "potency": "trace",
         "note": "Sub-ppb malty-cocoa punch; key aroma driver in dark chocolate, malt, and Parmigiano."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal malty & dark cocoa aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (branched-chain aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-methylbutanal",
@@ -12394,7 +13337,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb warm malty-cocoa depth that pairs with 3-methylbutanal."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal cocoa & roasted coffee aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (branched-chain aldehyde) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "gamma-nonalactone",
@@ -12431,7 +13385,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb warm toasted-oak and coconut-cream richness."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal toasted oak & bourbon vanilla aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (lactone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "methyl-cinnamate",
@@ -12468,7 +13433,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Sweet-balsamic fruity-spicy bridge perceptible at low concentrations."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal sweet strawberry & balsamic cinnamon aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (phenylpropanoid ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "alpha-terpineol",
@@ -12506,7 +13482,18 @@
       "odorThreshold": {
         "potency": "moderate",
         "note": "Soft floral-pine bridge linking lime, cardamom, and woody herbs."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal lilac pine & cardamom aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "2-heptanone",
@@ -12543,7 +13530,18 @@
       "odorThreshold": {
         "potency": "low",
         "note": "Low-ppb signature piquant-fruity tang of Roquefort and Gorgonzola."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal blue cheese & fruity ketone aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (methyl ketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "beta-myrcene",
@@ -12623,7 +13621,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Resinous hop and mango terpene; arrives quickly and lingers slightly longer in oily or hazy matrices."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal resinous hops & green mango aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (acyclic monoterpene) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "3-mercaptohexan-1-ol",
@@ -12703,7 +13712,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Trace-potent grapefruit-passionfruit thiol; bursts briskly on the mid-palate and persists cleanly through a short-to-medium finish."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal grapefruit & passionfruit aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (volatile thiol (sulfanyl alcohol)) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "3-mercaptohexyl-acetate",
@@ -12783,7 +13803,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Volatile passionfruit-boxwood thiol ester that leaps out of chilled Sauvignon Blanc and fades cleanly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal passionfruit & gooseberry aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (volatile thiol ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "4-ethylphenol",
@@ -12863,7 +13894,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Long",
         "note": "High-boiling medicinal-leather phenol; persists tenaciously in peated Scotch and Brettanomyces lambics."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal saddle leather & barnyard funk aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (volatile alkylphenol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "4-vinylguaiacol",
@@ -12943,7 +13985,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Spicy clove-like wheat-beer phenol with steady mid-palate warmth and a medium finish."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal clove spice & wheat-beer phenol aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (volatile methoxyphenol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "isohumulone",
@@ -13023,7 +14076,28 @@
         "finishLabel": "Long",
         "note": "Beer iso-alpha-acid bitterness rises rapidly on swallowing and lingers cleanly on the back of the tongue; higher ethanol and malt residual sugar shorten perceived decay.",
         "source": "Pangborn, Lewis & Yamashita (1983), J. Inst. Brewing 89(5), 349-355"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TAS2R",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS2R1",
+            "TAS2R14",
+            "TAS2R40"
+          ],
+          "sensation": "Lingering, resiny hop bitterness",
+          "potency": "primary",
+          "primaryRegions": [
+            "circumvallate",
+            "foliate",
+            "fungiform",
+            "soft-palate"
+          ],
+          "note": "Isomerized hop alpha-acid activating human TAS2R1, TAS2R14, and TAS2R40 bitter receptors; defines the dry, persistent bitter finish of IPAs and pilsners.",
+          "source": "Meyerhof et al. (2010), Chem Senses 35(2):157-170 (PMID: 20022913, DOI: 10.1093/chemse/bjp092)"
+        }
+      ]
     },
     {
       "id": "quinine",
@@ -13103,7 +14177,33 @@
         "finishLabel": "Medium",
         "note": "Classic sharp TAS2R bitterness peaking within ~10-12 s and tapering cleanly over ~70-90 s, shorter than caffeine at matched peak intensity.",
         "source": "Leach & Noble (1986), Chemical Senses 11(3), 339-345"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "TAS2R",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS2R4",
+            "TAS2R7",
+            "TAS2R10",
+            "TAS2R14",
+            "TAS2R39",
+            "TAS2R40",
+            "TAS2R43",
+            "TAS2R46"
+          ],
+          "sensation": "Crisp, snapping medicinal tonic bitterness",
+          "potency": "primary",
+          "primaryRegions": [
+            "circumvallate",
+            "foliate",
+            "fungiform",
+            "soft-palate"
+          ],
+          "note": "Broad-spectrum cinchona alkaloid activating nine human TAS2R bitter receptors (including TAS2R4, 7, 10, 14, 39, 40, 43, 44/31, and 46), producing unmistakable clean bitterness at micromolar levels.",
+          "source": "Meyerhof et al. (2010), Chem Senses 35(2):157-170 (PMID: 20022913, DOI: 10.1093/chemse/bjp092)"
+        }
+      ]
     },
     {
       "id": "citronellol",
@@ -13183,7 +14283,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Fresh rose-citrus floral alcohol with smooth mid-palate release and gentle decay."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal fresh rose & citrus blossom aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (acyclic monoterpene alcohol) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "tdn",
@@ -13263,7 +14374,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Slate-petrol norisoprenoid that emerges after Riesling's initial citrus flash and lingers cleanly."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal petrol & wet slate aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (c13-norisoprenoid hydrocarbon) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "catechin",
@@ -13344,7 +14466,38 @@
         "finishLabel": "Long",
         "note": "Monomeric flavan-3-ol combines mid-palate bitterness with cumulative salivary-protein astringency that lingers up to 2 minutes in dry wines and teas.",
         "source": "Noble (1994), Physiology & Behavior 56(6), 1251-1255"
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "PRP-Astringency",
+          "pathway": "astringency",
+          "sensation": "Drying tannic grip & mouth-puckering friction",
+          "potency": "primary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Flavan-3-ol polyphenol that binds and precipitates lubricating salivary proline-rich proteins (PRPs), increasing oral friction sensed via trigeminal mechanoreceptors—a tactile sensation, not a basic taste.",
+          "source": "Baxter et al. (1997), Biochemistry 36(18):5566-5577 (PMID: 9154941, DOI: 10.1021/bi9700328); Bajec & Pickering (2008), Crit Rev Food Sci Nutr 48(9):858-875 (PMID: 18788010, DOI: 10.1080/10408390701724223)"
+        },
+        {
+          "receptor": "TAS2R",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS2R14",
+            "TAS2R39"
+          ],
+          "sensation": "Polyphenolic tea & grape-seed bitterness",
+          "potency": "secondary",
+          "primaryRegions": [
+            "circumvallate",
+            "foliate",
+            "fungiform",
+            "soft-palate"
+          ],
+          "note": "Monomeric catechin directly activates human TAS2R14 and TAS2R39 bitter GPCRs alongside its salivary-protein astringency, explaining why young red wines and strong teas taste both bitter and drying.",
+          "source": "Soares et al. (2013), J Agric Food Chem 61(7):1525-1533 (PMID: 23311874, DOI: 10.1021/jf304198k)"
+        }
+      ]
     },
     {
       "id": "l-theanine",
@@ -13423,7 +14576,27 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Velvety brothy umami amino acid that builds gently after matcha's initial vegetal note and softens bitter astringency."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "T1R1/T1R3",
+          "pathway": "gustatory",
+          "subtypes": [
+            "TAS1R1",
+            "TAS1R3"
+          ],
+          "sensation": "Velvety, brothy green-tea umami",
+          "potency": "secondary",
+          "primaryRegions": [
+            "fungiform",
+            "foliate",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Non-proteinogenic amino acid in shade-grown green tea and matcha that directly activates human T1R1/T1R3 umami receptors, rounding out catechin bitterness and astringency.",
+          "source": "Narukawa et al. (2014), Amino Acids 46(6):1583-1587 (PMID: 24633359, DOI: 10.1007/s00726-014-1713-3)"
+        }
+      ]
     },
     {
       "id": "beta-damascenone",
@@ -13503,7 +14676,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "High-boiling rose and stewed-apple enhancer that rounds out mid-palate fruit and extends spirit/wine finishes."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal stewed apple & dried rose aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (c13-norisoprenoid ketone) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "linalyl-acetate",
@@ -13582,7 +14766,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Bright bergamot-lavender ester with quick aromatic lift and a crisp floral tail in tea and aperitivi."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal bergamot & lavender aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (monoterpene ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "ethyl-hexanoate",
@@ -13662,7 +14857,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Flash",
         "note": "Crisp green-apple wine and beer ester with fast retronasal lift and a brief, clean decay."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal green apple & pineapple aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (fatty acid ethyl ester) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "whisky-lactone",
@@ -13742,7 +14948,18 @@
         "precision": "typical-estimate",
         "finishLabel": "Medium",
         "note": "Rich toasted-oak and coconut lactone; builds smoothly in aged spirits and Chardonnay with a long woody finish."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OR",
+          "pathway": "olfactory",
+          "sensation": "Retronasal toasted oak & coconut wood aroma",
+          "potency": "primary",
+          "primaryRegions": [],
+          "note": "Volatile aroma molecule (gamma-lactone (5-butyl-4-methyloxolan-2-one)) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
+          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+        }
+      ]
     },
     {
       "id": "tartaric-acid",
@@ -13821,7 +15038,23 @@
         "precision": "typical-estimate",
         "finishLabel": "Short",
         "note": "Crisp, slightly firmer-edged grape acidity peaking rapidly and lingering a few seconds longer than citric acid in dry wines."
-      }
+      },
+      "receptors": [
+        {
+          "receptor": "OTOP1",
+          "pathway": "gustatory",
+          "sensation": "Crisp, mineral grape acidity",
+          "potency": "primary",
+          "primaryRegions": [
+            "foliate",
+            "fungiform",
+            "circumvallate",
+            "soft-palate"
+          ],
+          "note": "Principal fixed organic acid in wine and verjus; drives sharp, clean proton influx through OTOP1 channels in Type III taste receptor cells across foliate, fungiform, circumvallate, and soft-palate buds.",
+          "source": "Tu et al. (2018), Science 359(6379):1047-1050 (PMID: 29371428, DOI: 10.1126/science.aao3264); Teng et al. (2019), Curr Biol 29(21):3647-3656.e5 (PMID: 31543453, DOI: 10.1016/j.cub.2019.08.077)"
+        }
+      ]
     }
   ],
   "flavorNotes": [

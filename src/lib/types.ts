@@ -30,6 +30,44 @@ export type PersistenceCurve = {
   source?: string;
 };
 
+
+export type OralRegion =
+  | "fungiform"
+  | "foliate"
+  | "circumvallate"
+  | "trigeminal-mucosa"
+  | "soft-palate";
+
+export type ReceptorPathway =
+  | "gustatory"
+  | "chemesthetic"
+  | "astringency"
+  | "olfactory";
+
+export type ReceptorId =
+  | "T1R2/T1R3"
+  | "T1R1/T1R3"
+  | "OTOP1"
+  | "ENaC"
+  | "TAS2R"
+  | "TRPV1"
+  | "TRPM8"
+  | "TRPA1"
+  | "TRPV3"
+  | "PRP-Astringency"
+  | "OR";
+
+export type CompoundReceptorTarget = {
+  receptor: ReceptorId;
+  pathway: ReceptorPathway;
+  subtypes?: string[];
+  sensation: string;
+  potency: "primary" | "secondary" | "trace";
+  primaryRegions: OralRegion[];
+  note: string;
+  source?: string;
+};
+
 export type Food = {
   id: string;
   name: string;
@@ -44,6 +82,7 @@ export type Food = {
   dosageGuidance?: string;
   substitutions?: FoodSubstitution[];
   persistenceCurve?: PersistenceCurve;
+  receptorOverrides?: Partial<Record<ReceptorId, number>>;
 };
 
 export type CompoundSolubility = {
@@ -78,6 +117,7 @@ export type Compound = {
   volatility?: CompoundVolatility;
   odorThreshold?: CompoundOdorThreshold;
   persistenceCurve?: PersistenceCurve;
+  receptors?: CompoundReceptorTarget[];
 };
 
 export type FlavorNote = {

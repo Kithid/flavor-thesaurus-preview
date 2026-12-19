@@ -1320,3 +1320,225 @@ input.field:focus, select.field:focus, textarea.field:focus {
     display: block;
   }
 }
+
+
+/* ── v1.3 Sensory Falloff + Tongue & Taste Receptor Pair Grid ── */
+.sensory-pair-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  margin: 28px 0 0;
+}
+.sensory-pair-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sensory-pair-grid > section {
+  margin: 0 !important;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 1023px) {
+  .sensory-pair-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.tongue-receptor-card {
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.tongue-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tongue-mode-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tongue-chart-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tongue-chart-body--standalone {
+  display: grid;
+  grid-template-columns: minmax(210px, 280px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 767px) {
+  .tongue-chart-body--standalone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+.tongue-svg-wrap {
+  width: 100%;
+  min-width: 0;
+}
+.tongue-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.receptor-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.receptor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+  max-width: 100%;
+}
+.receptor-pill:hover,
+.receptor-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(181, 83, 47, 0.22);
+}
+.receptor-pill-label {
+  font-weight: 600;
+}
+.receptor-pill-symbol {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.receptor-pill-score {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  padding-left: 4px;
+  border-left: 1px solid var(--hairline);
+}
+@media (max-width: 767px) {
+  .receptor-pill {
+    min-height: 40px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+  }
+}
+
+.receptor-readout {
+  background: var(--paper-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.receptor-readout-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+}
+.receptor-readout-meta {
+  font-size: 11px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.receptor-readout-subtypes {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.receptor-readout-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+.receptor-compound-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+.receptor-readout-source {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.tongue-or-callout {
+  background: var(--paper-sunk);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.retronasal-strip {
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.retronasal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.tongue-disclaimer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+  margin-top: auto;
+}
+.tongue-myth-details {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.tongue-myth-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  list-style-position: outside;
+}
+.tongue-myth-details p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  color: var(--ink-2);
+}

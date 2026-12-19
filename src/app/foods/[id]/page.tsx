@@ -5,6 +5,8 @@ import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
+import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
+import { computeFoodReceptorProfile } from "@/lib/receptors";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getFoodDetail, listFoods } from "@/lib/queries";
 import { compoundSectionHeading } from "@/lib/searchUtils";
@@ -29,6 +31,8 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
   const detail = getFoodDetail(id);
   if (!detail) notFound();
   const { food, compounds, techniques, pairings, profile, dominantFamily, customFields } = detail;
+  const receptorProfile = computeFoodReceptorProfile(food, compounds);
+  const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
 
   const allSources = [
     food.source,
@@ -36,6 +40,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
     ...pairings.map((p) => p.source),
     ...techniques.map((t) => t.source),
     ...(food.persistenceCurve?.source ? [{ name: food.persistenceCurve.source, url: "" }] : []),
+    ...receptorProfile.activations.filter((a) => a.source).map((a) => ({ name: a.source!, url: "" })),
   ];
 
   const heading = compoundSectionHeading(food.category, food.subcategory);
@@ -56,7 +61,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         <a className="pill" href="#pairings">Pairings</a>
         <a className="pill" href="#flavor-families">Flavor profile</a>
         <a className="pill" href="#aroma-compounds">Aroma molecules</a>
-        {food.persistenceCurve ? <a className="pill" href="#sensory-falloff">Sensory falloff</a> : null}
+        <a className="pill" href="#sensory-falloff">{food.persistenceCurve ? "Falloff & receptors" : "Oral receptors"}</a>
         <a className="pill" href="#sources">Sources</a>
       </nav>
 
@@ -115,8 +120,25 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
 
-      <div id="sensory-falloff" className="jump-target">
-        <SensoryFalloffChart curve={food.persistenceCurve} accent={dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined} title="Sensory falloff · finish" idSuffix={food.id} />
+      <div
+        id="sensory-falloff"
+        className={food.persistenceCurve ? "jump-target sensory-pair-grid" : "jump-target sensory-pair-grid sensory-pair-grid--single"}
+      >
+        {food.persistenceCurve ? (
+          <SensoryFalloffChart
+            curve={food.persistenceCurve}
+            accent={accentColor}
+            title="Sensory falloff · finish"
+            idSuffix={food.id}
+          />
+        ) : null}
+        <TongueReceptorChart
+          profile={receptorProfile}
+          mode="entry"
+          accent={accentColor}
+          standalone={!food.persistenceCurve}
+          idSuffix={food.id}
+        />
       </div>
 
       <section id="aroma-compounds" className="jump-target" style={{ marginTop: 48 }}>
