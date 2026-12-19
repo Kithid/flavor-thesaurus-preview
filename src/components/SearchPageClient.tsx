@@ -172,7 +172,7 @@ export function SearchPageClient({
         <span className="mag" aria-hidden>⌕</span>
         <input
           value={query}
-          placeholder="Filter ingredients, compounds, flavor notes, or techniques…"
+          placeholder="Filter foods, molecules, notes…"
           aria-label="Filter catalog results"
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -332,7 +332,7 @@ export function SearchPageClient({
       </div>
 
       {!loading && hits.length === 0 ? (
-        <div className="empty">
+        <div className="empty empty-compact">
           <AssetPicture name="spot-aroma-botanicals" alt="Orange blossom, basil, cinnamon and peppercorns" />
           <p style={{ fontSize: 17, color: "var(--ink)" }}>
             No matches{query.trim() ? ` for “${query.trim()}”` : ""}.

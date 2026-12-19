@@ -167,7 +167,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
             <article className="card" key={`${p.foodAId}-${p.foodBId}`}>
               <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                 <span className={`badge badge-${p.pairingType}`}>{p.pairingType}</span>
-                {p.tier ? (
+                {p.tier && p.tier.toLowerCase() !== String(p.pairingType).toLowerCase() ? (
                   <span className={`badge badge-tier-${p.tier}`}>
                     {p.tier.charAt(0).toUpperCase() + p.tier.slice(1)}
                   </span>

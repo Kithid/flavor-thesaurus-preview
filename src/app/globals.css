@@ -1078,3 +1078,6 @@ input.field:focus, select.field:focus, textarea.field:focus {
     text-overflow: ellipsis;
   }
 }
+
+.empty-compact { padding: 20px 24px 32px; }
+.empty-compact img, .empty-compact picture { width: min(160px, 50%); }

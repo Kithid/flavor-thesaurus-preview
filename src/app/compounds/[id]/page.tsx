@@ -93,7 +93,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
               <div className="param-box">
                 <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>Odor Threshold / Potency</p>
                 <div style={{ marginBottom: 8 }}>
-                  <span className="chip">Potency: <strong>{compound.odorThreshold.potency}</strong></span>
+                  <span className="chip">Odor threshold: <strong>{({ trace: "Trace (extreme potency)", low: "Low (high potency)", moderate: "Moderate (medium potency)", high: "High (subtle potency)" } as Record<string, string>)[String(compound.odorThreshold.potency).toLowerCase()] ?? compound.odorThreshold.potency}</strong></span>
                 </div>
                 <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
               </div>
