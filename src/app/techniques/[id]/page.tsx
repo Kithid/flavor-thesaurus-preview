@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { SourcesFooter } from "@/components/SourcesFooter";
+import { PrintBriefButton } from "@/components/PrintBriefButton";
+import { getTechniqueInlineSvg } from "@/lib/artSvgs.server";
 import { getTechniqueDetail, listTechniques } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -24,15 +26,30 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
   if (!detail) notFound();
   const { technique, foods, relatedCompounds, customFields } = detail;
 
+  const techniqueSvg = getTechniqueInlineSvg(technique.id);
   const populatedParams = PARAM_LABELS.filter(({ key }) => Boolean(technique.parameters?.[key]));
   const allSources = [technique.source, ...foods.map((f) => f.source)];
 
   return (
     <div className="editorial section">
-      <p className="kicker">{technique.category}</p>
-      <h1 className="page-title">{technique.name}</h1>
-      <p className="dek">{technique.description}</p>
-      <p style={{ maxWidth: "68ch" }}>{technique.mechanism}</p>
+      <div className="technique-header">
+        <div className="technique-header-copy">
+          <p className="kicker">{technique.category}</p>
+          <h1 className="page-title">{technique.name}</h1>
+          <p className="dek">{technique.description}</p>
+          <div style={{ margin: "12px 0" }}>
+            <PrintBriefButton label="Print Technique Brief" />
+          </div>
+          <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{technique.mechanism}</p>
+        </div>
+        {techniqueSvg ? (
+          <figure
+            className="technique-diagram-badge"
+            aria-label={`Monoline diagram for ${technique.name}`}
+            dangerouslySetInnerHTML={{ __html: techniqueSvg }}
+          />
+        ) : null}
+      </div>
 
       {/* Operational Parameters Grid */}
       {populatedParams.length > 0 ? (

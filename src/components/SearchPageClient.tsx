@@ -7,6 +7,7 @@ import { apiCatalog, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import { ENTITY_LABEL, type EntityType, type SearchHit } from "@/lib/types";
 import { FAMILIES, WHEEL_ORDER } from "@/lib/families";
 import { AssetPicture } from "./AssetPicture";
+import { getCompoundArtUrl, getFoodArt, getTechniqueArtUrl } from "@/lib/artManifest";
 import { FamilyChip } from "./FamilyChip";
 import { Formula } from "./Formula";
 
@@ -306,10 +307,34 @@ export function SearchPageClient({
       </p>
 
       <div style={{ display: "grid", gap: 12 }}>
-        {hits.map((hit) => (
-          <Link key={`${hit.type}-${hit.id}`} href={hit.href} className="card" style={{ textDecoration: "none", color: "inherit" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "flex-start" }}>
-              <div>
+        {hits.map((hit) => {
+          const foodArt = hit.type === "food" ? getFoodArt(hit.id, hit.category) : null;
+          const thumbUrl =
+            hit.type === "food"
+              ? foodArt?.thumbSrc ?? null
+              : hit.type === "compound"
+                ? getCompoundArtUrl(hit.id)
+                : hit.type === "technique"
+                  ? getTechniqueArtUrl(hit.id)
+                  : null;
+          const isWebpThumb = hit.type === "food" && foodArt?.kind === "webp";
+          return (
+          <Link key={`${hit.type}-${hit.id}`} href={hit.href} className="card search-result-card" style={{ textDecoration: "none", color: "inherit" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", gap: 14, alignItems: "flex-start" }}>
+              <div style={{ display: "flex", gap: 14, alignItems: "flex-start", minWidth: 0 }}>
+                {thumbUrl ? (
+                  <div className={`search-thumb ${isWebpThumb ? "search-thumb--webp" : "search-thumb--svg"}`}>
+                    <img
+                      src={thumbUrl}
+                      alt=""
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : null}
+                <div style={{ minWidth: 0 }}>
                 <p className="kicker" style={{ margin: 0 }}>{ENTITY_LABEL[hit.type]}</p>
                 <h3 style={{ margin: "4px 0" }}>{hit.name}</h3>
                 <p style={{ margin: 0, color: "var(--ink-2)" }}>{hit.subtitle}</p>
@@ -327,11 +352,13 @@ export function SearchPageClient({
                     <Formula value={hit.formula} /> {hit.casNumber ? `· CAS ${hit.casNumber}` : ""}
                   </p>
                 ) : null}
+                </div>
               </div>
               {hit.familyId ? <FamilyChip familyId={hit.familyId} /> : null}
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
 
       {!loading && hits.length === 0 ? (

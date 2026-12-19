@@ -5,7 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import type {
+  AvoidPairing,
   BasicTastes,
+  BeverageStructure,
   Compound,
   CompoundFlavorNote,
   CompoundOdorThreshold,
@@ -22,7 +24,9 @@ import type {
   FoodCompound,
   FoodPairing,
   FoodSubstitution,
+  CulinaryStructure,
   FoodTechnique,
+  HospitalityMeta,
   PairingTier,
   Source,
   Technique,
@@ -39,7 +43,9 @@ type SeedFile = {
     compoundFlavorNotes: CompoundFlavorNote[];
     foodTechniques: FoodTechnique[];
     foodPairings: FoodPairing[];
+    avoidPairings?: AvoidPairing[];
   };
+  avoidPairings?: AvoidPairing[];
 };
 
 let db: DatabaseSync | null = null;
@@ -210,6 +216,17 @@ function migrate(database: DatabaseSync) {
       affinity_score REAL,
       PRIMARY KEY (food_a_id, food_b_id)
     );
+    CREATE TABLE IF NOT EXISTS avoid_pairings (
+      food_a_id TEXT NOT NULL,
+      food_b_id TEXT NOT NULL,
+      severity TEXT NOT NULL DEFAULT 'high',
+      clash_type TEXT NOT NULL DEFAULT '',
+      reason TEXT NOT NULL DEFAULT '',
+      mitigation TEXT NOT NULL DEFAULT '',
+      source_name TEXT NOT NULL DEFAULT '',
+      source_url TEXT NOT NULL DEFAULT '',
+      PRIMARY KEY (food_a_id, food_b_id)
+    );
     CREATE TABLE IF NOT EXISTS custom_field_defs (
       id TEXT PRIMARY KEY,
       entity_type TEXT NOT NULL,
@@ -251,6 +268,9 @@ function migrate(database: DatabaseSync) {
   ensureColumn(database, "compounds", "volatility_json", "TEXT");
   ensureColumn(database, "compounds", "odor_threshold_json", "TEXT");
   ensureColumn(database, "foods", "receptor_overrides_json", "TEXT");
+  ensureColumn(database, "foods", "beverage_structure_json", "TEXT");
+  ensureColumn(database, "foods", "culinary_structure_json", "TEXT");
+  ensureColumn(database, "foods", "hospitality_meta_json", "TEXT");
   ensureColumn(database, "compounds", "receptors_json", "TEXT");
 
   ensureColumn(database, "food_pairings", "tier", "TEXT");
@@ -278,7 +298,7 @@ function seedIfEmpty(database: DatabaseSync) {
       .run("seeded_at", new Date().toISOString());
     database
       .prepare("INSERT OR REPLACE INTO meta(key, value) VALUES (?, ?)")
-      .run("schema_version", "1.2.0");
+      .run("schema_version", "1.4.0");
     database.exec("COMMIT");
   } catch (err) {
     database.exec("ROLLBACK");
@@ -299,8 +319,9 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
   const foodStmt = database.prepare(
     `INSERT INTO foods(
       id, name, category, subcategory, flavor_profile, description, source_name, source_url,
-      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json, persistence_curve_json, receptor_overrides_json
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      basic_tastes_json, sensory_overrides_json, direct_flavor_note_ids_json, dosage_guidance, substitutions_json, persistence_curve_json, receptor_overrides_json,
+      beverage_structure_json, culinary_structure_json, hospitality_meta_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   );
   for (const f of seed.foods) {
     foodStmt.run(
@@ -319,6 +340,9 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       f.substitutions ? JSON.stringify(f.substitutions) : null,
       validCurve(f.persistenceCurve) ? JSON.stringify(f.persistenceCurve) : null,
       f.receptorOverrides ? JSON.stringify(f.receptorOverrides) : null,
+      f.beverageStructure ? JSON.stringify(f.beverageStructure) : null,
+      f.culinaryStructure ? JSON.stringify(f.culinaryStructure) : null,
+      f.hospitalityMeta ? JSON.stringify(f.hospitalityMeta) : null,
     );
   }
   const compoundStmt = database.prepare(
@@ -413,6 +437,29 @@ function insertSeed(database: DatabaseSync, seed: SeedFile) {
       typeof r.affinityScore === "number" ? r.affinityScore : null,
     );
   }
+  const avoids = seed.avoidPairings ?? seed.relationships?.avoidPairings ?? [];
+  if (avoids.length > 0) {
+    const avoidStmt = database.prepare(
+      `INSERT OR REPLACE INTO avoid_pairings(
+        food_a_id, food_b_id, severity, clash_type, reason, mitigation, source_name, source_url
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    );
+    for (const r of avoids) {
+      const [a, b] = orderedPair(r.foodAId, r.foodBId);
+      const srcName = typeof r.source === "string" ? r.source : (r.source?.name ?? "");
+      const srcUrl = typeof r.source === "string" ? "" : (r.source?.url ?? "");
+      avoidStmt.run(
+        a,
+        b,
+        String(r.severity ?? "high"),
+        String(r.clashType ?? (r as Record<string, unknown>).structuralCause ?? ""),
+        String(r.reason ?? r.rationale ?? r.mechanism ?? ""),
+        String(r.mitigation ?? ""),
+        srcName,
+        srcUrl,
+      );
+    }
+  }
 }
 
 export function orderedPair(a: string, b: string): [string, string] {
@@ -435,6 +482,9 @@ export function mapFood(row: Record<string, unknown>): Food {
     substitutions: parseJson<FoodSubstitution[]>(row.substitutions_json),
     persistenceCurve: parseCurve(row.persistence_curve_json),
     receptorOverrides: parseJson<Partial<Record<ReceptorId, number>>>(row.receptor_overrides_json),
+    beverageStructure: parseJson<BeverageStructure>(row.beverage_structure_json),
+    culinaryStructure: parseJson<CulinaryStructure>(row.culinary_structure_json),
+    hospitalityMeta: parseJson<HospitalityMeta>(row.hospitality_meta_json),
   };
 }
 
@@ -533,6 +583,18 @@ export function mapPairing(row: Record<string, unknown>): FoodPairing {
     source: src(row),
     tier: tierVal,
     affinityScore: Number.isFinite(affinityVal) ? affinityVal : undefined,
+  };
+}
+
+export function mapAvoidPairing(row: Record<string, unknown>): AvoidPairing {
+  return {
+    foodAId: String(row.food_a_id),
+    foodBId: String(row.food_b_id),
+    severity: String(row.severity ?? "high"),
+    clashType: String(row.clash_type ?? ""),
+    reason: String(row.reason ?? ""),
+    mitigation: row.mitigation ? String(row.mitigation) : undefined,
+    source: src(row),
   };
 }
 

@@ -1,5 +1,5 @@
 import "server-only";
-import { beveragePresets } from "./presets";
+import { asymmetricMatrixPresets, beveragePresets } from "./presets";
 import * as staticQ from "./staticQueries";
 const USE_STATIC = process.env.NEXT_STATIC_EXPORT === "1";
 import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
@@ -7,6 +7,7 @@ import {
   counts,
   customFieldsFor,
   getDb,
+  mapAvoidPairing,
   mapCompound,
   mapCompoundNote,
   mapFood,
@@ -19,6 +20,7 @@ import {
 } from "./db";
 import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit, bridgeContextAdjustment } from "./searchUtils";
 import type {
+  AvoidPairing,
   BridgeSuggestion,
   Compound,
   EntityType,
@@ -336,11 +338,21 @@ export function getFoodDetail(id: string) {
       };
     })
     .filter((p) => p.other);
+  const avoidPairings = db
+    .prepare("SELECT * FROM avoid_pairings WHERE food_a_id = ? OR food_b_id = ?")
+    .all(id, id)
+    .map(mapAvoidPairing)
+    .map((p) => {
+      const otherId = p.foodAId === id ? p.foodBId : p.foodAId;
+      return { ...p, other: getFood(otherId) };
+    })
+    .filter((p) => p.other);
   return {
     food,
     compounds,
     techniques,
     pairings,
+    avoidPairings,
     profile: flavorProfile("food", id),
     dominantFamily: dominantFamilyForFood(id),
     customFields: customFieldsFor("food", id),
@@ -466,6 +478,13 @@ export function getPairing(foodA: string, foodB: string) {
   const [a, b] = orderedPair(foodA, foodB);
   const row = getDb().prepare("SELECT * FROM food_pairings WHERE food_a_id = ? AND food_b_id = ?").get(a, b);
   return row ? mapPairing(row) : null;
+}
+
+export function getAvoidPairing(foodA: string, foodB: string): AvoidPairing | null {
+  if (USE_STATIC) return staticQ.getAvoidPairing(foodA, foodB);
+  const [a, b] = orderedPair(foodA, foodB);
+  const row = getDb().prepare("SELECT * FROM avoid_pairings WHERE food_a_id = ? AND food_b_id = ?").get(a, b);
+  return row ? mapAvoidPairing(row) : null;
 }
 
 function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSuggestion[] {
@@ -922,12 +941,20 @@ function clusterFoodIds(cluster: string): string[] {
   return CLUSTERS[cluster]?.foodIds ?? [];
 }
 
-export function matrixData(foodIds: string[]) {
-  if (USE_STATIC) return staticQ.matrixData(foodIds);
-  const foods = foodIds.map((id) => getFood(id)).filter((f): f is Food => !!f);
-  const ids = foods.map((f) => f.id);
+export function getAsymmetricPresets() {
+  return asymmetricMatrixPresets(() => listFoods());
+}
+
+export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
+  if (USE_STATIC) return staticQ.matrixData(rowFoodIds, colFoodIds);
+  const rows = rowFoodIds.map((id) => getFood(id)).filter((f): f is Food => !!f);
+  const isAsymmetric = Array.isArray(colFoodIds) && colFoodIds.length > 0;
+  const cols = isAsymmetric
+    ? colFoodIds.map((id) => getFood(id)).filter((f): f is Food => !!f)
+    : rows;
+  const allIds = [...new Set([...rows.map((f) => f.id), ...cols.map((f) => f.id)])];
   const compoundSets = new Map<string, Set<string>>();
-  for (const id of ids) {
+  for (const id of allIds) {
     compoundSets.set(
       id,
       new Set(
@@ -938,35 +965,51 @@ export function matrixData(foodIds: string[]) {
       ),
     );
   }
-  const cells = ids.map((rowId) =>
-    ids.map((colId) => {
+  const cells = rows.map((rowFood) =>
+    cols.map((colFood) => {
+      const rowId = rowFood.id;
+      const colId = colFood.id;
       if (rowId === colId) {
         return {
           rowId,
           colId,
           sharedCount: compoundSets.get(rowId)?.size ?? 0,
           affinityScore: 100,
+          molecularScore: 100,
+          isCurated: false,
           shared: [...(compoundSets.get(rowId) ?? [])].map((cid) => getCompound(cid)).filter(Boolean),
           pairing: null,
+          avoid: null,
           self: true,
         };
       }
       const a = compoundSets.get(rowId) ?? new Set();
       const sharedIds = [...(compoundSets.get(colId) ?? [])].filter((cid) => a.has(cid));
       const pairing = getPairing(rowId, colId);
+      const avoid = getAvoidPairing(rowId, colId);
+      const molecularScore = sharedIds.length > 0 ? Math.min(82, 22 + sharedIds.length * 15) : 0;
       return {
         rowId,
         colId,
         sharedCount: sharedIds.length,
         affinityScore: computeMatrixAffinity(sharedIds.length, pairing),
+        molecularScore,
+        isCurated: Boolean(pairing),
         shared: sharedIds.map((cid) => getCompound(cid)).filter(Boolean),
         pairing,
+        avoid,
         self: false,
       };
     }),
   );
+  const enrich = (f: Food) => ({ ...f, familyId: dominantFamilyForFood(f.id) });
+  const enrichedRows = rows.map(enrich);
+  const enrichedCols = cols.map(enrich);
   return {
-    foods: foods.map((f) => ({ ...f, familyId: dominantFamilyForFood(f.id) })),
+    mode: isAsymmetric ? ("asymmetric" as const) : ("symmetric" as const),
+    foods: enrichedRows,
+    rows: enrichedRows,
+    cols: enrichedCols,
     cells,
   };
 }
@@ -978,7 +1021,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
   if (missing.length) {
     throw new Error(`Unknown ${kind} id${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}.`);
   }
-  const capped = unique.slice(0, 4);
+  const capped = unique.slice(0, 6);
   const notes = notesIndex();
   if (kind === "food") {
     const items = capped.map((id) => getFoodDetail(id)).filter((d) => d != null);
@@ -1000,6 +1043,9 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
         familyId: d.dominantFamily,
         profile: d.profile,
         basicTastes: d.food.basicTastes,
+        beverageStructure: d.food.beverageStructure,
+        culinaryStructure: d.food.culinaryStructure,
+        hospitalityMeta: d.food.hospitalityMeta,
         substitutions: d.food.substitutions,
         persistenceCurve: d.food.persistenceCurve,
         compounds: d.compounds.map((c) => ({
@@ -1014,12 +1060,14 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
       pairings: items.flatMap((a, i) =>
         items.slice(i + 1).map((b) => {
           const pairing = getPairing(a.food.id, b.food.id);
+          const avoid = getAvoidPairing(a.food.id, b.food.id);
           return {
             a: a.food.id,
             b: b.food.id,
             pairing,
+            avoid,
             shared: sharedCompounds(a.food.id, b.food.id),
-            bridges: pairing ? [] : computeBridgeSuggestions(a.food.id, b.food.id),
+            bridges: pairing || avoid ? [] : computeBridgeSuggestions(a.food.id, b.food.id),
           };
         }),
       ),
@@ -1098,7 +1146,7 @@ export function featuredStories() {
   if (USE_STATIC) return staticQ.featuredStories();
   const pairs = [
     ["strawberry", "sweet-basil"],
-    ["black-pepper", "red-wine"],
+    ["black-pepper", "syrah"],
     ["dark-chocolate", "hazelnut"],
   ] as const;
   return pairs

@@ -6,6 +6,8 @@ import { Formula } from "@/components/Formula";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
 import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
+import { getCompoundInlineSvg } from "@/lib/artSvgs.server";
+import { PrintBriefButton } from "@/components/PrintBriefButton";
 import { computeCompoundReceptorProfile } from "@/lib/receptors";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getCompoundDetail, listCompounds } from "@/lib/queries";
@@ -27,6 +29,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     ? `https://pubchem.ncbi.nlm.nih.gov/compound/${compound.pubchemCid}`
     : compound.source.url;
 
+  const moleculeSvg = getCompoundInlineSvg(compound.id);
   const hasExtractionCard = Boolean(compound.solubility || compound.volatility || compound.odorThreshold);
   const allSources = [
     compound.source,
@@ -38,23 +41,36 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
 
   return (
     <div className="editorial section">
-      <p className="kicker">{compound.chemicalClass}</p>
-      <h1 className="page-title">{compound.name}</h1>
-      <p className="dek">{compound.sensoryDescriptors.join(" · ")}</p>
+      <div className="compound-header">
+        <div className="compound-header-copy">
+          <p className="kicker">{compound.chemicalClass}</p>
+          <h1 className="page-title">{compound.name}</h1>
+          <p className="dek">{compound.sensoryDescriptors.join(" · ")}</p>
 
-      {compound.sensoryTags && compound.sensoryTags.length > 0 ? (
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 16px" }}>
-          {compound.sensoryTags.map((tag) => (
-            <span key={tag} className="pill" style={{ cursor: "default" }}>{tag}</span>
-          ))}
+          {compound.sensoryTags && compound.sensoryTags.length > 0 ? (
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 16px" }}>
+              {compound.sensoryTags.map((tag) => (
+                <span key={tag} className="pill" style={{ cursor: "default" }}>{tag}</span>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="meta-row">
+            <FamilyChip familyId={dominantFamily} />
+            <span className="chip chip-mono"><Formula value={compound.formula} /></span>
+            <span className="chip chip-mono cas">{compound.casNumber}</span>
+            {compound.pubchemCid ? <span className="chip chip-mono">CID {compound.pubchemCid}</span> : null}
+            <PrintBriefButton label="Print Sheet" />
+          </div>
         </div>
-      ) : null}
-
-      <div className="meta-row">
-        <FamilyChip familyId={dominantFamily} />
-        <span className="chip chip-mono"><Formula value={compound.formula} /></span>
-        <span className="chip chip-mono cas">{compound.casNumber}</span>
-        {compound.pubchemCid ? <span className="chip chip-mono">CID {compound.pubchemCid}</span> : null}
+        {moleculeSvg ? (
+          <figure className="molecule-plate card" aria-label={`2D skeletal structure of ${compound.name}`}>
+            <div className="molecule-plate-svg" dangerouslySetInnerHTML={{ __html: moleculeSvg }} />
+            <figcaption className="molecule-plate-caption">
+              <Formula value={compound.formula} /> · 2D skeletal structure
+            </figcaption>
+          </figure>
+        ) : null}
       </div>
       <p>
         <a href={pubchem} target="_blank" rel="noreferrer">Open PubChem record</a>

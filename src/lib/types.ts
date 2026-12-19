@@ -68,6 +68,55 @@ export type CompoundReceptorTarget = {
   source?: string;
 };
 
+
+export type BeverageStructure = {
+  abv?: number | string | null;
+  acidity?: string | number;
+  tannin?: string | number;
+  body?: string;
+  residualSugar?: string | number;
+  rs?: string | number;
+  oak?: string;
+  carbonation?: string;
+  servingTempC?: string | number;
+  servingTemp?: string;
+  cocktailRole?: string;
+  glassware?: string;
+  [key: string]: unknown;
+};
+
+export type CulinaryStructure = {
+  fat?: string | number;
+  texture?: string | string[];
+  seasonality?: string | string[];
+  saltLevel?: string | number;
+  heatTolerance?: string;
+  [key: string]: unknown;
+};
+
+export type HospitalityMeta = {
+  allergens?: string[];
+  dietary?: string[];
+  stations?: string[];
+  serviceTags?: string[];
+  menuRole?: string;
+  costTier?: string;
+  [key: string]: unknown;
+};
+
+export type AvoidPairing = {
+  id?: string;
+  foodAId: string;
+  foodBId: string;
+  severity?: "high" | "medium" | "low" | "caution" | "avoid" | string;
+  clashType?: string;
+  reason?: string;
+  rationale?: string;
+  mechanism?: string;
+  mitigation?: string;
+  source?: Source | string;
+};
+
 export type Food = {
   id: string;
   name: string;
@@ -83,6 +132,9 @@ export type Food = {
   substitutions?: FoodSubstitution[];
   persistenceCurve?: PersistenceCurve;
   receptorOverrides?: Partial<Record<ReceptorId, number>>;
+  beverageStructure?: BeverageStructure;
+  culinaryStructure?: CulinaryStructure;
+  hospitalityMeta?: HospitalityMeta;
 };
 
 export type CompoundSolubility = {
@@ -220,6 +272,7 @@ export type SearchHit = {
   formula?: string;
   casNumber?: string;
   sensoryTags?: string[];
+  category?: string;
   href: string;
 };
 
@@ -246,7 +299,10 @@ export const FOOD_CATEGORIES = [
   "Grains & Legumes",
   "Fermented & Condiments",
   "Sweets & Chocolates",
-  "Beverages & Aromatics",
+  "Wine",
+  "Beer",
+  "Spirits & Liqueurs",
+  "Non-Alcoholic Beverages",
   "Oils & Fats",
 ] as const;
 

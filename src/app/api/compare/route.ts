@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   const kind = url.searchParams.get("kind") === "compound" ? "compound" : "food";
   const ids = (url.searchParams.get("ids") ?? "").split(",").filter(Boolean);
   if (ids.length < 2) {
-    return Response.json({ error: "Choose 2 to 4 entities." }, { status: 400 });
+    return Response.json({ error: "Choose 2 to 6 entities." }, { status: 400 });
   }
   try {
     return Response.json(compareEntities(kind, ids));

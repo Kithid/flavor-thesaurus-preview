@@ -3,9 +3,13 @@ import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
+import { HospitalityBadges } from "@/components/HospitalityBadges";
+import { PrintBriefButton } from "@/components/PrintBriefButton";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
 import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
+import { getFoodArt } from "@/lib/artManifest";
+import { getCategoryInlineSvg } from "@/lib/artSvgs.server";
 import { computeFoodReceptorProfile } from "@/lib/receptors";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { getFoodDetail, listFoods } from "@/lib/queries";
@@ -30,9 +34,12 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const detail = getFoodDetail(id);
   if (!detail) notFound();
-  const { food, compounds, techniques, pairings, profile, dominantFamily, customFields } = detail;
+  const { food, compounds, techniques, pairings, avoidPairings = [], profile, dominantFamily, customFields } = detail;
   const receptorProfile = computeFoodReceptorProfile(food, compounds);
   const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
+
+  const foodArt = getFoodArt(food.id, food.category);
+  const categoryInlineSvg = foodArt?.kind !== "webp" ? getCategoryInlineSvg(food.id, food.category) : null;
 
   const allSources = [
     food.source,
@@ -46,28 +53,64 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
   const heading = compoundSectionHeading(food.category, food.subcategory);
 
   return (
-    <div className="editorial section">
-      <p className="kicker">{food.category} · {food.subcategory}</p>
-      <h1 className="page-title">{food.name}</h1>
-      <p className="dek">{food.flavorProfile}</p>
-      <div className="meta-row">
-        <FamilyChip familyId={dominantFamily} />
-        <Link className="btn btn-secondary" href={`/explore/wheel?kind=food&id=${food.id}`}>Flavor wheel</Link>
-        <Link className="btn btn-secondary" href={`/explore/compare?foods=${food.id}`}>Compare</Link>
-        <Link className="btn btn-secondary" href={`/explore/network?focusType=food&focusId=${food.id}`}>Network</Link>
+    <div className="editorial section entry-dossier">
+      <div className="dossier-header">
+        <div className="dossier-header-copy">
+          <p className="kicker">{food.category} · {food.subcategory}</p>
+          <h1 className="page-title">{food.name}</h1>
+          <p className="dek">{food.flavorProfile}</p>
+          <div className="meta-row">
+            <FamilyChip familyId={dominantFamily} />
+            <Link className="btn btn-secondary no-print" href={`/explore/wheel?kind=food&id=${food.id}`}>Flavor wheel</Link>
+            <Link className="btn btn-secondary no-print" href={`/explore/compare?foods=${food.id}`}>Compare</Link>
+            <Link className="btn btn-secondary no-print" href={`/explore/network?focusType=food&focusId=${food.id}`}>Network</Link>
+            <PrintBriefButton />
+          </div>
+          <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{food.description}</p>
+        </div>
+
+        {foodArt?.kind === "webp" ? (
+          <figure className="dossier-spot-art" aria-label={`Botanical illustration of ${food.name}`}>
+            <img
+              src={foodArt.src}
+              alt={`Editorial botanical illustration of ${food.name}`}
+              width={220}
+              height={220}
+              loading="lazy"
+              decoding="async"
+              className="dossier-spot-img"
+            />
+          </figure>
+        ) : categoryInlineSvg ? (
+          <figure
+            className="dossier-spot-art dossier-spot-art--svg"
+            aria-label={`${food.category} editorial line illustration`}
+            dangerouslySetInnerHTML={{ __html: categoryInlineSvg }}
+          />
+        ) : null}
       </div>
-      <p style={{ maxWidth: "68ch" }}>{food.description}</p>
-      <nav className="jump-pills" aria-label="Jump to section">
-        <a className="pill" href="#pairings">Pairings</a>
+
+      {/* Structure & Hospitality Badges strip */}
+      <HospitalityBadges
+        beverageStructure={food.beverageStructure}
+        culinaryStructure={food.culinaryStructure}
+        hospitalityMeta={food.hospitalityMeta}
+      />
+
+      <nav className="jump-pills no-print" aria-label="Jump to section">
+        <a className="pill" href="#pairings">Pairings ({pairings.length})</a>
+        {avoidPairings.length > 0 ? (
+          <a className="pill pill-clash" href="#avoid-pairings">Clashes ({avoidPairings.length})</a>
+        ) : null}
+        <a className="pill" href="#sensory-falloff">{food.persistenceCurve ? "Falloff & receptors" : "Oral receptors"}</a>
         <a className="pill" href="#flavor-families">Flavor profile</a>
         <a className="pill" href="#aroma-compounds">Aroma molecules</a>
-        <a className="pill" href="#sensory-falloff">{food.persistenceCurve ? "Falloff & receptors" : "Oral receptors"}</a>
         <a className="pill" href="#sources">Sources</a>
       </nav>
 
       {/* Basic Tastes strip */}
       {food.basicTastes ? (
-        <section className="card" style={{ marginTop: 28, padding: "18px 20px" }}>
+        <section className="card" style={{ marginTop: 24, padding: "18px 20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 12 }}>
             <p className="kicker" style={{ margin: 0 }}>Basic tastes</p>
             <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>Palate balance (0–100)</span>
@@ -93,7 +136,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
 
       {/* Dosage & Kitchen Guidance + Substitutions */}
       {(food.dosageGuidance || (food.substitutions && food.substitutions.length > 0)) ? (
-        <section className="grid-2" style={{ marginTop: 24, gap: 16 }}>
+        <section className="grid-2" style={{ marginTop: 20, gap: 16 }}>
           {food.dosageGuidance ? (
             <div className="card culinary-callout" style={{ padding: "18px 20px" }}>
               <p className="kicker" style={{ marginTop: 0 }}>Dosage &amp; kitchen guidance</p>
@@ -120,9 +163,86 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
 
+      {/* PRO HIERARCHY: Pairings ABOVE Sensory Falloff & Oral Receptors */}
+      <section id="pairings" className="jump-target" style={{ marginTop: 40 }}>
+        <p className="kicker">Pairings</p>
+        <h2>What it likes beside it</h2>
+        <p className="pairing-micro-legend">
+          <strong>Harmonic</strong>: shared aromas that reinforce · <strong>Contrasting</strong>: opposing tastes or notes that balance · <strong>Bridge</strong>: links two distinct ingredients
+        </p>
+        {pairings.length === 0 ? (
+          <p style={{ color: "var(--ink-3)" }}>No curated pairings logged yet—open <Link href={`/explore/matrix?ids=${food.id}`}>Pairing Matrix</Link> to inspect molecular overlaps.</p>
+        ) : (
+          <div className="grid-2">
+            {pairings.map((p) => (
+              <article className="card" key={`${p.foodAId}-${p.foodBId}`}>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                  <span className={`badge badge-${p.pairingType}`}>{p.pairingType}</span>
+                  {p.tier && p.tier.toLowerCase() !== String(p.pairingType).toLowerCase() ? (
+                    <span className={`badge badge-tier-${p.tier}`}>
+                      {p.tier.charAt(0).toUpperCase() + p.tier.slice(1)}
+                    </span>
+                  ) : null}
+                  {typeof p.affinityScore === "number" ? (
+                    <span className="tnum" style={{ marginLeft: "auto", fontSize: 12.5, color: "var(--ink-3)" }}>
+                      Affinity {Math.round(p.affinityScore)}/100
+                    </span>
+                  ) : null}
+                </div>
+                <h3 style={{ margin: "8px 0" }}>
+                  <Link href={`/foods/${p.other!.id}`}>{p.other!.name}</Link>
+                </h3>
+                <p>{p.rationale}</p>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {p.sharedCompounds.map((c) =>
+                    c ? (
+                      <Link key={c.id} href={`/compounds/${c.id}`} className="chip chip-mono">
+                        {c.name}
+                      </Link>
+                    ) : null,
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Avoid / Structural Clashes block */}
+      {avoidPairings.length > 0 ? (
+        <section id="avoid-pairings" className="jump-target" style={{ marginTop: 36 }}>
+          <p className="kicker" style={{ color: "#9E1F1A" }}>Structural warnings</p>
+          <h2 style={{ marginTop: 4 }}>Avoid / Structural Clashes</h2>
+          <div className="grid-2">
+            {avoidPairings.map((ap) => (
+              <article className="card clash-card" key={`${ap.foodAId}-${ap.foodBId}`}>
+                <div className="clash-callout-head">
+                  <span className="clash-badge">! AVOID</span>
+                  {ap.clashType ? <span className="clash-type">{ap.clashType}</span> : null}
+                  {ap.severity ? <span className="clash-sev">{ap.severity}</span> : null}
+                </div>
+                <h3 style={{ margin: "8px 0 6px" }}>
+                  <Link href={`/foods/${ap.other!.id}`}>{ap.other!.name}</Link>
+                </h3>
+                <p style={{ margin: 0, fontSize: 14.5, color: "var(--ink)" }}>
+                  {ap.reason || ap.rationale || ap.mechanism}
+                </p>
+                {ap.mitigation ? (
+                  <p style={{ margin: "8px 0 0", fontSize: 13.5, color: "var(--ink-2)" }}>
+                    <strong>Mitigation:</strong> {ap.mitigation}
+                  </p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Side-by-Side Sensory Falloff + Oral Receptors & Tongue */}
       <div
         id="sensory-falloff"
         className={food.persistenceCurve ? "jump-target sensory-pair-grid" : "jump-target sensory-pair-grid sensory-pair-grid--single"}
+        style={{ marginTop: 44 }}
       >
         {food.persistenceCurve ? (
           <SensoryFalloffChart
@@ -140,6 +260,30 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
           idSuffix={food.id}
         />
       </div>
+
+      <section id="flavor-families" className="jump-target" style={{ marginTop: 48 }}>
+        <p className="kicker">Sensory signature</p>
+        <h2>Flavor families</h2>
+        <p className="score-caption">Scores are a relative qualitative index from 0 to 100, not a concentration or ppm measurement.</p>
+        <div style={{ display: "grid", gap: 8 }}>
+          {profile.filter((f) => f.score > 0).sort((a, b) => b.score - a.score).map((f) => (
+            <div key={f.familyId} style={{ display: "grid", gridTemplateColumns: "180px 1fr 48px", gap: 12, alignItems: "center" }}>
+              <FamilyChip familyId={f.familyId} />
+              <div style={{ height: 8, background: "var(--paper-sunk)", borderRadius: 99 }}>
+                <div
+                  style={{
+                    width: `${Math.round(f.score * 100)}%`,
+                    height: "100%",
+                    background: f.familyId in FAMILIES ? FAMILIES[f.familyId as FamilyId].primary : "var(--accent)",
+                    borderRadius: 99,
+                  }}
+                />
+              </div>
+              <span className="tnum">{Math.round(f.score * 100)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section id="aroma-compounds" className="jump-target" style={{ marginTop: 48 }}>
         <p className="kicker">Aroma compounds</p>
@@ -167,70 +311,6 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section id="flavor-families" className="jump-target" style={{ marginTop: 48 }}>
-        <p className="kicker">Sensory signature</p>
-        <h2>Flavor families</h2>
-        <p className="score-caption">Scores are a relative qualitative index from 0 to 100, not a concentration or ppm measurement.</p>
-        <div style={{ display: "grid", gap: 8 }}>
-          {profile.filter((f) => f.score > 0).sort((a, b) => b.score - a.score).map((f) => (
-            <div key={f.familyId} style={{ display: "grid", gridTemplateColumns: "180px 1fr 48px", gap: 12, alignItems: "center" }}>
-              <FamilyChip familyId={f.familyId} />
-              <div style={{ height: 8, background: "var(--paper-sunk)", borderRadius: 99 }}>
-                <div
-                  style={{
-                    width: `${Math.round(f.score * 100)}%`,
-                    height: "100%",
-                    background: f.familyId in FAMILIES ? FAMILIES[f.familyId as FamilyId].primary : "var(--accent)",
-                    borderRadius: 99,
-                  }}
-                />
-              </div>
-              <span className="tnum">{Math.round(f.score * 100)}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="pairings" className="jump-target" style={{ marginTop: 48 }}>
-        <p className="kicker">Pairings</p>
-        <h2>What it likes beside it</h2>
-        <p className="pairing-micro-legend">
-          <strong>Harmonic</strong>: shared aromas that reinforce · <strong>Contrasting</strong>: opposing tastes or notes that balance · <strong>Bridge</strong>: links two distinct ingredients
-        </p>
-        <div className="grid-2">
-          {pairings.map((p) => (
-            <article className="card" key={`${p.foodAId}-${p.foodBId}`}>
-              <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                <span className={`badge badge-${p.pairingType}`}>{p.pairingType}</span>
-                {p.tier && p.tier.toLowerCase() !== String(p.pairingType).toLowerCase() ? (
-                  <span className={`badge badge-tier-${p.tier}`}>
-                    {p.tier.charAt(0).toUpperCase() + p.tier.slice(1)}
-                  </span>
-                ) : null}
-                {typeof p.affinityScore === "number" ? (
-                  <span className="tnum" style={{ marginLeft: "auto", fontSize: 12.5, color: "var(--ink-3)" }}>
-                    Affinity {Math.round(p.affinityScore)}/100
-                  </span>
-                ) : null}
-              </div>
-              <h3 style={{ margin: "8px 0" }}>
-                <Link href={`/foods/${p.other!.id}`}>{p.other!.name}</Link>
-              </h3>
-              <p>{p.rationale}</p>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {p.sharedCompounds.map((c) =>
-                  c ? (
-                    <Link key={c.id} href={`/compounds/${c.id}`} className="chip chip-mono">
-                      {c.name}
-                    </Link>
-                  ) : null,
-                )}
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
