@@ -2484,3 +2484,30 @@ input.field:focus, select.field:focus, textarea.field:focus {
     text-decoration: none !important;
   }
 }
+
+
+/* QA fixes 2026-12-20: sticky desktop header offsets, mobile Search underline, mobile overflow */
+.mast-search-link { position: relative; }
+.mast-search-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.matrix-scroll thead { top: var(--matrix-thead-top, 0px); }
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 160px; }
+  .jump-target { scroll-margin-top: 12px; }
+  .matrix-scroll { max-height: calc(100vh - 176px); }
+  .matrix-inspector { top: 160px; }
+}
+.grid-2 > *, .grid-3 > *, .grid-4 > * { min-width: 0; }
+.card h3 { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .grid-3 > .card > div:first-child,
+  .search-result-card > div:first-child { flex-wrap: wrap; }
+}

@@ -9,6 +9,7 @@ import { AFFINITY_RAMP, RAMP_TEXT, FAMILIES, rampStep, type FamilyId } from "@/l
 import { Formula } from "@/components/Formula";
 import { PlainCanvas } from "@/components/PlainCanvas";
 import { PrintBriefButton } from "@/components/PrintBriefButton";
+import { MatrixTheadOffset } from "./MatrixTheadOffset";
 import type { AvoidPairing, PairingTier, Source } from "@/lib/types";
 
 type FoodItem = {
@@ -612,6 +613,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
       </div>
 
       <div className="matrix-layout">
+        <MatrixTheadOffset />
         <div className="matrix-scroll">
           {finalRows.length === 0 || finalCols.length === 0 ? (
             <div className="card" style={{ padding: 28, textAlign: "center", maxWidth: 520, margin: "24px auto" }}>

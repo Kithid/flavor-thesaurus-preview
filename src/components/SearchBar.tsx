@@ -14,6 +14,35 @@ const GROUPS: { type: SearchHit["type"]; label: string }[] = [
   { type: "technique", label: "Culinary techniques" },
 ];
 
+function norm(s: string) {
+  return s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
+ * Pick the hit whose name clearly matches what was typed: an exact name match,
+ * or (if unique) the name minus a parenthetical, a name containing the query as
+ * a whole word, or a name that starts with the query. Returns undefined when there is no clear match.
+ */
+export function bestMatch(hits: SearchHit[], query: string): SearchHit | undefined {
+  const q = norm(query);
+  if (!q) return undefined;
+  const exact = hits.filter((h) => norm(h.name) === q);
+  if (exact.length) return exact[0];
+  const base = hits.filter((h) => norm(h.name.replace(/\(.*?\)/g, "")) === q);
+  if (base.length === 1) return base[0];
+  const word = hits.filter((h) => (" " + norm(h.name) + " ").includes(" " + q + " "));
+  if (word.length === 1 && q.length >= 3) return word[0];
+  if (word.length > 1) return undefined;
+  const prefix = hits.filter((h) => norm(h.name).startsWith(q));
+  if (prefix.length === 1 && q.length >= 3) return prefix[0];
+  return undefined;
+}
+
 function highlight(text: string, q: string) {
   if (!q.trim()) return text;
   const i = text.toLowerCase().indexOf(q.trim().toLowerCase());
@@ -41,6 +70,8 @@ export function SearchBar({
   const [open, setOpen] = useState(false);
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [active, setActive] = useState(0);
+  // True once the user moves the keyboard highlight; Enter then opens that row.
+  const [navigated, setNavigated] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
 
@@ -91,7 +122,7 @@ export function SearchBar({
 
   function go(hit?: SearchHit, compare = false) {
     if (!hit) {
-      router.push(`/search?q=${encodeURIComponent(q.trim())}`);
+      router.push(`/search/?q=${encodeURIComponent(q.trim())}`);
       setOpen(false);
       return;
     }
@@ -130,17 +161,22 @@ export function SearchBar({
           setQ(e.target.value);
           setOpen(true);
           setActive(0);
+          setNavigated(false);
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault();
-            setActive((n) => Math.min(flat.length - 1, n + 1));
+            setActive((n) => (navigated ? Math.min(flat.length - 1, n + 1) : 0));
+            setNavigated(true);
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setActive((n) => Math.max(0, n - 1));
+            setNavigated(true);
           } else if (e.key === "Enter") {
             e.preventDefault();
-            go(flat[active], e.shiftKey);
+            if (!q.trim()) return;
+            if (navigated && flat[active]) go(flat[active], e.shiftKey);
+            else go(bestMatch(flat, q), e.shiftKey);
           } else if (e.key === "Escape") {
             setOpen(false);
           }
@@ -166,7 +202,7 @@ export function SearchBar({
                       <a
                         key={`${hit.type}-${hit.id}`}
                         href={hit.href}
-                        className={`drop-row ${idx === active ? "active" : ""}`}
+                        className={`drop-row ${navigated && idx === active ? "active" : ""}`}
                         onClick={(e) => {
                           e.preventDefault();
                           go(hit, e.shiftKey);
@@ -203,7 +239,15 @@ export function SearchBar({
           )}
           <div style={{ padding: "10px 16px", fontSize: 12.5, color: "var(--ink-3)", borderTop: "1px solid var(--hairline)" }}>
             ↑↓ navigate · ↵ open · Shift+↵ compare ·{" "}
-            <a href={`/search?q=${encodeURIComponent(q.trim())}`}>See all results</a>
+            <a
+              href={`/search/?q=${encodeURIComponent(q.trim())}`}
+              onClick={(e) => {
+                e.preventDefault();
+                go(undefined);
+              }}
+            >
+              See all results
+            </a>
           </div>
         </div>
       ) : null}
