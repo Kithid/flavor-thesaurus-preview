@@ -585,7 +585,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
 
       {/* Print-only header */}
       <div className="print-only-header">
-        <h1>Flavor Thesaurus · Pairing Matrix — {activePresetLabel}</h1>
+        <h1>Aroma Concordance · Pairing Matrix — {activePresetLabel}</h1>
         <p>Solid cells = curated hospitality pairings · Dotted cells = shared volatile molecules only · Red ! = structural clash / avoid</p>
       </div>
 

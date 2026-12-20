@@ -9,8 +9,8 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata: Metadata = {
   title: {
-    default: "Flavor Thesaurus",
-    template: "%s · Flavor Thesaurus",
+    default: "Aroma Concordance",
+    template: "%s · Aroma Concordance",
   },
   description:
     "A field guide to flavor: foods, aroma compounds, sensory notes, and culinary techniques, with traceable sources.",

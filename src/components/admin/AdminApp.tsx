@@ -34,7 +34,7 @@ export function AdminApp() {
         <h1 className="page-title">Admin mode requires a Node + SQLite server.</h1>
         <article className="card" style={{ marginTop: 24 }}>
           <p className="dek" style={{ marginTop: 0 }}>
-            You are viewing the read-only GitHub Pages edition of Flavor Thesaurus.
+            You are viewing the read-only GitHub Pages edition of Aroma Concordance.
           </p>
           <p style={{ color: "var(--ink-2)" }}>
             All public views — cross-search, all {totalEntities} entity pages ({counts.foods} foods &amp; drinks, {counts.compounds} compounds, {counts.notes} flavor notes, {counts.techniques} techniques), the network graph, flavor wheel, pairing matrix,

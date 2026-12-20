@@ -6,7 +6,7 @@ import { Formula } from "@/components/Formula";
 import { familyBrowse, featuredStories, getCounts } from "@/lib/queries";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 const EXPLORERS = [
   {
@@ -51,7 +51,7 @@ export default function HomePage() {
         />
         <AssetPicture className="hero-illo" name="hero-botanical-culinary" alt="" />
         <div className="hero-copy">
-          <p className="kicker">A field guide to flavor</p>
+          <p className="kicker">A flavor thesaurus of culinary aroma</p>
           <h1>
             What tastes good <em>together</em>, and why.
           </h1>

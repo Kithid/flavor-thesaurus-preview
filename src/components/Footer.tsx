@@ -61,7 +61,7 @@ export function Footer() {
       <div className="editorial footer-inner">
         <FooterAromaWheel />
         <p className="wordmark footer-wordmark">
-          Flavor <em>Thesaurus</em>
+          Aroma <em>Concordance</em>
         </p>
         <p className="footer-subtitle">
           <span>FOODS · AROMA COMPOUNDS</span>

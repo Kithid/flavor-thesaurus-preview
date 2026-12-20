@@ -155,7 +155,7 @@ export function SearchBar({
         value={q}
         autoFocus={autoFocus}
         placeholder={compact ? "Search foods, compounds…" : "Search foods, drinks, notes…"}
-        aria-label="Search the Flavor Thesaurus"
+        aria-label="Search Aroma Concordance"
         onFocus={() => setOpen(true)}
         onChange={(e) => {
           setQ(e.target.value);

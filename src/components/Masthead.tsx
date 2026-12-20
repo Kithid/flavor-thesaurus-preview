@@ -86,7 +86,7 @@ export function Masthead({ foodCount }: { foodCount?: number }) {
             <AromaWheelMark />
             <span className="masthead-brand-text">
               <span className="wordmark masthead-wordmark">
-                Flavor <em>Thesaurus</em>
+                Aroma <em>Concordance</em>
               </span>
               <span className="masthead-subtitle-desktop">
                 FOODS · AROMA COMPOUNDS · SENSORY NOTES · TECHNIQUES
