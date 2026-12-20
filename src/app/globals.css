@@ -2510,3 +2510,7 @@ input.field:focus, select.field:focus, textarea.field:focus {
   .spot-illo { width: 104px; height: 104px; }
   .spot-thumb { width: 60px; height: 60px; }
 }
+
+.spot-lead-card { display: flex; flex-direction: column; }
+.spot-lead-card > .card-bar { flex-shrink: 0; }
+.spot-lead-links { margin: auto 0 0; padding-top: 20px; }

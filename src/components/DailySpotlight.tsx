@@ -36,7 +36,7 @@ export function DailySpotlight({ stories }: { stories: Story[] }) {
                 {lead.foodA.name} & {lead.foodB.name}
               </h2>
               <div className="grid-2" style={{ marginTop: 24 }}>
-                <article className="card">
+                <article className="card spot-lead-card">
                   <div
                     className="card-bar"
                     style={{
@@ -63,18 +63,18 @@ export function DailySpotlight({ stories }: { stories: Story[] }) {
                         {lead.shared.length}
                       </p>
                       <p style={{ color: "var(--ink-3)", marginTop: 0 }}>shared aroma compounds</p>
+                      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                        {lead.shared.map((compound) =>
+                          compound ? (
+                            <Link key={compound.id} href={`/compounds/${compound.id}`} className="chip chip-mono">
+                              {compound.name} <Formula value={compound.formula} />
+                            </Link>
+                          ) : null,
+                        )}
+                      </div>
                     </>
                   ) : null}
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    {lead.shared.map((compound) =>
-                      compound ? (
-                        <Link key={compound.id} href={`/compounds/${compound.id}`} className="chip chip-mono">
-                          {compound.name} <Formula value={compound.formula} />
-                        </Link>
-                      ) : null,
-                    )}
-                  </div>
-                  <p style={{ marginTop: 20 }}>
+                  <p className="spot-lead-links">
                     <Link href={`/foods/${lead.foodA.id}`}>Open {lead.foodA.name}</Link>
                     {" · "}
                     <Link href={`/explore/compare?kind=food&ids=${lead.foodA.id},${lead.foodB.id}`}>Compare side by side</Link>
