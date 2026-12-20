@@ -17,7 +17,11 @@ export function MatrixTheadOffset() {
       const headerBottom =
         header && getComputedStyle(header).position === "sticky" ? header.getBoundingClientRect().bottom : 0;
       document.querySelectorAll<HTMLElement>(".matrix-scroll").forEach((el) => {
-        const offset = Math.max(0, Math.round(headerBottom - el.getBoundingClientRect().top));
+        // The sticky thead is positioned inside the container's padding box, so
+        // subtract the top border and padding to butt it against the masthead.
+        const cs = getComputedStyle(el);
+        const inset = el.clientTop + parseFloat(cs.paddingTop || "0");
+        const offset = Math.max(0, Math.round(headerBottom - el.getBoundingClientRect().top - inset));
         el.style.setProperty("--matrix-thead-top", offset + "px");
       });
     };
