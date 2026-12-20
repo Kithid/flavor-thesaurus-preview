@@ -372,8 +372,8 @@ export function computeConcentricLayout(
   }
 
   const maxR = radii[0] ?? 295;
-  const padX = maxR + 285;
-  const padY = maxR + 335;
+  const padX = maxR + 150;
+  const padY = maxR + 170;
 
   const edgePath = (sourceId: string, targetId: string) => {
     const s = positions.get(sourceId);

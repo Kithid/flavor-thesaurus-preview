@@ -680,7 +680,7 @@ export function NetworkExplorer({
         layoutRef.bounds.maxX,
         layoutRef.bounds.minY,
         layoutRef.bounds.maxY,
-        layoutMode === "concentric" ? 1.24 : 1.18,
+        layoutMode === "concentric" ? 1.08 : 1.14,
       );
       setLayoutReady((n) => n + 1);
       return;
@@ -888,7 +888,7 @@ export function NetworkExplorer({
 
         if (pos?.labelMode === "radial" && pos.angle !== undefined) {
           // Angular spacing check for radial labels (accurate at 45-degree diagonals!)
-          const minArcPx = activeId ? 10 : layoutMode === "concentric" && nodes.length > 75 ? 16 : 13.5;
+          const minArcPx = activeId ? 10 : layoutMode === "circular" ? 22 : layoutMode === "concentric" && nodes.length > 75 ? 16 : 14;
           const hits = placedRadialAngles.some(
             (a) => angularDistance(a, pos.angle!) * radialScreenRadius < minArcPx,
           );

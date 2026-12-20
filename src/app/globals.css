@@ -2591,38 +2591,72 @@ input.field:focus, select.field:focus, textarea.field:focus {
   display: contents;
 }
 @media (max-width: 768px) {
+  .search-page.section {
+    padding-top: 14px;
+    padding-bottom: 24px;
+  }
+  .search-page .kicker {
+    margin: 0 0 2px;
+    font-size: 11px;
+  }
   .search-page .page-title {
-    font-size: 26px;
-    margin: 2px 0 6px;
+    font-size: 21px;
+    line-height: 1.18;
+    margin: 0 0 4px;
   }
   .search-page .dek {
-    font-size: 14px;
-    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.32;
+    margin: 0 0 8px;
   }
   .search-page .search {
-    margin: 10px 0 10px !important;
+    margin: 8px 0 8px !important;
+  }
+  .search-page .search input {
+    padding-top: 9px;
+    padding-bottom: 9px;
+    font-size: 14px;
+  }
+  .search-page > p:not(.kicker):not(.dek) {
+    margin: 8px 0 6px;
+    font-size: 13.5px;
   }
   .search-page .empty-compact {
-    padding: 14px 12px;
+    padding: 10px 10px 12px;
+    margin-top: 4px;
   }
   .search-page .empty-compact picture,
   .search-page .empty-compact img {
-    max-width: 84px;
-    max-height: 84px;
-    margin-bottom: 6px;
+    max-width: 48px;
+    max-height: 48px;
+    margin-bottom: 4px;
+  }
+  .search-page .empty-compact p {
+    margin: 2px 0 !important;
+    font-size: 13.5px !important;
+  }
+  .search-page .empty-compact > div {
+    margin-top: 8px !important;
+    gap: 5px !important;
+  }
+  .search-page .empty-compact .pill,
+  .search-page .empty-compact .btn {
+    padding: 4px 9px;
+    font-size: 12px;
   }
   .search-type-pills {
-    gap: 6px;
-    margin-bottom: 10px;
+    gap: 5px;
+    margin: 0 0 8px;
   }
   .search-type-pills .pill {
-    padding: 5px 11px;
-    font-size: 13px;
+    padding: 4px 8px;
+    font-size: 12px;
   }
   .search-primary-filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 6px;
+    margin: 0;
     align-items: stretch !important;
   }
   .search-primary-filters .field,
@@ -2630,8 +2664,9 @@ input.field:focus, select.field:focus, textarea.field:focus {
   .search-primary-filters .allergen-select-btn {
     width: 100%;
     min-width: 0;
-    font-size: 13px;
-    padding: 7px 10px;
+    font-size: 12.5px;
+    padding: 5px 8px;
+    min-height: 32px;
   }
   .search-primary-filters .allergen-popover-wrap {
     padding: 0;
@@ -2641,8 +2676,9 @@ input.field:focus, select.field:focus, textarea.field:focus {
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    font-size: 13px;
-    padding: 7px 12px;
+    font-size: 12.5px;
+    padding: 5px 10px;
+    min-height: 32px;
     width: 100%;
   }
   .search-relation-filters {
