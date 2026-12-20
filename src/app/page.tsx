@@ -3,7 +3,7 @@ import { AssetPicture } from "@/components/AssetPicture";
 import { SearchBar } from "@/components/SearchBar";
 import { FamilyStrip } from "@/components/FamilyStrip";
 import { DailySpotlight } from "@/components/DailySpotlight";
-import { familyBrowse, featuredStories, getCounts } from "@/lib/queries";
+import { familyBrowse, featuredStories, getCounts, listFoods } from "@/lib/queries";
 
 export const dynamic = "force-static";
 
@@ -30,7 +30,7 @@ const EXPLORERS = [
     href: "/explore/compare",
     kicker: "View 4",
     title: "Side-by-side",
-    dek: "Place two to four foods or molecules in the same light.",
+    dek: "Place two to six foods or molecules in the same light.",
   },
 ];
 
@@ -38,6 +38,7 @@ export default function HomePage() {
   const stories = featuredStories();
   const families = familyBrowse();
   const c = getCounts();
+  const categoryCount = new Set(listFoods().map((f) => f.category)).size;
 
   return (
     <>
@@ -82,7 +83,7 @@ export default function HomePage() {
             <Link href="/foods" className="card" style={{ textDecoration: "none", color: "inherit" }}>
               <p className="data" style={{ fontSize: 32 }}>{c.foods}</p>
               <h3 style={{ margin: "4px 0" }}>Foods</h3>
-              <p style={{ color: "var(--ink-3)" }}>Twelve culinary categories</p>
+              <p style={{ color: "var(--ink-3)" }}>{categoryCount} culinary categories</p>
             </Link>
             <Link href="/compounds" className="card" style={{ textDecoration: "none", color: "inherit" }}>
               <p className="data" style={{ fontSize: 32 }}>{c.compounds}</p>

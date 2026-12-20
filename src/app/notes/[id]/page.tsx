@@ -7,6 +7,12 @@ import { getNoteDetail, listNotes } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const detail = getNoteDetail(id);
+  return detail ? { title: detail.note.name } : {};
+}
+
 export function generateStaticParams() {
   return listNotes().map((item) => ({ id: item.id }));
 }

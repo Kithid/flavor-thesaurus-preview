@@ -16,6 +16,12 @@ const PARAM_LABELS: Array<{ key: "temp" | "time" | "phOrSalinity" | "solventOrMe
   { key: "thermalMode", label: "Thermal Mode" },
 ];
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const detail = getTechniqueDetail(id);
+  return detail ? { title: detail.technique.name } : {};
+}
+
 export function generateStaticParams() {
   return listTechniques().map((item) => ({ id: item.id }));
 }

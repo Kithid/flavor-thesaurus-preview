@@ -19,7 +19,7 @@ export default function CompoundsPage() {
     <div className="editorial section">
       <p className="kicker">Catalog</p>
       <h1 className="page-title">Aroma compounds</h1>
-      <p className="dek">Seventy molecules with PubChem CIDs, formulas, and check-digit CAS numbers.</p>
+      <p className="dek">{items.length} molecules with PubChem CIDs, formulas, and check-digit CAS numbers.</p>
       <BrowseClient items={items} families={WHEEL_ORDER.map((id) => ({ id, name: FAMILIES[id].name }))} />
     </div>
   );

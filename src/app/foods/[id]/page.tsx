@@ -25,6 +25,12 @@ const BASIC_TASTE_META = [
   { key: "pungent", label: "Pungent", color: "#C2452D" },
 ] as const;
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const detail = getFoodDetail(id);
+  return detail ? { title: detail.food.name } : {};
+}
+
 export function generateStaticParams() {
   return listFoods().map((item) => ({ id: item.id }));
 }
@@ -35,6 +41,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
   if (!detail) notFound();
   const { food, compounds, techniques, pairings, avoidPairings = [], profile, dominantFamily, customFields } = detail;
   const receptorProfile = computeFoodReceptorProfile(food, compounds);
+  const isBeverage = Boolean(food.beverageStructure);
   const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
 
   const foodArt = getFoodArt(food.id, food.category);
@@ -137,12 +144,12 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
 
-      {/* Dosage & Kitchen Guidance + Substitutions */}
+      {/* Dosage guidance (kitchen or mixing) + Substitutions */}
       {(food.dosageGuidance || (food.substitutions && food.substitutions.length > 0)) ? (
         <section className="grid-2" style={{ marginTop: 20, gap: 16 }}>
           {food.dosageGuidance ? (
             <div className="card culinary-callout" style={{ padding: "18px 20px" }}>
-              <p className="kicker" style={{ marginTop: 0 }}>Dosage &amp; kitchen guidance</p>
+              <p className="kicker" style={{ marginTop: 0 }}>{isBeverage ? "Dosage & mixing guidance" : "Dosage & kitchen guidance"}</p>
               <p style={{ margin: 0, color: "var(--ink)" }}>{food.dosageGuidance}</p>
             </div>
           ) : null}
@@ -319,7 +326,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
 
       <section style={{ marginTop: 48 }}>
         <p className="kicker">Techniques</p>
-        <h2>How the kitchen changes it</h2>
+        <h2>{isBeverage ? "How technique changes it" : "How the kitchen changes it"}</h2>
         <div className="table-scroll">
           <table className="table">
             <thead>

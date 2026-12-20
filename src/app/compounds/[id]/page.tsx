@@ -14,6 +14,12 @@ import { getCompoundDetail, listCompounds } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const detail = getCompoundDetail(id);
+  return detail ? { title: detail.compound.name } : {};
+}
+
 export function generateStaticParams() {
   return listCompounds().map((item) => ({ id: item.id }));
 }
