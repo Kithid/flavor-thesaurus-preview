@@ -51,12 +51,12 @@ export default function HomePage() {
         />
         <AssetPicture className="hero-illo" name="hero-botanical-culinary" alt="" />
         <div className="hero-copy">
-          <p className="kicker">A flavor thesaurus of culinary aroma</p>
+          <p className="kicker">A field guide to flavor</p>
           <h1>
             What tastes good <em>together</em>, and why.
           </h1>
           <p className="dek">
-            Trace the molecules that perfume a strawberry, the roast that builds a crust, and the pairings that
+            A flavor thesaurus of culinary aroma. Trace the molecules that perfume a strawberry, the roast that builds a crust, and the pairings that
             chefs already trust.
           </p>
           <div style={{ marginTop: 28 }}>
