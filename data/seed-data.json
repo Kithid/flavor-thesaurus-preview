@@ -16,11 +16,11 @@
       "compounds": 86,
       "flavorNotes": 61,
       "techniques": 22,
-      "foodCompounds": 675,
+      "foodCompounds": 674,
       "compoundFlavorNotes": 226,
-      "foodTechniques": 307,
+      "foodTechniques": 297,
       "foodPairings": 592,
-      "avoidPairings": 51
+      "avoidPairings": 49
     },
     "version": "1.4.1",
     "notes": "v1.4.1 EU 14 Allergens Migration (100% backward-compatible with v1.4.0): migrated hospitalityMeta.allergens across all 171 entries from US Big 9 + sulfites to the 14 allergens of Regulation (EU) No 1169/2011, Annex II (as amended by Commission Delegated Regulation (EU) No 78/2014)—using stable IDs gluten, crustaceans, eggs, fish, peanuts, soybeans, milk, nuts, celery, mustard, sesame, sulphites, lupin, molluscs. Filled EU allergen gaps (celery, mustard-seed, dijon-mustard, oyster, sea-scallop, oats, toasted-barley, and all barley-based beers), respected Annex II statutory exemptions (distilled grain spirits exempt under point 1(d); fish gelatine/isinglass fining agents in beer and wine exempt under point 4(b); nutmeg and coconut excluded from Annex II(8) nuts), and aligned oats dietaryTags by removing gluten-free.",
@@ -34,8 +34,8 @@
     },
     "receptors": {
       "compoundsTagged": 86,
-      "directOralChemestheticCompounds": 25,
-      "retronasalOlfactoryCompounds": 61,
+      "directOralChemestheticCompounds": 26,
+      "retronasalOlfactoryCompounds": 60,
       "foodsWithReceptorOverrides": 29
     }
   },
@@ -242,7 +242,8 @@
         },
         {
           "substitute": "Yuzu juice",
-          "note": "Adds aromatic mandarin-grapefruit complexity in cocktails and crudo."
+          "note": "Adds aromatic mandarin-grapefruit complexity in cocktails and crudo.",
+          "foodId": "yuzu"
         }
       ],
       "persistenceCurve": {
@@ -1225,7 +1226,7 @@
         "berry",
         "savory-umami"
       ],
-      "dosageGuidance": "Keep ripe tomatoes at room temperature (chilling destroys cis-3-hexenol); slow-roast or simmer with olive oil to concentrate glutamate and dissolve beta-ionone.",
+      "dosageGuidance": "Keep ripe tomatoes at room temperature (chilling suppresses cis-3-hexenol volatile synthesis); slow-roast or simmer with olive oil to concentrate glutamate and dissolve beta-ionone.",
       "substitutions": [
         {
           "substitute": "Roasted red bell pepper",
@@ -3999,7 +4000,8 @@
       "substitutions": [
         {
           "substitute": "Prepared Dijon mustard",
-          "note": "Ready-made emulsified tang and nasal bite for dressings and pan sauces."
+          "note": "Ready-made emulsified tang and nasal bite for dressings and pan sauces.",
+          "foodId": "dijon-mustard"
         },
         {
           "substitute": "Horseradish",
@@ -4353,7 +4355,7 @@
         "buttery",
         "meaty-brothy"
       ],
-      "dosageGuidance": "Serve at room temperature on cheese boards, or crumble into warm sauces off-heat so volatile 2-heptanone stays aromatic rather than harsh; pair with sweet fruit or honey.",
+      "dosageGuidance": "Serve at room temperature on cheese boards, or crumble into warm sauces off-heat so volatile 2-heptanone stays aromatic rather than harsh; pair with sweet fruit or honey. Dietary note: PDO Roquefort and DOP Gorgonzola legally require animal rennet; verify microbial-rennet blue cheeses for vegetarian service.",
       "substitutions": [
         {
           "substitute": "Feta Cheese",
@@ -4380,7 +4382,6 @@
           "milk"
         ],
         "dietaryTags": [
-          "vegetarian",
           "gluten-free",
           "alcohol-free"
         ],
@@ -4424,7 +4425,8 @@
         },
         {
           "substitute": "Cream cheese or crème fraîche",
-          "note": "Milder cultured-dairy creaminess—add lemon zest for bright tang."
+          "note": "Milder cultured-dairy creaminess—add lemon zest for bright tang.",
+          "foodId": "creme-fraiche"
         }
       ],
       "culinaryStructure": {
@@ -4597,7 +4599,7 @@
         "milky-lactonic",
         "creamy-dairy"
       ],
-      "dosageGuidance": "Buy sheep's-milk feta stored in brine and pat dry before crumbling; taste before adding extra salt, or whip with olive oil and lemon for a silky dip.",
+      "dosageGuidance": "Buy sheep's-milk feta stored in brine and pat dry before crumbling; taste before adding extra salt, or whip with olive oil and lemon for a silky dip. Dietary note: Greek PDO Feta legally requires animal rennet; verify microbial-rennet producers for vegetarian service.",
       "substitutions": [
         {
           "substitute": "Fresh Goat Cheese (Chèvre)",
@@ -4623,7 +4625,6 @@
           "milk"
         ],
         "dietaryTags": [
-          "vegetarian",
           "gluten-free",
           "alcohol-free"
         ],
@@ -4859,7 +4860,7 @@
       "substitutions": [
         {
           "substitute": "Pancetta",
-          "note": "Uncured-smoke Italian pork belly—add a pinch of smoked paprika if smoke is needed."
+          "note": "Unsmoked salt-cured Italian pork belly—add a pinch of smoked paprika if smoke is needed."
         },
         {
           "substitute": "Shiitake Mushroom",
@@ -5145,7 +5146,8 @@
       "substitutions": [
         {
           "substitute": "Sea scallops",
-          "note": "Sweet, caramelized-sear shellfish alternative for butter and citrus sauces."
+          "note": "Sweet, caramelized-sear shellfish alternative for butter and citrus sauces.",
+          "foodId": "sea-scallop"
         },
         {
           "substitute": "Lobster or langoustine",
@@ -5203,7 +5205,7 @@
         "toasted-bread",
         "toasted-nut"
       ],
-      "dosageGuidance": "Air-dry salted skin uncovered in the fridge overnight and roast at 220 °C for crisp Maillard skin; pull breast at 68 °C and thighs at 78–82 °C.",
+      "dosageGuidance": "Air-dry salted skin uncovered in the fridge overnight and roast at 220 °C for crisp Maillard skin; pull breast at 68 °C and rest 10 min for carryover pasteurization (USDA instant-safe standard is 74 °C / 165 °F), and thighs at 78–82 °C.",
       "substitutions": [
         {
           "substitute": "Roasted Pork",
@@ -6120,7 +6122,7 @@
         "caramel-burnt-sugar",
         "charred-phenolic"
       ],
-      "dosageGuidance": "Splash against the hot edge of a wok to caramelize aromatics, or finish dishes off-heat to preserve delicate 4-ethylguaiacol and sotolon; reduce added salt accordingly.",
+      "dosageGuidance": "Splash against the hot edge of a wok to caramelize aromatics, or finish dishes off-heat to preserve delicate 4-ethylguaiacol and sotolon; reduce added salt accordingly. Dietary note: naturally brewed soy sauce contains ~1.5–2.5% ABV from fermentation; use certified 0.0% / halal alternatives for strict alcohol-free service.",
       "substitutions": [
         {
           "substitute": "Tamari",
@@ -6146,8 +6148,7 @@
         ],
         "dietaryTags": [
           "vegan",
-          "vegetarian",
-          "alcohol-free"
+          "vegetarian"
         ],
         "departments": [
           "kitchen"
@@ -6186,7 +6187,7 @@
         "caramel-burnt-sugar",
         "toasted-nut"
       ],
-      "dosageGuidance": "Dissolve miso into warm broth or sauces off-heat (below 75 °C) to protect delicate floral-fermented volatiles and live enzymes; choose white miso for sweetness and red miso for deep braises.",
+      "dosageGuidance": "Dissolve miso into warm broth or sauces off-heat (below 75 °C) to protect delicate floral-fermented volatiles and live enzymes; choose white miso for sweetness and red miso for deep braises. Allergen note: rice (kome) and pure-soy (hatcho) misos are gluten-free, whereas barley (mugi) and wheat-koji misos contain gluten.",
       "substitutions": [
         {
           "substitute": "Brewed Soy Sauce",
@@ -6255,7 +6256,6 @@
         "dietaryTags": [
           "vegan",
           "vegetarian",
-          "gluten-free",
           "alcohol-free"
         ],
         "departments": [
@@ -6493,7 +6493,7 @@
         "tart-acidic",
         "meaty-brothy"
       ],
-      "dosageGuidance": "Serve young, crisp kimchi raw as banchan, and reserve older, sourer kimchi (plus its brine) for stir-frying, jjigae stews, and fried rice.",
+      "dosageGuidance": "Serve young, crisp kimchi raw as banchan, and reserve older, sourer kimchi (plus its brine) for stir-frying, jjigae stews, and fried rice. Allergen note: traditional baechu kimchi uses salted fermented shrimp (saeujeot) and fish sauce; vegan/shellfish-free versions are made without seafood.",
       "substitutions": [
         {
           "substitute": "Fermented Sauerkraut",
@@ -6502,7 +6502,8 @@
         },
         {
           "substitute": "Gochujang + pickled radish",
-          "note": "Captures sweet-spicy fermented heat and crisp tang."
+          "note": "Captures sweet-spicy fermented heat and crisp tang.",
+          "foodId": "gochujang"
         }
       ],
       "culinaryStructure": {
@@ -6514,6 +6515,7 @@
       },
       "hospitalityMeta": {
         "allergens": [
+          "crustaceans",
           "fish"
         ],
         "dietaryTags": [
@@ -6905,8 +6907,8 @@
       "name": "Amber Caramel",
       "category": "Sweets & Chocolates",
       "subcategory": "Confections",
-      "flavorProfile": "Toasted-sugar sweetness, buttery, lightly bitter-roasty",
-      "description": "Pyrolyzed sugar bursting with furaneol, maltol, and diacetyl—heightened dramatically by flaky salt, coffee, or apple.",
+      "flavorProfile": "Toasted-sugar sweetness, amber-roasted, lightly bitter-caramelic",
+      "description": "Pyrolyzed sugar bursting with furaneol, maltol, and caramelic volatiles—heightened dramatically by flaky salt, coffee, or apple. Pure dry-caramelized sugar is dairy-free and vegan; butter- or cream-enriched caramel sauces contain milk and are not vegan.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -6932,7 +6934,7 @@
         "toasted-nut",
         "bitter-earthy"
       ],
-      "dosageGuidance": "Cook sugar to deep amber (170–178 °C) for complex bittersweet balance rather than cloying sweetness, then immediately arrest cooking with warm cream, butter, or a pinch of salt.",
+      "dosageGuidance": "Cook sugar to deep amber (170–178 °C) for complex bittersweet balance rather than cloying sweetness. For dairy-free/vegan caramel, arrest cooking with hot water, coconut cream, or a pinch of salt; finishing with butter or heavy cream yields classic dairy caramel (contains milk and is not vegan).",
       "substitutions": [
         {
           "substitute": "Dark Molasses",
@@ -6946,7 +6948,7 @@
         }
       ],
       "culinaryStructure": {
-        "fat": "medium",
+        "fat": "low",
         "texture": "glossy, viscous, bittersweet lacquer",
         "seasonality": [
           "year-round"
@@ -7148,7 +7150,7 @@
       "name": "Black Tea",
       "category": "Non-Alcoholic Beverages",
       "subcategory": "Teas",
-      "flavorProfile": "Malty, floral-bergamot, briskly tannic and lightly smoky",
+      "flavorProfile": "Malty, floral-honeyed, briskly tannic and lightly smoky",
       "description": "Oxidation develops floral linalool, geraniol, and malty aldehydes that harmonize with lemon, cardamom, and milk.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
@@ -7179,7 +7181,7 @@
       "dosageGuidance": "Steep at 92–98 °C for 3–4 minutes to extract floral linalool/geraniol and balanced tannins; infuse directly in warm milk, cream, or high-proof spirits (15–30 min) for custards and cocktails.",
       "substitutions": [
         {
-          "substitute": "Green Tea (Sencha / Matcha)",
+          "substitute": "Japanese Sencha Green Tea",
           "foodId": "green-tea",
           "note": "Grassy, umami-rich alternative with lighter tannic structure."
         },
@@ -7290,7 +7292,7 @@
         "bitter-earthy",
         "blossom-lavender"
       ],
-      "dosageGuidance": "Steep sencha gently at 70–80 °C for 1–2 minutes (boiling water scorches catechins into harsh bitterness); sift culinary or ceremonial matcha before whisking into batters, cream, or cocktails.",
+      "dosageGuidance": "Steep sencha gently at 70–80 °C for 1–2 minutes (boiling water scorches catechins into harsh bitterness); infuse cold-steeped leaves into broths, dashi, or light syrups to preserve grassy-marine freshness.",
       "substitutions": [
         {
           "substitute": "Black Tea",
@@ -7414,7 +7416,8 @@
         },
         {
           "substitute": "Rye whiskey",
-          "note": "Drier, spicier grain backbone for cocktails and savory pan sauces."
+          "note": "Drier, spicier grain backbone for cocktails and savory pan sauces.",
+          "foodId": "rye-whiskey"
         }
       ],
       "persistenceCurve": {
@@ -7520,7 +7523,8 @@
       "substitutions": [
         {
           "substitute": "Dry white wine or dry vermouth",
-          "note": "Comparable alcohol-and-acid deglazing lift, though less umami."
+          "note": "Comparable alcohol-and-acid deglazing lift, though less umami.",
+          "foodId": "dry-vermouth"
         },
         {
           "substitute": "Shaoxing wine",
@@ -7822,7 +7826,7 @@
         "fresh-cut-grass",
         "green-bell-pepper"
       ],
-      "dosageGuidance": "Serve chilled at 8-10 °C in a tulip white wine glass; in cooking, use for quick shellfish deglazes and herb-butter reductions without prolonged boiling.",
+      "dosageGuidance": "Serve chilled at 7–9 °C in a tulip white wine glass; in cooking, use for quick shellfish deglazes and herb-butter reductions without prolonged boiling. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Dry Riesling",
@@ -7893,8 +7897,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -7935,7 +7937,7 @@
         "cedar-woody",
         "warm-baking-spice"
       ],
-      "dosageGuidance": "Serve lightly chilled at 14-16 °C in a wide-bowled Burgundy glass; excels in gentle mushroom, duck, or shallot pan reductions.",
+      "dosageGuidance": "Serve lightly chilled at 14-16 °C in a wide-bowled Burgundy glass; excels in gentle mushroom, duck, or shallot pan reductions. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Dry Provence Rosé",
@@ -8006,8 +8008,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8049,7 +8049,7 @@
         "cocoa-malty",
         "vanilla-sweet"
       ],
-      "dosageGuidance": "Serve at 17-18 °C after 30-60 min decanting; pair with protein- and fat-rich seared beef or hard aged cheeses to soften firm tannins.",
+      "dosageGuidance": "Serve at 16–18 °C after 30-60 min decanting; pair with protein- and fat-rich seared beef or hard aged cheeses to soften firm tannins. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Syrah / Shiraz",
@@ -8120,8 +8120,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8164,7 +8162,7 @@
         "toasted-nut",
         "toasted-bread"
       ],
-      "dosageGuidance": "Serve cool (not ice-cold) at 11-13 °C in a wide white glass so oak and diacetyl aromatics open; ideal alongside brown-butter sauces and roast poultry.",
+      "dosageGuidance": "Serve cool (not ice-cold) at 10–12 °C in a wide white glass so oak and diacetyl aromatics open; ideal alongside brown-butter sauces and roast poultry. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Brut Champagne / Sparkling Wine",
@@ -8235,8 +8233,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8277,7 +8273,7 @@
         "blossom-lavender",
         "damp-soil"
       ],
-      "dosageGuidance": "Serve chilled at 8-10 °C; its high acidity and aromatic fruit lift cut through rich pork, duck, and spicy ginger-chili dishes without clashing.",
+      "dosageGuidance": "Serve chilled at 7–9 °C; its high acidity and aromatic fruit lift cut through rich pork, duck, and mildly spiced ginger dishes (for fiery capsaicin heat, choose off-dry Riesling with residual sugar to buffer the burn). Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Sauvignon Blanc",
@@ -8348,8 +8344,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8391,7 +8385,7 @@
         "violet",
         "cedar-woody"
       ],
-      "dosageGuidance": "Serve at 16-18 °C; matches pepper-crusted meats, charred lamb, and smoky braises via shared rotundone and phenolic smoke.",
+      "dosageGuidance": "Serve at 16-18 °C; matches pepper-crusted meats, charred lamb, and smoky braises via shared rotundone and phenolic smoke. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Cabernet Sauvignon",
@@ -8465,8 +8459,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8506,7 +8498,7 @@
         "orchard-banana",
         "toasted-nut"
       ],
-      "dosageGuidance": "Serve well chilled at 7-9 °C in a tulip glass (not a narrow flute) to release brioche aromatics; carbonation and acidity scrub salty, fried, and briny foods clean.",
+      "dosageGuidance": "Serve well chilled at 6–8 °C in a tulip glass (not a narrow flute) to release brioche aromatics; carbonation and acidity scrub salty, fried, and briny foods clean. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Dry Riesling",
@@ -8566,7 +8558,7 @@
         "acidity": "high",
         "tannin": "none",
         "body": "light",
-        "sweetnessRS": "bone-dry",
+        "sweetnessRS": "dry",
         "oak": "neutral",
         "effervescence": "sparkling",
         "servingTempC": "6–8 °C",
@@ -8577,8 +8569,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8618,7 +8608,7 @@
         "rose",
         "savory-herb"
       ],
-      "dosageGuidance": "Serve chilled at 8-10 °C; bridges Mediterranean tomato, olive oil, garlic, and grilled seafood dishes where reds overpower and whites feel thin.",
+      "dosageGuidance": "Serve chilled at 8-10 °C; bridges Mediterranean tomato, olive oil, garlic, and grilled seafood dishes where reds overpower and whites feel thin. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Sauvignon Blanc",
@@ -8689,8 +8679,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8730,7 +8718,7 @@
         "meaty-brothy",
         "maple-fenugreek"
       ],
-      "dosageGuidance": "Serve cold at 7-9 °C from a freshly opened bottle; splash 15-30 mL into cream soups, mushroom sautés, or shellfish pans right before serving.",
+      "dosageGuidance": "Serve cold at 6–8 °C from a freshly opened bottle; splash 15-30 mL into cream soups, mushroom sautés, or shellfish pans right before serving. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Dry Vermouth",
@@ -8801,8 +8789,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8845,7 +8831,7 @@
         "sweet-orange",
         "stone-fruit"
       ],
-      "dosageGuidance": "Serve slightly cool at 12-15 °C; pairs effortlessly with blue cheese, toasted walnuts, dark chocolate tarts, or as a glossy pan glaze for duck.",
+      "dosageGuidance": "Serve slightly cool at 12-15 °C; pairs effortlessly with blue cheese, toasted walnuts, dark chocolate tarts, or as a glossy pan glaze for duck. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Sweet Vermouth (Rosso)",
@@ -8920,8 +8906,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -8964,17 +8948,17 @@
         "tropical",
         "savory-herb"
       ],
-      "dosageGuidance": "Serve at 7-9 °C in a tulip or IPA glass; avoid reducing in cooking (isohumulones concentrate into harsh bitterness)—pair alongside spicy, fatty, or cheddar-rich dishes.",
+      "dosageGuidance": "Serve at 5–7 °C in a tulip or IPA glass; avoid reducing in cooking (isohumulones concentrate into harsh bitterness)—pair alongside spicy, fatty, or cheddar-rich dishes.",
       "substitutions": [
         {
           "substitute": "Hazy New England IPA",
           "foodId": "hazy-ipa",
-          "note": "Direct general IPA equivalent."
+          "note": "Softer bitterness with juicier tropical hop aromatics."
         },
         {
-          "substitute": "Hazy New England IPA",
-          "foodId": "hazy-ipa",
-          "note": "Softer bitterness with juicier tropical hop aromatics."
+          "substitute": "Czech Pilsner",
+          "foodId": "czech-pilsner",
+          "note": "Crisp, hop-bitter lager swap when lower alcohol and a cleaner malt finish are preferred."
         }
       ],
       "persistenceCurve": {
@@ -9969,7 +9953,7 @@
         "caramel-burnt-sugar",
         "lemon-zest"
       ],
-      "dosageGuidance": "Sip neat at room temperature with orange and sal de gusano, or use 15-30 mL as a smoky split-base in citrus cocktails and charred-pineapple glazes. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
+      "dosageGuidance": "Sip neat at room temperature with orange and sal de gusano, or use 15-30 mL as a smoky split-base in citrus cocktails and charred-pineapple glazes. Note: perceived \"sweetness\" is largely retronasal aroma (cooked-agave esters, furanones, terpenes); gustatory sugar is low (no added sugar in straight spirit).",
       "substitutions": [
         {
           "substitute": "Peated Islay Scotch",
@@ -10197,7 +10181,7 @@
         "vanilla-sweet",
         "bitter-earthy"
       ],
-      "dosageGuidance": "Refrigerate after opening and use within 4-6 weeks; anchors Manhattans and Negronis and enriches braised short-rib or cherry pan sauces.",
+      "dosageGuidance": "Refrigerate after opening and use within 4-6 weeks; anchors Manhattans and Negronis and enriches braised short-rib or cherry pan sauces. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Tawny Port",
@@ -10273,8 +10257,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -10289,7 +10271,7 @@
       "category": "Spirits & Liqueurs",
       "subcategory": "Aromatized Wine",
       "flavorProfile": "Crisp white wine, alpine herbs, citrus zest, elderflower and clean bitter finish",
-      "description": "Bone-dry fortified white wine aromatized with chamomile, wormwood, thyme, citrus peel, and floral botanicals.",
+      "description": "Dry fortified white wine (typically 25–45 g/L sugar, drier than sweet rosso vermouth) aromatized with chamomile, wormwood, thyme, citrus peel, and floral botanicals.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -10315,7 +10297,7 @@
         "blossom-lavender",
         "bitter-earthy"
       ],
-      "dosageGuidance": "Store refrigerated after opening; an indispensable chef's deglazing liquid for chicken, shallots, and seafood because its botanicals survive gentle simmering better than delicate table wines.",
+      "dosageGuidance": "Store refrigerated after opening; an indispensable chef's deglazing liquid for chicken, shallots, and seafood because its botanicals survive gentle simmering better than delicate table wines. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Dry Fino Sherry",
@@ -10380,7 +10362,7 @@
         "acidity": "high",
         "tannin": "none",
         "body": "light",
-        "sweetnessRS": "bone-dry",
+        "sweetnessRS": "dry",
         "oak": "none",
         "effervescence": "still",
         "servingTempC": "6–8 °C",
@@ -10391,8 +10373,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -10546,7 +10526,7 @@
         "clove-spicy",
         "tropical"
       ],
-      "dosageGuidance": "Add to bananas Foster, pineapple glazes, or spiced cakes off-heat (or flambé briefly); in cocktails, pairs seamlessly with lime, ginger, and aromatic bitters. Note: perceived \"sweetness\" is largely retronasal aroma (vanillin, lactones, esters); gustatory sugar is low (no added sugar in straight spirit).",
+      "dosageGuidance": "Add to bananas Foster, pineapple glazes, or spiced cakes off-heat (or flambé briefly); in cocktails, pairs seamlessly with lime, ginger, and aromatic bitters. Note: unsweetened aged rums are dry (0 g/L sugar, with perceived sweetness from oak vanillin, lactones, and esters), while many commercial dark rums include up to 20 g/L added dosage (off-dry).",
       "substitutions": [
         {
           "substitute": "Oak-Aged Bourbon",
@@ -10666,7 +10646,7 @@
       "dosageGuidance": "Sift 2 g per 60-70 mL of 70-75 °C water (never boiling, which scorches catechins into harsh bitterness) and whisk vigorously; fold into white chocolate, yuzu pastry creams, or sesame financiers.",
       "substitutions": [
         {
-          "substitute": "Green Tea (Sencha / Matcha)",
+          "substitute": "Japanese Sencha Green Tea",
           "foodId": "green-tea",
           "note": "Lighter steeped infusion when whole-leaf matcha powder is unavailable."
         },
@@ -10752,7 +10732,7 @@
       "category": "Non-Alcoholic Beverages",
       "subcategory": "Cold-Extracted Coffee",
       "flavorProfile": "Smooth dark cocoa, toasted hazelnut, low-acid molasses and lingering coffee roast",
-      "description": "12-18 hour ambient/cold water coffee extraction that captures water-soluble caffeine, roasted pyrazines, and 2-furfurylthiol while extracting dramatically fewer sharp chlorogenic acids than hot espresso.",
+      "description": "12-18 hour ambient/cold water coffee extraction that captures water-soluble caffeine, roasted pyrazines, and 2-furfurylthiol while yielding lower titratable acidity and fewer bitter thermal breakdown acids than hot-brewed coffee or espresso.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -11000,7 +10980,7 @@
         "pungent-heat",
         "sweet-orange"
       ],
-      "dosageGuidance": "Serve chilled at 4-6 °C as a high-acid zero-proof pairing for dumplings, fried chicken, or fatty pork; can also stand in for light vinegar in bright dressings.",
+      "dosageGuidance": "Serve chilled at 4-6 °C as a high-acid zero-proof pairing for dumplings, fried chicken, or fatty pork; can also stand in for light vinegar in bright dressings. Dietary note: raw kombucha contains trace fermentation alcohol (~0.4% ABV) and is not strictly 0.0% ABV.",
       "substitutions": [
         {
           "substitute": "Lambic / Gueuze",
@@ -11071,8 +11051,7 @@
         "dietaryTags": [
           "vegan",
           "vegetarian",
-          "gluten-free",
-          "alcohol-free"
+          "gluten-free"
         ],
         "departments": [
           "bar"
@@ -11928,7 +11907,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Long",
+        "finishLabel": "Medium",
         "note": "Ethanol and spicy 4-vinylguaiacol/eugenol lift hit briskly, followed by dry charred-oak lactones and peppery warmth."
       },
       "beverageStructure": {
@@ -11960,7 +11939,7 @@
       "category": "Spirits & Liqueurs",
       "subcategory": "Agave Spirit",
       "flavorProfile": "Roasted blue agave, crisp white pepper, lime zest, green vegetal earth, and bright mineral snap",
-      "description": "Unaged 100% Weber Blue Agave spirit distilled in Jalisco, showcasing pure cooked-agave sweetness, citrus-terpene lift, and peppery herbal brightness without oak influence.",
+      "description": "Unaged 100% Weber Blue Agave spirit distilled primarily in Jalisco (within Mexico's official Tequila Denomination of Origin), showcasing pure cooked-agave sweetness, citrus-terpene lift, and peppery herbal brightness without oak influence.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -12043,7 +12022,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Medium",
+        "finishLabel": "Short",
         "note": "Crisp agave esters and bright citrus-pepper terpenes peak rapidly and finish clean with light mineral warmth."
       },
       "beverageStructure": {
@@ -12161,7 +12140,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Long",
+        "finishLabel": "Medium",
         "note": "Velvety grape esters and dried-apricot beta-damascenone open smoothly into a long French oak, vanilla, and rancio finish."
       },
       "beverageStructure": {
@@ -12276,7 +12255,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Medium",
+        "finishLabel": "Short",
         "note": "Bright fermentation esters and light sugarcane sweetness flash cleanly with a brisk, dry ethanol fade."
       },
       "beverageStructure": {
@@ -12308,7 +12287,7 @@
       "category": "Spirits & Liqueurs",
       "subcategory": "Bitter Liqueur",
       "flavorProfile": "Bittersweet burnt caramel, Mediterranean bitter orange, licorice root, warm baking spice, and herbal alpine finish",
-      "description": "Medium-bodied Sicilian herbal digestif macerated with citrus peel, gentian, licorice, rosemary, and warm spices over a dark caramel base—the indispensable bridge in Black Manhattans and Paper Planes.",
+      "description": "Medium-bodied Sicilian herbal digestif macerated with citrus peel, gentian, licorice, rosemary, and warm spices over a dark caramel base—the indispensable bridge in Black Manhattans and Sicilian Sours.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -12394,7 +12373,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Long",
+        "finishLabel": "Medium",
         "note": "Velvety burnt-caramel sweetness and sweet-orange peel open smoothly, giving way to a lingering gentian-herbal bitter digestif finish."
       },
       "beverageStructure": {
@@ -12506,7 +12485,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Medium",
+        "finishLabel": "Short",
         "note": "Explosive d-limonene orange oil and linalool blossom hit immediately over a crisp, clean bittersweet peel finish."
       },
       "beverageStructure": {
@@ -12617,7 +12596,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Medium",
+        "finishLabel": "Short",
         "note": "Juicy candied-orange top note and gentle acidity glide into a soft, approachable bittersweet rhubarb-herbal fade."
       },
       "beverageStructure": {
@@ -12649,7 +12628,7 @@
       "category": "Sweets & Chocolates",
       "subcategory": "Cocktail Syrups",
       "flavorProfile": "Silky sweet almond milk, marzipan benzaldehyde, orange-flower blossom, and creamy nutty richness",
-      "description": "Emulsified sweet almond syrup perfumed with orange-flower water and a touch of brandy or neutral spirit, prized as the lush nutty-floral sweetener of Mai Tais, Japanese Cocktails, and zero-proof sours.",
+      "description": "Emulsified sweet almond syrup perfumed with orange-flower water (commercial bar syrups are 0% ABV; some traditional house recipes add a small splash of brandy or neutral spirit as a preservative), prized as the lush nutty-floral sweetener of Mai Tais, Japanese Cocktails, and zero-proof sours.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -12727,7 +12706,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Medium",
+        "finishLabel": "Short",
         "note": "Instant marzipan benzaldehyde and orange-blossom perfume coat the palate with silky almond-oil sweetness."
       },
       "beverageStructure": {
@@ -12768,7 +12747,7 @@
       "id": "maraschino-liqueur",
       "name": "Maraschino Liqueur",
       "category": "Spirits & Liqueurs",
-      "subcategory": "Fruit & Nut Liqueur",
+      "subcategory": "Fruit Liqueur",
       "flavorProfile": "Dry tart Marasca cherry pit, nutty almond-benzaldehyde, delicate violet-floral lift, and crisp woody-herbal finish",
       "description": "Clear, dry-leaning Dalmatian liqueur distilled from crushed Marasca cherries and their pits (Luxardo style), delivering complex bitter-almond, floral, and dry cherry funk to Aviations, Last Words, and Hemingway Daiquiris.",
       "source": {
@@ -12860,7 +12839,7 @@
         "tannin": "none",
         "body": "medium",
         "sweetnessRS": "sweet",
-        "oak": "neutral",
+        "oak": "none",
         "effervescence": "still",
         "servingTempC": "Ambient / Modifier",
         "cocktailRole": "modifier"
@@ -12913,7 +12892,7 @@
         "cedar-woody",
         "anise-licorice"
       ],
-      "dosageGuidance": "Decant young Barolo 1–2 hours and serve at 16–18 °C in a wide-bowl Burgundy/Nebbiolo stem; always pair with rich fat, collagen, or aged cheese to buffer formidable tannins.",
+      "dosageGuidance": "Decant young Barolo 1–2 hours and serve at 16–18 °C in a wide-bowl Burgundy/Nebbiolo stem; always pair with rich fat, collagen, or aged cheese to buffer formidable tannins. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Sangiovese (Chianti Classico)",
@@ -12969,7 +12948,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Extended",
+        "finishLabel": "Long",
         "note": "Fragrant rose petal and tart cherry lift immediately, then brisk tartaric acid and architectural Nebbiolo tannins grip the palate for well over a minute."
       },
       "beverageStructure": {
@@ -12988,8 +12967,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13032,7 +13009,7 @@
         "cedar-woody",
         "tart-acidic"
       ],
-      "dosageGuidance": "Serve at 16–18 °C; its high natural acidity mirrors ripe tomato sauces without turning metallic or flabby, making it one of the most versatile by-the-glass food wines on a list.",
+      "dosageGuidance": "Serve at 16–18 °C; its high natural acidity mirrors ripe tomato sauces without turning metallic or flabby, making it one of the most versatile by-the-glass food wines on a list. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Nebbiolo (Barolo)",
@@ -13088,7 +13065,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Long",
+        "finishLabel": "Medium",
         "note": "Mouthwatering tartaric acid and sour-cherry fruit surge cleanly into a dry, savory herbal-tannin finish."
       },
       "beverageStructure": {
@@ -13107,8 +13084,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13150,7 +13125,7 @@
         "damp-soil",
         "blossom-lavender"
       ],
-      "dosageGuidance": "Serve briskly chilled at 8–10 °C; its zero-oak, high-acid saline snap cuts cleanly through raw oysters, beurre blanc, and goat cheese where oaked Chardonnay would clash.",
+      "dosageGuidance": "Serve briskly chilled at 8–10 °C; its zero-oak, high-acid saline snap cuts cleanly through raw oysters, beurre blanc, and goat cheese where oaked Chardonnay would clash. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Albariño",
@@ -13221,8 +13196,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13264,7 +13237,7 @@
         "blossom-lavender",
         "sweet-orange"
       ],
-      "dosageGuidance": "Serve chilled at 8–10 °C; its slight pithy-saline finish handles both delicate raw shellfish and garlicky-herbal seafood preparations with ease.",
+      "dosageGuidance": "Serve chilled at 8–10 °C; its slight pithy-saline finish handles both delicate raw shellfish and garlicky-herbal seafood preparations with ease. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Chablis (Unoaked Chardonnay)",
@@ -13335,8 +13308,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13378,7 +13349,7 @@
         "tart-acidic",
         "damp-soil"
       ],
-      "dosageGuidance": "Serve lightly chilled at 12–14 °C; low tannins and lively red-berry acidity let it cross over cleanly into seafood (salmon, tuna) and spiced poultry where heavy reds clash.",
+      "dosageGuidance": "Serve lightly chilled at 12–14 °C; low tannins and lively red-berry acidity let it cross over cleanly into seafood (salmon, tuna) and spiced poultry where heavy reds clash. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Pinot Noir",
@@ -13452,8 +13423,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13496,7 +13465,7 @@
         "vanilla-sweet",
         "blossom-lavender"
       ],
-      "dosageGuidance": "Serve chilled at 8–10 °C in small 2–3 oz pours; pair with salty blue cheese (Roquefort) for classic sweet-salty contrast, or desserts less sweet than the wine itself.",
+      "dosageGuidance": "Serve chilled at 8–10 °C in small 2–3 oz pours; pair with salty blue cheese (Roquefort) for classic sweet-salty contrast, or desserts less sweet than the wine itself. Dietary note: verify producer fining—traditional wines may be fined with egg white, casein (milk), gelatin, or isinglass; choose unfined or certified vegan-fined bottlings for vegan/vegetarian service.",
       "substitutions": [
         {
           "substitute": "Tawny Port",
@@ -13548,7 +13517,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Extended",
+        "finishLabel": "Long",
         "note": "Viscous honeyed apricot, marmalade, and saffron-sotolon coat the palate while high acidity sustains a long, radiant finish."
       },
       "beverageStructure": {
@@ -13567,8 +13536,6 @@
           "sulphites"
         ],
         "dietaryTags": [
-          "vegan",
-          "vegetarian",
           "gluten-free"
         ],
         "departments": [
@@ -13741,7 +13708,7 @@
         "tart-acidic",
         "buttery"
       ],
-      "dosageGuidance": "Use cold for tzatziki, raita, and plated swooshes, or as an enzymatic marinade tenderizer with garlic, cumin, and lemon; fold into hot sauces only off-heat to prevent protein curdling.",
+      "dosageGuidance": "Use cold for tzatziki, raita, and plated swooshes, or as a gentle lactic-acid marinade tenderizer with garlic, cumin, and lemon; fold into hot sauces only off-heat to prevent protein curdling.",
       "substitutions": [
         {
           "substitute": "Crème Fraîche",
@@ -14171,7 +14138,7 @@
       "category": "Fermented & Condiments",
       "subcategory": "Condiments",
       "flavorProfile": "Sharp nasal isothiocyanate heat, crisp white-wine/verjus acidity, salty tang, and silky emulsifying body",
-      "description": "Finely milled brown/black Brassica juncea mustard seeds blended with verjus or white wine and salt—the indispensable French kitchen emulsifier for vinaigrettes, pan sauces, charcuterie, and roasted meats.",
+      "description": "Finely milled brown (Brassica juncea) or black (Brassica nigra) mustard seeds blended with verjus or white wine and salt—the indispensable French kitchen emulsifier for vinaigrettes, pan sauces, charcuterie, and roasted meats.",
       "source": {
         "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
         "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -14315,7 +14282,7 @@
         {
           "substitute": "Smoked Paprika (Pimentón)",
           "foodId": "smoked-paprika",
-          "note": "Provides smoky red-pepper depth alongside soy sauce for a soy-free/milder riff."
+          "note": "Provides smoky red-pepper depth alongside salt and a splash of vinegar (or coconut aminos) for a soy-free, milder riff."
         }
       ],
       "persistenceCurve": {
@@ -14357,7 +14324,7 @@
           }
         ],
         "precision": "typical-estimate",
-        "finishLabel": "Long",
+        "finishLabel": "Medium",
         "note": "Sweet-savory fermented umami arrives first, followed by a slow-building, lingering capsaicin warmth."
       },
       "culinaryStructure": {
@@ -15374,7 +15341,7 @@
             "trigeminal-mucosa"
           ],
           "note": "Also activates TRPV1 vanilloid receptors on trigeminal nociceptors at higher raw-garlic concentrations, reinforcing its lingering oral burn.",
-          "source": "Bautista et al. (2005), PNAS 102(34):12248-12252 (PMID: 16103371, DOI: 10.1073/pnas.0505356102)"
+          "source": "Macpherson et al. (2005), Curr Biol 15(10):929-934 (PMID: 15916949, DOI: 10.1016/j.cub.2005.04.018)"
         }
       ]
     },
@@ -16417,7 +16384,7 @@
             "trigeminal-mucosa"
           ],
           "note": "Co-activates trigeminal TRPA1 channels, contributing a crisp, slightly antiseptic herbal edge.",
-          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+          "source": "Lee et al. (2008), Br J Pharmacol 153(8):1739-1749 (PMID: 18334983, DOI: 10.1038/bjp.2008.85)"
         }
       ]
     },
@@ -16478,7 +16445,7 @@
             "trigeminal-mucosa"
           ],
           "note": "Co-activates trigeminal TRPA1 channels at culinary concentrations, adding a brisk peppery edge to fresh and dried oregano.",
-          "source": "Xu et al. (2006), Nat Neurosci 9(5):628-635 (PMID: 16617338, DOI: 10.1038/nn1692)"
+          "source": "Lee et al. (2008), Br J Pharmacol 153(8):1739-1749 (PMID: 18334983, DOI: 10.1038/bjp.2008.85)"
         }
       ]
     },
@@ -16507,7 +16474,7 @@
         "water": "low",
         "ethanol": "high",
         "fat": "high",
-        "note": "Lipophilic terpene alcohol; extracts cleanly into spirits, syrups with alcohol, and chocolate fat."
+        "note": "Lipophilic terpene alcohol (CID 16666 depicts (-)-menthol, the natural cooling enantiomer); extracts cleanly into spirits, syrups with alcohol, and chocolate fat."
       },
       "volatility": {
         "level": "moderate",
@@ -16690,7 +16657,7 @@
         "water": "low",
         "ethanol": "high",
         "fat": "high",
-        "note": "Hydrophobic aldehyde; dissolves into oils, coconut milk fat, and spirits."
+        "note": "Hydrophobic aldehyde (naturally an E/Z mixture of geranial and neral; CID 638011 depicts (E)-citral); dissolves into oils, coconut milk fat, and spirits."
       },
       "volatility": {
         "level": "moderate",
@@ -16813,7 +16780,7 @@
     {
       "id": "cuminaldehyde",
       "name": "Cuminaldehyde",
-      "chemicalClass": "Monoterpene aldehyde",
+      "chemicalClass": "Aromatic monoterpenoid aldehyde",
       "casNumber": "122-03-2",
       "formula": "C10H12O",
       "pubchemCid": 326,
@@ -17612,7 +17579,7 @@
             "trigeminal-mucosa"
           ],
           "note": "Formed from 6-gingerol during cooking and drying; retains mild vanilloid TRPV1 agonism with substantially softer heat than fresh gingerol while contributing warm sweet-spiced retronasal aroma.",
-          "source": "Dedov et al. (2002), Br J Pharmacol 137(6):793-798 (PMID: 12411409, DOI: 10.1038/sj.bjp.0704925)"
+          "source": "Liu & Simon (1996), J Neurophysiol 76(3):1858-1869 (PMID: 8890298, DOI: 10.1152/jn.1996.76.3.1858)"
         },
         {
           "receptor": "TRPA1",
@@ -17623,7 +17590,7 @@
             "trigeminal-mucosa"
           ],
           "note": "Exhibits weak auxiliary activation of trigeminal TRPA1 channels at higher concentrations, complementing its gentle TRPV1 warmth.",
-          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+          "source": "Yue et al. (2013), J Neurophysiol 110(3):658-671 (PMID: 23657286, DOI: 10.1152/jn.00754.2012)"
         }
       ]
     },
@@ -17757,13 +17724,15 @@
       },
       "receptors": [
         {
-          "receptor": "OR",
-          "pathway": "olfactory",
-          "sensation": "Retronasal earthy turmeric & warm bitter aroma",
-          "potency": "primary",
-          "primaryRegions": [],
-          "note": "Volatile aroma molecule (curcuminoid) perceived retronasally via human olfactory GPCRs (OR) as vapors ascend through the nasopharynx—does not directly activate tongue taste buds.",
-          "source": "Shepherd (2006), Nature 444(7117):316-321 (PMID: 17108956, DOI: 10.1038/nature05405)"
+          "receptor": "TRPA1",
+          "pathway": "chemesthetic",
+          "sensation": "Mild non-volatile earthy-bitter warmth & TRPA1 modulation",
+          "potency": "secondary",
+          "primaryRegions": [
+            "trigeminal-mucosa"
+          ],
+          "note": "Non-volatile diarylheptanoid polyphenol pigment (turmeric's volatile aroma comes from sesquiterpenes such as ar-turmerone, not curcumin). Curcumin acts directly on the oral mucosa by activating and desensitizing TRPA1 channels alongside contributing bitter-earthy polyphenol taste.",
+          "source": "Leamy et al. (2011), Neurosci Lett 503(3):157-162 (PMID: 21855605, DOI: 10.1016/j.neulet.2011.07.054)"
         }
       ]
     },
@@ -17841,7 +17810,7 @@
         "water": "low",
         "ethanol": "high",
         "fat": "high",
-        "note": "Lipophilic terpene ketone whose mirror isomers smell like spearmint (R) or caraway/dill (S)."
+        "note": "Lipophilic terpene ketone (CID 7439 depicts racemic (±)-carvone; its mirror isomers smell like spearmint (R) or caraway/dill (S))."
       },
       "volatility": {
         "level": "moderate",
@@ -18213,10 +18182,10 @@
         "mouth-filling"
       ],
       "solubility": {
-        "water": "high",
+        "water": "low",
         "ethanol": "low",
         "fat": "low",
-        "note": "Water-soluble amino acid (especially as glutamate salts); extracts into stocks, sauces, and braising liquids."
+        "note": "Free zwitterionic L-glutamic acid is sparingly soluble in cold water (~8.6 g/L at 25 °C), while its sodium and potassium glutamate salts (such as MSG) are highly water-soluble and extract readily into stocks, sauces, and braising liquids."
       },
       "volatility": {
         "level": "low",
@@ -18618,7 +18587,7 @@
             "soft-palate"
           ],
           "note": "Volatile acetic acid vapor stimulates trigeminal TRPA1 nerve endings in the oral and nasopharyngeal mucosa, giving vinegars their sharp retronasal lift alongside OTOP1 sourness.",
-          "source": "Bandell et al. (2004), Neuron 41(6):849-857 (PMID: 15046718, DOI: 10.1016/s0896-6273(04)00150-3)"
+          "source": "Wang et al. (2011), J Gen Physiol 137(6):493-505 (PMID: 21576376, DOI: 10.1085/jgp.201110615)"
         }
       ]
     },
@@ -21716,7 +21685,7 @@
       "id": "oak-barrel-aging",
       "name": "Oak Barrel Aging",
       "category": "Extraction / Oxidation",
-      "mechanism": "Slow micro-oxygenation and extraction from toasted oak staves infuse spirits and wines with vanillin, gamma-nonalactone (whisky lactone), guaiacol, and sotolon.",
+      "mechanism": "Slow micro-oxygenation and extraction from toasted oak staves infuse spirits and wines with vanillin, whisky lactone (oak lactone), gamma-nonalactone, guaiacol, and sotolon.",
       "description": "Rounds sharp alcohols into layered vanilla, coconut, spice, and toasted-wood harmony in bourbon, red wine, and aged balsamic.",
       "source": {
         "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
@@ -22386,8 +22355,8 @@
       {
         "foodId": "onion",
         "compoundId": "diallyl-disulfide",
-        "prominence": "secondary",
-        "note": "Cooked allium sulfur depth during sautéing.",
+        "prominence": "trace",
+        "note": "Trace allyl disulfide; cooked onion sulfur depth is dominated by dipropyl and propenyl disulfides.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -22416,8 +22385,8 @@
       {
         "foodId": "shallot",
         "compoundId": "diallyl-disulfide",
-        "prominence": "primary",
-        "note": "Refined, sweet-savory allium sulfur character.",
+        "prominence": "trace",
+        "note": "Trace allyl disulfide; Allium cepa (shallot/onion) sulfur aroma is dominated by dipropyl and propenyl disulfides rather than garlic's diallyl disulfide.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -24186,8 +24155,8 @@
       {
         "foodId": "shrimp",
         "compoundId": "inosine-monophosphate",
-        "prominence": "secondary",
-        "note": "Sweet marine umami.",
+        "prominence": "trace",
+        "note": "Trace nucleotide; crustaceans accumulate predominantly AMP (adenosine monophosphate) alongside free glutamate and glycine, with only minor IMP.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -25226,8 +25195,8 @@
       {
         "foodId": "bourbon",
         "compoundId": "gamma-nonalactone",
-        "prominence": "primary",
-        "note": "Signature toasted-oak and coconut whisky-lactone richness.",
+        "prominence": "secondary",
+        "note": "Secondary sweet-coconut lactone supporting oak-derived whisky lactone.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -26437,7 +26406,7 @@
         "foodId": "sweet-vermouth",
         "compoundId": "quinine",
         "prominence": "secondary",
-        "note": "Bitter bark and wormwood structural grip.",
+        "note": "Bitter cinchona bark (in Torino/quinquina styles) alongside wormwood and gentian structural grip.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -26486,8 +26455,8 @@
       {
         "foodId": "dry-vermouth",
         "compoundId": "quinine",
-        "prominence": "secondary",
-        "note": "Clean, dry botanical bitterness.",
+        "prominence": "trace",
+        "note": "Trace/optional botanical bitterness; classic dry French vermouths are defined primarily by wormwood (Artemisia absinthium) and gentian rather than cinchona bark.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -27866,8 +27835,8 @@
       {
         "foodId": "chablis",
         "compoundId": "d-limonene",
-        "prominence": "secondary",
-        "note": "Bright lemon-peel citrus lift.",
+        "prominence": "trace",
+        "note": "Trace citrus monoterpene supporting crisp malic-acid lemon lift.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -28046,8 +28015,8 @@
       {
         "foodId": "sauternes",
         "compoundId": "d-limonene",
-        "prominence": "secondary",
-        "note": "Candied orange-marmalade citrus zest.",
+        "prominence": "trace",
+        "note": "Trace citrus monoterpene; Sauternes' orange-marmalade aroma is driven primarily by sotolon, furaneol, lactones, and volatile thiols.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -28228,16 +28197,6 @@
         "compoundId": "glutamic-acid",
         "prominence": "primary",
         "note": "Sweet-savory marine umami characteristic of fresh scallops.",
-        "source": {
-          "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "sea-scallop",
-        "compoundId": "inosine-monophosphate",
-        "prominence": "secondary",
-        "note": "Nucleotide depth amplifying delicate shellfish sweetness.",
         "source": {
           "name": "Belitz, Grosch & Schieberle, Food Chemistry (4th ed., Springer)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -32261,15 +32220,6 @@
       },
       {
         "foodId": "dry-riesling",
-        "techniqueId": "dry-aging",
-        "effect": "Bottle aging slowly converts carotenoid precursors into signature TDN slate-petrol complexity.",
-        "source": {
-          "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
-          "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118730720"
-        }
-      },
-      {
-        "foodId": "dry-riesling",
         "techniqueId": "alcohol-extraction",
         "effect": "Deglazing pork or choucroute pans lifts fat with razor-sharp tartaric acid.",
         "source": {
@@ -32297,15 +32247,6 @@
       },
       {
         "foodId": "brut-champagne",
-        "techniqueId": "dry-aging",
-        "effect": "Extended sur-lie bottle aging develops autolytic brioche and toasted-nut depth.",
-        "source": {
-          "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
-          "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118730720"
-        }
-      },
-      {
-        "foodId": "brut-champagne",
         "techniqueId": "emulsification",
         "effect": "Reduction into sabayon or beurre blanc yields delicate, high-acid foam sauces.",
         "source": {
@@ -32326,15 +32267,6 @@
         "foodId": "provence-rose",
         "techniqueId": "steeping-infusion",
         "effect": "Brief red-grape skin contact extracts delicate berry color without heavy tannin.",
-        "source": {
-          "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
-          "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118730720"
-        }
-      },
-      {
-        "foodId": "fino-sherry",
-        "techniqueId": "dry-aging",
-        "effect": "Biological aging under flor yeast builds nutty sotolon and bone-dry salinity.",
         "source": {
           "name": "Waterhouse, Sacks & Jeffery, Understanding Wine Chemistry (Wiley, 2016)",
           "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118730720"
@@ -32485,15 +32417,6 @@
         }
       },
       {
-        "foodId": "bavarian-hefeweizen",
-        "techniqueId": "lactic-fermentation",
-        "effect": "Warm Weissbier yeast fermentation balances ripe isoamyl-acetate banana with crisp tang.",
-        "source": {
-          "name": "Bamforth, Beer: Tap into the Art and Science of Brewing (Oxford Univ. Press)",
-          "url": "https://global.oup.com/academic/product/beer-9780195305425"
-        }
-      },
-      {
         "foodId": "lambic-gueuze",
         "techniqueId": "lactic-fermentation",
         "effect": "Spontaneous mixed fermentation with wild lactic bacteria and Brettanomyces creates complex sour funk.",
@@ -32518,15 +32441,6 @@
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "london-dry-gin",
-        "techniqueId": "salt-curing",
-        "effect": "Brushing gravlax salmon with gin infuses piney juniper and coriander into the cure.",
-        "source": {
-          "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
-          "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
         }
       },
       {
@@ -32731,15 +32645,6 @@
         "foodId": "verjus",
         "techniqueId": "pickling-acidification",
         "effect": "Unripe grape tartaric acid brightens dressings and quick pickles without vinegar's acetic bite.",
-        "source": {
-          "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
-          "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
-        }
-      },
-      {
-        "foodId": "verjus",
-        "techniqueId": "alcohol-extraction",
-        "effect": "Acts as a zero-alcohol wine substitute for deglazing poultry and fish pans.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -32999,15 +32904,6 @@
       },
       {
         "foodId": "maraschino-liqueur",
-        "techniqueId": "oak-barrel-aging",
-        "effect": "Maturation in inert Finnish ash-wood vats softens cherry-pit benzaldehyde without imparting dark color.",
-        "source": {
-          "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
-          "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
-        }
-      },
-      {
-        "foodId": "maraschino-liqueur",
         "techniqueId": "alcohol-extraction",
         "effect": "Redistillation captures crisp benzaldehyde and floral aromatics without heavy syrupiness.",
         "source": {
@@ -33106,15 +33002,6 @@
         }
       },
       {
-        "foodId": "whole-egg",
-        "techniqueId": "slow-braising",
-        "effect": "Gentle poaching at 75–82 °C sets tender whites while keeping custardy, saucy yolks fluid.",
-        "source": {
-          "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
-          "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
-        }
-      },
-      {
         "foodId": "creme-fraiche",
         "techniqueId": "lactic-fermentation",
         "effect": "Mesophilic lactic cultures thicken cream and generate diacetyl and clean tang.",
@@ -33178,15 +33065,6 @@
         }
       },
       {
-        "foodId": "sea-scallop",
-        "techniqueId": "slow-braising",
-        "effect": "Gentle poaching or crudo service preserves delicate raw sweetness and ocean brine.",
-        "source": {
-          "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
-          "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
-        }
-      },
-      {
         "foodId": "white-fish",
         "techniqueId": "slow-braising",
         "effect": "Gentle butter-poaching or steaming preserves tender, pearlescent flakes.",
@@ -33235,15 +33113,6 @@
         "foodId": "mirin",
         "techniqueId": "caramelization",
         "effect": "Simmering mirin with soy sauce yields a mirror-bright savory-sweet lacquer.",
-        "source": {
-          "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
-          "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
-        }
-      },
-      {
-        "foodId": "rice-vinegar",
-        "techniqueId": "lactic-fermentation",
-        "effect": "Two-stage rice-wine and Acetobacter fermentation yields gentle, clean acidity.",
         "source": {
           "name": "Harold McGee, On Food and Cooking (Scribner, 2004)",
           "url": "https://www.curiouscook.com/site/on-food-and-cooking.html"
@@ -35844,7 +35713,7 @@
         "tier": "classic",
         "affinityScore": 89,
         "sharedCompoundIds": [],
-        "rationale": "Lush dairy lactones tame matcha's earthy-vegetal bitterness in lattes, soft-serve, and pastry creams.",
+        "rationale": "Lush dairy lactones soften sencha's grassy-vegetal catechin astringency in infused pastry creams, panna cotta, and milk teas.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -36156,7 +36025,7 @@
         "foodBId": "chili-pepper",
         "pairingType": "contrasting",
         "sharedCompoundIds": [],
-        "rationale": "Low alcohol, bracing acidity, and fragrant linalool cool fiery chili dishes where tannic reds turn harsh.",
+        "rationale": "Crisp acidity and fragrant linalool handle gentle chili warmth better than tannic reds—though for fiery capsaicin heat, off-dry Riesling's residual sugar is the true coolant.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -37627,7 +37496,7 @@
           "d-limonene",
           "quinine"
         ],
-        "rationale": "Shared quinine bitterness and citrus zest create an effortless low-ABV aperitivo spritz.",
+        "rationale": "Tonic's cinchona bitterness and dry vermouth's wormwood-herbal citrus botanicals create an effortless low-ABV aperitivo spritz.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -37964,7 +37833,7 @@
         "foodBId": "ginger",
         "pairingType": "bridge",
         "sharedCompoundIds": [],
-        "rationale": "Sharp spicy bitters sharpen ginger beer and citrus in Trinidad Sours and mules.",
+        "rationale": "Sharp spicy bitters sharpen ginger beer and citrus in Dark 'n' Stormys, Queen's Park Swizzles, and mules.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -38533,7 +38402,7 @@
         "sharedCompoundIds": [
           "vanillin"
         ],
-        "rationale": "Charred-oak caramel bourbon and bittersweet Sicilian amaro build lush stirred riffs and Paper Planes.",
+        "rationale": "Charred-oak caramel bourbon and bittersweet Sicilian amaro build lush stirred riffs and bourbon Black Manhattans.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -38593,7 +38462,7 @@
           "eugenol",
           "vanillin"
         ],
-        "rationale": "Equal-parts Paper Plane alchemy: bright sweet-orange Aperol lifts dark, herbal Averna.",
+        "rationale": "Bittersweet Italian aperitivo balance: bright sweet-orange Aperol lifts dark, herbal Averna in spritzes and low-ABV stirred riffs.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -38667,7 +38536,7 @@
         "foodBId": "brut-champagne",
         "pairingType": "harmonic",
         "sharedCompoundIds": [],
-        "rationale": "The Spritz standard: bone-dry sparkling acidity and bubbles lift sweet-bitter orange Aperol.",
+        "rationale": "The Spritz standard: crisp, dry sparkling acidity and bubbles lift sweet-bitter orange Aperol.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -38991,7 +38860,7 @@
           "eugenol",
           "vanillin"
         ],
-        "rationale": "The El Presidente & Rum Manhattan: molasses-oak rum and spiced rosso vermouth create lush stirred depth.",
+        "rationale": "The Rum Manhattan & Palmetto: molasses-oak rum and spiced rosso vermouth create lush stirred depth.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -39091,7 +38960,7 @@
         "sharedCompoundIds": [
           "d-limonene"
         ],
-        "rationale": "A dash of orange or aromatic bitters focuses dry vermouth's herbal spine in a Bamboo or Adonis.",
+        "rationale": "A dash of orange or aromatic bitters focuses dry vermouth's herbal spine in a Bamboo or Dry Martini.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -39954,7 +39823,7 @@
         "foodBId": "kimchi",
         "pairingType": "contrasting",
         "sharedCompoundIds": [],
-        "rationale": "Chilled, electric Riesling cools fermented chili heat and mirrors lively kimchi tang.",
+        "rationale": "Chilled, electric Riesling mirrors lively kimchi tang and aromatics; for very fiery kimchi, an off-dry Riesling buffers capsaicin heat more gently.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -40038,7 +39907,7 @@
         "sharedCompoundIds": [
           "2-acetyl-1-pyrroline"
         ],
-        "rationale": "Crisp fried potato chips or pommes frites with bone-dry Champagne is a legendary sommelier pairing.",
+        "rationale": "Crisp fried potato chips or pommes frites with dry Brut Champagne is a legendary sommelier pairing.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -40264,7 +40133,7 @@
         "foodBId": "black-pepper",
         "pairingType": "contrasting",
         "sharedCompoundIds": [],
-        "rationale": "Freshly cracked piperine snaps through rich egg yolk in cacio e pepe and carbonara.",
+        "rationale": "Freshly cracked piperine snaps through rich egg yolk in carbonara, fried eggs, and hollandaise.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -41252,7 +41121,7 @@
         "foodBId": "butter",
         "pairingType": "harmonic",
         "sharedCompoundIds": [],
-        "rationale": "Makhani / butter-chicken signature: nutty-maple kasuri methi blooms luxuriously in butter.",
+        "rationale": "Makhani / butter-chicken inspiration: dried fenugreek leaves (kasuri methi) are traditional in makhani, while lightly toasted fenugreek seeds echo the same nutty-maple sotolon warmth in smaller doses.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -41459,7 +41328,7 @@
         "foodBId": "fennel-seed",
         "pairingType": "harmonic",
         "sharedCompoundIds": [],
-        "rationale": "Sweet anise-caraway spice lifts tangy braised sauerkraut.",
+        "rationale": "Sweet anise-like fennel seed offers a softer, sweeter twist on traditional caraway-braised sauerkraut.",
         "source": {
           "name": "Aroma Concordance Editorial Curation (synthesized from Belitz et al. & McGee)",
           "url": "https://link.springer.com/book/10.1007/978-3-540-69934-7"
@@ -41568,56 +41437,56 @@
       "foodAId": "cabernet-sauvignon",
       "foodBId": "oyster",
       "severity": "strong-clash",
-      "reason": "Cabernet's heavy grape tannins react with marine iron and iodine in raw oysters, producing an unmistakably metallic, fishy bitterness.",
-      "structuralCause": "High tannin + marine iron/iodine → metallic bitterness"
+      "reason": "Cabernet's higher ferrous iron content catalyzes lipid oxidation of raw oyster polyunsaturated fatty acids into fishy-metallic aldehydes (Tamura et al. 2009), compounded by heavy astringent grape tannins.",
+      "structuralCause": "Red-wine ferrous iron + marine polyunsaturated lipids & heavy tannin → fishy-metallic oxidation"
     },
     {
       "id": "avoid-nebbiolo-barolo-oyster",
       "foodAId": "nebbiolo-barolo",
       "foodBId": "oyster",
       "severity": "strong-clash",
-      "reason": "Barolo's towering astringent tannins strip away oyster salinity and amplify metallic iron off-notes.",
-      "structuralCause": "High tannin + marine iron/iodine → metallic bitterness"
+      "reason": "Barolo's ferrous iron catalyzes fishy-metallic oxidation of raw oyster lipids while towering astringent tannins strip away delicate brine.",
+      "structuralCause": "Red-wine ferrous iron + marine lipids & high tannin → fishy-metallic astringency"
     },
     {
       "id": "avoid-cabernet-sauvignon-sea-scallop",
       "foodAId": "cabernet-sauvignon",
       "foodBId": "sea-scallop",
       "severity": "strong-clash",
-      "reason": "Oak-aged Cabernet tannins crush the sweet, delicate glycogen crust of seared sea scallops and leave a tinny aftertaste.",
-      "structuralCause": "High tannin + delicate shellfish iron → metallic clash"
+      "reason": "Oak-aged Cabernet's ferrous iron and firm grape tannins catalyze tinny lipid off-notes and crush the sweet, delicate glycogen crust of seared sea scallops.",
+      "structuralCause": "Red-wine ferrous iron + delicate shellfish lipids & high tannin → metallic clash"
     },
     {
       "id": "avoid-nebbiolo-barolo-sea-scallop",
       "foodAId": "nebbiolo-barolo",
       "foodBId": "sea-scallop",
       "severity": "strong-clash",
-      "reason": "Fierce Piedmontese tannins and high alcohol overwhelm delicate scallop sweetness and trigger metallic oxidation.",
-      "structuralCause": "High tannin + delicate shellfish → metallic clash"
+      "reason": "Fierce Piedmontese tannins, high alcohol, and red-wine ferrous iron overwhelm delicate scallop sweetness and trigger metallic lipid oxidation.",
+      "structuralCause": "Red-wine ferrous iron + delicate shellfish lipids & high tannin → metallic oxidation"
     },
     {
       "id": "avoid-cabernet-sauvignon-white-fish",
       "foodAId": "cabernet-sauvignon",
       "foodBId": "white-fish",
       "severity": "strong-clash",
-      "reason": "Heavy oak and firm tannins overpower lean, flaky white fish and amplify residual fish oils into harsh bitterness.",
-      "structuralCause": "High tannin + lean fish lipids → bitter metallic clash"
+      "reason": "Heavy oak, firm tannins, and red-wine ferrous iron overpower lean, flaky white fish and oxidize marine lipids into harsh fishy-metallic bitterness.",
+      "structuralCause": "Red-wine ferrous iron + lean fish lipids & high tannin → fishy-metallic bitterness"
     },
     {
       "id": "avoid-nebbiolo-barolo-white-fish",
       "foodAId": "nebbiolo-barolo",
       "foodBId": "white-fish",
       "severity": "strong-clash",
-      "reason": "High-tannin Barolo dominates delicate cod or halibut, stripping texture and turning subtle marine notes metallic.",
-      "structuralCause": "High tannin + delicate white fish → structural overwhelm"
+      "reason": "High-tannin Barolo dominates delicate cod or halibut, stripping texture while wine ferrous iron turns subtle marine lipids metallic.",
+      "structuralCause": "Red-wine ferrous iron + delicate white fish lipids & high tannin → metallic overwhelm"
     },
     {
       "id": "avoid-syrah-oyster",
       "foodAId": "syrah",
       "foodBId": "oyster",
       "severity": "strong-clash",
-      "reason": "Full-bodied peppery Syrah tannins clash harshly with raw oyster brine, creating an unpleasant fishy-metallic finish.",
-      "structuralCause": "High tannin + marine brine/iron → metallic bitterness"
+      "reason": "Full-bodied Syrah's ferrous iron catalyzes fishy-metallic oxidation of raw oyster lipids, compounded by peppery tannic grip against delicate brine.",
+      "structuralCause": "Red-wine ferrous iron + marine lipids & firm tannin → fishy-metallic finish"
     },
     {
       "id": "avoid-cabernet-sauvignon-anchovy",
@@ -41632,8 +41501,8 @@
       "foodAId": "nebbiolo-barolo",
       "foodBId": "shrimp",
       "severity": "strong-clash",
-      "reason": "Firm Nebbiolo tannins clash with sweet crustacean flesh and leave an astringent, iron-like finish.",
-      "structuralCause": "High tannin + crustacean iodine → metallic astringency"
+      "reason": "Firm Nebbiolo tannins and red-wine ferrous iron clash with sweet crustacean flesh, oxidizing marine lipids into an astringent, metallic finish.",
+      "structuralCause": "Red-wine ferrous iron + crustacean lipids & high tannin → metallic astringency"
     },
     {
       "id": "avoid-oaked-chardonnay-asparagus",
@@ -41756,14 +41625,6 @@
       "structuralCause": "Sulfurous vegetal compounds + heavy peat phenols → acrid clash"
     },
     {
-      "id": "avoid-cream-lime",
-      "foodAId": "cream",
-      "foodBId": "lime",
-      "severity": "caution",
-      "reason": "Direct unbuffered lime juice (pH ~2.2) rapidly curdles casein proteins in heavy cream unless thickened, emulsified, or clarified first.",
-      "structuralCause": "High citric acidity + dairy casein → protein curdling/splitting"
-    },
-    {
       "id": "avoid-cream-apple-cider-vinegar",
       "foodAId": "cream",
       "foodBId": "apple-cider-vinegar",
@@ -41788,20 +41649,12 @@
       "structuralCause": "Double acidity (acetic + lactic) + dairy → sharp curdled texture"
     },
     {
-      "id": "avoid-butter-verjus",
-      "foodAId": "butter",
-      "foodBId": "verjus",
-      "severity": "caution",
-      "reason": "Boiling cold verjus into melted butter without proper emulsification or reduction breaks the emulsion into greasy fat and thin sour liquid.",
-      "structuralCause": "High tartaric acid + unemulsified butterfat → broken sauce risk"
-    },
-    {
       "id": "avoid-sauternes-brut-champagne",
       "foodAId": "sauternes",
       "foodBId": "brut-champagne",
       "severity": "strong-clash",
-      "reason": "Serving bone-dry Brut Champagne alongside or after honeyed Sauternes makes the Champagne taste punishingly sour, thin, and stripped of fruit.",
-      "structuralCause": "High residual sugar + bone-dry high acid → palate-stripping sourness"
+      "reason": "Serving crisp, dry Brut Champagne alongside or after honeyed Sauternes makes the Champagne taste punishingly sour, thin, and stripped of fruit.",
+      "structuralCause": "High residual sugar + dry high acid → palate-stripping sourness"
     },
     {
       "id": "avoid-sauternes-fino-sherry",
@@ -41960,8 +41813,8 @@
       "foodAId": "dry-riesling",
       "foodBId": "blue-cheese",
       "severity": "caution",
-      "reason": "Bone-dry Riesling lacks the residual sugar needed to buffer Roquefort's intense salt and pungent 2-heptanone, making the wine taste harshly acidic.",
-      "structuralCause": "Bone-dry high acid + high salt/pungent cheese → sharp sour clash"
+      "reason": "Dry Riesling lacks the residual sugar needed to buffer Roquefort's intense salt and pungent 2-heptanone, making the wine taste harshly acidic.",
+      "structuralCause": "Dry high acid + high salt/pungent cheese → sharp sour clash"
     },
     {
       "id": "avoid-espadin-mezcal-white-fish",
