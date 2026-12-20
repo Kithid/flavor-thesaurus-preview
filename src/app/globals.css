@@ -530,15 +530,21 @@ a:hover { text-decoration-thickness: 2px; }
 .drop-row:hover, .drop-row.active { background: var(--tint); border-left-color: var(--accent); }
 .mark { font-weight: 600; box-shadow: inset 0 -2px 0 var(--saffron); }
 
-.family-strip {
-  display: flex;
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  overflow-x: auto;
-  padding-bottom: 8px;
+}
+@media (max-width: 1023px) {
+  .family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .family-tile {
-  flex: 0 0 160px;
+  min-width: 0;
   height: 120px;
+  box-sizing: border-box;
   border-radius: var(--radius-md);
   border: 1px solid var(--hairline);
   padding: 14px;
@@ -546,6 +552,15 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+.family-tile-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .family-tile-name { font-size: 18px; }
 }
 .family-tile:hover { box-shadow: var(--shadow-1); }
 
@@ -1306,34 +1321,6 @@ input.field:focus, select.field:focus, textarea.field:focus {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-}
-
-/* Homepage Browse-by-Flavor scroll affordance */
-.family-strip-shell { position: relative; }
-.family-strip-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.family-strip-btn {
-  padding: 4px 12px;
-  font-size: 15px;
-  line-height: 1.2;
-}
-.family-strip-viewport {
-  position: relative;
-}
-.family-strip-viewport::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 8px;
-  width: 44px;
-  pointer-events: none;
-  background: linear-gradient(to left, var(--canvas), transparent);
 }
 
 @media (max-width: 767px) {
