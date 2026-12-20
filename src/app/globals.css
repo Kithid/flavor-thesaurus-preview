@@ -491,6 +491,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
 .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 32px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
