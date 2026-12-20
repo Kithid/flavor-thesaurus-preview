@@ -1,25 +1,86 @@
 import Link from "next/link";
 
+const FOOTER_PETALS = [
+  { angle: -90, color: "#E07A52" },
+  { angle: -30, color: "#E8B04A" },
+  { angle: 30, color: "#93BC7E" },
+  { angle: 90, color: "#7FB0AA" },
+  { angle: 150, color: "#B97DB7" },
+  { angle: 210, color: "#C98F62" },
+];
+
+function FooterAromaWheel() {
+  return (
+    <svg
+      className="footer-wheel"
+      viewBox="0 0 72 72"
+      width="72"
+      height="72"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="36"
+        cy="36"
+        r="34.56"
+        fill="none"
+        stroke="rgba(250,247,242,.35)"
+        strokeWidth="0.9"
+        strokeDasharray="3.2 2.56"
+      />
+      {FOOTER_PETALS.map(({ angle, color }) => (
+        <g key={angle} transform={`translate(36,36) rotate(${angle})`}>
+          <path
+            d="M0,-6.40 C8.32,-13.44 7.04,-27.52 0,-30.72 C-7.04,-27.52 -8.32,-13.44 0,-6.40Z"
+            fill={color}
+            fillOpacity="0.34"
+            stroke="#FAF7F2"
+            strokeWidth="1.15"
+            strokeLinejoin="round"
+          />
+          <line
+            x1="0"
+            y1="-8.32"
+            x2="0"
+            y2="-23.68"
+            stroke={color}
+            strokeWidth="1.1"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      <circle cx="36" cy="36" r="5.44" fill="#2A211C" stroke="#FAF7F2" strokeWidth="1.28" />
+      <circle cx="36" cy="36" r="2.24" fill="#E07A52" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="editorial">
-        <p className="wordmark" style={{ color: "var(--ink-inverse)", margin: 0 }}>
+      <div className="editorial footer-inner">
+        <FooterAromaWheel />
+        <p className="wordmark footer-wordmark">
           Flavor <em>Thesaurus</em>
         </p>
-        <p style={{ maxWidth: 560, color: "rgba(250,247,242,.78)" }}>
+        <p className="footer-subtitle">
+          <span>FOODS · AROMA COMPOUNDS</span>
+          <span className="footer-subtitle-sep" aria-hidden="true"> · </span>
+          <span>SENSORY NOTES · TECHNIQUES</span>
+        </p>
+        <p className="footer-desc">
           A public field guide to culinary aroma. Chemical identifiers are verified against PubChem;
           pairing notes distinguish harmonic, contrasting, and bridge relationships.
         </p>
         <div className="rule" />
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 14 }}>
+        <nav className="footer-links" aria-label="Footer navigation">
           <Link href="/foods">Foods</Link>
           <Link href="/compounds">Compounds</Link>
           <Link href="/notes">Flavor notes</Link>
           <Link href="/techniques">Techniques</Link>
           <Link href="/search">Search</Link>
           {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? <Link href="/admin">Admin</Link> : null}
-        </div>
+        </nav>
       </div>
     </footer>
   );

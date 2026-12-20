@@ -5,6 +5,8 @@ import { Masthead } from "@/components/Masthead";
 import { Footer } from "@/components/Footer";
 import { listFoods } from "@/lib/queries";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   title: {
     default: "Flavor Thesaurus",
@@ -12,9 +14,16 @@ export const metadata: Metadata = {
   },
   description:
     "A field guide to flavor: foods, aroma compounds, sensory notes, and culinary techniques, with traceable sources.",
+  icons: {
+    icon: [
+      { url: `${BASE_PATH}/favicon.ico`, sizes: "any" },
+      { url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" },
+    ],
+    apple: [
+      { url: `${BASE_PATH}/apple-touch-icon.png`, sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
-
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const IS_STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 const PAPER_TEXTURE = IS_STATIC
   ? `url("${BASE_PATH}/assets/texture-warm-paper.webp") repeat`

@@ -110,13 +110,20 @@ export function SearchBar({
   return (
     <div className={`search ${compact ? "compact" : ""}`} ref={box}>
       <span className="mag" aria-hidden>
-        ⌕
+        {compact ? (
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.4" />
+            <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
+        ) : (
+          "⌕"
+        )}
       </span>
       <input
         ref={input}
         value={q}
         autoFocus={autoFocus}
-        placeholder={compact ? "Search…" : "Search foods, drinks, notes…"}
+        placeholder={compact ? "Search foods, compounds…" : "Search foods, drinks, notes…"}
         aria-label="Search the Flavor Thesaurus"
         onFocus={() => setOpen(true)}
         onChange={(e) => {
