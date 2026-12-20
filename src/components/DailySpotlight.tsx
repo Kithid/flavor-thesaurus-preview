@@ -57,10 +57,14 @@ export function DailySpotlight({ stories }: { stories: Story[] }) {
                   <p className="dek" style={{ fontSize: 20 }}>
                     {lead.pairing.rationale}
                   </p>
-                  <p className="data" style={{ fontSize: 40, margin: "16px 0 8px" }}>
-                    {lead.shared.length}
-                  </p>
-                  <p style={{ color: "var(--ink-3)", marginTop: 0 }}>shared aroma compounds</p>
+                  {lead.shared.length > 0 ? (
+                    <>
+                      <p className="data" style={{ fontSize: 40, margin: "16px 0 8px" }}>
+                        {lead.shared.length}
+                      </p>
+                      <p style={{ color: "var(--ink-3)", marginTop: 0 }}>shared aroma compounds</p>
+                    </>
+                  ) : null}
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     {lead.shared.map((compound) =>
                       compound ? (
@@ -90,7 +94,7 @@ export function DailySpotlight({ stories }: { stories: Story[] }) {
                         {story.foodA.name} & {story.foodB.name}
                       </h3>
                       <p style={{ color: "var(--ink-2)" }}>{story.pairing.rationale}</p>
-                      <Link href={`/foods/${story.foodA.id}`}>Read the pairing →</Link>
+                      <Link href={`/explore/compare?kind=food&ids=${story.foodA.id},${story.foodB.id}`}>Read the pairing →</Link>
                     </article>
                   ))}
                 </div>

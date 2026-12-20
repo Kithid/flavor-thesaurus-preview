@@ -71,9 +71,9 @@ export function HospitalityBadges({
 
   const allergens = normalizeAllergenList(hospitalityMeta?.allergens);
   const dietary = ((hospitalityMeta?.dietaryTags as string[] | undefined) ?? hospitalityMeta?.dietary ?? []).filter(Boolean);
-  const stations = ((hospitalityMeta?.departments as string[] | undefined) ?? hospitalityMeta?.stations ?? hospitalityMeta?.serviceTags ?? []).filter(Boolean);
+  // Department / service tags (Kitchen, Pastry, Bar) are intentionally not displayed.
 
-  if (!bevItems.length && !culItems.length && !allergens.length && !dietary.length && !stations.length) {
+  if (!bevItems.length && !culItems.length && !allergens.length && !dietary.length) {
     return null;
   }
 
@@ -107,23 +107,26 @@ export function HospitalityBadges({
         </div>
       ) : null}
 
-      {(allergens.length > 0 || dietary.length > 0 || stations.length > 0) ? (
+      {allergens.length > 0 ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label" title={EU_ALLERGEN_SOURCE}>Service &amp; allergens (EU 14)</span>
+          <span className="hospitality-row-label" title={EU_ALLERGEN_SOURCE}>Allergens (EU 14)</span>
           <div className="hospitality-pills">
             {allergens.map((a) => (
               <span key={`all-${a}`} className="hosp-tag hosp-tag--allergen" title={"Allergen: " + EU_ALLERGEN_SOURCE}>
                 <span aria-hidden="true">!</span> {allergenLabel(a)}
               </span>
             ))}
+          </div>
+        </div>
+      ) : null}
+
+      {dietary.length > 0 ? (
+        <div className="hospitality-row">
+          <span className="hospitality-row-label">Dietary</span>
+          <div className="hospitality-pills">
             {dietary.map((d) => (
               <span key={`diet-${d}`} className="hosp-tag hosp-tag--dietary">
                 {prettyTag(d)}
-              </span>
-            ))}
-            {stations.map((s) => (
-              <span key={`st-${s}`} className="hosp-tag hosp-tag--station">
-                {prettyTag(s)}
               </span>
             ))}
           </div>

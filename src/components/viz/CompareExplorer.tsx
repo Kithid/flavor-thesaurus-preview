@@ -501,7 +501,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                             </>
                           ) : (
                             <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
-                              {p.shared.length} shared · {p.bridges?.length ?? 0} bridges
+                              {p.shared.length > 0 ? `${p.shared.length} shared · ` : ""}{p.bridges?.length ?? 0} bridges
                             </span>
                           )}
                           <span aria-hidden="true" style={{ fontSize: 14, color: "var(--ink-2)" }}>{isOpen ? "▾" : "▸"}</span>
