@@ -1,4 +1,15 @@
-import type { EntityType, FoodPairing, Source } from "./types";
+import { allergenLabel, normalizeAllergen, normalizeAllergenList } from "./allergens";
+import {
+  ENTITY_HREF,
+  type Compound,
+  type EntityType,
+  type FlavorNote,
+  type Food,
+  type FoodPairing,
+  type SearchHit,
+  type Source,
+  type Technique,
+} from "./types";
 
 function tokenize(text: string): string[] {
   return text
@@ -8,14 +19,12 @@ function tokenize(text: string): string[] {
 }
 
 /**
- * Everyday culinary & beverage synonym map so first-time users searching
- * "whiskey", "bubbly", "spicy", "cilantro", "aubergine", etc. find matching entries.
+ * Symmetric culinary & beverage synonym groups (true equivalents).
  */
 const SEARCH_SYNONYM_GROUPS: ReadonlyArray<readonly string[]> = [
-  ["whiskey", "whisky", "bourbon", "scotch", "rye"],
+  ["whiskey", "whisky"],
   ["bubbly", "sparkling", "prosecco", "cava", "champagne"],
   ["hot", "spicy", "chile", "chilli", "chili", "capsaicin"],
-  ["booze", "liquor", "spirits", "bourbon", "gin", "mezcal", "scotch", "rum"],
   ["cilantro", "coriander"],
   ["scallion", "scallions", "green onion", "spring onion"],
   ["aubergine", "eggplant"],
@@ -24,6 +33,24 @@ const SEARCH_SYNONYM_GROUPS: ReadonlyArray<readonly string[]> = [
   ["parmesan", "parmigiano"],
   ["evoo", "extra-virgin olive oil", "olive oil"],
 ];
+
+/**
+ * One-way umbrella expansions so searching "whiskey" finds bourbon/scotch/rye
+ * and searching "booze"/"liquor"/"spirits" finds spirits, WITHOUT searching "gin"
+ * expanding to bourbon or rum.
+ */
+const ONE_WAY_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
+  whiskey: ["whisky", "bourbon", "scotch", "rye"],
+  whisky: ["whiskey", "bourbon", "scotch", "rye"],
+  booze: ["liquor", "spirits", "bourbon", "gin", "mezcal", "scotch", "rum", "whiskey"],
+  liquor: ["spirits", "bourbon", "gin", "mezcal", "scotch", "rum", "whiskey"],
+  spirits: ["liquor", "bourbon", "gin", "mezcal", "scotch", "rum", "whiskey"],
+  dairy: ["milk"],
+  shellfish: ["crustaceans", "molluscs"],
+  sulfites: ["sulphites"],
+  soy: ["soybeans"],
+  "tree nuts": ["nuts"],
+};
 
 const SYNONYM_LOOKUP = new Map<string, string[]>();
 for (const group of SEARCH_SYNONYM_GROUPS) {
@@ -34,6 +61,13 @@ for (const group of SEARCH_SYNONYM_GROUPS) {
     }
     SYNONYM_LOOKUP.set(term, existing);
   }
+}
+for (const [term, alts] of Object.entries(ONE_WAY_SYNONYMS)) {
+  const existing = SYNONYM_LOOKUP.get(term) ?? [];
+  for (const alt of alts) {
+    if (alt !== term && !existing.includes(alt)) existing.push(alt);
+  }
+  SYNONYM_LOOKUP.set(term, existing);
 }
 
 export function expandQueryVariants(rawQuery: string): string[] {
@@ -107,39 +141,267 @@ export function matchesEntityQuery(primaryText: string, descriptionText: string,
   return variants.some((v) => matchesEntityQueryDirect(primaryText, descriptionText, v));
 }
 
-function rankDirect(hit: { id: string; name: string; type: EntityType }, q: string): number {
-  const name = hit.name.toLowerCase();
-  const id = hit.id.toLowerCase();
-  if (name === q || id === q) return 0;
-
+function rankNameDirect(hit: { id: string; name: string; type: EntityType }, q: string): number {
+  const name = hit.name.toLowerCase().trim();
+  const id = hit.id.toLowerCase().trim();
   const qTokens = tokenize(q);
   const nameWords = tokenize(name);
-  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.includes(qt))) return 1;
-  if (name.startsWith(q)) return 2;
-  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.some((w) => w.startsWith(qt)))) return 3;
-  return 4;
+
+  // 0: Exact name (or exact id)
+  if (name === q || id === q) return 0;
+
+  // 1: Name prefix (word-boundary prefix of the full name, e.g. "Lemon Zest" for "lemon")
+  if (name.startsWith(q + " ") || name.startsWith(q + "-") || name.startsWith(q + ",")) return 1;
+
+  // 2: Name word (exact whole word in name, e.g. "London Dry Gin" for "gin", "Rye Whiskey" for "whiskey")
+  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.includes(qt))) return 2;
+
+  // 3: Character name prefix (e.g. "Lemongrass" for "lemon", "Ginger-Citrus Kombucha" for "gin")
+  if (name.startsWith(q)) return 3;
+
+  // 4: Word-prefix inside name (e.g. "Fresh & Dried Ginger" for "gin")
+  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.some((w) => w.startsWith(qt)))) return 4;
+
+  return 7;
 }
 
 /**
- * Lower score = higher rank.
- * Direct matches rank 0..4; synonym-expanded matches rank 1.5..5.5 so exact matches win
- * while synonym matches in names (e.g. "Oak-Aged Bourbon" for "whiskey") still rank above description-only hits.
+ * Lower score = higher rank (B3):
+ * 0: Exact name
+ * 1: Word-boundary name prefix (e.g. "Lemon Zest" for "lemon")
+ * 2: Exact name word (e.g. "London Dry Gin" for "gin", "Rye Whiskey" for "whiskey")
+ * 3: Character name prefix (e.g. "Lemongrass" for "lemon")
+ * 4: Name word-prefix (e.g. "Fresh & Dried Ginger" for "gin")
+ * 5: Alias / synonym match in name (e.g. "Oak-Aged Bourbon" for "whiskey")
+ * 6: Metadata / tag / allergen / dietary / subtitle match
+ * 7: Body text / description match
  */
-export function rankSearchHit(hit: { id: string; name: string; type: EntityType }, rawQuery: string): number {
+export function rankSearchHit(
+  hit: { id: string; name: string; type: EntityType; subtitle?: string; sensoryTags?: string[] },
+  rawQuery: string,
+  extraPrimaryText?: string,
+): number {
   const q = rawQuery.trim().toLowerCase();
   if (!q) return 10;
-  const direct = rankDirect(hit, q);
-  if (direct < 4) return direct;
+  const direct = rankNameDirect(hit, q);
+  if (direct <= 4) return direct;
 
+  // 5: Alias / synonym match in name
   const variants = expandQueryVariants(q);
-  let best = direct;
   for (let i = 1; i < variants.length; i++) {
-    const r = rankDirect(hit, variants[i]);
-    if (r < 4) {
-      best = Math.min(best, r + 0.5);
+    const r = rankNameDirect(hit, variants[i]);
+    if (r <= 4) {
+      return 5 + r * 0.1;
     }
   }
-  return best;
+
+  // 6: Metadata / tag / allergen / dietary / subtitle match
+  const metaBlob = [hit.subtitle ?? "", ...(hit.sensoryTags ?? []), extraPrimaryText ?? ""].join(" ");
+  if (metaBlob.trim() && matchesWordQuery(metaBlob, q)) {
+    return 6;
+  }
+
+  // 7: Body text / description match
+  return 7;
+}
+
+export type SearchCatalogOptions = {
+  q?: string;
+  types?: EntityType[];
+  category?: string;
+  family?: string;
+  relatedType?: EntityType;
+  relatedId?: string;
+  techniqueCategory?: string;
+  excludeAllergens?: string[];
+  dietary?: string;
+  barRole?: string;
+};
+
+export type SearchCatalogSource = {
+  listFoods: (filters?: { category?: string; family?: string }) => Food[];
+  listCompounds: (filters?: { family?: string }) => Compound[];
+  listNotes: (filters?: { family?: string }) => FlavorNote[];
+  listTechniques: (filters?: { category?: string }) => Technique[];
+  dominantFamilyForFood: (id: string) => string | null;
+  dominantFamilyForCompound: (id: string) => string | null;
+  rootFamilyId: (id: string) => string | null;
+  compoundSensoryTags: (compound: Compound) => string[];
+  relatedIds: (
+    relatedType: EntityType,
+    relatedId: string,
+  ) => {
+    foods: Set<string>;
+    compounds: Set<string>;
+    notes: Set<string>;
+    techniques: Set<string>;
+  };
+};
+
+function foodAllergenIds(food: Food): string[] {
+  return normalizeAllergenList(food.hospitalityMeta?.allergens);
+}
+
+function foodDietaryTags(food: Food): string[] {
+  const raw = (food.hospitalityMeta?.dietaryTags as string[] | undefined) ?? food.hospitalityMeta?.dietary ?? [];
+  return raw.filter(Boolean).map((t) => t.toLowerCase().trim());
+}
+
+function foodBarRoles(food: Food): string[] {
+  const role = food.beverageStructure?.cocktailRole;
+  if (!role) return [];
+  const arr = Array.isArray(role) ? role : [role];
+  return arr.filter(Boolean).map((r) => String(r).toLowerCase().trim());
+}
+
+/**
+ * Shared search-result builder used by both queries.ts (SQLite/Node) and staticQueries.ts (C-1).
+ * Supports B3 ranking, B4 allergen & dietary indexing + filtering, and B14 bar role filtering.
+ */
+export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalogOptions): SearchHit[] {
+  const q = (opts.q ?? "").trim();
+  const excludedAllergens = (opts.excludeAllergens ?? []).filter(Boolean).map(normalizeAllergen);
+  const dietaryFilter = (opts.dietary ?? "").trim().toLowerCase();
+  const barRoleFilter = (opts.barRole ?? "").trim().toLowerCase();
+  const hasFoodOnlyFilter = excludedAllergens.length > 0 || Boolean(dietaryFilter) || Boolean(barRoleFilter);
+
+  const requestedTypes = opts.types?.length
+    ? opts.types
+    : (["food", "compound", "note", "technique"] as EntityType[]);
+  const types = hasFoodOnlyFilter
+    ? requestedTypes.filter((t) => t === "food")
+    : requestedTypes;
+
+  const related =
+    opts.relatedType && opts.relatedId
+      ? source.relatedIds(opts.relatedType, opts.relatedId)
+      : {
+          foods: new Set<string>(),
+          compounds: new Set<string>(),
+          notes: new Set<string>(),
+          techniques: new Set<string>(),
+        };
+
+  const matches = (text: string) => matchesWordQuery(text, q);
+  const scoredHits: Array<{ hit: SearchHit; rank: number }> = [];
+
+  if (types.includes("food")) {
+    for (const food of source.listFoods({ category: opts.category, family: opts.family })) {
+      if (opts.relatedType && related.foods.size && !related.foods.has(food.id) && food.id !== opts.relatedId) {
+        continue;
+      }
+      if (opts.relatedType && !related.foods.size && opts.relatedType !== "food") continue;
+
+      const allergens = foodAllergenIds(food);
+      const dietary = foodDietaryTags(food);
+      const barRoles = foodBarRoles(food);
+
+      // B4: Free from (allergen) exclusion — same logic as Pairing Matrix
+      if (excludedAllergens.length > 0 && excludedAllergens.some((ex) => allergens.includes(ex))) {
+        continue;
+      }
+      // B4: Dietary filter
+      if (dietaryFilter && !dietary.includes(dietaryFilter)) {
+        continue;
+      }
+      // B14: Bar role filter
+      if (barRoleFilter && !barRoles.includes(barRoleFilter)) {
+        continue;
+      }
+
+      const allergenTerms = allergens.flatMap((id) => [id, allergenLabel(id)]);
+      const qLower = q.toLowerCase();
+      const dietaryTerms = dietary
+        .filter((t) => {
+          if (t.endsWith("-free") && qLower && !qLower.includes("free")) {
+            return false;
+          }
+          return true;
+        })
+        .flatMap((t) => [t, t.replace(/-/g, " ")]);
+      const barRoleTerms = barRoles.flatMap((r) => [r, r.replace(/-/g, " ")]);
+      const extraMeta = [...allergenTerms, ...dietaryTerms, ...barRoleTerms].join(" ");
+      const primary = `${food.name} ${food.id} ${food.category} ${food.subcategory} ${food.flavorProfile} ${extraMeta}`;
+
+      if (q && !matchesEntityQuery(primary, food.description, q)) continue;
+
+      const hit: SearchHit = {
+        type: "food",
+        id: food.id,
+        name: food.name,
+        subtitle: `${food.category} · ${food.flavorProfile}`,
+        category: food.category,
+        familyId: source.dominantFamilyForFood(food.id),
+        href: ENTITY_HREF.food(food.id),
+      };
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, extraMeta) : 0 });
+    }
+  }
+
+  if (types.includes("compound")) {
+    for (const compound of source.listCompounds({ family: opts.family })) {
+      if (opts.relatedType && related.compounds.size && !related.compounds.has(compound.id)) continue;
+      if (opts.relatedType && !related.compounds.size && opts.relatedType !== "compound") continue;
+      const tags = source.compoundSensoryTags(compound);
+      const meta = `${compound.formula} ${compound.casNumber} ${compound.chemicalClass} ${tags.join(" ")} ${compound.sensoryDescriptors.join(" ")}`;
+      const blob = `${compound.name} ${compound.id} ${meta}`;
+      if (q && !matches(blob)) continue;
+      const hit: SearchHit = {
+        type: "compound",
+        id: compound.id,
+        name: compound.name,
+        subtitle: compound.chemicalClass,
+        familyId: source.dominantFamilyForCompound(compound.id),
+        formula: compound.formula,
+        casNumber: compound.casNumber,
+        sensoryTags: tags,
+        href: ENTITY_HREF.compound(compound.id),
+      };
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, meta) : 0 });
+    }
+  }
+
+  if (types.includes("note")) {
+    for (const note of source.listNotes({ family: opts.family })) {
+      if (opts.relatedType && related.notes.size && !related.notes.has(note.id) && note.parentId !== opts.relatedId) {
+        continue;
+      }
+      if (opts.relatedType && !related.notes.size && opts.relatedType !== "note") continue;
+      const blob = `${note.name} ${note.id} ${note.description}`;
+      if (q && !matches(blob)) continue;
+      const hit: SearchHit = {
+        type: "note",
+        id: note.id,
+        name: note.name,
+        subtitle: note.level === 1 ? "Root flavor family" : "Flavor sub-note",
+        familyId: source.rootFamilyId(note.id),
+        href: ENTITY_HREF.note(note.id),
+      };
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q) : 0 });
+    }
+  }
+
+  if (types.includes("technique")) {
+    for (const technique of source.listTechniques({ category: opts.techniqueCategory })) {
+      if (opts.relatedType && related.techniques.size && !related.techniques.has(technique.id)) continue;
+      if (opts.relatedType && !related.techniques.size && opts.relatedType !== "technique") continue;
+      const blob = `${technique.name} ${technique.id} ${technique.category} ${technique.mechanism} ${technique.description}`;
+      if (q && !matches(blob)) continue;
+      const hit: SearchHit = {
+        type: "technique",
+        id: technique.id,
+        name: technique.name,
+        subtitle: technique.category,
+        href: ENTITY_HREF.technique(technique.id),
+      };
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q) : 0 });
+    }
+  }
+
+  if (q) {
+    scoredHits.sort((a, b) => a.rank - b.rank || a.hit.name.localeCompare(b.hit.name));
+  }
+  return scoredHits.map((s) => s.hit);
 }
 
 const BEVERAGE_CATEGORIES = new Set([

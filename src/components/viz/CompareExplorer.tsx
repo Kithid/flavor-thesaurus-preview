@@ -14,6 +14,12 @@ import { SensoryFalloffOverlay } from "./SensoryFalloffChart";
 import type { AvoidPairing, BasicTastes, BeverageStructure, BridgeSuggestion, CulinaryStructure, CustomFieldValue, FamilyScore, FoodSubstitution, HospitalityMeta, PairingTier, PersistenceCurve, Source } from "@/lib/types";
 
 const MAX_COMPARE = 6;
+const RATIO_WEIGHTS = [
+  { id: "1", label: "1×", weight: 1 },
+  { id: "0.5", label: "0.5×", weight: 0.5 },
+  { id: "dash", label: "dash", weight: 0.15 },
+] as const;
+type RatioWeightId = (typeof RATIO_WEIGHTS)[number]["id"];
 
 const BASIC_TASTE_META = [
   { key: "sweet", label: "Sweet", color: "#DB8A4E" },
@@ -82,6 +88,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
     }[];
   } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const [ratioWeights, setRatioWeights] = useState<Record<string, RatioWeightId>>({});
   const [expandedPairs, setExpandedPairs] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -160,17 +167,26 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
   const shared = new Set(data?.sharedCompoundIds ?? []);
   const clashes = useMemo(() => (data?.pairings ?? []).filter((p) => Boolean(p.avoid)), [data]);
+  const hasCustomWeights = useMemo(
+    () => (data?.items ?? []).some((it) => (ratioWeights[it.id] ?? "1") !== "1"),
+    [data, ratioWeights],
+  );
   const compositeBasicTastes = useMemo(() => {
     if (kind !== "food" || !data?.items?.length) return null;
     const withTastes = data.items.filter((it) => it.basicTastes);
     if (!withTastes.length) return null;
+    const weightOf = (id: string) => {
+      const wid = ratioWeights[id] ?? "1";
+      return RATIO_WEIGHTS.find((w) => w.id === wid)?.weight ?? 1;
+    };
+    const totalWeight = withTastes.reduce((acc, it) => acc + weightOf(it.id), 0) || 1;
     const avg: Record<string, number> = {};
     for (const { key } of BASIC_TASTE_META) {
-      const sum = withTastes.reduce((acc, it) => acc + Number(it.basicTastes?.[key] ?? 0), 0);
-      avg[key] = Math.round(sum / withTastes.length);
+      const sum = withTastes.reduce((acc, it) => acc + Number(it.basicTastes?.[key] ?? 0) * weightOf(it.id), 0);
+      avg[key] = Math.round(sum / totalWeight);
     }
     return avg;
-  }, [data, kind]);
+  }, [data, kind, ratioWeights]);
   const nameOf = (id: string) => data?.items.find((item) => item.id === id)?.name ?? id;
 
   function resolveDraft(value: string) {
@@ -283,8 +299,22 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
           {compositeBasicTastes ? (
             <section className="card" style={{ marginTop: 20, padding: "18px 20px" }} aria-label="Basic tastes comparison">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
-                <p className="kicker" style={{ margin: 0 }}>Basic tastes · Composite palate ({data.items.length} entries)</p>
-                <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>Average across flight / dish (0–100)</span>
+                <p className="kicker" style={{ margin: 0 }}>
+                  Basic tastes · Composite palate ({hasCustomWeights ? "Ratio-weighted average" : "Equal-parts average"} · {data.items.length} entries)
+                </p>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 12.5, color: "var(--ink-3)" }}>
+                  <span>{hasCustomWeights ? "Weighted by column ratios (0–100)" : "Equal-parts average (0–100)"}</span>
+                  {hasCustomWeights ? (
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      style={{ padding: "2px 8px", fontSize: 12 }}
+                      onClick={() => setRatioWeights({})}
+                    >
+                      Reset to equal parts
+                    </button>
+                  ) : null}
+                </span>
               </div>
               <div className="basic-tastes-grid">
                 {BASIC_TASTE_META.map(({ key, label, color }) => {
@@ -306,34 +336,64 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
           ) : null}
 
           <div className="compare-grid" style={{ marginTop: 24 }}>
-            {data.items.map((item) => (
-              <article className="dossier" key={item.id}>
+            {data.items.map((item) => {
+              const kickerParts = item.kicker.split(" · ");
+              const itemCategory = kickerParts[0] ?? "";
+              const itemSubcategory = kickerParts[1] ?? "";
+              const activeWeight: RatioWeightId = ratioWeights[item.id] ?? "1";
+              return (
+              <article className="dossier compare-col-card" key={item.id}>
                 <div
                   className="dossier-bar"
                   style={{
                     background: item.familyId && item.familyId in FAMILIES ? FAMILIES[item.familyId as FamilyId].primary : "var(--accent)",
                   }}
                 />
-                <p className="kicker">{item.kicker}</p>
-                <h2 style={{ margin: "4px 0 8px" }}>
-                  <Link href={kind === "food" ? `/foods/${item.id}` : `/compounds/${item.id}`}>{item.name}</Link>
-                </h2>
-                <p style={{ color: "var(--ink-2)", fontSize: 14.5 }}>{item.dek}</p>
-                <FamilyChip familyId={item.familyId} />
+                <div className="compare-col-head">
+                  <p className="kicker">{item.kicker}</p>
+                  <h2 style={{ margin: "4px 0 8px" }}>
+                    <Link href={kind === "food" ? `/foods/${item.id}` : `/compounds/${item.id}`}>{item.name}</Link>
+                  </h2>
+                  <p className="compare-col-dek" style={{ color: "var(--ink-2)", fontSize: 14.5 }}>{item.dek}</p>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+                    <FamilyChip familyId={item.familyId} />
+                    {kind === "food" ? (
+                      <div className="ratio-weight-group" role="group" aria-label={`Ratio weight for ${item.name}`}>
+                        <span className="ratio-weight-label">Ratio</span>
+                        {RATIO_WEIGHTS.map((w) => (
+                          <button
+                            key={w.id}
+                            type="button"
+                            className="ratio-weight-btn"
+                            aria-pressed={activeWeight === w.id}
+                            onClick={() => setRatioWeights((prev) => ({ ...prev, [item.id]: w.id }))}
+                          >
+                            {w.label}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
 
-                {kind === "food" && (item.beverageStructure || item.culinaryStructure || item.hospitalityMeta) ? (
-                  <div style={{ marginTop: 12 }}>
-                    <HospitalityBadges
-                      beverageStructure={item.beverageStructure}
-                      culinaryStructure={item.culinaryStructure}
-                      hospitalityMeta={item.hospitalityMeta}
-                      compact
-                    />
+                {kind === "food" ? (
+                  <div className="compare-col-badges">
+                    {(item.beverageStructure || item.culinaryStructure || item.hospitalityMeta) ? (
+                      <HospitalityBadges
+                        beverageStructure={item.beverageStructure}
+                        culinaryStructure={item.culinaryStructure}
+                        hospitalityMeta={item.hospitalityMeta}
+                        category={itemCategory}
+                        subcategory={itemSubcategory}
+                        name={item.name}
+                        compact
+                      />
+                    ) : null}
                   </div>
                 ) : null}
 
                 {kind === "food" && item.basicTastes ? (
-                  <div style={{ marginTop: 16 }}>
+                  <div className="compare-col-tastes">
                     <p className="kicker" style={{ marginBottom: 6 }}>Basic tastes</p>
                     <div style={{ display: "grid", gap: 4 }}>
                       {BASIC_TASTE_META.map(({ key, label, color }) => {
@@ -443,7 +503,8 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
                 <CustomFields fields={item.customFields} />
               </article>
-            ))}
+              );
+            })}
           </div>
 
           {data.pairings && data.pairings.length > 0 ? (

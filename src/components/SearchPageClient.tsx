@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { apiCatalog, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import { ENTITY_LABEL, type EntityType, type SearchHit } from "@/lib/types";
 import { FAMILIES, WHEEL_ORDER } from "@/lib/families";
+import { BAR_ROLES, DIETARY_TAGS, EU_ALLERGENS, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
 import { AssetPicture } from "./AssetPicture";
 import { getCompoundArtUrl, getFoodArt, getTechniqueThumbUrl } from "@/lib/artManifest";
 import { FamilyChip } from "./FamilyChip";
@@ -45,23 +46,30 @@ export function SearchPageClient({
   const [category, setCategory] = useState("");
   const [foodCategories, setFoodCategories] = useState<string[]>([]);
   const [family, setFamily] = useState(spFamily);
+  const [excludedAllergens, setExcludedAllergens] = useState<string[]>([]);
+  const [allergenOpen, setAllergenOpen] = useState(false);
+  const [dietary, setDietary] = useState("");
+  const [barRole, setBarRole] = useState("");
   const [relatedType, setRelatedType] = useState<EntityType | "">(
     ENTITY_TYPES.has(spRelatedType) ? (spRelatedType as EntityType) : "",
   );
   const [relatedId, setRelatedId] = useState(spRelatedId);
   const [relatedInput, setRelatedInput] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [moreFiltersOpen, setMoreFiltersOpen] = useState(Boolean(spRelatedType || spRelatedId));
   const [catalogOptions, setCatalogOptions] = useState<PickerOption[]>([]);
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const pickerRef = useRef<HTMLDivElement>(null);
+  const allergenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setQuery(spQ);
     setFamily(spFamily);
     setRelatedType(ENTITY_TYPES.has(spRelatedType) ? (spRelatedType as EntityType) : "");
     setRelatedId(spRelatedId);
+    if (spRelatedType || spRelatedId) setMoreFiltersOpen(true);
   }, [spQ, spFamily, spRelatedType, spRelatedId]);
 
   useEffect(() => {
@@ -95,9 +103,20 @@ export function SearchPageClient({
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
       if (!pickerRef.current?.contains(e.target as Node)) setPickerOpen(false);
+      if (!allergenRef.current?.contains(e.target as Node)) setAllergenOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPickerOpen(false);
+        setAllergenOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const selectedRelatedOption = useMemo(
@@ -113,6 +132,10 @@ export function SearchPageClient({
       .slice(0, 12);
   }, [catalogOptions, relatedType, relatedInput]);
 
+  const toggleAllergen = (id: string) => {
+    setExcludedAllergens((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
   // Live-filter results as user types (debounced slightly in server mode, immediate in static mode)
   useEffect(() => {
     if (IS_STATIC_EXPORT) {
@@ -123,6 +146,9 @@ export function SearchPageClient({
         family: family || undefined,
         relatedType: relatedType && relatedId ? relatedType : undefined,
         relatedId: relatedType && relatedId ? relatedId : undefined,
+        excludeAllergens: excludedAllergens.length ? excludedAllergens : undefined,
+        dietary: dietary || undefined,
+        barRole: barRole || undefined,
       });
       setHits(d.hits);
       setTotal(d.total);
@@ -135,6 +161,9 @@ export function SearchPageClient({
       if (types.length) params.set("types", types.join(","));
       if (category) params.set("category", category);
       if (family) params.set("family", family);
+      if (excludedAllergens.length) params.set("excludeAllergens", excludedAllergens.join(","));
+      if (dietary) params.set("dietary", dietary);
+      if (barRole) params.set("barRole", barRole);
       if (relatedType && relatedId) {
         params.set("relatedType", relatedType);
         params.set("relatedId", relatedId);
@@ -153,30 +182,35 @@ export function SearchPageClient({
         .finally(() => setLoading(false));
     }, 90);
     return () => clearTimeout(timer);
-  }, [query, types, category, family, relatedType, relatedId]);
+  }, [query, types, category, family, relatedType, relatedId, excludedAllergens, dietary, barRole]);
 
   function clearAllFilters() {
     setQuery("");
     setCategory("");
     setFamily("");
+    setExcludedAllergens([]);
+    setDietary("");
+    setBarRole("");
     setRelatedType("");
     setRelatedId("");
     setRelatedInput("");
     setTypes(["food", "compound", "note", "technique"]);
   }
 
+  const relationActiveCount = (relatedType ? 1 : 0) + (relatedId ? 1 : 0);
+
   return (
-    <div className="editorial section">
+    <div className="editorial section search-page">
       <p className="kicker">Cross-search</p>
       <h1 className="page-title">Find anything that shares a flavor.</h1>
       <p className="dek">Search foods, compounds, notes, and techniques — or pivot from one entity to everything linked to it.</p>
 
       {/* Live-filtering primary search input */}
-      <div className="search" style={{ margin: "24px 0" }}>
+      <div className="search" style={{ margin: "20px 0 16px" }}>
         <span className="mag" aria-hidden>⌕</span>
         <input
           value={query}
-          placeholder="Filter foods, molecules, notes…"
+          placeholder="Filter foods, molecules, notes, allergens, dietary…"
           aria-label="Filter catalog results"
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -193,7 +227,7 @@ export function SearchPageClient({
         ) : null}
       </div>
 
-      <div className="filters">
+      <div className="filters search-type-pills">
         {TYPES.map((t) => (
           <button
             key={t.id}
@@ -208,14 +242,16 @@ export function SearchPageClient({
         ))}
       </div>
 
-      <div className="filters" style={{ alignItems: "center" }}>
-        <select className="field" value={category} onChange={(e) => setCategory(e.target.value)}>
+      {/* Primary filters: Category, Flavor family, Free from (allergen), Dietary, Bar role */}
+      <div className="filters search-primary-filters" style={{ alignItems: "center" }}>
+        <select className="field" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Food category">
           <option value="">All food categories</option>
           {foodCategories.map((c) => (
             <option key={c}>{c}</option>
           ))}
         </select>
-        <select className="field" value={family} onChange={(e) => setFamily(e.target.value)}>
+
+        <select className="field" value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Flavor family">
           <option value="">All flavor families</option>
           {WHEEL_ORDER.map((id) => (
             <option key={id} value={id}>
@@ -223,83 +259,190 @@ export function SearchPageClient({
             </option>
           ))}
         </select>
-        <select
-          className="field"
-          value={relatedType}
-          onChange={(e) => {
-            const nextType = e.target.value as EntityType | "";
-            setRelatedType(nextType);
-            if (!nextType) {
-              setRelatedId("");
-              setRelatedInput("");
-            }
-          }}
-        >
-          <option value="">Related to any type…</option>
-          {TYPES.map((t) => (
-            <option key={t.id} value={t.id}>
-              Related {t.label.toLowerCase()}
+
+        {/* B4: Free from (allergen) exclusion popover using EU 14 logic */}
+        <div className="allergen-popover-wrap" ref={allergenRef}>
+          <button
+            type="button"
+            className="field allergen-select-btn"
+            aria-expanded={allergenOpen}
+            aria-haspopup="dialog"
+            title={EU_ALLERGEN_SOURCE}
+            onClick={() => setAllergenOpen((v) => !v)}
+          >
+            <span>
+              {excludedAllergens.length > 0
+                ? `Free from (${excludedAllergens.length})`
+                : "Free from (allergen)"}
+            </span>
+            <span aria-hidden="true">{allergenOpen ? "▴" : "▾"}</span>
+          </button>
+          {allergenOpen ? (
+            <div className="allergen-popover card" role="dialog" aria-label="Free from EU 14 allergens">
+              <div className="allergen-popover-head">
+                <span className="kicker" style={{ margin: 0 }} title={EU_ALLERGEN_SOURCE}>
+                  Free from (EU 14 allergens)
+                </span>
+                {excludedAllergens.length > 0 ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    style={{ padding: "2px 8px", fontSize: 12 }}
+                    onClick={() => setExcludedAllergens([])}
+                  >
+                    Clear
+                  </button>
+                ) : null}
+              </div>
+              <div className="allergen-popover-grid">
+                {EU_ALLERGENS.map((al) => (
+                  <button
+                    key={al.id}
+                    type="button"
+                    className="pill pill-sm"
+                    data-allergen={al.id}
+                    aria-pressed={excludedAllergens.includes(al.id)}
+                    onClick={() => toggleAllergen(al.id)}
+                  >
+                    {excludedAllergens.includes(al.id) ? "✕ " : ""}
+                    {al.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        {/* B4: Dietary filter */}
+        <select className="field" value={dietary} onChange={(e) => setDietary(e.target.value)} aria-label="Dietary filter">
+          <option value="">All dietary</option>
+          {DIETARY_TAGS.map((tag) => (
+            <option key={tag.id} value={tag.id}>
+              {tag.label}
             </option>
           ))}
         </select>
 
-        {/* Clean autocomplete entity picker */}
-        <div className="related-picker" ref={pickerRef}>
-          {relatedId ? (
-            <div className="pill" aria-pressed="true" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 40 }}>
-              <span>
-                Linked to: <strong>{selectedRelatedOption?.name ?? relatedId}</strong>
-                {relatedType ? ` (${ENTITY_LABEL[relatedType]})` : ""}
-              </span>
-              <button
-                type="button"
-                onClick={() => { setRelatedId(""); setRelatedInput(""); }}
-                style={{ border: 0, background: "transparent", cursor: "pointer", color: "var(--ink)", fontWeight: 700, padding: "0 2px" }}
-                aria-label="Clear related entity"
-              >
-                ×
-              </button>
-            </div>
-          ) : (
-            <>
-              <input
-                className="field"
-                style={{ minWidth: 260 }}
-                placeholder="Linked to… (e.g. Linalool)"
-                value={relatedInput}
-                onFocus={() => setPickerOpen(true)}
-                onChange={(e) => {
-                  setRelatedInput(e.target.value);
-                  setPickerOpen(true);
-                }}
-              />
-              {pickerOpen && pickerMatches.length > 0 ? (
-                <div className="related-picker-menu" role="listbox">
-                  {pickerMatches.map((opt) => (
-                    <button
-                      key={`${opt.type}-${opt.id}`}
-                      type="button"
-                      className="related-picker-item"
-                      onClick={() => {
-                        setRelatedType(opt.type);
-                        setRelatedId(opt.id);
-                        setRelatedInput("");
-                        setPickerOpen(false);
-                      }}
-                    >
-                      <span>
-                        <strong>{opt.name}</strong>
-                        <span style={{ fontSize: 12, color: "var(--ink-3)", marginLeft: 6 }}>{opt.meta}</span>
-                      </span>
-                      <span className="kicker" style={{ fontSize: 10.5, margin: 0 }}>{ENTITY_LABEL[opt.type]}</span>
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </>
-          )}
+        {/* B14: Bar role filter */}
+        <select className="field" value={barRole} onChange={(e) => setBarRole(e.target.value)} aria-label="Bar role filter">
+          <option value="">All bar roles</option>
+          {BAR_ROLES.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.label}
+            </option>
+          ))}
+        </select>
+
+        {/* B9: Mobile-only "More filters" toggle for relation filters */}
+        <button
+          type="button"
+          className="pill search-more-filters-toggle"
+          aria-expanded={moreFiltersOpen}
+          onClick={() => setMoreFiltersOpen((v) => !v)}
+        >
+          <span>More filters{relationActiveCount > 0 ? ` (${relationActiveCount})` : ""}</span>
+          <span aria-hidden="true">{moreFiltersOpen ? "▴" : "▾"}</span>
+        </button>
+
+        {/* B9: Relation filters ("Pairs with or contains…" + "Linked to…") — collapsed behind "More filters" on mobile */}
+        <div className={`search-relation-filters ${moreFiltersOpen ? "is-open" : ""}`}>
+          <select
+            className="field"
+            value={relatedType}
+            aria-label="Pairs with or contains type"
+            onChange={(e) => {
+              const nextType = e.target.value as EntityType | "";
+              setRelatedType(nextType);
+              if (!nextType) {
+                setRelatedId("");
+                setRelatedInput("");
+              }
+            }}
+          >
+            <option value="">Pairs with or contains…</option>
+            <option value="food">Pairs with a food</option>
+            <option value="compound">Contains compound</option>
+            <option value="note">Has flavor note</option>
+            <option value="technique">Uses technique</option>
+          </select>
+
+          <div className="related-picker" ref={pickerRef}>
+            {relatedId ? (
+              <div className="pill" aria-pressed="true" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 40 }}>
+                <span>
+                  Linked to: <strong>{selectedRelatedOption?.name ?? relatedId}</strong>
+                  {relatedType ? ` (${ENTITY_LABEL[relatedType]})` : ""}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => { setRelatedId(""); setRelatedInput(""); }}
+                  style={{ border: 0, background: "transparent", cursor: "pointer", color: "var(--ink)", fontWeight: 700, padding: "0 2px" }}
+                  aria-label="Clear related entity"
+                >
+                  ×
+                </button>
+              </div>
+            ) : (
+              <>
+                <input
+                  className="field"
+                  style={{ minWidth: 240 }}
+                  placeholder="Linked to… (e.g. Linalool)"
+                  aria-label="Linked to entity"
+                  value={relatedInput}
+                  onFocus={() => setPickerOpen(true)}
+                  onChange={(e) => {
+                    setRelatedInput(e.target.value);
+                    setPickerOpen(true);
+                  }}
+                />
+                {pickerOpen && pickerMatches.length > 0 ? (
+                  <div className="related-picker-menu" role="listbox">
+                    {pickerMatches.map((opt) => (
+                      <button
+                        key={`${opt.type}-${opt.id}`}
+                        type="button"
+                        className="related-picker-item"
+                        onClick={() => {
+                          setRelatedType(opt.type);
+                          setRelatedId(opt.id);
+                          setRelatedInput("");
+                          setPickerOpen(false);
+                        }}
+                      >
+                        <span>
+                          <strong>{opt.name}</strong>
+                          <span style={{ fontSize: 12, color: "var(--ink-3)", marginLeft: 6 }}>{opt.meta}</span>
+                        </span>
+                        <span className="kicker" style={{ fontSize: 10.5, margin: 0 }}>{ENTITY_LABEL[opt.type]}</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </>
+            )}
+          </div>
         </div>
       </div>
+
+      {excludedAllergens.length > 0 ? (
+        <div className="filters" style={{ marginTop: 6, marginBottom: 4 }}>
+          {excludedAllergens.map((id) => {
+            const found = EU_ALLERGENS.find((a) => a.id === id);
+            return (
+              <button
+                key={id}
+                type="button"
+                className="pill pill-sm"
+                aria-pressed="true"
+                onClick={() => toggleAllergen(id)}
+              >
+                Free from: {found?.label ?? id} ×
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       <p style={{ color: "var(--ink-3)" }}>
         {loading ? "Searching…" : `${total} ${total === 1 ? "match" : "matches"}`}

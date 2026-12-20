@@ -20,6 +20,25 @@ export type EuAllergenId = (typeof EU_ALLERGENS)[number]["id"];
 
 export const EU_ALLERGEN_SOURCE = "EU 14 allergens (Reg. (EU) No 1169/2011, Annex II)";
 
+export const DIETARY_TAGS = [
+  { id: "vegan", label: "Vegan" },
+  { id: "vegetarian", label: "Vegetarian" },
+  { id: "gluten-free", label: "Gluten-Free" },
+  { id: "alcohol-free", label: "Alcohol-Free" },
+] as const;
+
+export const BAR_ROLES = [
+  { id: "base-spirit", label: "Base spirit" },
+  { id: "wine", label: "Wine" },
+  { id: "beer", label: "Beer" },
+  { id: "modifier", label: "Modifier" },
+  { id: "bitter-amaro", label: "Bitter / amaro" },
+  { id: "na-base", label: "NA base" },
+  { id: "mixer", label: "Mixer" },
+  { id: "acid-citrus", label: "Acid / citrus" },
+  { id: "sweetener", label: "Sweetener" },
+] as const;
+
 const LABELS: Record<string, string> = Object.fromEntries(EU_ALLERGENS.map((a) => [a.id, a.label]));
 
 /** Map any legacy or variant allergen string to an EU 14 id (or the cleaned string if unknown). */
@@ -56,4 +75,46 @@ export function normalizeAllergenList(list: string[] | undefined | null): string
   const order: string[] = EU_ALLERGENS.map((a) => a.id);
   const rank = (x: string) => (order.includes(x) ? order.indexOf(x) : 99);
   return [...set].sort((a, b) => rank(a) - rank(b));
+}
+
+const ALCOHOL_FREE_ELIGIBLE_CATEGORIES = new Set([
+  "wine",
+  "beer",
+  "spirits & liqueurs",
+  "non-alcoholic beverages",
+  "fermented & condiments",
+]);
+
+/**
+ * Display rule (B11): show the "Alcohol-Free" dietary tag only on beverages,
+ * ferments, and extracts. Underlying data is not modified.
+ */
+export function shouldDisplayAlcoholFree(ctx: {
+  category?: string;
+  subcategory?: string;
+  name?: string;
+  hasBeverageStructure?: boolean;
+}): boolean {
+  if (ctx.hasBeverageStructure) return true;
+  const cat = (ctx.category ?? "").toLowerCase().trim();
+  if (ALCOHOL_FREE_ELIGIBLE_CATEGORIES.has(cat)) return true;
+  const combined = `${ctx.category ?? ""} ${ctx.subcategory ?? ""} ${ctx.name ?? ""}`.toLowerCase();
+  if (/\b(ferment|vinegar|kombucha|miso|kimchi|extract|essence|bitters|tincture|beverage|drink|tea|coffee|juice|soda|verjus|syrup)\b/.test(combined)) {
+    return true;
+  }
+  return false;
+}
+
+export function filterDisplayDietaryTags(
+  tags: string[] | undefined | null,
+  ctx: {
+    category?: string;
+    subcategory?: string;
+    name?: string;
+    hasBeverageStructure?: boolean;
+  },
+): string[] {
+  const list = (tags ?? []).filter(Boolean);
+  if (shouldDisplayAlcoholFree(ctx)) return list;
+  return list.filter((t) => !/^alcohol[-\s]?free$/i.test(t.trim()));
 }

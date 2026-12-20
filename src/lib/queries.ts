@@ -20,7 +20,7 @@ import {
   mapTechnique,
   orderedPair,
 } from "./db";
-import { computeMatrixAffinity, matchesEntityQuery, matchesWordQuery, rankSearchHit, bridgeContextAdjustment } from "./searchUtils";
+import { bridgeContextAdjustment, buildSearchHits, computeMatrixAffinity, matchesWordQuery, type SearchCatalogOptions } from "./searchUtils";
 import type {
   AvoidPairing,
   BridgeSuggestion,
@@ -615,152 +615,67 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
   return candidates.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, 4);
 }
 
-export function searchCatalog(opts: {
-  q?: string;
-  types?: EntityType[];
-  category?: string;
-  family?: string;
-  relatedType?: EntityType;
-  relatedId?: string;
-  techniqueCategory?: string;
-}): SearchHit[] {
+export function searchCatalog(opts: SearchCatalogOptions): SearchHit[] {
   if (USE_STATIC) return staticQ.searchCatalog(opts);
-  const q = (opts.q ?? "").trim();
-  const types = opts.types?.length ? opts.types : (["food", "compound", "note", "technique"] as EntityType[]);
-  const hits: SearchHit[] = [];
   const notes = notesIndex();
-
-  const relatedFoodIds = new Set<string>();
-  const relatedCompoundIds = new Set<string>();
-  const relatedNoteIds = new Set<string>();
-  const relatedTechniqueIds = new Set<string>();
-
-  if (opts.relatedType && opts.relatedId) {
-    if (opts.relatedType === "compound") {
-      relatedCompoundIds.add(opts.relatedId);
-      for (const row of getDb()
-        .prepare("SELECT food_id FROM food_compounds WHERE compound_id = ?")
-        .all(opts.relatedId)) {
-        relatedFoodIds.add(String(row.food_id));
-      }
-      for (const row of getDb()
-        .prepare("SELECT flavor_note_id FROM compound_flavor_notes WHERE compound_id = ?")
-        .all(opts.relatedId)) {
-        relatedNoteIds.add(String(row.flavor_note_id));
-      }
-    } else if (opts.relatedType === "note") {
-      const detail = getNoteDetail(opts.relatedId);
-      relatedNoteIds.add(opts.relatedId);
-      for (const c of detail?.compounds ?? []) relatedCompoundIds.add(c.compoundId);
-      for (const f of detail?.foods ?? []) relatedFoodIds.add(f.id);
-    } else if (opts.relatedType === "food") {
-      relatedFoodIds.add(opts.relatedId);
-      const detail = getFoodDetail(opts.relatedId);
-      for (const c of detail?.compounds ?? []) relatedCompoundIds.add(c.compoundId);
-      for (const t of detail?.techniques ?? []) relatedTechniqueIds.add(t.techniqueId);
-      for (const p of detail?.pairings ?? []) if (p.other) relatedFoodIds.add(p.other.id);
-      for (const cid of relatedCompoundIds) {
-        for (const row of getDb()
-          .prepare("SELECT flavor_note_id FROM compound_flavor_notes WHERE compound_id = ?")
-          .all(cid)) {
-          relatedNoteIds.add(String(row.flavor_note_id));
+  return buildSearchHits(
+    {
+      listFoods: (f) => listFoods(f),
+      listCompounds: (f) => listCompounds(f),
+      listNotes: (f) => listNotes(f),
+      listTechniques: (f) => listTechniques(f),
+      dominantFamilyForFood: (id) => dominantFamilyForFood(id),
+      dominantFamilyForCompound: (id) => dominantFamilyForCompound(id),
+      rootFamilyId: (id) => rootFamilyId(id),
+      compoundSensoryTags: (compound) => compoundSensoryTags(compound, notes),
+      relatedIds: (relatedType, relatedId) => {
+        const foods = new Set<string>();
+        const compounds = new Set<string>();
+        const noteIds = new Set<string>();
+        const techniques = new Set<string>();
+        if (relatedType === "compound") {
+          compounds.add(relatedId);
+          for (const row of getDb()
+            .prepare("SELECT food_id FROM food_compounds WHERE compound_id = ?")
+            .all(relatedId)) {
+            foods.add(String(row.food_id));
+          }
+          for (const row of getDb()
+            .prepare("SELECT flavor_note_id FROM compound_flavor_notes WHERE compound_id = ?")
+            .all(relatedId)) {
+            noteIds.add(String(row.flavor_note_id));
+          }
+        } else if (relatedType === "note") {
+          const detail = getNoteDetail(relatedId);
+          noteIds.add(relatedId);
+          for (const c of detail?.compounds ?? []) compounds.add(c.compoundId);
+          for (const f of detail?.foods ?? []) foods.add(f.id);
+        } else if (relatedType === "food") {
+          foods.add(relatedId);
+          const detail = getFoodDetail(relatedId);
+          for (const c of detail?.compounds ?? []) compounds.add(c.compoundId);
+          for (const t of detail?.techniques ?? []) techniques.add(t.techniqueId);
+          for (const p of detail?.pairings ?? []) if (p.other) foods.add(p.other.id);
+          for (const cid of compounds) {
+            for (const row of getDb()
+              .prepare("SELECT flavor_note_id FROM compound_flavor_notes WHERE compound_id = ?")
+              .all(cid)) {
+              noteIds.add(String(row.flavor_note_id));
+            }
+          }
+        } else if (relatedType === "technique") {
+          techniques.add(relatedId);
+          for (const row of getDb()
+            .prepare("SELECT food_id FROM food_techniques WHERE technique_id = ?")
+            .all(relatedId)) {
+            foods.add(String(row.food_id));
+          }
         }
-      }
-    } else if (opts.relatedType === "technique") {
-      relatedTechniqueIds.add(opts.relatedId);
-      for (const row of getDb()
-        .prepare("SELECT food_id FROM food_techniques WHERE technique_id = ?")
-        .all(opts.relatedId)) {
-        relatedFoodIds.add(String(row.food_id));
-      }
-    }
-  }
-
-  const matches = (text: string) => matchesWordQuery(text, q);
-
-  if (types.includes("food")) {
-    for (const food of listFoods({ category: opts.category, family: opts.family })) {
-      if (opts.relatedType && relatedFoodIds.size && !relatedFoodIds.has(food.id) && food.id !== opts.relatedId) {
-        continue;
-      }
-      if (opts.relatedType && !relatedFoodIds.size && opts.relatedType !== "food") continue;
-      const primary = `${food.name} ${food.id} ${food.category} ${food.subcategory} ${food.flavorProfile}`;
-      if (q && !matchesEntityQuery(primary, food.description, q)) continue;
-      hits.push({
-        type: "food",
-        id: food.id,
-        name: food.name,
-        subtitle: `${food.category} · ${food.flavorProfile}`,
-        familyId: dominantFamilyForFood(food.id),
-        href: ENTITY_HREF.food(food.id),
-      });
-    }
-  }
-
-  if (types.includes("compound")) {
-    for (const compound of listCompounds({ family: opts.family })) {
-      if (opts.relatedType && relatedCompoundIds.size && !relatedCompoundIds.has(compound.id)) continue;
-      if (opts.relatedType && !relatedCompoundIds.size && opts.relatedType !== "compound") continue;
-      const tags = compoundSensoryTags(compound, notes);
-      const blob = `${compound.name} ${compound.id} ${compound.formula} ${compound.casNumber} ${compound.chemicalClass} ${tags.join(" ")} ${compound.sensoryDescriptors.join(" ")}`;
-      if (q && !matches(blob)) continue;
-      hits.push({
-        type: "compound",
-        id: compound.id,
-        name: compound.name,
-        subtitle: compound.chemicalClass,
-        familyId: dominantFamilyForCompound(compound.id),
-        formula: compound.formula,
-        casNumber: compound.casNumber,
-        sensoryTags: tags,
-        href: ENTITY_HREF.compound(compound.id),
-      });
-    }
-  }
-
-  if (types.includes("note")) {
-    for (const note of listNotes({ family: opts.family })) {
-      if (opts.relatedType && relatedNoteIds.size && !relatedNoteIds.has(note.id) && note.parentId !== opts.relatedId) {
-        continue;
-      }
-      if (opts.relatedType && !relatedNoteIds.size && opts.relatedType !== "note") continue;
-      const blob = `${note.name} ${note.id} ${note.description}`;
-      if (q && !matches(blob)) continue;
-      hits.push({
-        type: "note",
-        id: note.id,
-        name: note.name,
-        subtitle: note.level === 1 ? "Root flavor family" : "Flavor sub-note",
-        familyId: rootFamilyId(note.id),
-        href: ENTITY_HREF.note(note.id),
-      });
-    }
-  }
-
-  if (types.includes("technique")) {
-    for (const technique of listTechniques({ category: opts.techniqueCategory })) {
-      if (opts.relatedType && relatedTechniqueIds.size && !relatedTechniqueIds.has(technique.id)) continue;
-      if (opts.relatedType && !relatedTechniqueIds.size && opts.relatedType !== "technique") continue;
-      const blob = `${technique.name} ${technique.id} ${technique.category} ${technique.mechanism} ${technique.description}`;
-      if (q && !matches(blob)) continue;
-      hits.push({
-        type: "technique",
-        id: technique.id,
-        name: technique.name,
-        subtitle: technique.category,
-        href: ENTITY_HREF.technique(technique.id),
-      });
-    }
-  }
-
-  if (q) {
-    hits.sort((a, b) => {
-      const ra = rankSearchHit(a, q);
-      const rb = rankSearchHit(b, q);
-      return ra - rb || a.name.localeCompare(b.name);
-    });
-  }
-  return hits;
+        return { foods, compounds, notes: noteIds, techniques };
+      },
+    },
+    opts,
+  );
 }
 
 export function graphData(opts: {

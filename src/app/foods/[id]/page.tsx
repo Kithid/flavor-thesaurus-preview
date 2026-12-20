@@ -71,12 +71,12 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
             <Link className="btn btn-secondary no-print" href={`/explore/network?focusType=food&focusId=${food.id}`}>Network</Link>
             <PrintBriefButton />
           </div>
-          <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{food.description}</p>
+          <p className="print-hide-brief" style={{ maxWidth: "68ch", marginBottom: 0 }}>{food.description}</p>
         </div>
 
         {foodArt ? (
           <figure
-            className="dossier-spot-art"
+            className="dossier-spot-art print-hide-brief"
             aria-label={
               foodArt.kind === "webp"
                 ? `Botanical illustration of ${food.name}`
@@ -105,6 +105,9 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         beverageStructure={food.beverageStructure}
         culinaryStructure={food.culinaryStructure}
         hospitalityMeta={food.hospitalityMeta}
+        category={food.category}
+        subcategory={food.subcategory}
+        name={food.name}
       />
 
       <nav className="jump-pills no-print" aria-label="Jump to section">
@@ -112,15 +115,16 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         {avoidPairings.length > 0 ? (
           <a className="pill pill-clash" href="#avoid-pairings">Clashes ({avoidPairings.length})</a>
         ) : null}
-        <a className="pill" href="#sensory-falloff">{food.persistenceCurve ? "Falloff & receptors" : "Oral receptors"}</a>
+        {food.persistenceCurve ? <a className="pill" href="#sensory-falloff">Sensory falloff</a> : null}
         <a className="pill" href="#flavor-families">Flavor profile</a>
         <a className="pill" href="#aroma-compounds">Aroma molecules</a>
+        <a className="pill" href="#oral-receptors">Oral receptors</a>
         <a className="pill" href="#sources">Sources</a>
       </nav>
 
       {/* Basic Tastes strip */}
       {food.basicTastes ? (
-        <section className="card" style={{ marginTop: 24, padding: "18px 20px" }}>
+        <section className="card print-hide-brief" style={{ marginTop: 24, padding: "18px 20px" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 12 }}>
             <p className="kicker" style={{ margin: 0 }}>Basic tastes</p>
             <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>Palate balance (0–100)</span>
@@ -146,7 +150,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
 
       {/* Dosage guidance (kitchen or mixing) + Substitutions */}
       {(food.dosageGuidance || (food.substitutions && food.substitutions.length > 0)) ? (
-        <section className="grid-2" style={{ marginTop: 20, gap: 16 }}>
+        <section className="grid-2 brief-guidance-grid" style={{ marginTop: 20, gap: 16 }}>
           {food.dosageGuidance ? (
             <div className="card culinary-callout" style={{ padding: "18px 20px" }}>
               <p className="kicker" style={{ marginTop: 0 }}>{isBeverage ? "Dosage & mixing guidance" : "Dosage & kitchen guidance"}</p>
@@ -177,15 +181,15 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
       <section id="pairings" className="jump-target" style={{ marginTop: 40 }}>
         <p className="kicker">Pairings</p>
         <h2>What it likes beside it</h2>
-        <p className="pairing-micro-legend">
+        <p className="pairing-micro-legend print-hide-brief">
           <strong>Harmonic</strong>: shared aromas that reinforce · <strong>Contrasting</strong>: opposing tastes or notes that balance · <strong>Bridge</strong>: links two distinct ingredients
         </p>
         {pairings.length === 0 ? (
           <p style={{ color: "var(--ink-3)" }}>No curated pairings logged yet—open <Link href={`/explore/matrix?ids=${food.id}`}>Pairing Matrix</Link> to inspect molecular overlaps.</p>
         ) : (
-          <div className="grid-2">
-            {pairings.map((p) => (
-              <article className="card" key={`${p.foodAId}-${p.foodBId}`}>
+          <div className="grid-2 brief-pairings-grid">
+            {pairings.map((p, idx) => (
+              <article className={`card brief-pairing-card${idx >= 6 ? " print-hide-brief" : ""}`} key={`${p.foodAId}-${p.foodBId}`}>
                 <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   <span className={`badge badge-${p.pairingType}`}>{p.pairingType}</span>
                   {p.tier && p.tier.toLowerCase() !== String(p.pairingType).toLowerCase() ? (
@@ -203,7 +207,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
                   <Link href={`/foods/${p.other!.id}`}>{p.other!.name}</Link>
                 </h3>
                 <p>{p.rationale}</p>
-                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <div className="pairing-shared-chips" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {p.sharedCompounds.map((c) =>
                     c ? (
                       <Link key={c.id} href={`/compounds/${c.id}`} className="chip chip-mono">
@@ -248,30 +252,23 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </section>
       ) : null}
 
-      {/* Side-by-Side Sensory Falloff + Oral Receptors & Tongue */}
-      <div
-        id="sensory-falloff"
-        className={food.persistenceCurve ? "jump-target sensory-pair-grid" : "jump-target sensory-pair-grid sensory-pair-grid--single"}
-        style={{ marginTop: 44 }}
-      >
-        {food.persistenceCurve ? (
+      {/* Sensory Falloff Chart */}
+      {food.persistenceCurve ? (
+        <div
+          id="sensory-falloff"
+          className="jump-target sensory-pair-grid sensory-pair-grid--single print-hide-brief"
+          style={{ marginTop: 44 }}
+        >
           <SensoryFalloffChart
             curve={food.persistenceCurve}
             accent={accentColor}
             title="Sensory falloff · finish"
             idSuffix={food.id}
           />
-        ) : null}
-        <TongueReceptorChart
-          profile={receptorProfile}
-          mode="entry"
-          accent={accentColor}
-          standalone={!food.persistenceCurve}
-          idSuffix={food.id}
-        />
-      </div>
+        </div>
+      ) : null}
 
-      <section id="flavor-families" className="jump-target" style={{ marginTop: 48 }}>
+      <section id="flavor-families" className="jump-target print-hide-brief" style={{ marginTop: 48 }}>
         <p className="kicker">Sensory signature</p>
         <h2>Flavor families</h2>
         <p className="score-caption">Scores are a relative qualitative index from 0 to 100, not a concentration or ppm measurement.</p>
@@ -295,7 +292,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </div>
       </section>
 
-      <section id="aroma-compounds" className="jump-target" style={{ marginTop: 48 }}>
+      <section id="aroma-compounds" className="jump-target print-hide-brief" style={{ marginTop: 48 }}>
         <p className="kicker">Aroma compounds</p>
         <h2>{heading}</h2>
         <div className="table-scroll">
@@ -324,7 +321,17 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
         </div>
       </section>
 
-      <section style={{ marginTop: 48 }}>
+      <section id="oral-receptors" className="jump-target print-hide-brief" style={{ marginTop: 48 }}>
+        <TongueReceptorChart
+          profile={receptorProfile}
+          mode="entry"
+          accent={accentColor}
+          standalone
+          idSuffix={food.id}
+        />
+      </section>
+
+      <section className="print-hide-brief" style={{ marginTop: 48 }}>
         <p className="kicker">Techniques</p>
         <h2>{isBeverage ? "How technique changes it" : "How the kitchen changes it"}</h2>
         <div className="table-scroll">
@@ -345,7 +352,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ id:
       </section>
 
       <CustomFields fields={customFields} />
-      <div id="sources" className="jump-target">
+      <div id="sources" className="jump-target print-hide-brief">
         <SourcesFooter sources={allSources} />
       </div>
     </div>

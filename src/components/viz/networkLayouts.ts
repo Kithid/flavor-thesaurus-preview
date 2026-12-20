@@ -224,7 +224,7 @@ export function computeCircularLayout(
     cursor = endAngle + gapAngle;
   }
 
-  const pad = ringRadius + 258;
+  const pad = ringRadius + 305;
   const edgePath = (sourceId: string, targetId: string) => {
     const s = positions.get(sourceId);
     const t = positions.get(targetId);
@@ -372,8 +372,8 @@ export function computeConcentricLayout(
   }
 
   const maxR = radii[0] ?? 295;
-  const padX = maxR + 235;
-  const padY = maxR + 250;
+  const padX = maxR + 285;
+  const padY = maxR + 335;
 
   const edgePath = (sourceId: string, targetId: string) => {
     const s = positions.get(sourceId);

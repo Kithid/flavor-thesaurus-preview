@@ -108,7 +108,8 @@ export function NetworkExplorer({
   const sp = useSearchParams();
   const spFocusType = sp.get("focusType") ?? initialFocusType ?? "";
   const spFocusId = sp.get("focusId") ?? initialFocusId ?? "";
-  const spLayout = parseLayoutMode(sp.get("layout"));
+  const spLayoutRaw = sp.get("layout");
+  const spLayout = parseLayoutMode(spLayoutRaw);
   const svgRef = useRef<SVGSVGElement>(null);
   const placementRef = useRef<Map<string, NodePlacement>>(new Map());
   const ringRadiusRef = useRef<number>(300);
@@ -131,8 +132,14 @@ export function NetworkExplorer({
   const [layoutReady, setLayoutReady] = useState(0);
 
   useEffect(() => {
-    setLayoutMode(spLayout);
-  }, [spLayout]);
+    if (spLayoutRaw) {
+      setLayoutMode(spLayout);
+    } else if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setLayoutMode("layered");
+    } else {
+      setLayoutMode(spLayout);
+    }
+  }, [spLayout, spLayoutRaw]);
 
   function changeLayout(next: NetworkLayoutMode) {
     setTip(null);
@@ -322,7 +329,7 @@ export function NetworkExplorer({
           .attr("fill-opacity", 0.85);
 
         // Outer family label along an arc outside the radial node labels
-        const labelR = R + 216;
+        const labelR = R + 254;
         const arcSpan = fa.endAngle - fa.startAngle;
         const arcLen = arcSpan * labelR;
         const estWidth = fa.label.length * 6.4 + 10;
@@ -580,11 +587,17 @@ export function NetworkExplorer({
       .attr("stroke", "#FAF7F2")
       .attr("stroke-width", 1.5);
 
-    // 4. Mode-aware labels
-    const labelText = node
-      .append("text")
+    // 4. Mode-aware labels (in Force mode, draw in a top-level layer above all nodes so shapes never obscure text)
+    const labelsLayer = isForce ? g.append("g").attr("class", "labels-layer") : null;
+    const labelText = (isForce
+      ? labelsLayer!
+          .selectAll<SVGTextElement, Node>("text.node-label")
+          .data(simNodes)
+          .join("text")
+      : node.append("text")
+    )
       .attr("class", "node-label")
-      .text((d) => (layoutMode === "circular" ? truncateLabel(d.name, 22) : layoutMode === "layered" ? truncateLabel(d.name, 26) : d.name))
+      .text((d) => (layoutMode === "circular" ? truncateLabel(d.name, 20) : layoutMode === "layered" ? truncateLabel(d.name, 26) : d.name))
       .attr("font-size", (d) => (isForce ? (d.entityType === "food" ? 12.5 : 11) : d.entityType === "food" ? 11.2 : 10))
       .attr("font-family", "DM Sans, sans-serif")
       .attr("font-weight", (d) => (d.entityType === "food" ? 600 : 400))
@@ -667,7 +680,7 @@ export function NetworkExplorer({
         layoutRef.bounds.maxX,
         layoutRef.bounds.minY,
         layoutRef.bounds.maxY,
-        1.15,
+        layoutMode === "concentric" ? 1.24 : 1.18,
       );
       setLayoutReady((n) => n + 1);
       return;
@@ -726,6 +739,9 @@ export function NetworkExplorer({
         return `M${s.x},${s.y}A${dr},${dr} 0 0,1 ${t.x},${t.y}`;
       });
       node.attr("transform", (d) => `translate(${d.x},${d.y})`);
+      if (isForce) {
+        labelText.attr("x", (d) => (d.x ?? 0) + radius(d) + 7).attr("y", (d) => (d.y ?? 0) + 4);
+      }
     };
 
     // Pre-settle layout synchronously so food labels & collision avoidance render crisply right away

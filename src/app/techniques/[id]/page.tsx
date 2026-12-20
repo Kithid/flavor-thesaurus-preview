@@ -46,7 +46,11 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
           <div style={{ margin: "12px 0" }}>
             <PrintBriefButton label="Print Technique Brief" />
           </div>
-          <p style={{ maxWidth: "68ch", marginBottom: 0 }}>{technique.mechanism}</p>
+          {technique.mechanism ? (
+            <p className="technique-mechanism-note" style={{ maxWidth: "68ch", marginBottom: 0, color: "var(--ink-2)", fontSize: 14.5 }}>
+              <strong style={{ color: "var(--ink)" }}>How the chemistry works:</strong> {technique.mechanism}
+            </p>
+          ) : null}
         </div>
         {techniqueArtUrl ? (
           <figure
@@ -91,11 +95,17 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
           <p className="kicker">Key molecules</p>
           <h2 style={{ marginTop: 4 }}>Compounds formed or extracted</h2>
           <div className="filters">
-            {relatedCompounds.map((c) => (
-              <Link key={c.id} href={`/compounds/${c.id}`} className="pill">
-                {c.name}
-              </Link>
-            ))}
+            {relatedCompounds.map((c) => {
+              const gloss = (c.sensoryTags?.length ? c.sensoryTags : c.sensoryDescriptors ?? [])
+                .slice(0, 2)
+                .join(", ");
+              return (
+                <Link key={c.id} href={`/compounds/${c.id}`} className="pill compound-gloss-pill">
+                  <span>{c.name}</span>
+                  {gloss ? <span className="pill-gloss">· {gloss}</span> : null}
+                </Link>
+              );
+            })}
           </div>
         </section>
       ) : null}

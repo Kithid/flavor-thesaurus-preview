@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { SearchBar } from "./SearchBar";
 
 const LINKS = [
-  { href: "/search", label: "Explore" },
+  { href: "/search", label: "Search" },
   { href: "/explore/network", label: "Network" },
   { href: "/explore/wheel", label: "Wheel" },
   { href: "/explore/matrix", label: "Matrix" },

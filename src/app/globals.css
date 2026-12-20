@@ -2514,3 +2514,360 @@ input.field:focus, select.field:focus, textarea.field:focus {
 .spot-lead-card { display: flex; flex-direction: column; }
 .spot-lead-card > .card-bar { flex-shrink: 0; }
 .spot-lead-links { margin: auto 0 0; padding-top: 20px; }
+
+
+/* Four-perspective fix plan styles (B1, B2, B4, B9, B10, B12, Novice) */
+
+/* B1: Fix mobile Matrix collapse cascade (was overridden by later .matrix-toolbar-controls rule) */
+@media (max-width: 768px) {
+  .matrix-toolbar-controls {
+    display: none;
+  }
+  .matrix-toolbar-controls.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+}
+
+/* B1 & B4: EU 14 Allergen Popover (Matrix & Search) */
+.allergen-popover-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.allergen-popover-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.allergen-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+}
+.allergen-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: min(440px, calc(100vw - 32px));
+  padding: 14px 16px;
+  background: var(--paper);
+  box-shadow: 0 12px 32px rgba(42, 33, 28, 0.16);
+  border: 1px solid var(--hairline-strong, var(--hairline));
+}
+.allergen-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.allergen-popover-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.allergen-active-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* B9: Search mobile "More filters" toggle & compact filter grid */
+.search-more-filters-toggle {
+  display: none;
+}
+.search-relation-filters {
+  display: contents;
+}
+@media (max-width: 768px) {
+  .search-page .page-title {
+    font-size: 26px;
+    margin: 2px 0 6px;
+  }
+  .search-page .dek {
+    font-size: 14px;
+    margin: 0 0 10px;
+  }
+  .search-page .search {
+    margin: 10px 0 10px !important;
+  }
+  .search-page .empty-compact {
+    padding: 14px 12px;
+  }
+  .search-page .empty-compact picture,
+  .search-page .empty-compact img {
+    max-width: 84px;
+    max-height: 84px;
+    margin-bottom: 6px;
+  }
+  .search-type-pills {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .search-type-pills .pill {
+    padding: 5px 11px;
+    font-size: 13px;
+  }
+  .search-primary-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    align-items: stretch !important;
+  }
+  .search-primary-filters .field,
+  .search-primary-filters .allergen-popover-wrap,
+  .search-primary-filters .allergen-select-btn {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .search-primary-filters .allergen-popover-wrap {
+    padding: 0;
+  }
+  .search-more-filters-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+    padding: 7px 12px;
+    width: 100%;
+  }
+  .search-relation-filters {
+    display: none;
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+  .search-relation-filters.is-open {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+  }
+  .search-relation-filters .related-picker,
+  .search-relation-filters .related-picker input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* B10: Compare column baseline alignment & ratio weights */
+.compare-col-card {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 900px) {
+  .compare-col-head {
+    min-height: 178px;
+    display: flex;
+    flex-direction: column;
+  }
+  .compare-col-dek {
+    flex: 1 1 auto;
+    margin-bottom: 6px;
+  }
+  .compare-col-badges {
+    min-height: 232px;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+  }
+  .compare-col-badges .hospitality-strip {
+    height: 100%;
+    margin: 0;
+  }
+  .compare-col-tastes {
+    margin-top: 16px;
+    min-height: 156px;
+  }
+}
+@media (max-width: 899px) {
+  .compare-col-badges {
+    margin-top: 12px;
+  }
+  .compare-col-tastes {
+    margin-top: 16px;
+  }
+}
+.ratio-weight-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--paper-sunk);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 2px 4px;
+}
+.ratio-weight-label {
+  font-size: 11px;
+  color: var(--ink-3);
+  padding: 0 4px 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.ratio-weight-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ratio-weight-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* B12: Grouped food pills on flavor note pages */
+.note-food-groups {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+}
+.note-food-group-title {
+  margin: 0 0 8px;
+  color: var(--ink-3);
+}
+
+/* Novice: Compound aroma gloss inside pills */
+.compound-gloss-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pill-gloss {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+/* B2: One-page Pre-Shift Staff Brief (@media print) */
+@media print {
+  @page {
+    margin: 9mm 10mm;
+  }
+  .print-hide-brief,
+  .sources-footer,
+  #sources,
+  #oral-receptors,
+  #aroma-compounds,
+  #sensory-falloff,
+  #flavor-families,
+  .tongue-receptor-card,
+  .sensory-falloff-card,
+  .pairing-shared-chips {
+    display: none !important;
+  }
+  .entry-dossier {
+    font-size: 9.2pt !important;
+    line-height: 1.32 !important;
+  }
+  .entry-dossier .dossier-header {
+    display: block !important;
+    margin-bottom: 6pt !important;
+  }
+  .entry-dossier .kicker {
+    font-size: 7.5pt !important;
+    margin: 0 0 2pt !important;
+  }
+  .entry-dossier .page-title {
+    font-size: 17pt !important;
+    line-height: 1.12 !important;
+    margin: 0 0 3pt !important;
+  }
+  .entry-dossier .dek {
+    font-size: 9.5pt !important;
+    margin: 0 0 5pt !important;
+  }
+  .entry-dossier .meta-row {
+    margin: 0 0 5pt !important;
+    gap: 4pt !important;
+  }
+  .entry-dossier .hospitality-strip {
+    padding: 6pt 8pt !important;
+    margin: 5pt 0 !important;
+    gap: 4pt !important;
+  }
+  .entry-dossier .hospitality-row {
+    gap: 4pt !important;
+    font-size: 8.5pt !important;
+  }
+  .entry-dossier .brief-guidance-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6pt !important;
+    margin-top: 6pt !important;
+  }
+  .entry-dossier .brief-guidance-grid .card {
+    padding: 6pt 8pt !important;
+    font-size: 8.5pt !important;
+  }
+  .entry-dossier .brief-guidance-grid ul {
+    gap: 2pt !important;
+    padding-left: 12pt !important;
+  }
+  .entry-dossier .brief-guidance-grid li {
+    font-size: 8.3pt !important;
+  }
+  .entry-dossier #pairings {
+    margin-top: 7pt !important;
+  }
+  .entry-dossier #pairings h2,
+  .entry-dossier #avoid-pairings h2 {
+    font-size: 11.5pt !important;
+    margin: 1pt 0 5pt !important;
+  }
+  .entry-dossier .brief-pairings-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 5pt !important;
+  }
+  .entry-dossier .brief-pairing-card {
+    padding: 5pt 7pt !important;
+    break-inside: avoid;
+  }
+  .entry-dossier .brief-pairing-card h3 {
+    font-size: 9.5pt !important;
+    margin: 2pt 0 2pt !important;
+  }
+  .entry-dossier .brief-pairing-card p {
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+  .entry-dossier #avoid-pairings {
+    margin-top: 7pt !important;
+  }
+  .entry-dossier #avoid-pairings .grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 5pt !important;
+  }
+  .entry-dossier .clash-card {
+    padding: 5pt 7pt !important;
+    break-inside: avoid;
+  }
+  .entry-dossier .clash-card h3 {
+    font-size: 9.2pt !important;
+    margin: 2pt 0 !important;
+  }
+  .entry-dossier .clash-card p {
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+  }
+}

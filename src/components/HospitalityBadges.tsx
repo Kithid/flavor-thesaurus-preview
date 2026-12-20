@@ -1,4 +1,4 @@
-import { allergenLabel, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
+import { allergenLabel, filterDisplayDietaryTags, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
 import type { BeverageStructure, CulinaryStructure, HospitalityMeta } from "@/lib/types";
 
 function fmtVal(v: unknown, suffix = ""): string | null {
@@ -22,11 +22,17 @@ export function HospitalityBadges({
   beverageStructure,
   culinaryStructure,
   hospitalityMeta,
+  category,
+  subcategory,
+  name,
   compact = false,
 }: {
   beverageStructure?: BeverageStructure;
   culinaryStructure?: CulinaryStructure;
   hospitalityMeta?: HospitalityMeta;
+  category?: string;
+  subcategory?: string;
+  name?: string;
   compact?: boolean;
 }) {
   const bevItems: { label: string; value: string }[] = [];
@@ -70,7 +76,13 @@ export function HospitalityBadges({
   }
 
   const allergens = normalizeAllergenList(hospitalityMeta?.allergens);
-  const dietary = ((hospitalityMeta?.dietaryTags as string[] | undefined) ?? hospitalityMeta?.dietary ?? []).filter(Boolean);
+  const rawDietary = ((hospitalityMeta?.dietaryTags as string[] | undefined) ?? hospitalityMeta?.dietary ?? []).filter(Boolean);
+  const dietary = filterDisplayDietaryTags(rawDietary, {
+    category,
+    subcategory,
+    name,
+    hasBeverageStructure: Boolean(beverageStructure),
+  });
   // Department / service tags (Kitchen, Pastry, Bar) are intentionally not displayed.
 
   if (!bevItems.length && !culItems.length && !allergens.length && !dietary.length) {

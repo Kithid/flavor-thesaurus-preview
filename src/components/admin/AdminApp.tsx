@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { IS_STATIC_EXPORT, staticCounts } from "@/lib/staticQueries";
 import type { CustomFieldDef, EntityType } from "@/lib/types";
@@ -131,15 +131,15 @@ function EntityEditor({ type }: { type: EntityType }) {
   const [form, setForm] = useState<Record<string, string>>({ id: "", name: "" });
   const [message, setMessage] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     const res = await fetch(`/api/admin/entities?type=${type}`);
     const data = await res.json();
     setItems(data.items ?? []);
-  }
+  }, [type]);
   useEffect(() => {
     load();
     setForm({ id: "", name: "" });
-  }, [type]);
+  }, [load]);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -312,14 +312,14 @@ function FieldsEditor() {
   const [defs, setDefs] = useState<CustomFieldDef[]>([]);
   const [form, setForm] = useState({ entityType: "food", entityId: "", key: "", label: "", fieldType: "text" });
   const [valueForm, setValueForm] = useState({ fieldId: "", entityType: "food", entityId: "", value: "" });
-  async function load() {
+  const load = useCallback(async () => {
     const res = await fetch("/api/admin/fields");
     const data = await res.json();
     setDefs(data.defs ?? []);
-  }
+  }, []);
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
   return (
     <div className="grid-2">
       <form

@@ -49,9 +49,11 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     <div className="editorial section">
       <div className="compound-header">
         <div className="compound-header-copy">
-          <p className="kicker">{compound.chemicalClass}</p>
+          <p className="kicker">Aroma molecule · {compound.chemicalClass}</p>
           <h1 className="page-title">{compound.name}</h1>
-          <p className="dek">{compound.sensoryDescriptors.join(" · ")}</p>
+          <p className="dek">
+            Smells and tastes like {(compound.sensoryTags?.length ? compound.sensoryTags : compound.sensoryDescriptors).slice(0, 4).join(", ")}.
+          </p>
 
           {compound.sensoryTags && compound.sensoryTags.length > 0 ? (
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap", margin: "12px 0 16px" }}>

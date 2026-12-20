@@ -154,6 +154,26 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
   const [tierFilter, setTierFilter] = useState<"all" | "curated" | "classic" | "unexpected" | "bridge" | "clashes">("all");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [excludedAllergens, setExcludedAllergens] = useState<string[]>([]);
+  const [allergenPopoverOpen, setAllergenPopoverOpen] = useState(false);
+  const allergenPopoverRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!allergenPopoverOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (allergenPopoverRef.current && !allergenPopoverRef.current.contains(e.target as Node)) {
+        setAllergenPopoverOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAllergenPopoverOpen(false);
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [allergenPopoverOpen]);
   const [hover, setHover] = useState<{ row: string; col: string } | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -562,23 +582,78 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                 {label}
               </button>
             ))}
-          </div>
 
-          <div className="matrix-toolbar-row matrix-filter-bar">
-            <span className="matrix-filter-label" title={EU_ALLERGEN_SOURCE}>Exclude allergens (EU 14):</span>
-            {EU_ALLERGENS.map((al) => (
+            <div className="allergen-popover-wrap" ref={allergenPopoverRef}>
               <button
-                key={al.id}
                 type="button"
-                className="pill pill-sm"
-                data-allergen={al.id}
-                aria-pressed={excludedAllergens.includes(al.id)}
-                onClick={() => toggleAllergen(al.id)}
+                className="pill pill-sm allergen-popover-trigger"
+                aria-expanded={allergenPopoverOpen}
+                aria-haspopup="dialog"
+                title={EU_ALLERGEN_SOURCE}
+                aria-pressed={excludedAllergens.length > 0}
+                onClick={() => setAllergenPopoverOpen((v) => !v)}
               >
-                {excludedAllergens.includes(al.id) ? "✕ " : ""}
-                {al.label}
+                <span>
+                  Exclude allergens (EU 14)
+                  {excludedAllergens.length > 0 ? ` · ${excludedAllergens.length}` : ""}
+                </span>
+                <span aria-hidden="true">{allergenPopoverOpen ? "▴" : "▾"}</span>
               </button>
-            ))}
+              {allergenPopoverOpen ? (
+                <div className="allergen-popover card" role="dialog" aria-label="Exclude EU 14 allergens">
+                  <div className="allergen-popover-head">
+                    <span className="kicker" style={{ margin: 0 }} title={EU_ALLERGEN_SOURCE}>
+                      Exclude allergens (EU 14)
+                    </span>
+                    {excludedAllergens.length > 0 ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost"
+                        style={{ padding: "2px 8px", fontSize: 12 }}
+                        onClick={() => setExcludedAllergens([])}
+                      >
+                        Clear all
+                      </button>
+                    ) : null}
+                  </div>
+                  <div className="allergen-popover-grid">
+                    {EU_ALLERGENS.map((al) => (
+                      <button
+                        key={al.id}
+                        type="button"
+                        className="pill pill-sm"
+                        data-allergen={al.id}
+                        aria-pressed={excludedAllergens.includes(al.id)}
+                        onClick={() => toggleAllergen(al.id)}
+                      >
+                        {excludedAllergens.includes(al.id) ? "✕ " : ""}
+                        {al.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            {excludedAllergens.length > 0 ? (
+              <div className="allergen-active-chips">
+                {excludedAllergens.map((id) => {
+                  const found = EU_ALLERGENS.find((a) => a.id === id);
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className="pill pill-sm"
+                      aria-pressed="true"
+                      onClick={() => toggleAllergen(id)}
+                      title="Click to remove allergen exclusion"
+                    >
+                      ✕ {found?.label ?? id}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

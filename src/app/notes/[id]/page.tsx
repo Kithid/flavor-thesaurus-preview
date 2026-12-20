@@ -47,11 +47,37 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
       ) : null}
       <section style={{ marginTop: 40 }}>
         <h2>Foods that carry this note</h2>
-        <div className="filters">
-          {foods.map((food) => (
-            <Link key={food.id} href={`/foods/${food.id}`} className="pill">{food.name}</Link>
-          ))}
-        </div>
+        {(() => {
+          const byCat = new Map<string, typeof foods>();
+          for (const food of foods) {
+            const cat = food.category || "Other";
+            const list = byCat.get(cat) ?? [];
+            list.push(food);
+            byCat.set(cat, list);
+          }
+          const groups = [...byCat.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+          return (
+            <div className="note-food-groups">
+              {groups.map(([cat, list]) => (
+                <div key={cat} className="note-food-group">
+                  <p className="kicker note-food-group-title">
+                    {cat} ({list.length})
+                  </p>
+                  <div className="filters">
+                    {list
+                      .slice()
+                      .sort((a, b) => a.name.localeCompare(b.name))
+                      .map((food) => (
+                        <Link key={food.id} href={`/foods/${food.id}`} className="pill">
+                          {food.name}
+                        </Link>
+                      ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
       </section>
       <section style={{ marginTop: 40 }}>
         <h2>Contributing compounds</h2>
