@@ -2,9 +2,8 @@ import Link from "next/link";
 import { AssetPicture } from "@/components/AssetPicture";
 import { SearchBar } from "@/components/SearchBar";
 import { FamilyStrip } from "@/components/FamilyStrip";
-import { Formula } from "@/components/Formula";
+import { DailySpotlight } from "@/components/DailySpotlight";
 import { familyBrowse, featuredStories, getCounts } from "@/lib/queries";
-import { FAMILIES, type FamilyId } from "@/lib/families";
 
 export const dynamic = "force-static";
 
@@ -39,7 +38,6 @@ export default function HomePage() {
   const stories = featuredStories();
   const families = familyBrowse();
   const c = getCounts();
-  const lead = stories[0];
 
   return (
     <>
@@ -65,65 +63,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {lead ? (
-        <section className="section">
-          <div className="editorial">
-            <p className="kicker">Featured flavor spotlight</p>
-            <h2>{lead.foodA.name} & {lead.foodB.name}</h2>
-            <div className="grid-2" style={{ marginTop: 24 }}>
-              <article className="card">
-                <div
-                  className="card-bar"
-                  style={{
-                    background: `linear-gradient(90deg, ${FAMILIES[(lead.familyA ?? "fruity") as FamilyId].primary}, ${FAMILIES[(lead.familyB ?? "herbal") as FamilyId].primary})`,
-                  }}
-                />
-                <p className="kicker">{lead.pairing.pairingType} pairing</p>
-                <h3 style={{ fontSize: 32, margin: "8px 0" }}>
-                  <Link href={`/foods/${lead.foodA.id}`}>{lead.foodA.name}</Link>
-                  {" & "}
-                  <Link href={`/foods/${lead.foodB.id}`}>{lead.foodB.name}</Link>
-                </h3>
-                <p className="dek" style={{ fontSize: 20 }}>
-                  {lead.pairing.rationale}
-                </p>
-                <p className="data" style={{ fontSize: 40, margin: "16px 0 8px" }}>
-                  {lead.shared.length}
-                </p>
-                <p style={{ color: "var(--ink-3)", marginTop: 0 }}>shared aroma compounds</p>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {lead.shared.map((compound) =>
-                    compound ? (
-                      <Link key={compound.id} href={`/compounds/${compound.id}`} className="chip chip-mono">
-                        {compound.name} <Formula value={compound.formula} />
-                      </Link>
-                    ) : null,
-                  )}
-                </div>
-                <p style={{ marginTop: 20 }}>
-                  <Link href={`/foods/${lead.foodA.id}`}>Open {lead.foodA.name}</Link>
-                  {" · "}
-                  <Link href={`/explore/compare?kind=food&ids=${lead.foodA.id},${lead.foodB.id}`}>Compare side by side</Link>
-                  {" · "}
-                  <Link href={`/explore/wheel?kind=food&id=${lead.foodA.id}`}>See the flavor wheel</Link>
-                </p>
-              </article>
-              <div style={{ display: "grid", gap: 16 }}>
-                {stories.slice(1).map((story) => (
-                  <article className="card" key={`${story.foodA.id}-${story.foodB.id}`}>
-                    <p className="kicker">{story.pairing.pairingType}</p>
-                    <h3 style={{ fontSize: 24, margin: "6px 0" }}>
-                      {story.foodA.name} & {story.foodB.name}
-                    </h3>
-                    <p style={{ color: "var(--ink-2)" }}>{story.pairing.rationale}</p>
-                    <Link href={`/foods/${story.foodA.id}`}>Read the pairing →</Link>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      ) : null}
+      <DailySpotlight stories={stories} />
 
       <section className="section">
         <div className="editorial">

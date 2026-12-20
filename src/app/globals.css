@@ -2498,3 +2498,15 @@ input.field:focus, select.field:focus, textarea.field:focus {
   .grid-3 > .card > div:first-child,
   .search-result-card > div:first-child { flex-wrap: wrap; }
 }
+
+/* Daily featured flavor spotlight: existing food illustrations (transparent WebP) */
+.spot-illos { display: flex; align-items: center; gap: 12px; }
+.spot-illos-lead { margin: 0 0 12px; }
+.spot-illos-side { margin: 0 0 8px; gap: 8px; }
+.spot-illo { width: 132px; height: 132px; object-fit: contain; display: block; background: transparent; }
+.spot-thumb { width: 72px; height: 72px; object-fit: contain; display: block; background: transparent; }
+.spot-amp { font-family: var(--font-display, serif); font-style: italic; font-size: 28px; color: var(--ink-3); }
+@media (max-width: 480px) {
+  .spot-illo { width: 104px; height: 104px; }
+  .spot-thumb { width: 60px; height: 60px; }
+}

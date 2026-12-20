@@ -1,3 +1,5 @@
+import { SPOTLIGHT_ROTATION } from "./spotlightRotation";
+import { getFoodArt } from "./artManifest";
 import { asymmetricMatrixPresets, beveragePresets } from "./presets";
 import { cleanCurve } from "./persistence";
 import seedData from "../../data/seed-data.json";
@@ -1076,11 +1078,7 @@ export function familyBrowse() {
 }
 
 export function featuredStories() {
-  const pairs = [
-    ["strawberry", "sweet-basil"],
-    ["black-pepper", "syrah"],
-    ["dark-chocolate", "hazelnut"],
-  ] as const;
+  const pairs = SPOTLIGHT_ROTATION;
   return pairs
     .map(([a, b]) => {
       const pairing = getPairing(a, b);
@@ -1095,6 +1093,8 @@ export function featuredStories() {
         shared,
         familyA: dominantFamilyForFood(a),
         familyB: dominantFamilyForFood(b),
+        artA: getFoodArt(a),
+        artB: getFoodArt(b),
       };
     })
     .filter((x) => x != null);
