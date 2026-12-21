@@ -583,6 +583,27 @@
     "charts.falloffOverlaySvgTitle": "Overlay of sensory falloff curves",
     "receptor.implicit.trpv1Alcohol": "Ethanol matrix sensitizes and activates TRPV1 (Trevisani et al., 2002).",
     "receptor.implicit.trpa1Pungent": "Trigeminal pungency and sharp mucosal bite from volatile irritants.",
-    "receptor.implicit.pureOlfactory": "Volatile aroma molecule perceived via retronasal airflow ascending through the soft palate to olfactory receptors (OR), rather than tongue taste buds."
+    "receptor.implicit.pureOlfactory": "Volatile aroma molecule perceived via retronasal airflow ascending through the soft palate to olfactory receptors (OR), rather than tongue taste buds.",
+    "explore.matrix.typeaheadHint": "Showing {shown} of {total} — type to filter",
+    "food.categoryIllustration": "Category illustration",
+    "glossary.alkylamide": "Fatty-acid amide compounds (like sanshool) that trigger tingling, buzzing, or numbing sensations on the lips and tongue.",
+    "glossary.lipophilic": "Fat-loving: dissolves easily in oils, butter, cream, and high-proof spirits, but poorly in plain water.",
+    "glossary.retronasal": "Smelling from inside the mouth: aromas travel up behind the throat to the nose as you chew and swallow.",
+    "glossary.chemosensory": "Chemical sensing beyond basic taste—including heat, cooling, tingling, and astringency perceived via nerve endings.",
+    "glossary.nonVolatile": "Does not evaporate easily into the air; sensed on the tongue as taste or mouthfeel rather than by smell.",
+    "glossary.volatile": "Evaporates readily into the air so it reaches your nose; high heat can drive off delicate volatile aromas quickly.",
+    "glossary.tastant": "A dissolved molecule sensed directly by taste buds on the tongue (sweet, sour, salty, bitter, or umami).",
+    "glossary.trigeminal": "Sensory nerve in the face and mouth that detects physical sensations like chili heat, mint cooling, fizziness, and sanshool tingle.",
+    "glossary.odorThreshold": "The smallest amount of a compound humans can smell; a very low threshold means even a tiny trace has big aromatic impact.",
+    "glossary.terpene": "Plant-derived aromatic hydrocarbons (including mono- and sesquiterpenes) behind bright citrus, pine, floral, and herbal scents.",
+    "glossary.ester": "Fruity, floral aroma molecules formed when acids and alcohols combine—common in ripe fruit, wine, beer, and spirits.",
+    "glossary.aldehyde": "Reactive aroma compounds delivering crisp green, citrus, fatty, or nutty-almond notes; they can oxidize if overheated.",
+    "glossary.lactone": "Ring-shaped aroma molecules responsible for creamy, coconut, peach, and toasted-oak richness in dairy, fruit, and aged spirits.",
+    "glossary.phenol": "Aromatic ring compounds (including polyphenols) behind smoky, clove-like, spicy, or structured astringent notes.",
+    "glossary.pyrazine": "Nitrogen-containing aroma molecules created during roasting and toasting, giving nutty, roasted, cocoa, or green bell-pepper notes.",
+    "glossary.thiol": "Potent sulfur-containing aroma compounds that create tropical-fruit, roasted-coffee, or savory onion-garlic character at trace levels.",
+    "glossary.maillard": "The browning reaction between amino acids and sugars above ~140 °C that builds hundreds of savory, roasted, and toasty aromas.",
+    "glossary.maceration": "Steeping solid ingredients in a liquid (such as spirit, wine, vinegar, or oil) to gently draw out color and aroma without boiling."
   }
 }
+

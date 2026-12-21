@@ -2883,6 +2883,107 @@
       "text": "Flyktig arommolekyl som uppfattas via retronasalt luftflöde bakom mjuka gommen till luktreceptorer (OR), snarare än via tungans smaklökar.",
       "srcHash": "13cb55a3d00d1e583b3db3138642ea5361fd733d",
       "status": "draft"
+    },
+    "explore.matrix.typeaheadHint": {
+      "text": "Visar {shown} av {total} — skriv för att filtrera",
+      "srcHash": "00eb7992b434bcdffb60c75d684589a707924ebb",
+      "status": "approved"
+    },
+    "food.categoryIllustration": {
+      "text": "Kategoriillustration",
+      "srcHash": "4529006a2d19752b40364a54e293a7a631b8d0e0",
+      "status": "draft"
+    },
+    "glossary.alkylamide": {
+      "text": "Fettsyraamider (som sanshool) som ger en pirrande, surrande eller bedövande känsla på läppar och tunga.",
+      "srcHash": "5cbfcc5d7a378285d85c887bed16360e187f14db",
+      "status": "draft"
+    },
+    "glossary.lipophilic": {
+      "text": "Fettälskande: löser sig lätt i olja, smör, grädde och stark sprit, men dåligt i vanligt vatten.",
+      "srcHash": "5088b298b7c8cfc445e6782e884e1c43b907a06c",
+      "status": "draft"
+    },
+    "glossary.retronasal": {
+      "text": "Doftupplevelse inifrån munnen: aromer stiger upp bakom svalget till näsan när du tuggar och sväljer.",
+      "srcHash": "84a1a2e0abd8eb0ba14ae4b5b2a8f65d7ff0d9c4",
+      "status": "draft"
+    },
+    "glossary.chemosensory": {
+      "text": "Kemisk känsel bortom grundsmakerna – som hetta, kyla, pirr och strävhet via nervändar i munnen.",
+      "srcHash": "3833b22da3d7dde8ef4318592af859016678a92e",
+      "status": "draft"
+    },
+    "glossary.nonVolatile": {
+      "text": "Avdunstar inte lätt till luften; upplevs på tungan som smak eller munkänsla snarare än som doft.",
+      "srcHash": "0ffdbe41d5870a0d3dc3f3a25328a86433cd339c",
+      "status": "draft"
+    },
+    "glossary.volatile": {
+      "text": "Avdunstar lätt till luften så att den når näsan; hög värme kan snabbt koka bort känsliga flyktiga aromer.",
+      "srcHash": "0e0a4381a586efddcb03b8e22a8d46b5f54da117",
+      "status": "draft"
+    },
+    "glossary.tastant": {
+      "text": "En upplöst molekyl som känns direkt av smaklökarna på tungan (sött, surt, salt, beskt eller umami).",
+      "srcHash": "ab7ee5de0472c7fdb23a98f8c14cd11281174143",
+      "status": "draft"
+    },
+    "glossary.trigeminal": {
+      "text": "Känselnerv i ansikte och mun som känner fysiska sensationer som chilihetta, myntakyla, kolsyra och pirr.",
+      "srcHash": "0249b4424f28ac3ccaec41bb5c4b2f8d31b804af",
+      "status": "draft"
+    },
+    "glossary.odorThreshold": {
+      "text": "Den minsta mängd av ett ämne människan kan lukta; låg tröskel betyder att redan spårmängder ger stor arom.",
+      "srcHash": "509ae5e04649736a1b35f9fbc75ae3fa0f4e58cc",
+      "status": "draft"
+    },
+    "glossary.terpene": {
+      "text": "Växtbaserade aromkolväten (inklusive mono- och seskviterpener) som ger frisk citrus-, tall-, blom- och örtedoft.",
+      "srcHash": "02b7ba297542bba6d88bbfe68721029614826d07",
+      "status": "draft"
+    },
+    "glossary.ester": {
+      "text": "Fruktiga, blommiga arommolekyler som bildas av syror och alkoholer – vanliga i mogen frukt, vin, öl och sprit.",
+      "srcHash": "570f26c4c1687d2bb92fe1ba1b277a687a33dabe",
+      "status": "draft"
+    },
+    "glossary.aldehyde": {
+      "text": "Reaktiva aromämnen som ger friska gröna, citrus-, feta eller mandelnoter; de kan oxidera vid för hög värme.",
+      "srcHash": "e8a96e03128b592c18f826825eea7fa92c9f6a3c",
+      "status": "draft"
+    },
+    "glossary.lactone": {
+      "text": "Ringformade arommolekyler som ger krämig kokos-, persiko- och ekfatsrikedom i mejeri, frukt och lagrad sprit.",
+      "srcHash": "8d53619f820b9440e696113ade0ee24f2ae18ca7",
+      "status": "draft"
+    },
+    "glossary.phenol": {
+      "text": "Aromatiska ringföreningar (inklusive polyfenoler) bakom rökiga, nejlikeliknande, kryddiga eller sträva toner.",
+      "srcHash": "bb819abbdab594540508f6fa530c66d4e3ffbcd5",
+      "status": "draft"
+    },
+    "glossary.pyrazine": {
+      "text": "Kvävehaltiga arommolekyler som bildas vid rostning och ger nötiga, rostade, kakao- eller gröna paprikanoter.",
+      "srcHash": "7feb2aa7e8be12447560df950d9a53864fd16715",
+      "status": "draft"
+    },
+    "glossary.thiol": {
+      "text": "Kraftfulla svavelhaltiga aromämnen som i spårmängder ger tropisk frukt, rostat kaffe eller matig lök- och vitlökskaraktär.",
+      "srcHash": "9a19d545bcd662436f05b7f27431ccbb2dda102d",
+      "status": "draft"
+    },
+    "glossary.maillard": {
+      "text": "Brynreaktionen mellan aminosyror och socker över ca 140 °C som skapar hundratals matiga och rostade aromer.",
+      "srcHash": "d676ad53c1ad2dfc56a9b8aede7cb5db9b9aa5ac",
+      "status": "draft"
+    },
+    "glossary.maceration": {
+      "text": "Att låta fasta råvaror dra i en vätska (som sprit, vin, vinäger eller olja) för att skonsamt extrahera färg och arom.",
+      "srcHash": "faba4b53b770ddd146f51830f5579cd287734b7b",
+      "status": "draft"
     }
   }
 }
+

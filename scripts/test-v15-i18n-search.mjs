@@ -262,4 +262,60 @@ console.log("✓ Explorer staticQueries locale wiring (Graph, Wheel/Profile, Mat
   }
   console.log("✓ Wave 2 data overlay resolution (25 fields: valid SHA-1, stale fallback, universal fields untouched, searchable) passed");
 }
+// ── v2.0 QA polish: Negation-aware allergen & substance search ranking ──
+{
+  const su = await import("../src/lib/searchUtils.ts");
+  // Unit checks on negation helpers across en/sv/uk
+  assert.equal(su.isNegatedQuery("gluten"), false);
+  assert.equal(su.isNegatedQuery("gluten-free"), true);
+  assert.equal(su.isNegatedQuery("glutenfri"), true);
+  assert.equal(su.isNegatedQuery("без глютену"), true);
+  assert.equal(su.isNegatedQuery("non-alcoholic"), true);
+  assert.equal(su.isNegatedQuery("alcohol"), false);
+  assert.ok(!su.stripNegatedQueryMatches("Tamari (Gluten-Free Soy)", "gluten").toLowerCase().includes("gluten"));
+  assert.ok(su.stripNegatedQueryMatches("Tamari (Gluten-Free Soy)", "soy").toLowerCase().includes("soy"));
+  assert.ok(!su.stripNegatedQueryMatches("Non-Alcoholic Craft IPA", "alcohol").toLowerCase().includes("alcohol"));
+  assert.ok(!su.stripNegatedQueryMatches("Тамарі (без глютену)", "глютен").toLowerCase().includes("глютен"));
+  assert.ok(!su.stripNegatedQueryMatches("Glutenfri soja", "gluten").toLowerCase().includes("gluten"));
+
+  // 1. ?q=gluten (en): actual gluten-containing foods MUST rank above Tamari (Gluten-Free Soy)
+  const enGluten = apiSearch({ q: "gluten", locale: "en" }).hits;
+  assert.ok(enGluten.length > 5, "expected multiple gluten hits");
+  assert.notEqual(enGluten[0].id, "tamari", "Tamari (Gluten-Free Soy) must NOT rank #1 for ?q=gluten");
+  const tamariIdxEn = enGluten.findIndex((h) => h.id === "tamari");
+  const worcIdxEn = enGluten.findIndex((h) => h.id === "worcestershire-sauce");
+  const porterIdxEn = enGluten.findIndex((h) => h.id === "baltic-porter");
+  assert.ok(worcIdxEn >= 0 && porterIdxEn >= 0, "expected actual gluten foods in ?q=gluten results");
+  if (tamariIdxEn >= 0) {
+    assert.ok(worcIdxEn < tamariIdxEn && porterIdxEn < tamariIdxEn, "actual gluten foods must rank above Tamari");
+  }
+
+  // 2. ?q=gluten-free (en): explicit negated query SHOULD still rank Tamari strongly
+  const enGf = apiSearch({ q: "gluten-free", locale: "en" }).hits;
+  assert.ok(enGf.slice(0, 3).some((h) => h.id === "tamari"), "explicit ?q=gluten-free should rank Tamari in top 3");
+
+  // 3. ?q=soy (en): Tamari (Gluten-Free Soy) contains soybeans and matches 'soy' affirmatively
+  const enSoy = apiSearch({ q: "soy", locale: "en" }).hits;
+  assert.ok(enSoy.slice(0, 10).some((h) => h.id === "tamari"), "?q=soy should still rank Tamari strongly");
+
+  // 4. ?q=alcohol (en): Non-Alcoholic Craft IPA must NOT rank #1 for ?q=alcohol
+  const enAlc = apiSearch({ q: "alcohol", locale: "en" }).hits;
+  assert.ok(enAlc.length > 0);
+  assert.notEqual(enAlc[0].id, "non-alcoholic-ipa", "Non-Alcoholic Craft IPA must not rank #1 for ?q=alcohol");
+  assert.notEqual(enAlc[0].id, "non-alcoholic-dry-cider", "Non-Alcoholic Cider must not rank #1 for ?q=alcohol");
+
+  // 5. Cross-locale allergen queries: sv (?q=gluten) and uk (?q=глютен)
+  for (const [loc, query] of [["sv", "gluten"], ["uk", "глютен"]]) {
+    const locHits = apiSearch({ q: query, locale: loc }).hits;
+    assert.ok(locHits.length > 5, `expected multiple ${query} hits in ${loc}`);
+    assert.notEqual(locHits[0].id, "tamari", `Tamari must not rank #1 for ${loc} ?q=${query}`);
+    const tIdx = locHits.findIndex((h) => h.id === "tamari");
+    const wIdx = locHits.findIndex((h) => h.id === "worcestershire-sauce");
+    assert.ok(wIdx >= 0, `expected worcestershire-sauce in ${loc} ?q=${query}`);
+    if (tIdx >= 0) assert.ok(wIdx < tIdx, `actual gluten food must rank above tamari in ${loc}`);
+  }
+  console.log("✓ Negation-aware allergen search ranking (en/sv/uk: gluten, gluten-free, soy, alcohol) passed");
+}
+
 console.log("ALL v1.5 WAVE 2 TESTS PASSED!");
+

@@ -525,6 +525,330 @@
       "bytes": 830,
       "pubchemCid": 444305,
       "accentFamily": "citrus"
+    },
+    "2-ethyl-3-5-dimethylpyrazine": {
+      "path": "compounds/2-ethyl-3-5-dimethylpyrazine.svg",
+      "bytes": 597,
+      "pubchemCid": 26334,
+      "accentFamily": "nutty"
+    },
+    "2-3-5-trimethylpyrazine": {
+      "path": "compounds/2-3-5-trimethylpyrazine.svg",
+      "bytes": 585,
+      "pubchemCid": 26808,
+      "accentFamily": "nutty"
+    },
+    "2-acetylpyrazine": {
+      "path": "compounds/2-acetylpyrazine.svg",
+      "bytes": 632,
+      "pubchemCid": 30914,
+      "accentFamily": "roasted-toasty"
+    },
+    "5-methylfurfural": {
+      "path": "compounds/5-methylfurfural.svg",
+      "bytes": 616,
+      "pubchemCid": 12097,
+      "accentFamily": "sweet-caramel"
+    },
+    "furfural": {
+      "path": "compounds/furfural.svg",
+      "bytes": 584,
+      "pubchemCid": 7362,
+      "accentFamily": "roasted-toasty"
+    },
+    "2-acetylfuran": {
+      "path": "compounds/2-acetylfuran.svg",
+      "bytes": 605,
+      "pubchemCid": 14505,
+      "accentFamily": "sweet-caramel"
+    },
+    "cyclotene": {
+      "path": "compounds/cyclotene.svg",
+      "bytes": 601,
+      "pubchemCid": 6660,
+      "accentFamily": "sweet-caramel"
+    },
+    "gamma-octalactone": {
+      "path": "compounds/gamma-octalactone.svg",
+      "bytes": 615,
+      "pubchemCid": 7704,
+      "accentFamily": "creamy-dairy"
+    },
+    "delta-octalactone": {
+      "path": "compounds/delta-octalactone.svg",
+      "bytes": 568,
+      "pubchemCid": 12777,
+      "accentFamily": "creamy-dairy"
+    },
+    "trans-2-nonenal": {
+      "path": "compounds/trans-2-nonenal.svg",
+      "bytes": 573,
+      "pubchemCid": 5283335,
+      "accentFamily": "green-vegetal"
+    },
+    "2-4-decadienal": {
+      "path": "compounds/2-4-decadienal.svg",
+      "bytes": 608,
+      "pubchemCid": 5283349,
+      "accentFamily": "savory-umami"
+    },
+    "phenylacetaldehyde": {
+      "path": "compounds/phenylacetaldehyde.svg",
+      "bytes": 592,
+      "pubchemCid": 998,
+      "accentFamily": "floral"
+    },
+    "ellagic-acid": {
+      "path": "compounds/ellagic-acid.svg",
+      "bytes": 1377,
+      "pubchemCid": 5281855,
+      "accentFamily": "fruity"
+    },
+    "glycyrrhizin": {
+      "path": "compounds/glycyrrhizin.svg",
+      "bytes": 3286,
+      "pubchemCid": 14982,
+      "accentFamily": "herbal"
+    },
+    "ethyl-acetate": {
+      "path": "compounds/ethyl-acetate.svg",
+      "bytes": 476,
+      "pubchemCid": 8857,
+      "accentFamily": "fruity"
+    },
+    "ethyl-octanoate": {
+      "path": "compounds/ethyl-octanoate.svg",
+      "bytes": 610,
+      "pubchemCid": 7799,
+      "accentFamily": "fruity"
+    },
+    "ethyl-decanoate": {
+      "path": "compounds/ethyl-decanoate.svg",
+      "bytes": 646,
+      "pubchemCid": 8048,
+      "accentFamily": "fruity"
+    },
+    "ethyl-isobutyrate": {
+      "path": "compounds/ethyl-isobutyrate.svg",
+      "bytes": 516,
+      "pubchemCid": 7342,
+      "accentFamily": "fruity"
+    },
+    "ethyl-2-methylbutyrate": {
+      "path": "compounds/ethyl-2-methylbutyrate.svg",
+      "bytes": 537,
+      "pubchemCid": 24020,
+      "accentFamily": "fruity"
+    },
+    "isoamyl-alcohol": {
+      "path": "compounds/isoamyl-alcohol.svg",
+      "bytes": 453,
+      "pubchemCid": 31260,
+      "accentFamily": "roasted-toasty"
+    },
+    "hexyl-acetate": {
+      "path": "compounds/hexyl-acetate.svg",
+      "bytes": 577,
+      "pubchemCid": 8908,
+      "accentFamily": "fruity"
+    },
+    "jasmine-lactone": {
+      "path": "compounds/jasmine-lactone.svg",
+      "bytes": 629,
+      "pubchemCid": 5352626,
+      "accentFamily": "creamy-dairy"
+    },
+    "wine-lactone": {
+      "path": "compounds/wine-lactone.svg",
+      "bytes": 788,
+      "pubchemCid": 10820954,
+      "accentFamily": "creamy-dairy"
+    },
+    "4-methylguaiacol": {
+      "path": "compounds/4-methylguaiacol.svg",
+      "bytes": 635,
+      "pubchemCid": 7144,
+      "accentFamily": "smoky-phenolic"
+    },
+    "epigallocatechin-gallate": {
+      "path": "compounds/epigallocatechin-gallate.svg",
+      "bytes": 1786,
+      "pubchemCid": 65064,
+      "accentFamily": "herbal"
+    },
+    "gentiopicroside": {
+      "path": "compounds/gentiopicroside.svg",
+      "bytes": 1673,
+      "pubchemCid": 88708,
+      "accentFamily": "earthy-musty"
+    },
+    "indole": {
+      "path": "compounds/indole.svg",
+      "bytes": 668,
+      "pubchemCid": 798,
+      "accentFamily": "earthy-musty"
+    },
+    "hotrienol": {
+      "path": "compounds/hotrienol.svg",
+      "bytes": 572,
+      "pubchemCid": 5366264,
+      "accentFamily": "floral"
+    },
+    "malic-acid": {
+      "path": "compounds/malic-acid.svg",
+      "bytes": 704,
+      "pubchemCid": 525,
+      "accentFamily": "fruity"
+    },
+    "benzoic-acid": {
+      "path": "compounds/benzoic-acid.svg",
+      "bytes": 641,
+      "pubchemCid": 243,
+      "accentFamily": "fruity"
+    },
+    "methyl-anthranilate": {
+      "path": "compounds/methyl-anthranilate.svg",
+      "bytes": 719,
+      "pubchemCid": 8635,
+      "accentFamily": "floral"
+    },
+    "ethyl-cinnamate": {
+      "path": "compounds/ethyl-cinnamate.svg",
+      "bytes": 749,
+      "pubchemCid": 637758,
+      "accentFamily": "spicy"
+    },
+    "isobutyl-acetate": {
+      "path": "compounds/isobutyl-acetate.svg",
+      "bytes": 514,
+      "pubchemCid": 8038,
+      "accentFamily": "fruity"
+    },
+    "gamma-undecalactone": {
+      "path": "compounds/gamma-undecalactone.svg",
+      "bytes": 664,
+      "pubchemCid": 7714,
+      "accentFamily": "fruity"
+    },
+    "massoia-lactone": {
+      "path": "compounds/massoia-lactone.svg",
+      "bytes": 774,
+      "pubchemCid": 642793,
+      "accentFamily": "creamy-dairy"
+    },
+    "perillaldehyde": {
+      "path": "compounds/perillaldehyde.svg",
+      "bytes": 634,
+      "pubchemCid": 16441,
+      "accentFamily": "herbal"
+    },
+    "nerol": {
+      "path": "compounds/nerol.svg",
+      "bytes": 557,
+      "pubchemCid": 643820,
+      "accentFamily": "floral"
+    },
+    "farnesol": {
+      "path": "compounds/farnesol.svg",
+      "bytes": 724,
+      "pubchemCid": 445070,
+      "accentFamily": "floral"
+    },
+    "nerolidol": {
+      "path": "compounds/nerolidol.svg",
+      "bytes": 718,
+      "pubchemCid": 5284507,
+      "accentFamily": "floral"
+    },
+    "2-methoxy-3-isopropylpyrazine": {
+      "path": "compounds/2-methoxy-3-isopropylpyrazine.svg",
+      "bytes": 654,
+      "pubchemCid": 33166,
+      "accentFamily": "green-vegetal"
+    },
+    "s-methylmethionine": {
+      "path": "compounds/s-methylmethionine.svg",
+      "bytes": 772,
+      "pubchemCid": 10197842,
+      "accentFamily": "sulfurous-allium"
+    },
+    "beta-pinene": {
+      "path": "compounds/beta-pinene.svg",
+      "bytes": 426,
+      "pubchemCid": 14896,
+      "accentFamily": "woody-resinous"
+    },
+    "sabinene": {
+      "path": "compounds/sabinene.svg",
+      "bytes": 441,
+      "pubchemCid": 18818,
+      "accentFamily": "spicy"
+    },
+    "gamma-terpinene": {
+      "path": "compounds/gamma-terpinene.svg",
+      "bytes": 403,
+      "pubchemCid": 7461,
+      "accentFamily": "citrus"
+    },
+    "p-cymene": {
+      "path": "compounds/p-cymene.svg",
+      "bytes": 417,
+      "pubchemCid": 7463,
+      "accentFamily": "herbal"
+    },
+    "myrcenol": {
+      "path": "compounds/myrcenol.svg",
+      "bytes": 545,
+      "pubchemCid": 10975,
+      "accentFamily": "floral"
+    },
+    "hydroxy-alpha-sanshool": {
+      "path": "compounds/hydroxy-alpha-sanshool.svg",
+      "bytes": 938,
+      "pubchemCid": 10084135,
+      "accentFamily": "spicy"
+    },
+    "dimethyl-trisulfide": {
+      "path": "compounds/dimethyl-trisulfide.svg",
+      "bytes": 443,
+      "pubchemCid": 19310,
+      "accentFamily": "sulfurous-allium"
+    },
+    "2-methyl-3-furanthiol": {
+      "path": "compounds/2-methyl-3-furanthiol.svg",
+      "bytes": 600,
+      "pubchemCid": 34286,
+      "accentFamily": "savory-umami"
+    },
+    "furfuryl-methyl-sulfide": {
+      "path": "compounds/furfuryl-methyl-sulfide.svg",
+      "bytes": 593,
+      "pubchemCid": 518937,
+      "accentFamily": "savory-umami"
+    },
+    "guanosine-monophosphate": {
+      "path": "compounds/guanosine-monophosphate.svg",
+      "bytes": 1758,
+      "pubchemCid": 135398631,
+      "accentFamily": "savory-umami"
+    },
+    "succinic-acid": {
+      "path": "compounds/succinic-acid.svg",
+      "bytes": 632,
+      "pubchemCid": 1110,
+      "accentFamily": "sulfurous-allium"
+    },
+    "trimethylamine-n-oxide": {
+      "path": "compounds/trimethylamine-n-oxide.svg",
+      "bytes": 473,
+      "pubchemCid": 1145,
+      "accentFamily": "sulfurous-allium"
+    },
+    "p-cresol": {
+      "path": "compounds/p-cresol.svg",
+      "bytes": 550,
+      "pubchemCid": 2879,
+      "accentFamily": "earthy-musty"
     }
   },
   "categories": {
@@ -1211,3 +1535,4 @@
     }
   }
 }
+

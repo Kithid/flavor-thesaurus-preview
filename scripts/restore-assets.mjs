@@ -23,3 +23,4 @@ for (const bundle of bundles) {
   }
 }
 console.log(`Restored ${total} static binary assets.`);
+

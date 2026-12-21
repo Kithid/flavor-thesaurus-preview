@@ -90,3 +90,4 @@ try {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
+
