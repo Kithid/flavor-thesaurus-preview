@@ -61,6 +61,7 @@ function GroupedTypeahead({
   onSelect: (id: string) => void;
 }) {
   const locale = useLocale();
+  const t = useT();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -73,20 +74,26 @@ function GroupedTypeahead({
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  const grouped = useMemo(() => {
+  const TYPEAHEAD_CAP = 80;
+  const { groups: grouped, totalCount, shownCount } = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = options.filter(
       (f) =>
         !excludeIds.has(f.id) &&
         (!q || f.name.toLowerCase().includes(q) || f.category.toLowerCase().includes(q)),
     );
+    const shown = filtered.slice(0, TYPEAHEAD_CAP);
     const map = new Map<string, FoodItem[]>();
-    for (const f of filtered.slice(0, 80)) {
+    for (const f of shown) {
       const cat = f.category || "Other";
       if (!map.has(cat)) map.set(cat, []);
       map.get(cat)!.push(f);
     }
-    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    return {
+      groups: [...map.entries()].sort((a, b) => a[0].localeCompare(b[0])),
+      totalCount: filtered.length,
+      shownCount: shown.length,
+    };
   }, [options, excludeIds, query]);
 
   return (
@@ -105,6 +112,11 @@ function GroupedTypeahead({
       />
       {open ? (
         <div className="matrix-typeahead-menu" role="listbox">
+          {totalCount > shownCount ? (
+            <div className="matrix-typeahead-hint" role="status">
+              {t("explore.matrix.typeaheadHint", { shown: shownCount, total: totalCount })}
+            </div>
+          ) : null}
           {grouped.length === 0 ? (
             <div className="matrix-typeahead-empty">No matching entries</div>
           ) : (

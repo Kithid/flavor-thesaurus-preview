@@ -173,7 +173,7 @@ export function computeCircularLayout(
 
   const totalNodes = Math.max(1, nodes.length);
   const numGroups = Math.max(1, orderedKeys.length);
-  const ringRadius = Math.max(255, Math.min(460, 170 + totalNodes * 2.9));
+  const ringRadius = Math.max(255, Math.min(540, 170 + totalNodes * 2.9));
   const gapAngle = numGroups > 1 ? Math.min(0.085, (Math.PI * 2 * 0.16) / numGroups) : 0;
   const availableAngle = Math.PI * 2 - gapAngle * numGroups;
 
@@ -227,7 +227,10 @@ export function computeCircularLayout(
     cursor = endAngle + gapAngle;
   }
 
-  const pad = ringRadius + 305;
+  const isDense = totalNodes > 200;
+  const padX = ringRadius + (isDense ? 360 : 335);
+  const padTop = ringRadius + (isDense ? 355 : 330);
+  const padBottom = ringRadius + (isDense ? 405 : 365);
   const edgePath = (sourceId: string, targetId: string) => {
     const s = positions.get(sourceId);
     const t = positions.get(targetId);
@@ -255,7 +258,7 @@ export function computeCircularLayout(
   return {
     mode: "circular",
     positions,
-    bounds: { minX: -pad, maxX: pad, minY: -pad, maxY: pad },
+    bounds: { minX: -padX, maxX: padX, minY: -padTop, maxY: padBottom },
     ringRadius,
     familyArcs,
     edgePath,

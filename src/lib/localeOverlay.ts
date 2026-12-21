@@ -172,7 +172,7 @@ export function sha1Hex(input: string): string {
   const hex = [h0, h1, h2, h3, h4]
     .map((n) => (n >>> 0).toString(16).padStart(8, "0"))
     .join("");
-  if (SHA1_CACHE.size < 4000) SHA1_CACHE.set(input, hex);
+  if (SHA1_CACHE.size < 15000) SHA1_CACHE.set(input, hex);
   return hex;
 }
 

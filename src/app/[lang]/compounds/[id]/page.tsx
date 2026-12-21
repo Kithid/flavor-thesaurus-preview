@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
 import { Formula } from "@/components/Formula";
+import { GlossaryText } from "@/components/GlossaryText";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { SensoryFalloffChart } from "@/components/viz/SensoryFalloffChart";
 import { TongueReceptorChart } from "@/components/viz/TongueReceptorChart";
@@ -59,7 +60,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
     <div className="editorial section">
       <div className="compound-header">
         <div className="compound-header-copy">
-          <p className="kicker">{t(locale, "compound.kickerPrefix")} · {compound.chemicalClass}</p>
+          <p className="kicker">{t(locale, "compound.kickerPrefix")} · <GlossaryText text={compound.chemicalClass} /></p>
           <h1 className="page-title">{compound.name}</h1>
           <p className="dek">
             {t(locale, "compound.smellsLike", { descriptors: (compound.sensoryTags?.length ? compound.sensoryTags : compound.sensoryDescriptors).slice(0, 4).join(", ") })}
@@ -115,7 +116,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                   <span className="chip">{t(locale, "compound.solFat")}: <strong>{t(locale, `compound.level.${String(compound.solubility.fat)}`, {}, String(compound.solubility.fat))}</strong></span>
                 </div>
                 {compound.solubility.note ? (
-                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.solubility.note}</p>
+                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}><GlossaryText text={compound.solubility.note} /></p>
                 ) : null}
               </div>
             ) : null}
@@ -128,7 +129,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                     <span className="chip chip-mono">{compound.volatility.boilingPointC} °C</span>
                   ) : null}
                 </div>
-                <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.volatility.heatNote}</p>
+                <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}><GlossaryText text={compound.volatility.heatNote} /></p>
               </div>
             ) : null}
             {compound.odorThreshold ? (() => {
@@ -153,7 +154,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                       <span className="chip">{t(locale, "compound.odorThresholdLabel")}: <strong>{thresholdLabel}</strong></span>
                     )}
                   </div>
-                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
+                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}><GlossaryText text={compound.odorThreshold.note} /></p>
                   <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--ink-3)" }}>
                     {isNonVolatileTastant
                       ? t(locale, "compound.tastantCaption")
@@ -217,7 +218,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                 <tr key={row.foodId}>
                   <td><Link href={localePath(locale, `/foods/${row.foodId}`)}>{row.food ? localizeFood(row.food, locale).name : ""}</Link></td>
                   <td><span className={`badge badge-${row.prominence}`}>{localizedProminence(row.prominence, locale)}</span></td>
-                  <td>{localizedFoodCompoundNote(row.foodId, rawCompound.id, row.note, locale)}</td>
+                  <td><GlossaryText text={localizedFoodCompoundNote(row.foodId, rawCompound.id, row.note, locale)} /></td>
                 </tr>
               ))}
             </tbody>

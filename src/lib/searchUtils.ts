@@ -192,6 +192,109 @@ function hasLatinDiacritics(text: string): boolean {
   return nfc !== foldLatinDiacritics(nfc);
 }
 
+/**
+ * Detect whether the user explicitly asked for a negated / "free-of" concept
+ * (e.g. "gluten-free", "non-alcoholic", "alkoholfri", "без глютену").
+ */
+export function isNegatedQuery(rawQuery: string): boolean {
+  const q = foldLatinDiacritics(rawQuery.trim());
+  if (!q) return false;
+  return (
+    /(?:^|[\s-])(free|non|without|zero|decaf|utan)(?:$|[\s-])/.test(q) ||
+    /(?:free|fri|fritt|fria)$/.test(q) ||
+    /(?:^|\s)no\s+\p{L}/u.test(q) ||
+    /(?:^|\s)без(?:\s|\p{L})/u.test(q)
+  );
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\function rankSingleName(");
+}
+
+/**
+ * Remove negated occurrences of the query's tokens from a text string when the
+ * query itself is affirmative (not asking for "-free" / "non-" / "without" / "без").
+ * Examples:
+ *  - stripNegatedQueryMatches("Tamari (Gluten-Free Soy)", "gluten") -> "Tamari ( Soy)"
+ *  - stripNegatedQueryMatches("Non-Alcoholic Craft IPA", "alcohol") -> " Craft IPA"
+ *  - stripNegatedQueryMatches("Tamari (Gluten-Free Soy)", "soy") -> "Tamari (Gluten-Free Soy)"
+ */
+const LATIN_DIACRITIC_CLASS: Readonly<Record<string, string>> = {
+  a: "[aàáâãäå]",
+  c: "[cç]",
+  e: "[eèéêë]",
+  i: "[iìíîï]",
+  n: "[nñ]",
+  o: "[oòóôõö]",
+  u: "[uùúûü]",
+};
+
+function tokenToDiacriticPattern(token: string): string {
+  return [...token]
+    .map((ch) => LATIN_DIACRITIC_CLASS[ch] ?? escapeRegExp(ch))
+    .join("");
+}
+
+export function stripNegatedQueryMatches(text: string, rawQuery: string): string {
+  if (!text || !rawQuery.trim() || isNegatedQuery(rawQuery)) return text;
+  const qTokens = tokenize(rawQuery).filter((t) => t.length >= 2);
+  if (!qTokens.length) return text;
+  let out = text.normalize("NFC");
+  for (const qt of qTokens) {
+    const pat = tokenToDiacriticPattern(qt);
+    const prefixRe = new RegExp(
+      `(?:^|[^\\p{L}\\p{N}])(?:(?:non|no|without|zero|utan|free\\s+of)[-\\s]+${pat}\\p{L}*|без\\s+${pat}\\p{L}*|без${pat}\\p{L}*)`,
+      "giu",
+    );
+    out = out.replace(prefixRe, " ");
+    const suffixRe = new RegExp(
+      `(?:^|[^\\p{L}\\p{N}])${pat}\\p{L}*(?:[-\\s]+free|[-\\s]*fri(?:tt|a)?)(?=$|[^\\p{L}\\p{N}])`,
+      "giu",
+    );
+    out = out.replace(suffixRe, " ");
+  }
+  return out;
+}
+
+const ALLERGEN_QUERY_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  gluten: ["gluten", "глютен", "глютену", "глютеном", "глютенові"],
+  soybeans: ["soy", "soya", "soybean", "soybeans", "soja", "sojabonor", "соя", "сої", "сою", "соєві"],
+  milk: ["milk", "dairy", "lactose", "mjolk", "mejeri", "laktos", "молоко", "молока", "молочні", "лактоза"],
+  nuts: ["nut", "nuts", "tree nut", "tree nuts", "notter", "tradnotter", "горіх", "горіхи", "горіхів"],
+  peanuts: ["peanut", "peanuts", "jordnot", "jordnotter", "арахіс", "арахісу"],
+  eggs: ["egg", "eggs", "agg", "яйце", "яйця", "яєць"],
+  fish: ["fish", "fisk", "риба", "риби"],
+  crustaceans: ["crustacean", "crustaceans", "shellfish", "kraftdjur", "skaldjur", "ракоподібні"],
+  molluscs: ["mollusc", "molluscs", "mollusk", "mollusks", "shellfish", "blotdjur", "skaldjur", "молюски", "молюсків"],
+  sesame: ["sesame", "sesam", "кунжут", "кунжуту"],
+  celery: ["celery", "selleri", "селера", "селери"],
+  mustard: ["mustard", "senap", "гірчиця", "гірчиці"],
+  lupin: ["lupin", "lupine", "люпин", "люпину"],
+  sulphites: ["sulphite", "sulphites", "sulfite", "sulfites", "sulfit", "sulfiter", "сульфіт", "сульфіти", "сульфітів"],
+};
+
+/**
+ * Return canonical EU-14 allergen IDs that an affirmative query refers to
+ * (e.g. "gluten" -> ["gluten"], "shellfish" -> ["crustaceans", "molluscs"], "глютен" -> ["gluten"]).
+ */
+export function matchedQueryAllergens(rawQuery: string): string[] {
+  const q = foldLatinDiacritics(rawQuery.trim());
+  if (!q || isNegatedQuery(q)) return [];
+  const qTokens = tokenize(q);
+  if (!qTokens.length) return [];
+  const hits: string[] = [];
+  for (const [id, aliases] of Object.entries(ALLERGEN_QUERY_ALIASES)) {
+    const matched = aliases.some((alias) => {
+      const a = foldLatinDiacritics(alias);
+      if (q === a) return true;
+      const aTokens = tokenize(a);
+      return aTokens.length === qTokens.length && aTokens.every((at, idx) => at === qTokens[idx]);
+    });
+    if (matched) hits.push(id);
+  }
+  return hits;
+}
+
 function rankSingleName(nameRaw: string, idRaw: string, qRaw: string): number {
   const q = foldLatinDiacritics(qRaw.trim());
   const name = foldLatinDiacritics(nameRaw.trim());
@@ -269,20 +372,36 @@ export function rankSearchHit(
   rawQuery: string,
   extraPrimaryText?: string,
   englishName?: string,
+  opts?: { matchedAllergen?: boolean },
 ): number {
   const trimmed = rawQuery.trim();
   const q = foldLatinDiacritics(trimmed);
   if (!q) return 10;
 
-  const metaBlob = [hit.subtitle ?? "", ...(hit.sensoryTags ?? []), extraPrimaryText ?? ""].join(" ");
+  const negatedQ = isNegatedQuery(trimmed);
+  const posName = negatedQ ? hit.name : stripNegatedQueryMatches(hit.name, trimmed);
+  const posEnName = englishName
+    ? negatedQ
+      ? englishName
+      : stripNegatedQueryMatches(englishName, trimmed)
+    : undefined;
+  const posHit = posName === hit.name ? hit : { ...hit, name: posName };
+  const rawNameMatched = !negatedQ && rankNameDirect(hit, q, englishName) <= 4;
+  const posNameRank = rankNameDirect(posHit, q, posEnName);
+  const onlyNegatedNameMatch = rawNameMatched && posNameRank > 4;
+
+  const rawMetaBlob = [hit.subtitle ?? "", ...(hit.sensoryTags ?? []), extraPrimaryText ?? ""].join(" ");
+  const metaBlob = negatedQ ? rawMetaBlob : stripNegatedQueryMatches(rawMetaBlob, trimmed);
+  const matchedAllergen = Boolean(opts?.matchedAllergen);
 
   if (hasLatinDiacritics(trimmed)) {
     // 1. Exact diacritic-preserved match in entity name (0..4.2)
-    const exactName = rankNameExact(hit, trimmed, englishName);
-    if (exactName <= 4.2) return exactName;
+    if (!onlyNegatedNameMatch) {
+      const exactName = rankNameExact(posHit, trimmed, posEnName);
+      if (exactName <= 4.2) return exactName;
+    }
 
     // 2. Exact diacritic-preserved whole-word match in category / subtitle / tags
-    //    (e.g. Swedish category "Öl" for beers when searching "öl")
     const qExactTokens = tokenizeExact(trimmed);
     if (qExactTokens.length > 0 && metaBlob.trim()) {
       const metaExactWords = tokenizeExact(metaBlob);
@@ -294,19 +413,20 @@ export function rankSearchHit(
       }
     }
 
+    if (matchedAllergen) return 4.5;
+
     // 3. Synonym match
     const variants = expandQueryVariants(q);
     for (let i = 1; i < variants.length; i++) {
-      const r = rankNameDirect(hit, variants[i], englishName);
+      const r = rankNameDirect(posHit, variants[i], posEnName);
       if (r <= 4) {
         return 5 + r * 0.1;
       }
     }
 
     // 4. Folded-only name match (e.g. "1-okten-3-ol" matching folded "ol" for "öl")
-    const foldedName = rankNameDirect(hit, q, englishName);
-    if (foldedName <= 4) {
-      return 6.5 + foldedName * 0.05;
+    if (!onlyNegatedNameMatch && posNameRank <= 4) {
+      return 6.5 + posNameRank * 0.05;
     }
 
     // 5. Folded metadata match
@@ -314,25 +434,32 @@ export function rankSearchHit(
       return 6.9;
     }
 
+    if (onlyNegatedNameMatch) return 8.5;
+
     return 7.5;
   }
 
-  const direct = rankNameDirect(hit, q, englishName);
-  if (direct <= 4) return direct;
+  if (posNameRank <= 4) return posNameRank;
 
-  // 5: Alias / synonym match in name
+  // 4.5: Confirmed EU-14 allergen match outranks negated titles, generic metadata, and prose mentions
+  if (matchedAllergen) return 4.5;
+
+  // 5: Alias / synonym match in positive name
   const variants = expandQueryVariants(q);
   for (let i = 1; i < variants.length; i++) {
-    const r = rankNameDirect(hit, variants[i], englishName);
+    const r = rankNameDirect(posHit, variants[i], posEnName);
     if (r <= 4) {
       return 5 + r * 0.1;
     }
   }
 
-  // 6: Metadata / tag / allergen / dietary / subtitle match
+  // 6: Positive metadata / tag / allergen / dietary / subtitle match
   if (metaBlob.trim() && matchesWordQuery(metaBlob, q)) {
     return 6;
   }
+
+  // 8.5: Negated-only title match (e.g. "Tamari (Gluten-Free Soy)" for "gluten")
+  if (onlyNegatedNameMatch) return 8.5;
 
   // 7: Body text / description match
   return 7;
@@ -419,6 +546,7 @@ export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalog
         };
 
   const matches = (text: string) => matchesWordQuery(text, q);
+  const queryAllergens = q ? matchedQueryAllergens(q) : [];
   const scoredHits: Array<{ hit: SearchHit; rank: number }> = [];
 
   if (types.includes("food")) {
@@ -480,7 +608,9 @@ export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalog
       ].join(" ");
       const desc = food.description === rawFood.description ? rawFood.description : `${food.description} ${rawFood.description}`;
 
-      if (q && !matchesEntityQuery(primary, desc, q)) continue;
+      const matchedAllergen =
+        queryAllergens.length > 0 && allergens.some((a) => queryAllergens.includes(a));
+      if (q && !matchedAllergen && !matchesEntityQuery(primary, desc, q)) continue;
 
       const hit: SearchHit = {
         type: "food",
@@ -491,7 +621,10 @@ export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalog
         familyId: source.dominantFamilyForFood(rawFood.id),
         href: localePath(locale, ENTITY_HREF.food(rawFood.id)),
       };
-      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, extraMeta, rawFood.name) : 0 });
+      scoredHits.push({
+        hit,
+        rank: q ? rankSearchHit(hit, q, extraMeta, rawFood.name, { matchedAllergen }) : 0,
+      });
     }
   }
 

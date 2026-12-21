@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { SourcesFooter } from "@/components/SourcesFooter";
 import { PrintBriefButton } from "@/components/PrintBriefButton";
+import { GlossaryText } from "@/components/GlossaryText";
 import { getTechniqueArtUrl } from "@/lib/artManifest";
 import { getTechniqueDetail, listTechniques } from "@/lib/queries";
 
@@ -53,13 +54,13 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
         <div className="technique-header-copy">
           <p className="kicker">{locCategory}</p>
           <h1 className="page-title">{technique.name}</h1>
-          <p className="dek">{technique.description}</p>
+          <p className="dek"><GlossaryText text={technique.description} /></p>
           <div style={{ margin: "12px 0" }}>
             <PrintBriefButton label={t(locale, "technique.printBrief")} />
           </div>
           {technique.mechanism ? (
             <p className="technique-mechanism-note" style={{ maxWidth: "68ch", marginBottom: 0, color: "var(--ink-2)", fontSize: 14.5 }}>
-              <strong style={{ color: "var(--ink)" }}>{t(locale, "technique.mechanismLabel")}</strong> {technique.mechanism}
+              <strong style={{ color: "var(--ink)" }}>{t(locale, "technique.mechanismLabel")}</strong> <GlossaryText text={technique.mechanism} />
             </p>
           ) : null}
         </div>
@@ -135,7 +136,7 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
               {foods.map((row) => (
                 <tr key={row.foodId}>
                   <td><Link href={localePath(locale, `/foods/${row.foodId}`)}>{row.food ? localizeFood(row.food, locale).name : ""}</Link></td>
-                  <td>{localizedFoodTechniqueEffect(row.foodId, rawTech.id, row.effect, locale)}</td>
+                  <td><GlossaryText text={localizedFoodTechniqueEffect(row.foodId, rawTech.id, row.effect, locale)} /></td>
                 </tr>
               ))}
             </tbody>

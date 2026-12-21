@@ -118,6 +118,8 @@ export function NetworkExplorer({
   const svgRef = useRef<SVGSVGElement>(null);
   const placementRef = useRef<Map<string, NodePlacement>>(new Map());
   const ringRadiusRef = useRef<number>(300);
+  const suppressLabelsRef = useRef<() => void>(() => {});
+  const zoomRafRef = useRef<number | null>(null);
 
   const [layoutMode, setLayoutMode] = useState<NetworkLayoutMode>("force");
   const [types, setTypes] = useState<EntityType[]>(["food", "compound", "note"]);
@@ -258,6 +260,11 @@ export function NetworkExplorer({
           Math.min(22, (d.entityType === "food" ? 11.2 : 10) / clamped),
         );
       }
+      if (zoomRafRef.current !== null) cancelAnimationFrame(zoomRafRef.current);
+      zoomRafRef.current = requestAnimationFrame(() => {
+        zoomRafRef.current = null;
+        suppressLabelsRef.current();
+      });
     });
     svg.call(zoom);
     svg.on("mouseleave", () => {
@@ -335,10 +342,10 @@ export function NetworkExplorer({
           .attr("fill-opacity", 0.85);
 
         // Outer family label along an arc outside the radial node labels
-        const labelR = R + 254;
+        const labelR = R + (nodes.length > 200 ? 276 : 262);
         const arcSpan = fa.endAngle - fa.startAngle;
         const arcLen = arcSpan * labelR;
-        const estWidth = fa.label.length * 6.4 + 10;
+        const estWidth = fa.label.length * 9.5 + 16;
 
         // Subtle outer bracket hairline
         const bracketGen = d3
@@ -391,7 +398,7 @@ export function NetworkExplorer({
           // Compact short family label radially aligned at midAngle
           const lx = (labelR + 6) * Math.cos(fa.midAngle);
           const ly = (labelR + 6) * Math.sin(fa.midAngle);
-          const shortName = fa.label.split(" & ")[0].toUpperCase();
+          const shortName = fa.label.split(/\s+(?:&|och|і|й)\s+/i)[0].toUpperCase();
           const onLeft = Math.cos(fa.midAngle) < 0;
           guideLayer
             .append("text")
@@ -700,6 +707,12 @@ export function NetworkExplorer({
     }
 
     // Force-directed simulation (default mode)
+    // v2.0 safeguard: at >350 nodes (e.g. full ~548-node graph), use 2 collision
+    // iterations and 110 pre-settle ticks to keep synchronous settle ~535 ms
+    // (matching v1.5's 340-node baseline) while keeping <=350-node graphs unchanged.
+    const isLargeGraph = simNodes.length > 350;
+    const collideIterations = isLargeGraph ? 2 : 3;
+    const settleTicks = isLargeGraph ? 110 : 160;
     const sim = d3
       .forceSimulation(simNodes as d3.SimulationNodeDatum[])
       .force(
@@ -719,7 +732,7 @@ export function NetworkExplorer({
         d3
           .forceCollide<Node>()
           .radius((d) => radius(d) + 18)
-          .iterations(3),
+          .iterations(collideIterations),
       );
 
     node.call(
@@ -759,7 +772,7 @@ export function NetworkExplorer({
 
     // Pre-settle layout synchronously so food labels & collision avoidance render crisply right away
     sim.stop();
-    for (let i = 0; i < 160; i++) sim.tick();
+    for (let i = 0; i < settleTicks; i++) sim.tick();
     renderPositions();
     const xs = simNodes.map((d) => d.x ?? 0);
     const ys = simNodes.map((d) => d.y ?? 0);
@@ -776,6 +789,10 @@ export function NetworkExplorer({
     return () => {
       cancelled = true;
       sim.stop();
+      if (zoomRafRef.current !== null) {
+        cancelAnimationFrame(zoomRafRef.current);
+        zoomRafRef.current = null;
+      }
     };
   }, [nodes, edges, maxDegree, defaultLabels, layoutMode, locale]);
 
@@ -851,45 +868,74 @@ export function NetworkExplorer({
         return s === activeId || t === activeId ? Math.max(2.2, baseW + 1.05) : baseW;
       });
 
-    const scale = d3.zoomTransform(svgEl).k || 1;
-    const isNarrow = (svgEl.clientWidth || 960) < 640;
-    const clampedScale = Math.max(isNarrow ? 0.66 : 0.68, Math.min(1.8, scale));
-    const labels = d3.select(svgEl).selectAll<SVGTextElement, Node>("text.node-label");
-    labels
-      .attr("opacity", (d) => {
-        if (showAllLabels) return 1;
-        if (focusedId && d.id === focusedId) return 1;
-        if (activeId && neighbor.has(d.id)) return 1;
-        if (activeId) return 0;
-        return defaultLabels.has(d.id) ? 1 : 0;
-      })
-      .attr("font-family", (d) => (focusedId && d.id === focusedId ? "var(--font-display)" : "var(--font-sans)"))
-      .attr("font-size", (d) => {
-        if (layoutMode === "force") {
-          return (focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale;
+    const runLabelSuppression = () => {
+      const scale = d3.zoomTransform(svgEl).k || 1;
+      const isNarrow = (svgEl.clientWidth || 960) < 640;
+      const clampedScale = Math.max(isNarrow ? 0.66 : 0.68, Math.min(1.8, scale));
+      const labels = d3.select(svgEl).selectAll<SVGTextElement, Node>("text.node-label");
+      labels
+        .attr("font-family", (d) => (focusedId && d.id === focusedId ? "var(--font-display)" : "var(--font-sans)"))
+        .attr("font-size", (d) => {
+          if (layoutMode === "force") {
+            return (focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale;
+          }
+          return Math.min(22, (focusedId && d.id === focusedId ? 13 : d.entityType === "food" ? 11.2 : 10) / clampedScale);
+        });
+
+      if (showAllLabels) {
+        labels.attr("opacity", 1).attr("display", null);
+        return;
+      }
+
+      const isCandidate = (d: Node) => {
+        if (focusedId && d.id === focusedId) return true;
+        if (activeId && neighbor.has(d.id)) return true;
+        if (activeId) return false;
+        return defaultLabels.has(d.id);
+      };
+
+      // Hide non-candidates completely from layout & bounding-box checks; reset candidates for accurate measurement
+      labels.each(function (d) {
+        if (isCandidate(d)) {
+          this.setAttribute("opacity", "1");
+          this.removeAttribute("display");
+        } else {
+          this.setAttribute("opacity", "0");
+          this.setAttribute("display", "none");
         }
-        return Math.min(22, (focusedId && d.id === focusedId ? 13 : d.entityType === "food" ? 11.2 : 10) / clampedScale);
       });
 
-    if (!showAllLabels) {
       const placedRects: DOMRect[] = [];
+      // Reserve static guide labels (ring headers, column headers, outer family arc labels) so node labels never collide with them
+      svgEl.querySelectorAll<SVGTextElement>("g.graph-guides text").forEach((guideEl) => {
+        const gb = guideEl.getBoundingClientRect();
+        if (gb.width > 0 && gb.height > 0) {
+          placedRects.push(new DOMRect(gb.x - 2, gb.y - 2, gb.width + 4, gb.height + 4));
+        }
+      });
+
       const placedRadialAngles: number[] = [];
       const radialScreenRadius = ringRadiusRef.current * scale;
 
+      const overlapsRect = (rect: DOMRect) =>
+        placedRects.some(
+          (other) =>
+            rect.x < other.x + other.width &&
+            rect.x + rect.width > other.x &&
+            rect.y < other.y + other.height &&
+            rect.y + rect.height > other.y,
+        );
+
       const ranked = labels
-        .filter((d) => {
-          if (focusedId && d.id === focusedId) return true;
-          if (activeId && neighbor.has(d.id)) return true;
-          if (activeId) return false;
-          return defaultLabels.has(d.id);
-        })
+        .filter((d) => isCandidate(d))
         .nodes()
         .sort((a, b) => {
           const da = d3.select(a).datum() as Node;
           const db = d3.select(b).datum() as Node;
           const score = (n: Node) =>
-            (focusedId === n.id || activeId === n.id ? 2000 : 0) +
-            (n.entityType === "food" ? 500 : 0) +
+            (focusedId === n.id || activeId === n.id ? 3000 : 0) +
+            (activeId && neighbor.has(n.id) ? 1000 : 0) +
+            (n.entityType === "food" ? 500 : n.entityType === "compound" ? 150 : 50) +
             n.degree;
           return score(db) - score(da);
         });
@@ -898,38 +944,46 @@ export function NetworkExplorer({
         const d = d3.select(el).datum() as Node;
         const pinned = focusedId === d.id || activeId === d.id;
         const pos = placementRef.current.get(d.id);
+        const box = el.getBoundingClientRect();
+        if (box.width === 0 && box.height === 0) continue;
 
         if (pos?.labelMode === "radial" && pos.angle !== undefined) {
-          // Angular spacing check for radial labels (accurate at 45-degree diagonals!)
-          const minArcPx = activeId ? 10 : layoutMode === "circular" ? 22 : layoutMode === "concentric" && nodes.length > 75 ? 16 : 14;
-          const hits = placedRadialAngles.some(
+          const minArcPx = activeId
+            ? 12
+            : layoutMode === "circular"
+              ? nodes.length > 200
+                ? 24
+                : 22
+              : layoutMode === "concentric" && nodes.length > 75
+                ? 18
+                : 16;
+          const angularHit = placedRadialAngles.some(
             (a) => angularDistance(a, pos.angle!) * radialScreenRadius < minArcPx,
           );
-          if (hits && !pinned) {
+          const padded = new DOMRect(box.x - 2, box.y - 2, box.width + 4, box.height + 4);
+          const rectHit = overlapsRect(padded);
+          if ((angularHit || rectHit) && !pinned) {
             el.setAttribute("opacity", "0");
+            el.setAttribute("display", "none");
           } else {
             placedRadialAngles.push(pos.angle);
+            placedRects.push(padded);
           }
           continue;
         }
 
-        const box = el.getBoundingClientRect();
-        if (box.width === 0 && box.height === 0) continue;
         const padded = new DOMRect(box.x - 3, box.y - 1.5, box.width + 6, box.height + 3);
-        const hits = placedRects.some(
-          (other) =>
-            padded.x < other.x + other.width &&
-            padded.x + padded.width > other.x &&
-            padded.y < other.y + other.height &&
-            padded.y + padded.height > other.y,
-        );
-        if (hits && !pinned) {
+        if (overlapsRect(padded) && !pinned) {
           el.setAttribute("opacity", "0");
+          el.setAttribute("display", "none");
         } else {
           placedRects.push(padded);
         }
       }
-    }
+    };
+
+    suppressLabelsRef.current = runLabelSuppression;
+    runLabelSuppression();
   }, [hover, edges, showAllLabels, selected, focusType, focusId, defaultLabels, nodes, layoutReady, layoutMode, nodeById]);
 
   function searchFocus() {

@@ -110,6 +110,11 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ lan
               decoding="async"
               className="dossier-spot-img"
             />
+            {foodArt.kind === "category-webp" ? (
+              <figcaption className="dossier-spot-caption">
+                {t(locale, "food.categoryIllustration")}
+              </figcaption>
+            ) : null}
           </figure>
         ) : null}
       </div>
