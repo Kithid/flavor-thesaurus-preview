@@ -2907,3 +2907,177 @@ input.field:focus, select.field:focus, textarea.field:focus {
     line-height: 1.25 !important;
   }
 }
+
+
+/* v1.5 – Localization typography, language switcher, chart & print tolerances (Art spec) */
+:root {
+  --font-brand-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-brand-sans: "DM Sans", system-ui, sans-serif;
+}
+html[lang="uk"] {
+  --font-display: "Literata", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* Brand stays English + original Fraunces/DM Sans on every locale */
+.masthead-wordmark,
+.footer-wordmark {
+  font-family: var(--font-brand-display);
+}
+.masthead-subtitle-desktop,
+.masthead-subtitle-mobile,
+.footer-subtitle {
+  font-family: var(--font-brand-sans);
+}
+/* Metric compensation: Manrope is ~8-12% wider than DM Sans */
+html[lang="uk"] .nav,
+html[lang="uk"] .mobile-nav a {
+  letter-spacing: -0.005em;
+}
+/* SOFT axis is Fraunces-only; reset for Literata on /uk/ non-brand text */
+html[lang="uk"] .dek,
+html[lang="uk"] .hero h1 em {
+  font-variation-settings: normal;
+}
+html[lang="uk"] .masthead-wordmark,
+html[lang="uk"] .footer-wordmark {
+  font-variation-settings: "SOFT" 50;
+}
+
+/* Header tolerances (Desktop 144 px, Mobile 169 px) */
+.nav a {
+  white-space: nowrap;
+}
+.masthead-nav-row {
+  justify-content: space-between;
+  padding-right: 0;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  flex-shrink: 0;
+}
+.lang-switch-sep {
+  color: var(--rule);
+  user-select: none;
+}
+.lang-switch a {
+  position: relative;
+  color: var(--ink-3);
+  font-weight: 450;
+  text-decoration: none;
+  padding: 6px 2px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.lang-switch a:hover {
+  color: var(--ink);
+}
+.lang-switch a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lang-switch a[aria-current="true"]::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* Mobile inline Vol + Language switcher (keeps 169 px total header height) */
+.masthead-mobile-vol-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.masthead-mobile-vol-row .masthead-volume-mobile {
+  margin-top: 0;
+}
+.lang-switch-mobile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.05em;
+}
+.lang-switch-mobile a {
+  position: relative;
+  color: var(--ink-3);
+  font-weight: 450;
+  text-decoration: none;
+  padding: 6px 1px;
+  margin: -6px 0;
+  line-height: 15px;
+}
+.lang-switch-mobile a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  html[lang="uk"] .mobile-nav-inner {
+    gap: clamp(14px, 5.6vw, 26px);
+    overflow-x: auto;
+  }
+}
+
+/* Chart tolerances (Art spec §6) */
+.matrix-col-label {
+  max-width: 230px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 768px) {
+  .matrix-table tbody th {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 400px) {
+  .print-brief-btn {
+    white-space: normal;
+  }
+}
+
+/* One-page Print Staff Brief tolerances for sv/uk (Art spec §7) */
+@media print {
+  html[lang="sv"] .entry-dossier,
+  html[lang="uk"] .entry-dossier {
+    font-size: 8.8pt !important;
+    line-height: 1.28 !important;
+  }
+  html[lang="uk"] .entry-dossier .brief-pairing-card p,
+  html[lang="uk"] .entry-dossier .clash-card p {
+    font-size: 7.8pt !important;
+  }
+  .entry-dossier .brief-pairing-card h3,
+  .entry-dossier .clash-card h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .entry-dossier .brief-pairings-grid > :nth-child(n+9) {
+    display: none !important;
+  }
+}

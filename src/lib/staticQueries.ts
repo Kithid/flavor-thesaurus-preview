@@ -4,6 +4,17 @@ import { asymmetricMatrixPresets, beveragePresets } from "./presets";
 import { cleanCurve } from "./persistence";
 import seedData from "../../data/seed-data.json";
 import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
+import { DEFAULT_LOCALE, type Locale } from "./i18n";
+import {
+  localizeAvoidPairing,
+  localizeCompound,
+  localizeFood,
+  localizeNote,
+  localizeTechnique,
+  localizedFamilyName,
+  localizedFoodCategory,
+  localizedPresetLabel,
+} from "./localeOverlay";
 import { bridgeContextAdjustment, buildSearchHits, computeMatrixAffinity, matchesWordQuery, type SearchCatalogOptions } from "./searchUtils";
 import type {
   AvoidPairing,
@@ -284,7 +295,7 @@ export function dominantFamilyForCompound(compoundId: string): FamilyId | null {
   return null;
 }
 
-export function flavorProfile(kind: "food" | "compound", id: string): FamilyScore[] {
+export function flavorProfile(kind: "food" | "compound", id: string, locale: Locale = DEFAULT_LOCALE): FamilyScore[] {
   const scores = new Map<
     string,
     { score: number; notes: Map<string, number>; compounds: Map<string, Compound> }
@@ -331,18 +342,21 @@ export function flavorProfile(kind: "food" | "compound", id: string): FamilyScor
     }
     return {
       familyId,
-      name: FAMILIES[familyId].name,
+      name: localizedFamilyName(familyId, locale),
       score: finalScore,
       notes: [...bucket.notes.entries()]
-        .map(([noteId, score]) => ({
-          id: noteId,
-          name: NOTE_BY_ID.get(noteId)?.name ?? noteId,
-          score,
-        }))
+        .map(([noteId, score]) => {
+          const rawNote = NOTE_BY_ID.get(noteId);
+          return {
+            id: noteId,
+            name: rawNote ? localizeNote(rawNote, locale).name : noteId,
+            score,
+          };
+        })
         .sort((a, b) => b.score - a.score),
       compounds: [...bucket.compounds.values()].map((c) => ({
         id: c.id,
-        name: c.name,
+        name: localizeCompound(c, locale).name,
         formula: c.formula,
       })),
     };
@@ -481,7 +495,7 @@ export function getAvoidPairing(foodA: string, foodB: string): AvoidPairing | nu
   return AP_BY_PAIR.get(`${a}::${b}`) ?? null;
 }
 
-function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSuggestion[] {
+function computeBridgeSuggestions(foodAId: string, foodBId: string, locale: Locale = DEFAULT_LOCALE): BridgeSuggestion[] {
   const compoundsA = new Set((FC_BY_FOOD.get(foodAId) ?? []).map((r) => r.compoundId));
   const compoundsB = new Set((FC_BY_FOOD.get(foodBId) ?? []).map((r) => r.compoundId));
   const pairedWithA = new Set(
@@ -501,10 +515,10 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
     const fComps = (FC_BY_FOOD.get(f.id) ?? []).map((r) => r.compoundId);
     const sharedA = fComps
       .filter((cid) => compoundsA.has(cid))
-      .map((cid) => COMPOUND_BY_ID.get(cid)?.name ?? cid);
+      .map((cid) => { const c = COMPOUND_BY_ID.get(cid); return c ? localizeCompound(c, locale).name : cid; });
     const sharedB = fComps
       .filter((cid) => compoundsB.has(cid))
-      .map((cid) => COMPOUND_BY_ID.get(cid)?.name ?? cid);
+      .map((cid) => { const c = COMPOUND_BY_ID.get(cid); return c ? localizeCompound(c, locale).name : cid; });
 
     const connectsA = isPairedA || sharedA.length > 0;
     const connectsB = isPairedB || sharedB.length > 0;
@@ -530,7 +544,7 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
 
     candidates.push({
       foodId: f.id,
-      name: f.name,
+      name: localizeFood(f, locale).name,
       familyId: dominantFamilyForFood(f.id),
       reason: parts.join(" · "),
       score,
@@ -542,8 +556,8 @@ function computeBridgeSuggestions(foodAId: string, foodBId: string): BridgeSugge
   }
 
   if (candidates.length < 3) {
-    const profA = flavorProfile("food", foodAId).filter((p) => p.score >= 0.35);
-    const profB = flavorProfile("food", foodBId).filter((p) => p.score >= 0.35);
+    const profA = flavorProfile("food", foodAId, locale).filter((p) => p.score >= 0.35);
+    const profB = flavorProfile("food", foodBId, locale).filter((p) => p.score >= 0.35);
     const topFamA = new Map(profA.map((p) => [p.familyId, p.name]));
     const topFamB = new Map(profB.map((p) => [p.familyId, p.name]));
     const existing = new Set(candidates.map((c) => c.foodId));
@@ -670,7 +684,9 @@ export function graphData(opts: {
   focusId?: string;
   hops?: number;
   cluster?: string;
+  locale?: Locale;
 }) {
+  const locale = opts.locale ?? DEFAULT_LOCALE;
   const types = new Set(opts.types?.length ? opts.types : (["food", "compound", "note"] as EntityType[]));
   const hops = Math.min(2, Math.max(1, opts.hops ?? 1));
 
@@ -693,16 +709,16 @@ export function graphData(opts: {
   };
 
   if (types.has("food")) {
-    for (const f of ALL_FOODS) addNode("food", f.id, f.name, dominantFamilyForFood(f.id));
+    for (const f of ALL_FOODS) addNode("food", f.id, localizeFood(f, locale).name, dominantFamilyForFood(f.id));
   }
   if (types.has("compound")) {
-    for (const c of ALL_COMPOUNDS) addNode("compound", c.id, c.name, dominantFamilyForCompound(c.id));
+    for (const c of ALL_COMPOUNDS) addNode("compound", c.id, localizeCompound(c, locale).name, dominantFamilyForCompound(c.id));
   }
   if (types.has("note")) {
-    for (const n of ALL_NOTES) addNode("note", n.id, n.name, rootFamilyId(n.id));
+    for (const n of ALL_NOTES) addNode("note", n.id, localizeNote(n, locale).name, rootFamilyId(n.id));
   }
   if (types.has("technique")) {
-    for (const t of ALL_TECHNIQUES) addNode("technique", t.id, t.name, null);
+    for (const t of ALL_TECHNIQUES) addNode("technique", t.id, localizeTechnique(t, locale).name, null);
   }
 
   const maybeEdge = (a: string, b: string, kind: string, weight: number) => {
@@ -810,7 +826,7 @@ export function graphData(opts: {
 
 export const ASYMMETRIC_PRESETS = asymmetricMatrixPresets(() => ALL_FOODS);
 
-export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
+export function matrixData(rowFoodIds: string[], colFoodIds?: string[], locale: Locale = DEFAULT_LOCALE) {
   const rows = rowFoodIds.map((id) => getFood(id)).filter((f): f is Food => !!f);
   const isAsymmetric = Array.isArray(colFoodIds) && colFoodIds.length > 0;
   const cols = isAsymmetric
@@ -833,7 +849,7 @@ export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
           affinityScore: 100,
           molecularScore: 100,
           isCurated: false,
-          shared: [...(compoundSets.get(rowId) ?? [])].map((cid) => getCompound(cid)).filter(Boolean),
+          shared: [...(compoundSets.get(rowId) ?? [])].map((cid) => { const c = getCompound(cid); return c ? localizeCompound(c, locale) : null; }).filter(Boolean),
           pairing: null,
           avoid: null,
           self: true,
@@ -842,7 +858,8 @@ export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
       const a = compoundSets.get(rowId) ?? new Set();
       const sharedIds = [...(compoundSets.get(colId) ?? [])].filter((cid) => a.has(cid));
       const pairing = getPairing(rowId, colId);
-      const avoid = getAvoidPairing(rowId, colId);
+      const rawAvoid = getAvoidPairing(rowId, colId);
+      const avoid = rawAvoid ? localizeAvoidPairing(rawAvoid, locale) : null;
       const molecularScore = sharedIds.length > 0 ? Math.min(82, 22 + sharedIds.length * 15) : 0;
       return {
         rowId,
@@ -851,14 +868,14 @@ export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
         affinityScore: computeMatrixAffinity(sharedIds.length, pairing),
         molecularScore,
         isCurated: Boolean(pairing),
-        shared: sharedIds.map((cid) => getCompound(cid)).filter(Boolean),
+        shared: sharedIds.map((cid) => { const c = getCompound(cid); return c ? localizeCompound(c, locale) : null; }).filter(Boolean),
         pairing,
         avoid,
         self: false,
       };
     }),
   );
-  const enrich = (f: Food) => ({ ...f, familyId: dominantFamilyForFood(f.id) });
+  const enrich = (f: Food) => ({ ...localizeFood(f, locale), familyId: dominantFamilyForFood(f.id) });
   const enrichedRows = rows.map(enrich);
   const enrichedCols = cols.map(enrich);
   return {
@@ -870,7 +887,7 @@ export function matrixData(rowFoodIds: string[], colFoodIds?: string[]) {
   };
 }
 
-export function compareEntities(kind: "food" | "compound", ids: string[]) {
+export function compareEntities(kind: "food" | "compound", ids: string[], locale: Locale = DEFAULT_LOCALE) {
   const unique = [...new Set(ids)];
   const missing = unique.filter((id) => (kind === "food" ? !getFood(id) : !getCompound(id)));
   if (missing.length) {
@@ -886,40 +903,44 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
         : [...compoundSets[0]].filter((id) => compoundSets.every((s) => s.has(id)));
     return {
       kind,
-      items: items.map((d) => ({
-        id: d.food.id,
-        name: d.food.name,
-        kicker: d.food.category,
-        dek: d.food.flavorProfile,
-        description: d.food.description,
-        familyId: d.dominantFamily,
-        profile: d.profile,
-        basicTastes: d.food.basicTastes,
-        beverageStructure: d.food.beverageStructure,
-        culinaryStructure: d.food.culinaryStructure,
-        hospitalityMeta: d.food.hospitalityMeta,
-        substitutions: d.food.substitutions,
-        persistenceCurve: d.food.persistenceCurve,
-        compounds: d.compounds.map((c) => ({
-          ...c.compound!,
-          sensoryTags: compoundSensoryTags(c.compound!),
-        })),
-        techniques: d.techniques.map((t) => t.technique!),
-        customFields: d.customFields,
-        source: d.food.source,
-      })),
+      items: items.map((d) => {
+        const locFood = localizeFood(d.food, locale);
+        return {
+          id: locFood.id,
+          name: locFood.name,
+          kicker: localizedFoodCategory(d.food.category, locale),
+          dek: locFood.flavorProfile,
+          description: locFood.description,
+          familyId: d.dominantFamily,
+          profile: flavorProfile("food", d.food.id, locale),
+          basicTastes: locFood.basicTastes,
+          beverageStructure: locFood.beverageStructure,
+          culinaryStructure: locFood.culinaryStructure,
+          hospitalityMeta: locFood.hospitalityMeta,
+          substitutions: locFood.substitutions,
+          persistenceCurve: locFood.persistenceCurve,
+          compounds: d.compounds.map((c) => ({
+            ...localizeCompound(c.compound!, locale),
+            sensoryTags: compoundSensoryTags(c.compound!),
+          })),
+          techniques: d.techniques.map((t) => localizeTechnique(t.technique!, locale)),
+          customFields: d.customFields,
+          source: locFood.source,
+        };
+      }),
       sharedCompoundIds: sharedIds,
       pairings: items.flatMap((a, i) =>
         items.slice(i + 1).map((b) => {
           const pairing = getPairing(a.food.id, b.food.id);
-          const avoid = getAvoidPairing(a.food.id, b.food.id);
+          const rawAvoid = getAvoidPairing(a.food.id, b.food.id);
+          const avoid = rawAvoid ? localizeAvoidPairing(rawAvoid, locale) : null;
           return {
             a: a.food.id,
             b: b.food.id,
             pairing,
             avoid,
-            shared: sharedCompounds(a.food.id, b.food.id),
-            bridges: pairing || avoid ? [] : computeBridgeSuggestions(a.food.id, b.food.id),
+            shared: sharedCompounds(a.food.id, b.food.id).map((c) => localizeCompound(c, locale)),
+            bridges: pairing || avoid ? [] : computeBridgeSuggestions(a.food.id, b.food.id, locale),
           };
         }),
       ),
@@ -931,53 +952,56 @@ export function compareEntities(kind: "food" | "compound", ids: string[]) {
     foodSets.length === 0 ? [] : [...foodSets[0]].filter((id) => foodSets.every((s) => s.has(id)));
   return {
     kind,
-    items: items.map((d) => ({
-      id: d.compound.id,
-      name: d.compound.name,
-      kicker: d.compound.chemicalClass,
-      dek: (d.compound.sensoryTags?.length ? d.compound.sensoryTags : d.compound.sensoryDescriptors).join(", "),
-      description: d.compound.formula,
-      familyId: d.dominantFamily,
-      profile: d.profile,
-      compounds: [{ ...d.compound, sensoryTags: compoundSensoryTags(d.compound) }],
-      foods: d.foods.map((f) => f.food!),
-      notes: d.notes.map((n) => n.note!),
-      customFields: d.customFields,
-      source: d.compound.source,
-      formula: d.compound.formula,
-      casNumber: d.compound.casNumber,
-      pubchemCid: d.compound.pubchemCid,
-      persistenceCurve: d.compound.persistenceCurve,
-    })),
+    items: items.map((d) => {
+      const locComp = localizeCompound(d.compound, locale);
+      return {
+        id: locComp.id,
+        name: locComp.name,
+        kicker: locComp.chemicalClass,
+        dek: (locComp.sensoryTags?.length ? locComp.sensoryTags : locComp.sensoryDescriptors).join(", "),
+        description: locComp.formula,
+        familyId: d.dominantFamily,
+        profile: flavorProfile("compound", d.compound.id, locale),
+        compounds: [{ ...locComp, sensoryTags: compoundSensoryTags(d.compound) }],
+        foods: d.foods.map((f) => localizeFood(f.food!, locale)),
+        notes: d.notes.map((n) => localizeNote(n.note!, locale)),
+        customFields: d.customFields,
+        source: locComp.source,
+        formula: locComp.formula,
+        casNumber: locComp.casNumber,
+        pubchemCid: locComp.pubchemCid,
+        persistenceCurve: locComp.persistenceCurve,
+      };
+    }),
     sharedFoodIds: sharedFoods,
   };
 }
 
-export function catalogIndex() {
+export function catalogIndex(locale: Locale = DEFAULT_LOCALE) {
   return {
     foods: ALL_FOODS.map((f) => ({
       id: f.id,
-      name: f.name,
+      name: localizeFood(f, locale).name,
       category: f.category,
       familyId: dominantFamilyForFood(f.id),
     })),
     compounds: ALL_COMPOUNDS.map((c) => ({
       id: c.id,
-      name: c.name,
+      name: localizeCompound(c, locale).name,
       formula: c.formula,
       casNumber: c.casNumber,
       familyId: dominantFamilyForCompound(c.id),
     })),
     notes: ALL_NOTES.map((n) => ({
       id: n.id,
-      name: n.name,
+      name: localizeNote(n, locale).name,
       level: n.level,
       parentId: n.parentId,
       familyId: rootFamilyId(n.id),
     })),
     techniques: ALL_TECHNIQUES.map((t) => ({
       id: t.id,
-      name: t.name,
+      name: localizeTechnique(t, locale).name,
       category: t.category,
     })),
     counts: staticCounts(),
@@ -1021,36 +1045,48 @@ export function apiSearch(opts: Parameters<typeof searchCatalog>[0]) {
   return { hits: hits.slice(0, 200), total: hits.length };
 }
 
-export function apiCatalog() {
-  return catalogIndex();
+export function apiCatalog(locale: Locale = DEFAULT_LOCALE) {
+  return catalogIndex(locale);
 }
 
 export function apiGraph(opts: Parameters<typeof graphData>[0]) {
-  return { ...graphData(opts), clusters: CLUSTERS };
+  const locale = opts.locale ?? DEFAULT_LOCALE;
+  const localizedClusters = Object.fromEntries(
+    Object.entries(CLUSTERS).map(([k, v]) => [k, { ...v, label: localizedPresetLabel(k, v.label, locale) }]),
+  );
+  return { ...graphData(opts), clusters: localizedClusters };
 }
 
-export function apiProfile(kind: "food" | "compound", id: string) {
-  const entity = kind === "food" ? getFood(id) : getCompound(id);
-  if (!entity) return null;
+export function apiProfile(kind: "food" | "compound", id: string, locale: Locale = DEFAULT_LOCALE) {
+  const rawEntity = kind === "food" ? getFood(id) : getCompound(id);
+  if (!rawEntity) return null;
+  const entity = kind === "food" ? localizeFood(rawEntity as Food, locale) : localizeCompound(rawEntity as Compound, locale);
   return {
     entity,
-    profile: flavorProfile(kind, id),
-    foods: ALL_FOODS.map((f) => ({ id: f.id, name: f.name })),
-    compounds: ALL_COMPOUNDS.map((c) => ({ id: c.id, name: c.name })),
+    profile: flavorProfile(kind, id, locale),
+    foods: ALL_FOODS.map((f) => ({ id: f.id, name: localizeFood(f, locale).name })),
+    compounds: ALL_COMPOUNDS.map((c) => ({ id: c.id, name: localizeCompound(c, locale).name })),
   };
 }
 
-export function apiMatrix(opts: { ids?: string[]; rows?: string[]; cols?: string[]; preset?: string; mode?: "symmetric" | "asymmetric" }) {
+export function apiMatrix(opts: { ids?: string[]; rows?: string[]; cols?: string[]; preset?: string; mode?: "symmetric" | "asymmetric"; locale?: Locale }) {
+  const locale = opts.locale ?? DEFAULT_LOCALE;
   const mode = opts.mode === "asymmetric" || (opts.rows && opts.cols) || (opts.preset && ASYMMETRIC_PRESETS[opts.preset])
     ? "asymmetric"
     : "symmetric";
   const foodsIndex = ALL_FOODS.map((f) => ({
     id: f.id,
-    name: f.name,
+    name: localizeFood(f, locale).name,
     category: f.category,
     familyId: dominantFamilyForFood(f.id),
     allergens: f.hospitalityMeta?.allergens ?? [],
   }));
+  const localizedPresets = Object.fromEntries(
+    Object.entries(CLUSTERS).map(([k, v]) => [k, { ...v, label: localizedPresetLabel(k, v.label, locale) }]),
+  );
+  const localizedAsym = Object.fromEntries(
+    Object.entries(ASYMMETRIC_PRESETS).map(([k, v]) => [k, { ...v, label: localizedPresetLabel(k, v.label, locale) }]),
+  );
   if (mode === "asymmetric") {
     let rowIds = opts.rows?.filter(Boolean) ?? [];
     let colIds = opts.cols?.filter(Boolean) ?? [];
@@ -1064,9 +1100,9 @@ export function apiMatrix(opts: { ids?: string[]; rows?: string[]; cols?: string
       colIds = def.colIds;
     }
     return {
-      ...matrixData(rowIds, colIds),
-      presets: CLUSTERS,
-      asymmetricPresets: ASYMMETRIC_PRESETS,
+      ...matrixData(rowIds, colIds, locale),
+      presets: localizedPresets,
+      asymmetricPresets: localizedAsym,
       foodsIndex,
     };
   }
@@ -1074,13 +1110,13 @@ export function apiMatrix(opts: { ids?: string[]; rows?: string[]; cols?: string
   if (!ids.length && opts.preset && CLUSTERS[opts.preset]) ids = CLUSTERS[opts.preset].foodIds;
   if (!ids.length && !opts.ids) ids = CLUSTERS.mediterranean.foodIds;
   return {
-    ...matrixData(ids),
-    presets: CLUSTERS,
-    asymmetricPresets: ASYMMETRIC_PRESETS,
+    ...matrixData(ids, undefined, locale),
+    presets: localizedPresets,
+    asymmetricPresets: localizedAsym,
     foodsIndex,
   };
 }
 
-export function apiCompare(kind: "food" | "compound", ids: string[]) {
-  return compareEntities(kind, ids);
+export function apiCompare(kind: "food" | "compound", ids: string[], locale: Locale = DEFAULT_LOCALE) {
+  return compareEntities(kind, ids, locale);
 }

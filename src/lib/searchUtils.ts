@@ -1,4 +1,17 @@
 import { allergenLabel, normalizeAllergen, normalizeAllergenList } from "./allergens";
+import { DEFAULT_LOCALE, localePath, type Locale } from "./i18n";
+import {
+  localizeCompound,
+  localizeFood,
+  localizeNote,
+  localizeTechnique,
+  localizedAllergenLabel,
+  localizedDietaryLabel,
+  localizedFoodCategory,
+  localizedFoodSubcategory,
+  localizedTechniqueCategory,
+  t,
+} from "./localeOverlay";
 import {
   ENTITY_HREF,
   type Compound,
@@ -11,11 +24,30 @@ import {
   type Technique,
 } from "./types";
 
-function tokenize(text: string): string[] {
+/**
+ * Fold combining diacritics on Latin letters (e.g. å/ä/ö -> a/a/o, é -> e, ñ -> n)
+ * while preserving Cyrillic letters (e.g. Ukrainian ї, й, є, і, ґ) intact.
+ */
+export function foldLatinDiacritics(text: string): string {
   return text
     .toLowerCase()
-    .split(/[^a-z0-9]+/i)
+    .normalize("NFD")
+    .replace(/([a-z])[̀-ͯ]+/g, "$1")
+    .normalize("NFC");
+}
+
+/**
+ * Unicode-aware tokenizer supporting Latin (with diacritic folding for Swedish å/ä/ö
+ * and accented culinary terms) and Cyrillic (Ukrainian).
+ */
+export function tokenize(text: string): string[] {
+  return foldLatinDiacritics(text)
+    .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
+}
+
+export function normalizeSearchText(text: string): string {
+  return tokenize(text).join(" ");
 }
 
 /**
@@ -55,23 +87,27 @@ const ONE_WAY_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
 const SYNONYM_LOOKUP = new Map<string, string[]>();
 for (const group of SEARCH_SYNONYM_GROUPS) {
   for (const term of group) {
-    const existing = SYNONYM_LOOKUP.get(term) ?? [];
+    const key = foldLatinDiacritics(term);
+    const existing = SYNONYM_LOOKUP.get(key) ?? [];
     for (const alt of group) {
-      if (alt !== term && !existing.includes(alt)) existing.push(alt);
+      const fAlt = foldLatinDiacritics(alt);
+      if (fAlt !== key && !existing.includes(fAlt)) existing.push(fAlt);
     }
-    SYNONYM_LOOKUP.set(term, existing);
+    SYNONYM_LOOKUP.set(key, existing);
   }
 }
 for (const [term, alts] of Object.entries(ONE_WAY_SYNONYMS)) {
-  const existing = SYNONYM_LOOKUP.get(term) ?? [];
+  const key = foldLatinDiacritics(term);
+  const existing = SYNONYM_LOOKUP.get(key) ?? [];
   for (const alt of alts) {
-    if (alt !== term && !existing.includes(alt)) existing.push(alt);
+    const fAlt = foldLatinDiacritics(alt);
+    if (fAlt !== key && !existing.includes(fAlt)) existing.push(fAlt);
   }
-  SYNONYM_LOOKUP.set(term, existing);
+  SYNONYM_LOOKUP.set(key, existing);
 }
 
 export function expandQueryVariants(rawQuery: string): string[] {
-  const q = rawQuery.trim().toLowerCase();
+  const q = foldLatinDiacritics(rawQuery.trim());
   if (!q) return [];
   const variants = new Set<string>([q]);
 
@@ -111,13 +147,11 @@ function matchesWordQueryDirect(text: string, q: string): boolean {
 }
 
 /**
- * Word-boundary / token-prefix matcher with everyday synonym support:
- * Every query token must match the START of at least one word in the target text
- * (or exact CAS/formula substring when the query contains digits/hyphens like a CAS number).
- * So "gin" matches "Gin", "Ginger", "Ginjo", and does NOT match "aging" or "origin".
+ * Word-boundary / token-prefix matcher with Unicode tokenization, Latin diacritic folding,
+ * Cyrillic support, and everyday synonym support.
  */
 export function matchesWordQuery(text: string, rawQuery: string): boolean {
-  const q = rawQuery.trim().toLowerCase();
+  const q = foldLatinDiacritics(rawQuery.trim());
   if (!q) return true;
   const variants = expandQueryVariants(q);
   return variants.some((v) => matchesWordQueryDirect(text, v));
@@ -135,15 +169,33 @@ function matchesEntityQueryDirect(primaryText: string, descriptionText: string, 
 }
 
 export function matchesEntityQuery(primaryText: string, descriptionText: string, rawQuery: string): boolean {
-  const q = rawQuery.trim().toLowerCase();
+  const q = foldLatinDiacritics(rawQuery.trim());
   if (!q) return true;
   const variants = expandQueryVariants(q);
   return variants.some((v) => matchesEntityQueryDirect(primaryText, descriptionText, v));
 }
 
-function rankNameDirect(hit: { id: string; name: string; type: EntityType }, q: string): number {
-  const name = hit.name.toLowerCase().trim();
-  const id = hit.id.toLowerCase().trim();
+/**
+ * Unicode tokenizer that preserves Latin diacritics (e.g. Swedish å/ä/ö)
+ * so exact diacritic matches ("öl") can outrank accent-folded matches ("-ol").
+ */
+export function tokenizeExact(text: string): string[] {
+  return text
+    .toLowerCase()
+    .normalize("NFC")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+function hasLatinDiacritics(text: string): boolean {
+  const nfc = text.toLowerCase().normalize("NFC");
+  return nfc !== foldLatinDiacritics(nfc);
+}
+
+function rankSingleName(nameRaw: string, idRaw: string, qRaw: string): number {
+  const q = foldLatinDiacritics(qRaw.trim());
+  const name = foldLatinDiacritics(nameRaw.trim());
+  const id = foldLatinDiacritics(idRaw.trim());
   const qTokens = tokenize(q);
   const nameWords = tokenize(name);
 
@@ -165,38 +217,119 @@ function rankNameDirect(hit: { id: string; name: string; type: EntityType }, q: 
   return 7;
 }
 
+function rankSingleNameExact(nameRaw: string, idRaw: string, qRaw: string): number {
+  const q = qRaw.trim().toLowerCase().normalize("NFC");
+  const name = nameRaw.trim().toLowerCase().normalize("NFC");
+  const id = idRaw.trim().toLowerCase().normalize("NFC");
+  const qTokens = tokenizeExact(q);
+  const nameWords = tokenizeExact(name);
+
+  if (name === q || id === q) return 0;
+  if (name.startsWith(q + " ") || name.startsWith(q + "-") || name.startsWith(q + ",")) return 1;
+  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.includes(qt))) return 2;
+  if (name.startsWith(q)) return 3;
+  if (qTokens.length > 0 && qTokens.every((qt) => nameWords.some((w) => w.startsWith(qt)))) return 4;
+  // Compound-word suffix with exact diacritic (e.g. Swedish "veteöl", "vitlök" for "öl", "lök")
+  if (qTokens.length > 0 && qTokens.every((qt) => qt.length >= 2 && nameWords.some((w) => w.endsWith(qt)))) return 4.2;
+
+  return 7;
+}
+
+function rankNameDirect(
+  hit: { id: string; name: string; type: EntityType },
+  q: string,
+  englishName?: string,
+): number {
+  const rLocal = rankSingleName(hit.name, hit.id, q);
+  if (!englishName || englishName === hit.name) return rLocal;
+  const rEn = rankSingleName(englishName, hit.id, q);
+  return Math.min(rLocal, rEn);
+}
+
+function rankNameExact(
+  hit: { id: string; name: string; type: EntityType },
+  rawQ: string,
+  englishName?: string,
+): number {
+  const rLocal = rankSingleNameExact(hit.name, hit.id, rawQ);
+  if (!englishName || englishName === hit.name) return rLocal;
+  const rEn = rankSingleNameExact(englishName, hit.id, rawQ);
+  return Math.min(rLocal, rEn);
+}
+
 /**
- * Lower score = higher rank (B3):
- * 0: Exact name
- * 1: Word-boundary name prefix (e.g. "Lemon Zest" for "lemon")
- * 2: Exact name word (e.g. "London Dry Gin" for "gin", "Rye Whiskey" for "whiskey")
- * 3: Character name prefix (e.g. "Lemongrass" for "lemon")
- * 4: Name word-prefix (e.g. "Fresh & Dried Ginger" for "gin")
- * 5: Alias / synonym match in name (e.g. "Oak-Aged Bourbon" for "whiskey")
- * 6: Metadata / tag / allergen / dietary / subtitle match
- * 7: Body text / description match
+ * Lower score = higher rank (B3 + v1.5 diacritic-aware ranking):
+ * When the query contains Latin diacritics (e.g. Swedish "öl", "blåmögelost", "lök"),
+ * exact diacritic-preserved matches in name OR exact category/subtitle tokens outrank
+ * accent-folded-only matches (e.g. "-ol" compounds).
+ * Accent-folded queries without diacritics (e.g. "blamogelost") keep full rank 0..4.
  */
 export function rankSearchHit(
   hit: { id: string; name: string; type: EntityType; subtitle?: string; sensoryTags?: string[] },
   rawQuery: string,
   extraPrimaryText?: string,
+  englishName?: string,
 ): number {
-  const q = rawQuery.trim().toLowerCase();
+  const trimmed = rawQuery.trim();
+  const q = foldLatinDiacritics(trimmed);
   if (!q) return 10;
-  const direct = rankNameDirect(hit, q);
+
+  const metaBlob = [hit.subtitle ?? "", ...(hit.sensoryTags ?? []), extraPrimaryText ?? ""].join(" ");
+
+  if (hasLatinDiacritics(trimmed)) {
+    // 1. Exact diacritic-preserved match in entity name (0..4.2)
+    const exactName = rankNameExact(hit, trimmed, englishName);
+    if (exactName <= 4.2) return exactName;
+
+    // 2. Exact diacritic-preserved whole-word match in category / subtitle / tags
+    //    (e.g. Swedish category "Öl" for beers when searching "öl")
+    const qExactTokens = tokenizeExact(trimmed);
+    if (qExactTokens.length > 0 && metaBlob.trim()) {
+      const metaExactWords = tokenizeExact(metaBlob);
+      if (qExactTokens.every((qt) => metaExactWords.includes(qt))) {
+        return hit.type === "food" ? 2.2 : 2.5;
+      }
+      if (qExactTokens.every((qt) => metaExactWords.some((w) => w.startsWith(qt) || (qt.length >= 2 && w.endsWith(qt))))) {
+        return 3.5;
+      }
+    }
+
+    // 3. Synonym match
+    const variants = expandQueryVariants(q);
+    for (let i = 1; i < variants.length; i++) {
+      const r = rankNameDirect(hit, variants[i], englishName);
+      if (r <= 4) {
+        return 5 + r * 0.1;
+      }
+    }
+
+    // 4. Folded-only name match (e.g. "1-okten-3-ol" matching folded "ol" for "öl")
+    const foldedName = rankNameDirect(hit, q, englishName);
+    if (foldedName <= 4) {
+      return 6.5 + foldedName * 0.05;
+    }
+
+    // 5. Folded metadata match
+    if (metaBlob.trim() && matchesWordQuery(metaBlob, q)) {
+      return 6.9;
+    }
+
+    return 7.5;
+  }
+
+  const direct = rankNameDirect(hit, q, englishName);
   if (direct <= 4) return direct;
 
   // 5: Alias / synonym match in name
   const variants = expandQueryVariants(q);
   for (let i = 1; i < variants.length; i++) {
-    const r = rankNameDirect(hit, variants[i]);
+    const r = rankNameDirect(hit, variants[i], englishName);
     if (r <= 4) {
       return 5 + r * 0.1;
     }
   }
 
   // 6: Metadata / tag / allergen / dietary / subtitle match
-  const metaBlob = [hit.subtitle ?? "", ...(hit.sensoryTags ?? []), extraPrimaryText ?? ""].join(" ");
   if (metaBlob.trim() && matchesWordQuery(metaBlob, q)) {
     return 6;
   }
@@ -216,6 +349,7 @@ export type SearchCatalogOptions = {
   excludeAllergens?: string[];
   dietary?: string;
   barRole?: string;
+  locale?: Locale;
 };
 
 export type SearchCatalogSource = {
@@ -256,9 +390,11 @@ function foodBarRoles(food: Food): string[] {
 
 /**
  * Shared search-result builder used by both queries.ts (SQLite/Node) and staticQueries.ts (C-1).
- * Supports B3 ranking, B4 allergen & dietary indexing + filtering, and B14 bar role filtering.
+ * Supports B3 ranking, B4 allergen & dietary indexing + filtering, B14 bar role filtering,
+ * and v1.5 Unicode + dual-language (active locale + English fallback) search.
  */
 export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalogOptions): SearchHit[] {
+  const locale: Locale = opts.locale ?? DEFAULT_LOCALE;
   const q = (opts.q ?? "").trim();
   const excludedAllergens = (opts.excludeAllergens ?? []).filter(Boolean).map(normalizeAllergen);
   const dietaryFilter = (opts.dietary ?? "").trim().toLowerCase();
@@ -286,120 +422,145 @@ export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalog
   const scoredHits: Array<{ hit: SearchHit; rank: number }> = [];
 
   if (types.includes("food")) {
-    for (const food of source.listFoods({ category: opts.category, family: opts.family })) {
-      if (opts.relatedType && related.foods.size && !related.foods.has(food.id) && food.id !== opts.relatedId) {
+    for (const rawFood of source.listFoods({ category: opts.category, family: opts.family })) {
+      if (opts.relatedType && related.foods.size && !related.foods.has(rawFood.id) && rawFood.id !== opts.relatedId) {
         continue;
       }
-      if (opts.relatedType && !related.foods.size && opts.relatedType !== "food") continue;
+      if (opts.relatedType && !related.foods.size && opts.relatedType !== "food") {
+        continue;
+      }
 
-      const allergens = foodAllergenIds(food);
-      const dietary = foodDietaryTags(food);
-      const barRoles = foodBarRoles(food);
-
-      // B4: Free from (allergen) exclusion — same logic as Pairing Matrix
+      const allergens = foodAllergenIds(rawFood);
       if (excludedAllergens.length > 0 && excludedAllergens.some((ex) => allergens.includes(ex))) {
         continue;
       }
-      // B4: Dietary filter
-      if (dietaryFilter && !dietary.includes(dietaryFilter)) {
-        continue;
-      }
-      // B14: Bar role filter
-      if (barRoleFilter && !barRoles.includes(barRoleFilter)) {
+
+      const dietary = foodDietaryTags(rawFood);
+      if (dietaryFilter && !dietary.some((tag) => tag === dietaryFilter || tag.replace(/\s+/g, "-") === dietaryFilter)) {
         continue;
       }
 
-      const allergenTerms = allergens.flatMap((id) => [id, allergenLabel(id)]);
-      const qLower = q.toLowerCase();
+      const barRoles = foodBarRoles(rawFood);
+      if (barRoleFilter && !barRoles.some((r) => r === barRoleFilter || r.includes(barRoleFilter))) {
+        continue;
+      }
+
+      const food = localizeFood(rawFood, locale);
+      const locCategory = localizedFoodCategory(rawFood.category, locale);
+      const locSubcategory = localizedFoodSubcategory(rawFood.subcategory, locale);
+
+      const allergenTerms = allergens.flatMap((id) => [
+        id,
+        allergenLabel(id),
+        localizedAllergenLabel(id, locale),
+      ]);
+      const qLower = foldLatinDiacritics(q);
       const dietaryTerms = dietary
-        .filter((t) => {
-          if (t.endsWith("-free") && qLower && !qLower.includes("free")) {
+        .filter((tag) => {
+          if (tag.endsWith("-free") && qLower && !qLower.includes("free") && !qLower.includes("fri") && !qLower.includes("без")) {
             return false;
           }
           return true;
         })
-        .flatMap((t) => [t, t.replace(/-/g, " ")]);
+        .flatMap((tag) => [tag, tag.replace(/-/g, " "), localizedDietaryLabel(tag, locale)]);
       const barRoleTerms = barRoles.flatMap((r) => [r, r.replace(/-/g, " ")]);
       const extraMeta = [...allergenTerms, ...dietaryTerms, ...barRoleTerms].join(" ");
-      const primary = `${food.name} ${food.id} ${food.category} ${food.subcategory} ${food.flavorProfile} ${extraMeta}`;
+      // Index both localized fields AND English source fields so English search works on /sv/ and /uk/
+      const primary = [
+        food.name,
+        rawFood.name,
+        rawFood.id,
+        locCategory,
+        rawFood.category,
+        locSubcategory,
+        rawFood.subcategory,
+        food.flavorProfile,
+        rawFood.flavorProfile,
+        extraMeta,
+      ].join(" ");
+      const desc = food.description === rawFood.description ? rawFood.description : `${food.description} ${rawFood.description}`;
 
-      if (q && !matchesEntityQuery(primary, food.description, q)) continue;
+      if (q && !matchesEntityQuery(primary, desc, q)) continue;
 
       const hit: SearchHit = {
         type: "food",
-        id: food.id,
+        id: rawFood.id,
         name: food.name,
-        subtitle: `${food.category} · ${food.flavorProfile}`,
-        category: food.category,
-        familyId: source.dominantFamilyForFood(food.id),
-        href: ENTITY_HREF.food(food.id),
+        subtitle: `${locCategory} · ${food.flavorProfile}`,
+        category: rawFood.category,
+        familyId: source.dominantFamilyForFood(rawFood.id),
+        href: localePath(locale, ENTITY_HREF.food(rawFood.id)),
       };
-      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, extraMeta) : 0 });
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, extraMeta, rawFood.name) : 0 });
     }
   }
 
   if (types.includes("compound")) {
-    for (const compound of source.listCompounds({ family: opts.family })) {
-      if (opts.relatedType && related.compounds.size && !related.compounds.has(compound.id)) continue;
+    for (const rawCompound of source.listCompounds({ family: opts.family })) {
+      if (opts.relatedType && related.compounds.size && !related.compounds.has(rawCompound.id)) continue;
       if (opts.relatedType && !related.compounds.size && opts.relatedType !== "compound") continue;
-      const tags = source.compoundSensoryTags(compound);
-      const meta = `${compound.formula} ${compound.casNumber} ${compound.chemicalClass} ${tags.join(" ")} ${compound.sensoryDescriptors.join(" ")}`;
-      const blob = `${compound.name} ${compound.id} ${meta}`;
+      const compound = localizeCompound(rawCompound, locale);
+      const tags = source.compoundSensoryTags(rawCompound);
+      const meta = `${rawCompound.formula} ${rawCompound.casNumber} ${rawCompound.chemicalClass} ${tags.join(" ")} ${rawCompound.sensoryDescriptors.join(" ")}`;
+      const blob = `${compound.name} ${rawCompound.name} ${rawCompound.id} ${meta}`;
       if (q && !matches(blob)) continue;
       const hit: SearchHit = {
         type: "compound",
-        id: compound.id,
+        id: rawCompound.id,
         name: compound.name,
-        subtitle: compound.chemicalClass,
-        familyId: source.dominantFamilyForCompound(compound.id),
-        formula: compound.formula,
-        casNumber: compound.casNumber,
+        subtitle: rawCompound.chemicalClass,
+        familyId: source.dominantFamilyForCompound(rawCompound.id),
+        formula: rawCompound.formula,
+        casNumber: rawCompound.casNumber,
         sensoryTags: tags,
-        href: ENTITY_HREF.compound(compound.id),
+        href: localePath(locale, ENTITY_HREF.compound(rawCompound.id)),
       };
-      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, meta) : 0 });
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, meta, rawCompound.name) : 0 });
     }
   }
 
   if (types.includes("note")) {
-    for (const note of source.listNotes({ family: opts.family })) {
-      if (opts.relatedType && related.notes.size && !related.notes.has(note.id) && note.parentId !== opts.relatedId) {
+    for (const rawNote of source.listNotes({ family: opts.family })) {
+      if (opts.relatedType && related.notes.size && !related.notes.has(rawNote.id) && rawNote.parentId !== opts.relatedId) {
         continue;
       }
       if (opts.relatedType && !related.notes.size && opts.relatedType !== "note") continue;
-      const blob = `${note.name} ${note.id} ${note.description}`;
+      const note = localizeNote(rawNote, locale);
+      const blob = `${note.name} ${rawNote.name} ${rawNote.id} ${note.description} ${rawNote.description}`;
       if (q && !matches(blob)) continue;
       const hit: SearchHit = {
         type: "note",
-        id: note.id,
+        id: rawNote.id,
         name: note.name,
-        subtitle: note.level === 1 ? "Root flavor family" : "Flavor sub-note",
-        familyId: source.rootFamilyId(note.id),
-        href: ENTITY_HREF.note(note.id),
+        subtitle: rawNote.level === 1 ? t(locale, "note.kickerRoot") : t(locale, "note.kickerSub"),
+        familyId: source.rootFamilyId(rawNote.id),
+        href: localePath(locale, ENTITY_HREF.note(rawNote.id)),
       };
-      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q) : 0 });
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, undefined, rawNote.name) : 0 });
     }
   }
 
   if (types.includes("technique")) {
-    for (const technique of source.listTechniques({ category: opts.techniqueCategory })) {
-      if (opts.relatedType && related.techniques.size && !related.techniques.has(technique.id)) continue;
+    for (const rawTechnique of source.listTechniques({ category: opts.techniqueCategory })) {
+      if (opts.relatedType && related.techniques.size && !related.techniques.has(rawTechnique.id)) continue;
       if (opts.relatedType && !related.techniques.size && opts.relatedType !== "technique") continue;
-      const blob = `${technique.name} ${technique.id} ${technique.category} ${technique.mechanism} ${technique.description}`;
+      const technique = localizeTechnique(rawTechnique, locale);
+      const locCat = localizedTechniqueCategory(rawTechnique.category, locale);
+      const blob = `${technique.name} ${rawTechnique.name} ${rawTechnique.id} ${locCat} ${rawTechnique.category} ${technique.mechanism} ${rawTechnique.mechanism} ${technique.description} ${rawTechnique.description}`;
       if (q && !matches(blob)) continue;
       const hit: SearchHit = {
         type: "technique",
-        id: technique.id,
+        id: rawTechnique.id,
         name: technique.name,
-        subtitle: technique.category,
-        href: ENTITY_HREF.technique(technique.id),
+        subtitle: locCat,
+        href: localePath(locale, ENTITY_HREF.technique(rawTechnique.id)),
       };
-      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q) : 0 });
+      scoredHits.push({ hit, rank: q ? rankSearchHit(hit, q, undefined, rawTechnique.name) : 0 });
     }
   }
 
   if (q) {
-    scoredHits.sort((a, b) => a.rank - b.rank || a.hit.name.localeCompare(b.hit.name));
+    scoredHits.sort((a, b) => a.rank - b.rank || a.hit.name.localeCompare(b.hit.name, locale));
   }
   return scoredHits.map((s) => s.hit);
 }
@@ -423,6 +584,7 @@ function isSavoryProteinFood(food: { category?: string; subcategory?: string } |
   if (!food) return false;
   const cat = (food.category ?? "").toLowerCase();
   const sub = (food.subcategory ?? "").toLowerCase();
+
   if (cat.includes("meat") || cat.includes("seafood")) return true;
   return /fish|shellfish|beef|pork|lamb|poultry|oyster|anchovy|salmon|duck|bacon/i.test(sub);
 }
