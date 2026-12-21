@@ -2343,6 +2343,546 @@
       "text": "Виберіть від 2 до 6 сполук вище, щоб порівняти поруч їхні смакові профілі та криві сенсорного згасання.",
       "srcHash": "53591e385a160b0cccec526fe9a82b3a1f701331",
       "status": "draft"
+    },
+    "charts.tongueCardTitle": {
+      "text": "Рецептори рота та язик",
+      "srcHash": "8b06958bb732cc3420e57982e2ea8aeaee801a66",
+      "status": "draft"
+    },
+    "charts.tongueCardTitleOR": {
+      "text": "Ретроназальний шлях аромату",
+      "srcHash": "d0f79b08bb07e5fb51317584ff69e07aa01a063f",
+      "status": "draft"
+    },
+    "charts.tongueKicker": {
+      "text": "Рецептори й анатомія рота",
+      "srcHash": "1762eed66ffd4ab454c04f845d01cbacdf8ac7ef",
+      "status": "draft"
+    },
+    "charts.tongueKickerOR": {
+      "text": "Ретроназальний нюх · OR",
+      "srcHash": "f5dfd804c5f69199532a5c87930bf9dad92f82c2",
+      "status": "draft"
+    },
+    "charts.tongueBadgeZones": {
+      "text": "5 чесних зон",
+      "srcHash": "abc231064683d686b6ee89168ddddae1aa3df46b",
+      "status": "draft"
+    },
+    "charts.tongueBadgeOR": {
+      "text": "Ретроназальний OR",
+      "srcHash": "7e9c9bb716c4dca4f5e6906bc5261f2fb2df7b49",
+      "status": "draft"
+    },
+    "charts.tongueSvgTitleSuffix": {
+      "text": "Карта смакових і трійчастих рецепторів рота (5 чесних анатомічних ділянок)",
+      "srcHash": "12ebf7d103f214e673acb9386162439a0dfb7dc3",
+      "status": "draft"
+    },
+    "charts.tongueSvgTitleSuffixOR": {
+      "text": "Ретроназальний нюховий шлях (OR)",
+      "srcHash": "aa11f2dae964f06604d8566b20e7327ba6e859d5",
+      "status": "draft"
+    },
+    "charts.tongueAria": {
+      "text": "Анатомічна схема рецепторів рота для {name}: грибоподібні, листоподібні й жолобуваті сосочки, слизова з закінченнями трійчастого нерва та ретроназальна дуга м’якого піднебіння.",
+      "srcHash": "7fa4a154f4d2f875eb9335507f5cbd9331b632e5",
+      "status": "draft"
+    },
+    "charts.tongueAriaOR": {
+      "text": "Ретроназальна нюхова схема для {name}: леткий аромат піднімається через м’яке піднебіння до нюхових рецепторів (OR), а не до смакових бруньок язика.",
+      "srcHash": "31ea9e962440ed41fb44d5dbf5b7ea9106b9cd28",
+      "status": "draft"
+    },
+    "charts.tongueSvgDesc": {
+      "text": "Це не «карта язика» 1901 року: усі п’ять базових смаків розпізнаються в кожній ділянці язика й м’якого піднебіння, де є смакові бруньки.",
+      "srcHash": "2be6571cf8a28b924c2441ec3a3e3e7017bb6227",
+      "status": "draft"
+    },
+    "charts.tongueRegionSoftPalate": {
+      "text": "М’яке піднебіння",
+      "srcHash": "f3312ccad7ac76c85f4594e465afb5ef58c671db",
+      "status": "draft"
+    },
+    "charts.tongueRegionCircumvallate": {
+      "text": "Жолобуваті",
+      "srcHash": "3df84ac229eb7bccd3c2c086db8ac8e2b2748945",
+      "status": "draft"
+    },
+    "charts.tongueRegionFoliate": {
+      "text": "Листоподібні",
+      "srcHash": "f85e0df30003a36070bf7b261dbd6c8573b608ec",
+      "status": "draft"
+    },
+    "charts.tongueRegionTrigeminal": {
+      "text": "Трійчаста",
+      "srcHash": "f2d6553c293dc9664583fd2dd1681b14db600077",
+      "status": "draft"
+    },
+    "charts.tongueRegionMucosa": {
+      "text": "слизова",
+      "srcHash": "2af37374f3895735c4e4754b20d775242bfcaf0c",
+      "status": "draft"
+    },
+    "charts.tongueRegionFungiform": {
+      "text": "Грибоподібні",
+      "srcHash": "50b6d4746d963b915ba51a4e4e12e2b998285bd7",
+      "status": "draft"
+    },
+    "charts.tongueAnteriorTip": {
+      "text": "КІНЧИК ЯЗИКА · ВИГЛЯД ЗВЕРХУ",
+      "srcHash": "1271202db12712e99635ea8a716b7782d007462e",
+      "status": "draft"
+    },
+    "charts.tongueActiveReceptorsAria": {
+      "text": "Активні рецептори рота",
+      "srcHash": "18b066f1f23debe967a5b497af91b4d3193ea594",
+      "status": "draft"
+    },
+    "oralRegion.fungiform.label": {
+      "text": "Грибоподібні сосочки",
+      "srcHash": "071b83d7f238b4372121bb299696ff289b8b01c6",
+      "status": "draft"
+    },
+    "oralRegion.fungiform.description": {
+      "text": "Грибоподібні сосочки на передніх двох третинах і кінчику язика; їхні смакові бруньки реагують на всі п’ять базових смаків.",
+      "srcHash": "7a04d8f502683fdfdcd6037300b9b33d473cd7cb",
+      "status": "draft"
+    },
+    "oralRegion.foliate.label": {
+      "text": "Листоподібні сосочки",
+      "srcHash": "1f49033eb70d41c574336582bc0b2f4348f77f23",
+      "status": "draft"
+    },
+    "oralRegion.foliate.description": {
+      "text": "Паралельні бічні складки слизової, щільно вкриті смаковими бруньками для всіх п’яти базових смаків; рясно омиваються під час жування.",
+      "srcHash": "1d67e17a7611155e3dc7234c724580a7c594672e",
+      "status": "draft"
+    },
+    "oralRegion.circumvallate.label": {
+      "text": "Жолобуваті сосочки",
+      "srcHash": "bf7315df225d0080f2621c16a0c1f88a48cc4784",
+      "status": "draft"
+    },
+    "oralRegion.circumvallate.description": {
+      "text": "Задній V-подібний ряд великих куполоподібних сосочків із найвищою щільністю смакових бруньок, особливо багатий на експресію гірких рецепторів TAS2R та умамі.",
+      "srcHash": "fd29bea70a67ba1621ddbc94c603c5d2b69790b7",
+      "status": "draft"
+    },
+    "oralRegion.trigeminal-mucosa.label": {
+      "text": "Слизова трійчастого нерва й ниткоподібна поверхня",
+      "srcHash": "046bbcbe847710dc667db4f6f632f138ca5a853e",
+      "status": "draft"
+    },
+    "oralRegion.trigeminal-mucosa.description": {
+      "text": "Ниткоподібні сосочки не мають смакових бруньок і відповідають за текстуру, а вільні закінчення трійчастого нерва передають жар, холодок, різку пекучість і терпке тертя танінів.",
+      "srcHash": "3b3163046c7a01e1676f9d8f95f85f88ac820d2b",
+      "status": "draft"
+    },
+    "oralRegion.soft-palate.label": {
+      "text": "М’яке піднебіння й ретроназальна дуга",
+      "srcHash": "7023d9fbc53139a572eeb7a89d141c2afe429ab2",
+      "status": "draft"
+    },
+    "oralRegion.soft-palate.description": {
+      "text": "Має смакові бруньки для всіх п’яти базових смаків і є носоглотковим проходом, яким леткі аромати піднімаються до нюхових рецепторів (OR).",
+      "srcHash": "4af034f59e99e780c7445bac3afaa943ac2e6f74",
+      "status": "draft"
+    },
+    "explore.wheel.modeFoods": {
+      "text": "Продукти",
+      "srcHash": "bd32ee72cd51715d5d7b5f62e06a4a17f2dda6b4",
+      "status": "draft"
+    },
+    "explore.wheel.modeCompounds": {
+      "text": "Сполуки",
+      "srcHash": "15e62a8c091e05255589316d12fe177b69e79d6e",
+      "status": "draft"
+    },
+    "explore.wheel.viewFullPage": {
+      "text": "Відкрити повну сторінку",
+      "srcHash": "ef80a403560522e5043511bbf95190d8f2b6f88f",
+      "status": "draft"
+    },
+    "explore.wheel.activeCount": {
+      "text": "Активно: {count} з {total}",
+      "srcHash": "dda9685992306ddd37ea5cef2345bcc82dc4d1ad",
+      "status": "draft"
+    },
+    "explore.wheel.rankHint": {
+      "text": "Рейтинговий індекс 0–100. Натисніть рядок, щоб закріпити його підноти й молекули нижче.",
+      "srcHash": "46bad9e3171fe35a6fe86d71c3623ef2cc775323",
+      "status": "draft"
+    },
+    "explore.compare.alignedFlavorProfile": {
+      "text": "Зіставлений смаковий профіль",
+      "srcHash": "027ba954a71c89ce8ef873f93189afd785837996",
+      "status": "draft"
+    },
+    "explore.compare.techniques": {
+      "text": "Техніки",
+      "srcHash": "0b4b058a048fc58f7cc9589f239b42e939508324",
+      "status": "draft"
+    },
+    "explore.compare.substitutions": {
+      "text": "Заміни",
+      "srcHash": "c97fbb53eca73c319aff1e431ee81f01ded30886",
+      "status": "draft"
+    },
+    "technique.mechanismLabel": {
+      "text": "Як працює хімія:",
+      "srcHash": "b19142525b305b3c5c831bebf76b9f63be3b86f3",
+      "status": "draft"
+    },
+    "technique.param.temp": {
+      "text": "Температура",
+      "srcHash": "0a9062a9cb51995dea9fad8d50a651dd75a226f9",
+      "status": "draft"
+    },
+    "technique.param.time": {
+      "text": "Час",
+      "srcHash": "6c82e6dd86807ee3db07e3c82bec1ae1ce00b08b",
+      "status": "draft"
+    },
+    "technique.param.phOrSalinity": {
+      "text": "pH / солоність",
+      "srcHash": "784ca12daadac8cf0bb4cf6d5f7eaa6458102254",
+      "status": "draft"
+    },
+    "technique.param.solventOrMedium": {
+      "text": "Розчинник / середовище",
+      "srcHash": "6ac4b9cef29bceef1980227d7ac39c4724cfcb5c",
+      "status": "draft"
+    },
+    "technique.param.thermalMode": {
+      "text": "Тепловий режим",
+      "srcHash": "c506d905b5ca3f6ed5528649cb433dea38ffe0b5",
+      "status": "draft"
+    },
+    "receptor.T1R2-T1R3.sensation": {
+      "text": "Солодкий",
+      "srcHash": "ea7c9c676f3889cc99d3469c4795e590f202f18e",
+      "status": "draft"
+    },
+    "receptor.T1R2-T1R3.mechanism": {
+      "text": "Гетеродимерний GPCR на смакових клітинах II типу, що розпізнає цукри, солодкі амінокислоти та солодкі сполуки в усіх зонах смакових бруньок.",
+      "srcHash": "0858db39551f4e1b44b4b64f3793df8d476b0fb5",
+      "status": "draft"
+    },
+    "receptor.T1R1-T1R3.sensation": {
+      "text": "Умамі",
+      "srcHash": "845d1978fe6f0ed49d08903853abbb3e8a45fc5f",
+      "status": "draft"
+    },
+    "receptor.T1R1-T1R3.mechanism": {
+      "text": "Гетеродимерний GPCR (разом із mGluR1/mGluR4), що розпізнає L-глутамат і L-теанін і сильно потенціюється 5′-рибонуклеотидами (IMP, GMP).",
+      "srcHash": "d9f864ba117e311f49ac4848f91e99229d6363d7",
+      "status": "draft"
+    },
+    "receptor.OTOP1.sensation": {
+      "text": "Кислий",
+      "srcHash": "50517f58bc0fd37412918e3b0c9f5623e63ceb93",
+      "status": "draft"
+    },
+    "receptor.OTOP1.mechanism": {
+      "text": "Протон-селективний іонний канал на смакових рецепторних клітинах III типу, що активується органічними й мінеральними кислотами (H+).",
+      "srcHash": "ce0423d40954007e52e9ed2b65904ca58e329e1e",
+      "status": "draft"
+    },
+    "receptor.ENaC.sensation": {
+      "text": "Солоний",
+      "srcHash": "5387bb338b312c004e9022a7432a25282fc29ad5",
+      "status": "draft"
+    },
+    "receptor.ENaC.mechanism": {
+      "text": "Епітеліальний натрієвий канал, який забезпечує сприйняття солоності за низьких концентрацій Na+ у передніх і бічних смакових бруньках.",
+      "srcHash": "20836ce834c714a244c2e2a8efb6c83f210e687f",
+      "status": "draft"
+    },
+    "receptor.TAS2R.sensation": {
+      "text": "Гіркий",
+      "srcHash": "0a7590ccf98fc7de6b575e94772b3e9be003c949",
+      "status": "draft"
+    },
+    "receptor.TAS2R.mechanism": {
+      "text": "Родина ~25 гірких GPCR людини на смакових клітинах II типу, що розпізнає алкалоїди, ізогумулони хмелю та поліфеноли.",
+      "srcHash": "08bf9bda7b4ad5cb0eedf234776ea4969564c180",
+      "status": "draft"
+    },
+    "receptor.TRPV1.sensation": {
+      "text": "Пекучий жар",
+      "srcHash": "f1c4bfa94b1980573710d0503c2573d57ba0f9fc",
+      "status": "draft"
+    },
+    "receptor.TRPV1.mechanism": {
+      "text": "Ванілоїдний катіонний канал на ноцицепторах трійчастого нерва, що активується капсаїцином, піперином і гінгеролами та підсилюється етанолом.",
+      "srcHash": "5ebe6a54ca8cfb0447bca1dbeacd4ac79a82b377",
+      "status": "draft"
+    },
+    "receptor.TRPM8.sensation": {
+      "text": "Охолодження",
+      "srcHash": "5569ac434d68d7134f00d91d4eef3a817115141e",
+      "status": "draft"
+    },
+    "receptor.TRPM8.mechanism": {
+      "text": "Чутливий до холоду й ментолу катіонний канал на волокнах трійчастого нерва, що створює свіже відчуття прохолоди без зниження температури.",
+      "srcHash": "cf17b044489aa9e1b7df38b38704aec5be1e732e",
+      "status": "draft"
+    },
+    "receptor.TRPA1.sensation": {
+      "text": "Різка пекучість",
+      "srcHash": "260410714c9f082e0ea547efc6ac45c4d0feea88",
+      "status": "draft"
+    },
+    "receptor.TRPA1.mechanism": {
+      "text": "Чутливий до електрофілів канал трійчастого нерва, що активується гірчичною олією (алілізотіоціанатом), аліцином, коричним альдегідом і леткими кислотами.",
+      "srcHash": "30a989d951cf3ba53df68f4067a013d778b206c4",
+      "status": "draft"
+    },
+    "receptor.TRPV3.sensation": {
+      "text": "Теплий трав’янистий",
+      "srcHash": "06583b770a639d1af5d0802f53613daff78aa75d",
+      "status": "draft"
+    },
+    "receptor.TRPV3.mechanism": {
+      "text": "Чутливий до тепла TRP-канал в епітелії ротової порожнини, що активується карвакролом орегано, тимолом чебрецю та евгенолом гвоздики.",
+      "srcHash": "159c0a028511a13fcbff52b9aecda91a7adcb5dd",
+      "status": "draft"
+    },
+    "receptor.PRP-Astringency.sensation": {
+      "text": "Терпкість",
+      "srcHash": "b671c483afabdace98ac4825f40cc452dd39d0ab",
+      "status": "draft"
+    },
+    "receptor.PRP-Astringency.mechanism": {
+      "text": "Осадження багатих на пролін білків слини та зшивання муцину танінами й катехінами, що відчувається тактильно як суха стягнутість, а не базовий смак.",
+      "srcHash": "36f4605f66408807aee99decbd5ee3a57c9a3c88",
+      "status": "draft"
+    },
+    "receptor.OR.sensation": {
+      "text": "Ретроназальний аромат",
+      "srcHash": "8a909b661d29628bcc10d840fdbd3f391cc117e4",
+      "status": "draft"
+    },
+    "receptor.OR.mechanism": {
+      "text": "~400 нюхових GPCR людини в нюховому епітелії носа, куди ароматичні молекули потрапляють із ретроназальним потоком повітря через м’яке піднебіння під час жування й видиху.",
+      "srcHash": "af65cb10fcfb36ade928409fc49cced142629528",
+      "status": "draft"
+    },
+    "charts.tongueSubtypes": {
+      "text": "Підтипи:",
+      "srcHash": "0f3bc94857a6d7ac6575f67a8b6b08d3f61de879",
+      "status": "draft"
+    },
+    "charts.tongueActivatedBy": {
+      "text": "Активується:",
+      "srcHash": "58fc85d70e975b583e1a9a20bbbe8f8e551f77ba",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalLabel": {
+      "text": "Ретроназальний аромат",
+      "srcHash": "8a909b661d29628bcc10d840fdbd3f391cc117e4",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalCountOne": {
+      "text": "{count} із {total} пов’язаної сполуки діє через нюхові рецептори",
+      "srcHash": "fafd9cb9747fe325f52203b40b9e019bc34771e5",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalCountMany": {
+      "text": "{count} із {total} пов’язаних сполук діють через нюхові рецептори",
+      "srcHash": "f4453ddad015a52a4eb19d72edd4b981d8121d5e",
+      "status": "draft"
+    },
+    "charts.tongueMore": {
+      "text": "+ще {count}",
+      "srcHash": "7a7938b5bc227982ea5046c001d975830ecd170c",
+      "status": "draft"
+    },
+    "charts.tongueDisclaimer": {
+      "text": "Це не карта язика 1901 року: усі п’ять базових смаків сприймаються в кожній зоні смакових бруньок язика й м’якого піднебіння. Схема показує активні молекулярні рецептори, їхні основні анатомічні сосочки, трійчасті шляхи відчуття в роті та ретроназальний аромат.",
+      "srcHash": "538faceea570b861087bb62dbd373a5c22e4ad8a",
+      "status": "draft"
+    },
+    "charts.tongueMythSummary": {
+      "text": "Чому це не карта язика 1901 року?",
+      "srcHash": "5deae95cab0525eed2b039b02b65e515c92b14eb",
+      "status": "draft"
+    },
+    "charts.tongueMythBody": {
+      "text": "У 1901 році David Hänig виміряв незначні відносні відмінності порогів по периметру язика — кожна зона розпізнавала всі чотири перевірені смаки. Перемальовка Edwin Boring 1942 року опустила базову лінію й породила підручниковий міф, який згодом спростували локальним тестуванням (Collings, 1974) і молекулярним картуванням рецепторів (Chandrashekar et al., 2006).",
+      "srcHash": "9c26e24877d793aa0bf855c4b08a003c894f9a6b",
+      "status": "draft"
+    },
+    "compound.solWater": {
+      "text": "Вода",
+      "srcHash": "de9b1be49dae27efd757dc48f1ad55ec95a5e9e5",
+      "status": "draft"
+    },
+    "compound.solEthanol": {
+      "text": "Етанол",
+      "srcHash": "e0b07e189caac139aad203d550b0a852ed2003be",
+      "status": "draft"
+    },
+    "compound.solFat": {
+      "text": "Жир",
+      "srcHash": "7b71bd0c3d7679a8e2749e3877c27f8e48900246",
+      "status": "draft"
+    },
+    "compound.volatilityLevel": {
+      "text": "Рівень",
+      "srcHash": "7c7f5d049fad2569721d446c4a811f9bd5da5393",
+      "status": "draft"
+    },
+    "compound.level.low": {
+      "text": "низький",
+      "srcHash": "36a883e762d4a1748155c266a886e7dbb18edf8a",
+      "status": "draft"
+    },
+    "compound.level.moderate": {
+      "text": "помірний",
+      "srcHash": "78cd1257c37fda821c7ab40fa6cff7339858ddba",
+      "status": "draft"
+    },
+    "compound.level.high": {
+      "text": "високий",
+      "srcHash": "9235afd3e98802411861a961aa9cf61e90c1c977",
+      "status": "draft"
+    },
+    "compound.odorThresholdLabel": {
+      "text": "Поріг запаху",
+      "srcHash": "af5f2230d09bf53d1db8bc6c30b521b53187569c",
+      "status": "draft"
+    },
+    "compound.threshold.trace": {
+      "text": "Слідовий (надзвичайна сила)",
+      "srcHash": "67bd935048228980da9745847180c98cd901d099",
+      "status": "draft"
+    },
+    "compound.threshold.low": {
+      "text": "Низький (висока сила)",
+      "srcHash": "52140224e07806ece54743d3826569f6628f282d",
+      "status": "draft"
+    },
+    "compound.threshold.moderate": {
+      "text": "Помірний (середня сила)",
+      "srcHash": "8bff4978b7d2ef3e0426586015bf5fc500559c74",
+      "status": "draft"
+    },
+    "compound.threshold.high": {
+      "text": "Високий (делікатна сила)",
+      "srcHash": "489e5ff7635d76aea80146ac1eb24b16435ea52d",
+      "status": "draft"
+    },
+    "compound.nonVolatileTastant": {
+      "text": "Нелетка смакова речовина (піднебінна)",
+      "srcHash": "6534c9c5c680bd9564ffc41d748e44c8371740d6",
+      "status": "draft"
+    },
+    "compound.thresholdCaption": {
+      "text": "Нижчий поріг запаху = сильніший аромат за мізерних концентрацій.",
+      "srcHash": "e1b4d6dcfc75db22fdd8a72e93590c29ce45e239",
+      "status": "draft"
+    },
+    "compound.tastantCaption": {
+      "text": "Сприймається на язиці (смак або трійчасте відчуття), а не через носовий аромат.",
+      "srcHash": "68926cdc779646366b70963ff2b0fefc3be76195",
+      "status": "draft"
+    },
+    "beverage.serve.chilled": {
+      "text": "Охолодженим",
+      "srcHash": "0506327f02abfb1504a226793e3079ef01bc7a96",
+      "status": "draft"
+    },
+    "beverage.serve.chilledInCocktails": {
+      "text": "Охолодженим у коктейлях",
+      "srcHash": "6252f04fa0069ec5250bf0772da928891516e6ea",
+      "status": "draft"
+    },
+    "beverage.serve.neat": {
+      "text": "У чистому вигляді",
+      "srcHash": "f4e778bdb13ad670dbfbde4bdcd182c9cf53436d",
+      "status": "draft"
+    },
+    "beverage.serve.ambient": {
+      "text": "Кімнатної температури",
+      "srcHash": "c10e8f39fcc65e8c0a75b0aa59b9c0be4b989ee3",
+      "status": "draft"
+    },
+    "beverage.serve.iced": {
+      "text": "Із льодом",
+      "srcHash": "87ca2d429fb7189e9a6a7f77eb1e94fc141512a0",
+      "status": "draft"
+    },
+    "beverage.serve.dashed": {
+      "text": "Декілька крапель (деш)",
+      "srcHash": "7b0a09ba9cd87d5214cfe43bb3a9c318250bffc4",
+      "status": "draft"
+    },
+    "beverage.serve.barModifier": {
+      "text": "Барний модифікатор",
+      "srcHash": "ea3347a91c535b218ba9419b8a51f60d96ee48f2",
+      "status": "draft"
+    },
+    "beverage.serve.modifier": {
+      "text": "Модифікатор",
+      "srcHash": "f260e757cec75096bc3eefbfb1c4a14720832017",
+      "status": "draft"
+    },
+    "beverage.serve.or": {
+      "text": "або",
+      "srcHash": "1758356db21759f7c5a0da9b4dd1db8fd6feab3f",
+      "status": "draft"
+    },
+    "explore.compare.ratioLabel": {
+      "text": "Пропорція",
+      "srcHash": "794f65e9d2064ab6bfab0fa351dcff2763db23d3",
+      "status": "draft"
+    },
+    "explore.compare.ratioDash": {
+      "text": "деш",
+      "srcHash": "f3319963720d2293ed504bb1f5c1c4a879147a34",
+      "status": "draft"
+    },
+    "explore.compare.ratioAria": {
+      "text": "Вага пропорції для {name}",
+      "srcHash": "2ddb78f153707fdfc8c74b7dd2808dba870c90d5",
+      "status": "draft"
+    },
+    "explore.compare.clashAria": {
+      "text": "Попередження про парні конфлікти",
+      "srcHash": "61909bfcd02d8256be99c3d74802ef625c669ec7",
+      "status": "draft"
+    },
+    "explore.compare.basicTastesAria": {
+      "text": "Порівняння базових смаків",
+      "srcHash": "3786fb64dda1381c4d256f668fc1bed5554674c2",
+      "status": "draft"
+    },
+    "charts.falloffSvgTitle": {
+      "text": "Крива час-інтенсивність: початок {onset}, пік {peak}, посмак {finish}",
+      "srcHash": "d41db6b1bd352f7f70a7f8b9d5348059a1a97926",
+      "status": "draft"
+    },
+    "charts.falloffOverlaySvgTitle": {
+      "text": "Накладання кривих сенсорного згасання",
+      "srcHash": "fe931ace85a0cf1a00a100fa1c2e09e48e159056",
+      "status": "draft"
+    },
+    "receptor.implicit.trpv1Alcohol": {
+      "text": "Етанолова матриця сенсибілізує й активує TRPV1 (Trevisani et al., 2002).",
+      "srcHash": "900b0ba46315c2a377ebcd2d5544f09e9fed1c16",
+      "status": "draft"
+    },
+    "receptor.implicit.trpa1Pungent": {
+      "text": "Трійчаста пекучість і різке подразнення слизової оболонки від летких подразників.",
+      "srcHash": "c7d045e362dc7c0059532343783e36b1b3c68482",
+      "status": "draft"
+    },
+    "receptor.implicit.pureOlfactory": {
+      "text": "Летка ароматична молекула, що сприймається через ретроназальний потік повітря крізь м’яке піднебіння до нюхових рецепторів (OR), а не смаковими бруньками язика.",
+      "srcHash": "13cb55a3d00d1e583b3db3138642ea5361fd733d",
+      "status": "draft"
     }
   }
 }

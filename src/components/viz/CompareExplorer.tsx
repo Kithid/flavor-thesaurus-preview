@@ -288,7 +288,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
           {/* Pairwise Clash Warnings Banner */}
           {clashes.length > 0 ? (
-            <section className="card clash-card" style={{ marginTop: 20, padding: "16px 20px" }} aria-label="Pairwise clash warnings">
+            <section className="card clash-card" style={{ marginTop: 20, padding: "16px 20px" }} aria-label={t("explore.compare.clashAria")}>
               <div className="clash-callout-head">
                 <span className="clash-badge">{clashes.length === 1 ? t("explore.compare.clashesDetectedSingular") : t("explore.compare.clashesDetectedPlural", { count: clashes.length })}</span>
               </div>
@@ -313,7 +313,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
           {/* Basic Tastes Composite + Per-Item Comparison */}
           {compositeBasicTastes ? (
-            <section className="card" style={{ marginTop: 20, padding: "18px 20px" }} aria-label="Basic tastes comparison">
+            <section className="card" style={{ marginTop: 20, padding: "18px 20px" }} aria-label={t("explore.compare.basicTastesAria")}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
                 <p className="kicker" style={{ margin: 0 }}>
                   {t("food.basicTastes")} · {t("explore.compare.compositePalate")} ({hasCustomWeights ? t("explore.compare.ratioWeighted") : t("explore.compareEqualParts")} · {t("explore.compare.entriesCount", { count: data.items.length })})
@@ -374,8 +374,8 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
                     <FamilyChip familyId={item.familyId} locale={locale} />
                     {kind === "food" ? (
-                      <div className="ratio-weight-group" role="group" aria-label={`Ratio weight for ${item.name}`}>
-                        <span className="ratio-weight-label">Ratio</span>
+                      <div className="ratio-weight-group" role="group" aria-label={t("explore.compare.ratioAria", { name: item.name })}>
+                        <span className="ratio-weight-label">{t("explore.compare.ratioLabel")}</span>
                         {RATIO_WEIGHTS.map((w) => (
                           <button
                             key={w.id}
@@ -384,7 +384,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                             aria-pressed={activeWeight === w.id}
                             onClick={() => setRatioWeights((prev) => ({ ...prev, [item.id]: w.id }))}
                           >
-                            {w.label}
+                            {w.id === "dash" ? t("explore.compare.ratioDash") : w.label}
                           </button>
                         ))}
                       </div>
@@ -429,7 +429,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                   </div>
                 ) : null}
 
-                <p className="kicker" style={{ marginTop: 20 }}>Aligned flavor profile</p>
+                <p className="kicker" style={{ marginTop: 20 }}>{t("explore.compare.alignedFlavorProfile")}</p>
                 <div style={{ display: "grid", gap: 6 }}>
                   {alignedFamilyIds.map((fid) => {
                     const entry = item.profile.find((p) => p.familyId === fid);
@@ -499,14 +499,14 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
                 {item.techniques?.length ? (
                   <>
-                    <p className="kicker">Techniques</p>
+                    <p className="kicker">{t("explore.compare.techniques")}</p>
                     <p style={{ fontSize: 14 }}>{item.techniques.map((t) => t.name).join(" · ")}</p>
                   </>
                 ) : null}
 
                 {item.substitutions?.length ? (
                   <>
-                    <p className="kicker">Substitutions</p>
+                    <p className="kicker">{t("explore.compare.substitutions")}</p>
                     <ul style={{ paddingLeft: 18, fontSize: 13.5, margin: "4px 0 0" }}>
                       {item.substitutions.map((s, idx) => (
                         <li key={idx}>

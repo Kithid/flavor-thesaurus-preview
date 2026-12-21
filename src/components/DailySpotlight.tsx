@@ -3,7 +3,7 @@ import { Formula } from "@/components/Formula";
 import { SpotlightDaySync } from "@/components/SpotlightDaySync";
 import { FAMILIES, type FamilyId } from "@/lib/families";
 import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
-import { localizeCompound, localizeFood, localizedPairingType, t } from "@/lib/localeOverlay";
+import { localizeCompound, localizeFood, localizedPairingRationale, localizedPairingType, t } from "@/lib/localeOverlay";
 import type { featuredStories } from "@/lib/queries";
 import { SPOTLIGHT_PER_DAY, spotlightInlineScript } from "@/lib/spotlightRotation";
 
@@ -66,7 +66,7 @@ export function DailySpotlight({
                     <Link href={localePath(locale, `/foods/${leadB.id}`)}>{leadB.name}</Link>
                   </h3>
                   <p className="dek" style={{ fontSize: 20 }}>
-                    {rawLead.pairing.rationale}
+                    {localizedPairingRationale(rawLead.pairing.foodAId, rawLead.pairing.foodBId, rawLead.pairing.rationale, locale)}
                   </p>
                   {rawLead.shared.length > 0 ? (
                     <>
@@ -105,11 +105,11 @@ export function DailySpotlight({
                           <Illo className="spot-thumb" src={story.artA?.thumbSrc} name={sA.name} size={72} />
                           <Illo className="spot-thumb" src={story.artB?.thumbSrc} name={sB.name} size={72} />
                         </div>
-                        <p className="kicker">{story.pairing.pairingType}</p>
+                        <p className="kicker">{localizedPairingType(story.pairing.pairingType, locale)}</p>
                         <h3 style={{ fontSize: 24, margin: "6px 0" }}>
                           {sA.name} &amp; {sB.name}
                         </h3>
-                        <p style={{ color: "var(--ink-2)" }}>{story.pairing.rationale}</p>
+                        <p style={{ color: "var(--ink-2)" }}>{localizedPairingRationale(story.pairing.foodAId, story.pairing.foodBId, story.pairing.rationale, locale)}</p>
                         <Link href={localePath(locale, `/explore/compare?kind=food&ids=${sA.id},${sB.id}`)}>{t(locale, "spotlight.explorePairing")}</Link>
                       </article>
                     );

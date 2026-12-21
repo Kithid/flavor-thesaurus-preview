@@ -140,7 +140,14 @@ function locSensation(raw: string, locale: Locale): string {
   if (low === "bitter") return t(locale, "food.tasteBitter");
   if (low === "umami") return t(locale, "food.tasteUmami");
   if (low === "pungent" || low === "pungent heat") return t(locale, "food.tastePungent");
+  for (const meta of Object.values(RECEPTOR_META)) {
+    if (meta.sensation.toLowerCase() === low) return t(locale, receptorKey(meta.id, "sensation"), {}, raw);
+  }
   return raw;
+}
+
+function receptorKey(id: string, field: "sensation" | "mechanism"): string {
+  return "receptor." + id.replace(/\//g, "-") + "." + field;
 }
 
 export function TongueReceptorChart({
@@ -217,8 +224,8 @@ export function TongueReceptorChart({
     setSelectedReceptor((prev) => (prev === receptor ? null : receptor));
   };
 
-  const cardTitle = isPureOR ? "Retronasal aroma pathway" : "Oral receptors & tongue";
-  const kickerText = isPureOR ? "Retronasal olfaction · OR" : "Receptors & oral anatomy";
+  const cardTitle = isPureOR ? t(locale, "charts.tongueCardTitleOR") : t(locale, "charts.tongueCardTitle");
+  const kickerText = isPureOR ? t(locale, "charts.tongueKickerOR") : t(locale, "charts.tongueKicker");
   const clipId = "tongue-clip-" + idSuffix;
   const gradId = "tongue-parchment-" + idSuffix;
 
@@ -230,18 +237,18 @@ export function TongueReceptorChart({
         role="img"
         aria-label={
           isPureOR
-            ? "Retronasal olfactory diagram for " + profile.entityName + ": volatile aroma ascends via the soft palate to olfactory receptors (OR), not tongue taste buds."
-            : "Anatomical oral receptor diagram for " + profile.entityName + " showing fungiform, foliate, circumvallate papillae, trigeminal mucosa, and the soft palate retronasal arch."
+            ? t(locale, "charts.tongueAriaOR", { name: profile.entityName })
+            : t(locale, "charts.tongueAria", { name: profile.entityName })
         }
         style={{ display: "block", width: "100%", maxWidth: 268, margin: "0 auto", height: "auto" }}
       >
         <title>
           {isPureOR
-            ? profile.entityName + ": Retronasal olfactory pathway (OR)"
-            : profile.entityName + ": Oral taste & trigeminal receptor map (5 honest anatomical regions)"}
+            ? profile.entityName + ": " + t(locale, "charts.tongueSvgTitleSuffixOR")
+            : profile.entityName + ": " + t(locale, "charts.tongueSvgTitleSuffix")}
         </title>
         <desc>
-          Not the 1901 tongue map: all five basic tastes are detected across every taste-bud region of the tongue and soft palate.
+          {t(locale, "charts.tongueSvgDesc")}
         </desc>
 
         <defs>
@@ -461,10 +468,10 @@ export function TongueReceptorChart({
         <g fontFamily="var(--font-sans)" fontSize="9.2" fill={INK_2}>
           <line x1="58" y1="30" x2="82" y2="41" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
           <text x="6" y="25" fontWeight={isPureOR || regionFocused("soft-palate") ? 700 : 500} fill={isPureOR || regionFocused("soft-palate") ? INK : INK_2}>
-            Soft palate
+            {t(locale, "charts.tongueRegionSoftPalate")}
           </text>
           <text x="6" y="36" fontSize="8.3" fill={INK_3}>
-            Retronasal OR
+            {t(locale, "charts.tongueBadgeOR")}
           </text>
 
           <line x1="176" y1="84" x2="195" y2="75" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
@@ -475,7 +482,7 @@ export function TongueReceptorChart({
             fontWeight={regionFocused("circumvallate") ? 700 : 500}
             fill={regionFocused("circumvallate") ? INK : INK_2}
           >
-            Circumvallate
+            {t(locale, "charts.tongueRegionCircumvallate")}
           </text>
 
           <line x1="43" y1="136" x2="75" y2="136" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
@@ -485,7 +492,7 @@ export function TongueReceptorChart({
             fontWeight={regionFocused("foliate") ? 700 : 500}
             fill={regionFocused("foliate") ? INK : INK_2}
           >
-            Foliate
+            {t(locale, "charts.tongueRegionFoliate")}
           </text>
 
           <line x1="181" y1="172" x2="200" y2="172" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
@@ -496,10 +503,10 @@ export function TongueReceptorChart({
             fontWeight={regionFocused("trigeminal-mucosa") ? 700 : 500}
             fill={regionFocused("trigeminal-mucosa") ? INK : INK_2}
           >
-            Trigeminal
+            {t(locale, "charts.tongueRegionTrigeminal")}
           </text>
           <text x="255" y="180" textAnchor="end" fontSize="8.3" fill={INK_3}>
-            mucosa
+            {t(locale, "charts.tongueRegionMucosa")}
           </text>
 
           <line x1="56" y1="226" x2="100" y2="226" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
@@ -509,7 +516,7 @@ export function TongueReceptorChart({
             fontWeight={regionFocused("fungiform") ? 700 : 500}
             fill={regionFocused("fungiform") ? INK : INK_2}
           >
-            Fungiform
+            {t(locale, "charts.tongueRegionFungiform")}
           </text>
         </g>
 
@@ -522,7 +529,7 @@ export function TongueReceptorChart({
           fontFamily="var(--font-sans)"
           fill={INK_3}
         >
-          ANTERIOR TIP · DORSAL VIEW
+          {t(locale, "charts.tongueAnteriorTip")}
         </text>
       </svg>
     </div>
@@ -539,7 +546,7 @@ export function TongueReceptorChart({
             </span>
           </div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: INK_2 }}>
-            {profile.olfactoryNote ||
+            {(profile.olfactoryNoteKey ? t(locale, profile.olfactoryNoteKey, {}, profile.olfactoryNote) : profile.olfactoryNote) ||
               t(locale, "charts.tongueOrDefault")}
           </p>
           {profile.olfactorySource ? (
@@ -549,7 +556,7 @@ export function TongueReceptorChart({
       ) : (
         <>
           {profile.activations.length > 0 ? (
-            <div className="receptor-pill-list" role="group" aria-label="Active oral receptors">
+            <div className="receptor-pill-list" role="group" aria-label={t(locale, "charts.tongueActiveReceptorsAria")}>
               {profile.activations.map((act) => {
                 const meta = RECEPTOR_META[act.receptor];
                 const isSelected = selectedReceptor === act.receptor;
@@ -587,10 +594,10 @@ export function TongueReceptorChart({
             {selectedRegion ? (
               <>
                 <div className="receptor-readout-head">
-                  <strong>{ORAL_REGION_META[selectedRegion].label}</strong>
+                  <strong>{t(locale, `oralRegion.${selectedRegion}.label`, {}, ORAL_REGION_META[selectedRegion].label)}</strong>
                   <span className="receptor-readout-meta">{ORAL_REGION_META[selectedRegion].innervation}</span>
                 </div>
-                <p className="receptor-readout-body">{ORAL_REGION_META[selectedRegion].description}</p>
+                <p className="receptor-readout-body">{t(locale, `oralRegion.${selectedRegion}.description`, {}, ORAL_REGION_META[selectedRegion].description)}</p>
               </>
             ) : activeActivation ? (
               <>
@@ -615,17 +622,17 @@ export function TongueReceptorChart({
 
                 {activeActivation.subtypes.length > 0 ? (
                   <p className="receptor-readout-subtypes">
-                    Subtypes: <span className="mono">{activeActivation.subtypes.join(", ")}</span>
+                    {t(locale, "charts.tongueSubtypes")} <span className="mono">{activeActivation.subtypes.join(", ")}</span>
                   </p>
                 ) : null}
 
                 <p className="receptor-readout-body">
-                  {activeActivation.implicitNote || RECEPTOR_META[activeActivation.receptor].mechanism}
+                  {(activeActivation.implicitNoteKey ? t(locale, activeActivation.implicitNoteKey, {}, activeActivation.implicitNote) : activeActivation.implicitNote) || t(locale, receptorKey(activeActivation.receptor, "mechanism"), {}, RECEPTOR_META[activeActivation.receptor].mechanism)}
                 </p>
 
                 {mode === "entry" && activeActivation.compounds.length > 0 ? (
                   <div className="receptor-compound-links">
-                    <span style={{ fontSize: 11.5, color: INK_3 }}>Activated by:</span>
+                    <span style={{ fontSize: 11.5, color: INK_3 }}>{t(locale, "charts.tongueActivatedBy")}</span>
                     {activeActivation.compounds.map((c) => (
                       <Link key={c.compoundId} href={localePath(locale, "/compounds/" + c.compoundId)} className="chip chip-mono">
                         {c.compoundName}
@@ -649,11 +656,10 @@ export function TongueReceptorChart({
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
             <PathwayGlyph receptor="OR" color={INK_2} />
             <span style={{ fontSize: 12.5, fontWeight: 600, color: INK }}>
-              Retronasal aroma (<span className="mono">OR</span>):
+              {t(locale, "charts.tongueRetronasalLabel")} (<span className="mono">OR</span>):
             </span>
             <span style={{ fontSize: 12.5, color: INK_2 }}>
-              {profile.retronasalCompounds.length} of {profile.totalLinkedCompounds} linked{" "}
-              {profile.totalLinkedCompounds === 1 ? "compound acts" : "compounds act"} via olfactory receptors
+              {t(locale, profile.totalLinkedCompounds === 1 ? "charts.tongueRetronasalCountOne" : "charts.tongueRetronasalCountMany", { count: profile.retronasalCompounds.length, total: profile.totalLinkedCompounds })}
             </span>
           </div>
           <div className="retronasal-chips">
@@ -663,7 +669,7 @@ export function TongueReceptorChart({
               </Link>
             ))}
             {profile.retronasalCompounds.length > 6 ? (
-              <span style={{ fontSize: 11.5, color: INK_3 }}>+{profile.retronasalCompounds.length - 6} more</span>
+              <span style={{ fontSize: 11.5, color: INK_3 }}>{t(locale, "charts.tongueMore", { count: profile.retronasalCompounds.length - 6 })}</span>
             ) : null}
           </div>
         </div>
@@ -691,7 +697,7 @@ export function TongueReceptorChart({
               : { background: "#FFFDF9", color: INK_2, border: "1px solid " + RULE }
           }
         >
-          {isPureOR ? "Retronasal OR" : "5 honest zones"}
+          {isPureOR ? t(locale, "charts.tongueBadgeOR") : t(locale, "charts.tongueBadgeZones")}
         </span>
       </div>
 
@@ -702,17 +708,12 @@ export function TongueReceptorChart({
 
       <div className="tongue-disclaimer">
         <p style={{ margin: 0, fontSize: 12, lineHeight: 1.48, color: INK_3 }}>
-          Not the 1901 tongue map: all five basic tastes are detected across every taste-bud region of the tongue and
-          soft palate. This diagram highlights active molecular receptors, their primary anatomical papillae, trigeminal
-          mouthfeel pathways, and retronasal aroma.
+          {t(locale, "charts.tongueDisclaimer")}
         </p>
         <details className="tongue-myth-details">
-          <summary>Why isn&apos;t this the 1901 tongue map?</summary>
+          <summary>{t(locale, "charts.tongueMythSummary")}</summary>
           <p>
-            In 1901, David Hänig measured small relative threshold differences around the tongue perimeter—every region
-            detected all four tastes he tested. Edwin Boring&apos;s 1942 redrawing omitted the baseline, spawning the
-            textbook myth later refuted by locus testing (Collings, 1974) and molecular receptor mapping (Chandrashekar
-            et al., 2006).
+            {t(locale, "charts.tongueMythBody")}
           </p>
         </details>
       </div>

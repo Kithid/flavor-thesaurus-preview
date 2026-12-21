@@ -1,6 +1,6 @@
 import { filterDisplayDietaryTags, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
-import { localizedAllergenLabel, localizedDietaryLabel, localizedStructureValue, t } from "@/lib/localeOverlay";
+import { localizedAllergenLabel, localizedDietaryLabel, localizedServingTemp, localizedStructureValue, t } from "@/lib/localeOverlay";
 import type { BeverageStructure, CulinaryStructure, HospitalityMeta } from "@/lib/types";
 
 function fmtVal(v: unknown, suffix = ""): string | null {
@@ -63,7 +63,7 @@ export function HospitalityBadges({
       beverageStructure.servingTempC ?? beverageStructure.servingTemp,
       typeof beverageStructure.servingTempC === "number" ? " °C" : "",
     );
-    if (temp) bevItems.push({ label: t(locale, "badges.serve"), value: temp });
+    if (temp) bevItems.push({ label: t(locale, "badges.serve"), value: localizedServingTemp(temp, locale) });
     const role = fmtVal(beverageStructure.cocktailRole);
     if (role) bevItems.push({ label: t(locale, "badges.barRole"), value: prettyTag(role, locale) });
   }

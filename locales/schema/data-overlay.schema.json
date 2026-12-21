@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://aroma-concordance/locales/schema/data-overlay.schema.json",
   "title": "Aroma Concordance data locale overlay (sv, uk)",
-  "description": "Keyed by stable seed-data.json ids. Scientific identifiers (formula, casNumber, pubchemCid, smiles, receptors, ids, sources, urls) are never overlaid: every entry object has additionalProperties:false. Unknown-id and staleness checks are done by scripts/validate_data.py.",
+  "description": "Keyed by stable seed-data.json ids. v2.0 adds the Wave 2 fields from reports/v1.5-wave2-coder-contract.md. Scientific identifiers (formula, casNumber, pubchemCid, smiles, receptors, ids, sources, urls) are never overlaid: every entry object has additionalProperties:false. Unknown-id and staleness checks are done by scripts/validate_data.py.",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -17,7 +17,10 @@
       "type": "string"
     },
     "schemaVersion": {
-      "const": "1.0"
+      "enum": [
+        "1.0",
+        "2.0"
+      ]
     },
     "locale": {
       "enum": [
@@ -136,6 +139,20 @@
           "additionalProperties": {
             "$ref": "#/$defs/entry"
           }
+        },
+        "sensoryDescriptors": {
+          "type": "object",
+          "description": "Wave 2; keyed by exact English descriptor string",
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "sensoryTags": {
+          "type": "object",
+          "description": "Wave 2; keyed by exact English tag string",
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
         }
       }
     },
@@ -159,6 +176,40 @@
           },
           "flavorProfile": {
             "$ref": "#/$defs/entry"
+          },
+          "culinaryStructure": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "texture": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "persistenceCurve": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "substitutions": {
+            "type": "object",
+            "description": "keyed by exact English substitute label",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "note": {
+                  "$ref": "#/$defs/entry"
+                },
+                "substitute": {
+                  "$ref": "#/$defs/entry"
+                }
+              }
+            }
           }
         }
       }
@@ -174,6 +225,61 @@
         "properties": {
           "name": {
             "$ref": "#/$defs/entry"
+          },
+          "chemicalClass": {
+            "$ref": "#/$defs/entry"
+          },
+          "solubility": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "volatility": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "heatNote": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "odorThreshold": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "persistenceCurve": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "$ref": "#/$defs/entry"
+              }
+            }
+          },
+          "receptors": {
+            "type": "object",
+            "description": "keyed by universal receptor code (e.g. OR, TRPV1)",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sensation": {
+                  "$ref": "#/$defs/entry"
+                },
+                "note": {
+                  "$ref": "#/$defs/entry"
+                }
+              }
+            }
           }
         }
       }
@@ -213,6 +319,27 @@
           },
           "mechanism": {
             "$ref": "#/$defs/entry"
+          },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "temp": {
+                "$ref": "#/$defs/entry"
+              },
+              "time": {
+                "$ref": "#/$defs/entry"
+              },
+              "phOrSalinity": {
+                "$ref": "#/$defs/entry"
+              },
+              "thermalMode": {
+                "$ref": "#/$defs/entry"
+              },
+              "solventOrMedium": {
+                "$ref": "#/$defs/entry"
+              }
+            }
           }
         }
       }
@@ -230,6 +357,54 @@
             "$ref": "#/$defs/entry"
           },
           "structuralCause": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "foodCompounds": {
+      "type": "object",
+      "description": "Wave 2; key = seed-order 'idA|idB'",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+\\|[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "note": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "foodTechniques": {
+      "type": "object",
+      "description": "Wave 2; key = seed-order 'idA|idB'",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+\\|[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "effect": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "foodPairings": {
+      "type": "object",
+      "description": "Wave 2; key = seed-order 'idA|idB'",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+\\|[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rationale": {
             "$ref": "#/$defs/entry"
           }
         }

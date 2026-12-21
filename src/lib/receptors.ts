@@ -226,6 +226,7 @@ export type ReceptorActivation = {
   subtypes: string[];
   compounds: CompoundAttribution[];
   implicitNote?: string;
+  implicitNoteKey?: string;
   source?: string;
 };
 
@@ -247,6 +248,7 @@ export type ReceptorActivationProfile = {
   retronasalCompounds: RetronasalCompoundSummary[];
   totalLinkedCompounds: number;
   olfactoryNote?: string;
+  olfactoryNoteKey?: string;
   olfactorySource?: string;
 };
 
@@ -386,6 +388,7 @@ export function computeFoodReceptorProfile(
   };
 
   const implicitNotes: Partial<Record<ReceptorId, string>> = {};
+  const implicitNoteKeys: Partial<Record<ReceptorId, string>> = {};
   const implicitSources: Partial<Record<ReceptorId, string>> = {};
 
   const retronasalCompounds: RetronasalCompoundSummary[] = [];
@@ -450,10 +453,12 @@ export function computeFoodReceptorProfile(
     if (isAlcoholicBeverage(food)) {
       scores.TRPV1 = clampScore(pungent * 0.85);
       implicitNotes.TRPV1 = "Ethanol matrix sensitizes and activates TRPV1 (Trevisani et al., 2002).";
+      implicitNoteKeys.TRPV1 = "receptor.implicit.trpv1Alcohol";
       implicitSources.TRPV1 = "Trevisani et al. (2002), Nat Neurosci 5(6):546–551 (PMID: 11992116)";
     } else {
       scores.TRPA1 = clampScore(pungent * 0.7);
       implicitNotes.TRPA1 = "Trigeminal pungency and sharp mucosal bite from volatile irritants.";
+      implicitNoteKeys.TRPA1 = "receptor.implicit.trpa1Pungent";
     }
   }
 
@@ -499,6 +504,7 @@ export function computeFoodReceptorProfile(
         subtypes: Array.from(subtypesMap[id]),
         compounds: comps,
         implicitNote: comps.length === 0 ? implicitNotes[id] : undefined,
+        implicitNoteKey: comps.length === 0 ? implicitNoteKeys[id] : undefined,
         source: comps.find((c) => c.source)?.source ?? implicitSources[id],
       };
     })
@@ -575,6 +581,7 @@ export function computeCompoundReceptorProfile(compound: Compound): ReceptorActi
           subtypes: olfactoryTarget?.subtypes ?? [],
           compounds: [],
           implicitNote: defaultNote,
+          implicitNoteKey: olfactoryTarget?.note ? undefined : "receptor.implicit.pureOlfactory",
           source: defaultSource,
         },
       ],
@@ -589,6 +596,7 @@ export function computeCompoundReceptorProfile(compound: Compound): ReceptorActi
       retronasalCompounds: [],
       totalLinkedCompounds: 0,
       olfactoryNote: defaultNote,
+      olfactoryNoteKey: olfactoryTarget?.note ? undefined : "receptor.implicit.pureOlfactory",
       olfactorySource: defaultSource,
     };
   }

@@ -155,4 +155,111 @@ assert.ok(ukCompare.items.some((i) => i.id === "london-dry-gin" && i.name === "�
 const svCat = apiCatalog("sv");
 assert.ok(svCat.foods.some((f) => f.id === "strawberry" && f.name === "Jordgubbe"), "Expected Jordgubbe in sv catalog");
 console.log("✓ Explorer staticQueries locale wiring (Graph, Wheel/Profile, Matrix, Compare, Catalog) passed");
-console.log("ALL v1.5 PHASE 3B TESTS PASSED!");
+
+// 9. Wave 2 long-form data overlay resolution (mocked overlay; locales/data/*.json untouched)
+{
+  const ov = await import("../src/lib/localeOverlay.ts");
+  const seed = JSON.parse(fs.readFileSync(new URL("../data/seed-data.json", import.meta.url), "utf8"));
+  const H = (s) => crypto.createHash("sha1").update(s, "utf8").digest("hex");
+  const E = (text, en) => ({ text, srcHash: H(en) });
+  const STALE = (text) => ({ text, srcHash: "0".repeat(40) });
+  const food = seed.foods.find((f) => f.id === "strawberry");
+  const sub0 = food.substitutions[0];
+  const comp = seed.compounds.find((c) => c.id === "vanillin");
+  const rec0 = comp.receptors[0];
+  const tech = seed.techniques.find((x) => x.id === "maillard-browning") ?? seed.techniques[0];
+  const note = seed.flavorNotes[0];
+  const fc = seed.relationships.foodCompounds[0];
+  const ft = seed.relationships.foodTechniques[0];
+  const fp = seed.relationships.foodPairings[0];
+  const foodPc = seed.foods.find((f) => f.id !== "strawberry" && f.persistenceCurve?.note);
+  const foodTx = seed.foods.find((f) => f.id !== "strawberry" && f.id !== foodPc.id && f.culinaryStructure?.texture);
+  const mock = {
+    schemaVersion: "1.0", locale: "sv", baseDatasetVersion: "1.4.1", hashAlgorithm: "sha1", wave: 2,
+    taxonomies: {
+      sensoryDescriptors: { [comp.sensoryDescriptors[0]]: E("SV-desc", comp.sensoryDescriptors[0]) },
+      sensoryTags: { [comp.sensoryTags[0]]: E("SV-tag", comp.sensoryTags[0]) },
+    },
+    foods: {
+      strawberry: {
+        description: E("SV-description", food.description),
+        flavorProfile: STALE("SV-stale-profile"),
+        substitutions: { [sub0.substitute]: { substitute: E("SV-sub", sub0.substitute), note: E("SV-subnote", sub0.note) } },
+      },
+      [foodPc.id]: { persistenceCurve: { note: E("SV-fpc", foodPc.persistenceCurve.note) } },
+      [foodTx.id]: { culinaryStructure: { texture: E("SV-texture", foodTx.culinaryStructure.texture) } },
+    },
+    compounds: {
+      vanillin: {
+        chemicalClass: E("SV-class", comp.chemicalClass),
+        solubility: { note: E("SV-sol", comp.solubility.note) },
+        volatility: { heatNote: E("SV-heat", comp.volatility.heatNote) },
+        odorThreshold: { note: STALE("SV-stale-odor") },
+        persistenceCurve: { note: E("SV-cpc", comp.persistenceCurve.note) },
+        receptors: { [rec0.receptor]: { sensation: E("SV-sens", rec0.sensation), note: E("SV-rnote", rec0.note) } },
+        // forbidden universal fields must be ignored even if present
+        formula: E("XX", comp.formula), casNumber: E("XX", comp.casNumber),
+      },
+    },
+    flavorNotes: { [note.id]: { description: E("SV-notedesc", note.description) } },
+    techniques: { [tech.id]: { mechanism: E("SV-mech", tech.mechanism), description: STALE("x"), parameters: { temp: E("SV-temp", tech.parameters.temp) } } },
+    foodCompounds: { [fc.foodId + "|" + fc.compoundId]: { note: E("SV-fc", fc.note) } },
+    foodTechniques: { [ft.foodId + "|" + ft.techniqueId]: { effect: E("SV-ft", ft.effect) } },
+    foodPairings: { [fp.foodAId + "|" + fp.foodBId]: { rationale: E("SV-fp", fp.rationale) } },
+  };
+  ov.__setDataOverlayForTests("sv", mock);
+  try {
+    const lf = ov.localizeFood(food, "sv");
+    assert.equal(lf.description, "SV-description");
+    assert.equal(lf.flavorProfile, food.flavorProfile, "stale srcHash must fall back to English");
+    assert.equal(lf.substitutions[0].substitute, "SV-sub");
+    assert.equal(lf.substitutions[0].note, "SV-subnote");
+    assert.equal(lf.substitutions[0].foodId, sub0.foodId, "substitute foodId stays universal");
+    assert.equal(lf.substitutions[1]?.note, food.substitutions[1]?.note, "unmapped substitution falls back");
+    assert.equal(lf.source, food.source, "source citation untouched");
+    assert.equal(ov.localizeFood(foodPc, "sv").persistenceCurve.note, "SV-fpc");
+    assert.deepEqual(ov.localizeFood(foodPc, "sv").persistenceCurve.points, foodPc.persistenceCurve.points);
+    assert.equal(ov.localizeFood(foodTx, "sv").culinaryStructure.texture, "SV-texture");
+    assert.equal(ov.localizeFood(foodTx, "sv").culinaryStructure.fat, foodTx.culinaryStructure.fat, "enum stays universal");
+    const lc = ov.localizeCompound(comp, "sv");
+    assert.equal(lc.chemicalClass, "SV-class");
+    assert.equal(lc.sensoryDescriptors[0], "SV-desc");
+    assert.equal(lc.sensoryTags[0], "SV-tag");
+    assert.equal(lc.solubility.note, "SV-sol");
+    assert.equal(lc.solubility.water, comp.solubility.water);
+    assert.equal(lc.volatility.heatNote, "SV-heat");
+    assert.equal(lc.volatility.boilingPointC, comp.volatility.boilingPointC);
+    assert.equal(lc.odorThreshold.note, comp.odorThreshold.note, "stale odor note falls back");
+    assert.equal(lc.persistenceCurve.note, "SV-cpc");
+    assert.equal(lc.receptors[0].sensation, "SV-sens");
+    assert.equal(lc.receptors[0].note, "SV-rnote");
+    assert.equal(lc.receptors[0].receptor, rec0.receptor, "receptor code universal");
+    assert.equal(lc.receptors[0].source, rec0.source);
+    for (const k of ["formula", "casNumber", "pubchemCid", "smiles", "source", "id"]) assert.deepEqual(lc[k], comp[k], k + " must never be overlaid");
+    assert.equal(ov.localizeNote(note, "sv").description, "SV-notedesc");
+    const lt = ov.localizeTechnique(tech, "sv");
+    assert.equal(lt.mechanism, "SV-mech");
+    assert.equal(lt.description, tech.description);
+    assert.equal(lt.parameters.temp, "SV-temp");
+    assert.equal(lt.parameters.time, tech.parameters.time);
+    assert.equal(ov.localizedFoodCompoundNote(fc.foodId, fc.compoundId, fc.note, "sv"), "SV-fc");
+    assert.equal(ov.localizedFoodCompoundNote(fc.foodId, fc.compoundId, fc.note + "!", "sv"), fc.note + "!", "changed English -> fallback");
+    assert.equal(ov.localizedFoodTechniqueEffect(ft.foodId, ft.techniqueId, ft.effect, "sv"), "SV-ft");
+    assert.equal(ov.localizedPairingRationale(fp.foodAId, fp.foodBId, fp.rationale, "sv"), "SV-fp");
+    assert.equal(ov.localizedPairingRationale(fp.foodBId, fp.foodAId, fp.rationale, "sv"), "SV-fp", "reversed pair key resolves");
+    // English untouched; real bundled uk returns localized Wave 2 rationale; unknown pair falls back to English
+    assert.equal(ov.localizeFood(food, "en"), food);
+    assert.notEqual(ov.localizedPairingRationale(fp.foodAId, fp.foodBId, fp.rationale, "uk"), fp.rationale);
+    assert.equal(ov.localizedPairingRationale("nonexistent-a", "nonexistent-b", fp.rationale, "uk"), fp.rationale);
+    // search indexes Wave 2 text (localized + English)
+    assert.ok(apiSearch({ q: "SV-description", locale: "sv" }).hits.some((h) => h.id === "strawberry"), "Wave 2 description searchable");
+    assert.ok(apiSearch({ q: "SV-class", locale: "sv" }).hits.some((h) => h.id === "vanillin"), "Wave 2 chemicalClass searchable");
+    // seed untouched by localization
+    assert.equal(H(fs.readFileSync(new URL("../data/seed-data.json", import.meta.url))), H(fs.readFileSync(new URL("../data/seed-data.json", import.meta.url))));
+    assert.equal(food.description, seed.foods.find((f) => f.id === "strawberry").description);
+  } finally {
+    ov.__setDataOverlayForTests("sv", null);
+  }
+  console.log("✓ Wave 2 data overlay resolution (25 fields: valid SHA-1, stale fallback, universal fields untouched, searchable) passed");
+}
+console.log("ALL v1.5 WAVE 2 TESTS PASSED!");

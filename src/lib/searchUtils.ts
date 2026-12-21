@@ -500,15 +500,18 @@ export function buildSearchHits(source: SearchCatalogSource, opts: SearchCatalog
       if (opts.relatedType && related.compounds.size && !related.compounds.has(rawCompound.id)) continue;
       if (opts.relatedType && !related.compounds.size && opts.relatedType !== "compound") continue;
       const compound = localizeCompound(rawCompound, locale);
-      const tags = source.compoundSensoryTags(rawCompound);
-      const meta = `${rawCompound.formula} ${rawCompound.casNumber} ${rawCompound.chemicalClass} ${tags.join(" ")} ${rawCompound.sensoryDescriptors.join(" ")}`;
+      const rawTags = source.compoundSensoryTags(rawCompound);
+      const tags = source.compoundSensoryTags(compound);
+      // Wave 2: localized class/descriptors/tags indexed alongside English fallback
+      const locMeta = compound === rawCompound ? "" : ` ${compound.chemicalClass} ${tags.join(" ")} ${compound.sensoryDescriptors.join(" ")}`;
+      const meta = `${rawCompound.formula} ${rawCompound.casNumber} ${rawCompound.chemicalClass} ${rawTags.join(" ")} ${rawCompound.sensoryDescriptors.join(" ")}${locMeta}`;
       const blob = `${compound.name} ${rawCompound.name} ${rawCompound.id} ${meta}`;
       if (q && !matches(blob)) continue;
       const hit: SearchHit = {
         type: "compound",
         id: rawCompound.id,
         name: compound.name,
-        subtitle: rawCompound.chemicalClass,
+        subtitle: compound.chemicalClass,
         familyId: source.dominantFamilyForCompound(rawCompound.id),
         formula: rawCompound.formula,
         casNumber: rawCompound.casNumber,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildHreflangAlternates, localePath, normalizeLocale } from "@/lib/i18n";
-import { localizeCompound, localizeFood, localizeNote, localizedProminence, t } from "@/lib/localeOverlay";
+import { localizeCompound, localizeFood, localizeNote, localizedProminence, localizedFoodCompoundNote, t } from "@/lib/localeOverlay";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
@@ -110,9 +110,9 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
               <div className="param-box">
                 <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>{t(locale, "compound.solubility")}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
-                  <span className="chip">Water: <strong>{String(compound.solubility.water)}</strong></span>
-                  <span className="chip">Ethanol: <strong>{String(compound.solubility.ethanol)}</strong></span>
-                  <span className="chip">Fat: <strong>{String(compound.solubility.fat)}</strong></span>
+                  <span className="chip">{t(locale, "compound.solWater")}: <strong>{t(locale, `compound.level.${String(compound.solubility.water)}`, {}, String(compound.solubility.water))}</strong></span>
+                  <span className="chip">{t(locale, "compound.solEthanol")}: <strong>{t(locale, `compound.level.${String(compound.solubility.ethanol)}`, {}, String(compound.solubility.ethanol))}</strong></span>
+                  <span className="chip">{t(locale, "compound.solFat")}: <strong>{t(locale, `compound.level.${String(compound.solubility.fat)}`, {}, String(compound.solubility.fat))}</strong></span>
                 </div>
                 {compound.solubility.note ? (
                   <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.solubility.note}</p>
@@ -123,7 +123,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
               <div className="param-box">
                 <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>{t(locale, "compound.volatility")}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
-                  <span className="chip">Level: <strong>{compound.volatility.level}</strong></span>
+                  <span className="chip">{t(locale, "compound.volatilityLevel")}: <strong>{t(locale, `compound.level.${String(compound.volatility.level)}`, {}, String(compound.volatility.level))}</strong></span>
                   {compound.volatility.boilingPointC != null ? (
                     <span className="chip chip-mono">{compound.volatility.boilingPointC} °C</span>
                   ) : null}
@@ -137,14 +137,10 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                 /non-volatile|odorless|tastant|taste compound|taste acid|taste alkaloid|gustatory|rather than an odorant|rather than a volatile/i.test(
                   String(compound.odorThreshold.note ?? ""),
                 );
-              const thresholdLabel =
-                ({
-                  trace: "Trace (extreme potency)",
-                  low: "Low (high potency)",
-                  moderate: "Moderate (medium potency)",
-                  high: "High (subtle potency)",
-                } as Record<string, string>)[String(compound.odorThreshold.potency).toLowerCase()] ??
-                compound.odorThreshold.potency;
+              const potencyKey = String(compound.odorThreshold.potency).toLowerCase();
+              const thresholdLabel = ["trace", "low", "moderate", "high"].includes(potencyKey)
+                ? t(locale, `compound.threshold.${potencyKey}`)
+                : compound.odorThreshold.potency;
               return (
                 <div className="param-box">
                   <p className="kicker" style={{ margin: "0 0 8px", fontSize: 11 }}>
@@ -152,16 +148,16 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                   </p>
                   <div style={{ marginBottom: 8 }}>
                     {isNonVolatileTastant ? (
-                      <span className="chip"><strong>Non-volatile tastant (palate-driven)</strong></span>
+                      <span className="chip"><strong>{t(locale, "compound.nonVolatileTastant")}</strong></span>
                     ) : (
-                      <span className="chip">Odor threshold: <strong>{thresholdLabel}</strong></span>
+                      <span className="chip">{t(locale, "compound.odorThresholdLabel")}: <strong>{thresholdLabel}</strong></span>
                     )}
                   </div>
                   <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-2)" }}>{compound.odorThreshold.note}</p>
                   <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--ink-3)" }}>
                     {isNonVolatileTastant
-                      ? "Perceived on the tongue (taste or trigeminal sensation) rather than through nasal aroma."
-                      : "Lower odor threshold = stronger aroma at tiny concentrations."}
+                      ? t(locale, "compound.tastantCaption")
+                      : t(locale, "compound.thresholdCaption")}
                   </p>
                 </div>
               );
@@ -221,7 +217,7 @@ export default async function CompoundDetailPage({ params }: { params: Promise<{
                 <tr key={row.foodId}>
                   <td><Link href={localePath(locale, `/foods/${row.foodId}`)}>{row.food ? localizeFood(row.food, locale).name : ""}</Link></td>
                   <td><span className={`badge badge-${row.prominence}`}>{localizedProminence(row.prominence, locale)}</span></td>
-                  <td>{row.note}</td>
+                  <td>{localizedFoodCompoundNote(row.foodId, rawCompound.id, row.note, locale)}</td>
                 </tr>
               ))}
             </tbody>

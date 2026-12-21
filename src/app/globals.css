@@ -1172,6 +1172,16 @@ input.field:focus, select.field:focus, textarea.field:focus {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* v1.5 Wave 2: keep the family glyph visible when long localized labels (e.g. uk) truncate */
+.ranked-family-label > svg,
+.ranked-family-label > :first-child {
+  flex-shrink: 0;
+}
+.ranked-family-label > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ranked-family-track {
   display: block;
   height: 8px;
@@ -3033,6 +3043,20 @@ html[lang="uk"] .footer-wordmark {
   text-decoration-color: var(--accent);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 2px;
+}
+/* v1.5 language switcher flags (Art spec: design/flags/lang-switcher-flags-spec.md) */
+.lang-switch a,
+.lang-switch-mobile a { display: inline-flex; align-items: center; }
+.lang-flag {
+  display: block; flex: none;
+  width: 15px; height: 10px;
+  margin-right: 4px;
+  border-radius: 2px; overflow: hidden;
+}
+.lang-switch-mobile .lang-flag {
+  width: 12px; height: 8px;
+  margin-right: 3px;
+  border-radius: 1.5px;
 }
 
 @media (max-width: 1023px) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildHreflangAlternates, localePath, normalizeLocale } from "@/lib/i18n";
-import { localizeCompound, localizeFood, localizeTechnique, localizedTechniqueCategory, t } from "@/lib/localeOverlay";
+import { localizeCompound, localizeFood, localizeTechnique, localizedTechniqueCategory, localizedFoodTechniqueEffect, t } from "@/lib/localeOverlay";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { SourcesFooter } from "@/components/SourcesFooter";
@@ -59,7 +59,7 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
           </div>
           {technique.mechanism ? (
             <p className="technique-mechanism-note" style={{ maxWidth: "68ch", marginBottom: 0, color: "var(--ink-2)", fontSize: 14.5 }}>
-              <strong style={{ color: "var(--ink)" }}>How the chemistry works:</strong> {technique.mechanism}
+              <strong style={{ color: "var(--ink)" }}>{t(locale, "technique.mechanismLabel")}</strong> {technique.mechanism}
             </p>
           ) : null}
         </div>
@@ -89,7 +89,7 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
             {populatedParams.map(({ key, label }) => (
               <div key={key} className="param-box">
                 <div style={{ fontSize: 12, color: "var(--ink-3)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: 4 }}>
-                  {label}
+                  {t(locale, `technique.param.${key}`, {}, label)}
                 </div>
                 <div style={{ fontSize: 15, fontWeight: 500, color: "var(--ink)" }}>
                   {technique.parameters?.[key]}
@@ -107,7 +107,8 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
           <h2 style={{ marginTop: 4 }}>{t(locale, "technique.compoundsFormedHeading")}</h2>
           <div className="filters">
             {relatedCompounds.map((c) => {
-              const gloss = (c.sensoryTags?.length ? c.sensoryTags : c.sensoryDescriptors ?? [])
+              const lc = localizeCompound(c, locale);
+              const gloss = (lc.sensoryTags?.length ? lc.sensoryTags : lc.sensoryDescriptors ?? [])
                 .slice(0, 2)
                 .join(", ");
               return (
@@ -134,7 +135,7 @@ export default async function TechniqueDetailPage({ params }: { params: Promise<
               {foods.map((row) => (
                 <tr key={row.foodId}>
                   <td><Link href={localePath(locale, `/foods/${row.foodId}`)}>{row.food ? localizeFood(row.food, locale).name : ""}</Link></td>
-                  <td>{row.effect}</td>
+                  <td>{localizedFoodTechniqueEffect(row.foodId, rawTech.id, row.effect, locale)}</td>
                 </tr>
               ))}
             </tbody>

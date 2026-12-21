@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildHreflangAlternates, localePath, normalizeLocale } from "@/lib/i18n";
-import { localizeAvoidPairing, localizeCompound, localizeFood, localizeTechnique, localizedCompoundSectionHeading, localizedFoodCategory, localizedFoodSubcategory, localizedPairingTier, localizedPairingType, localizedProminence, t } from "@/lib/localeOverlay";
+import { localizeAvoidPairing, localizeCompound, localizeFood, localizeTechnique, localizedCompoundSectionHeading, localizedFoodCategory, localizedFoodSubcategory, localizedPairingTier, localizedPairingType, localizedProminence, localizedFoodCompoundNote, localizedFoodTechniqueEffect, localizedPairingRationale, t } from "@/lib/localeOverlay";
 import { notFound } from "next/navigation";
 import { CustomFields } from "@/components/CustomFields";
 import { FamilyChip } from "@/components/FamilyChip";
@@ -54,7 +54,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ lan
   const avoidPairings = rawAvoid.map((ap) => ({ ...localizeAvoidPairing(ap, locale), other: ap.other ? localizeFood(ap.other, locale) : ap.other }));
   const locCategory = localizedFoodCategory(rawFood.category, locale);
   const locSubcategory = localizedFoodSubcategory(rawFood.subcategory, locale);
-  const receptorProfile = computeFoodReceptorProfile(food, compounds);
+  const receptorProfile = computeFoodReceptorProfile(food, compounds.map((row) => (row.compound ? { ...row, compound: localizeCompound(row.compound, locale) } : row)));
   const isBeverage = Boolean(food.beverageStructure);
   const accentColor = dominantFamily && dominantFamily in FAMILIES ? FAMILIES[dominantFamily as FamilyId].primary : undefined;
 
@@ -221,7 +221,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ lan
                 <h3 style={{ margin: "8px 0" }}>
                   <Link href={localePath(locale, `/foods/${p.other!.id}`)}>{localizeFood(p.other!, locale).name}</Link>
                 </h3>
-                <p>{p.rationale}</p>
+                <p>{localizedPairingRationale(p.foodAId, p.foodBId, p.rationale, locale)}</p>
                 <div className="pairing-shared-chips" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {p.sharedCompounds.map((c) =>
                     c ? (
@@ -329,7 +329,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ lan
                   </td>
                   <td><span className={`badge badge-${row.prominence}`}>{localizedProminence(row.prominence, locale)}</span></td>
                   <td className="mono">{row.compound ? <Formula value={row.compound.formula} /> : null}</td>
-                  <td>{row.note}</td>
+                  <td>{localizedFoodCompoundNote(rawFood.id, row.compoundId, row.note, locale)}</td>
                 </tr>
               ))}
             </tbody>
@@ -360,7 +360,7 @@ export default async function FoodDetailPage({ params }: { params: Promise<{ lan
               {techniques.map((row) => (
                 <tr key={row.techniqueId}>
                   <td><Link href={localePath(locale, `/techniques/${row.techniqueId}`)}>{row.technique ? localizeTechnique(row.technique, locale).name : ""}</Link></td>
-                  <td>{row.effect}</td>
+                  <td>{localizedFoodTechniqueEffect(rawFood.id, row.techniqueId, row.effect, locale)}</td>
                 </tr>
               ))}
             </tbody>

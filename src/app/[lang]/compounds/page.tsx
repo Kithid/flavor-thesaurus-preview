@@ -25,7 +25,7 @@ export default async function CompoundsPage({ params }: { params: Promise<{ lang
       name: c.name,
       englishName: raw.name,
       href: localePath(locale, `/compounds/${raw.id}`),
-      subtitle: `${raw.chemicalClass} · ${raw.sensoryDescriptors.join(", ")}`,
+      subtitle: `${c.chemicalClass} · ${c.sensoryDescriptors.join(", ")}`,
       familyId: dominantFamilyForCompound(raw.id),
       formula: raw.formula,
       casNumber: raw.casNumber,

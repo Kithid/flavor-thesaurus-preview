@@ -79,6 +79,12 @@ function AromaWheelMark() {
   );
 }
 
+const FLAGS: Record<Locale, React.JSX.Element> = {
+  en: (<svg className="lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#1E3A6D"/><path d="M-3-2L27 18M-3 18L27-2" stroke="#FAF7F2" strokeWidth="3.2"/><path d="M11.69 8.46L-3.31 -1.54" stroke="#B92B36" strokeWidth="1.1"/><path d="M12.31 7.54L27.31 17.54" stroke="#B92B36" strokeWidth="1.1"/><path d="M11.69 7.54L26.69 -2.46" stroke="#B92B36" strokeWidth="1.1"/><path d="M12.31 8.46L-2.69 18.46" stroke="#B92B36" strokeWidth="1.1"/><path d="M12 0V16M0 8H24" stroke="#FAF7F2" strokeWidth="5"/><path d="M12 0V16M0 8H24" stroke="#B92B36" strokeWidth="3"/><rect x=".4" y=".4" width="23.2" height="15.2" rx="1.6" fill="none" stroke="#2A211C" strokeOpacity=".22" strokeWidth=".8"/></svg>),
+  sv: (<svg className="lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="16" fill="#1D5A96"/><path d="M0 8H24M9 0V16" stroke="#E5B526" strokeWidth="3.2"/><rect x=".4" y=".4" width="23.2" height="15.2" rx="1.6" fill="none" stroke="#2A211C" strokeOpacity=".22" strokeWidth=".8"/></svg>),
+  uk: (<svg className="lang-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false"><rect width="24" height="8" fill="#1D5FA8"/><rect y="8" width="24" height="8" fill="#E8BE2E"/><rect x=".4" y=".4" width="23.2" height="15.2" rx="1.6" fill="none" stroke="#2A211C" strokeOpacity=".22" strokeWidth=".8"/></svg>),
+};
+
 function LanguageSwitcher({
   currentLocale,
   pathWithoutLocale,
@@ -122,6 +128,7 @@ function LanguageSwitcher({
                 }
               }}
             >
+              {FLAGS[loc]}
               {LOCALE_CODES[loc]}
             </Link>
           </Fragment>

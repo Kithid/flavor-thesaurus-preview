@@ -35,12 +35,54 @@ type DataOverlayFile = {
     foodSubcategories?: Record<string, OverlayEntry>;
     flavorFamilies?: Record<string, OverlayEntry>;
     techniqueCategories?: Record<string, OverlayEntry>;
+    // Wave 2: deduplicated compound descriptor/tag vocab keyed by the exact English string
+    sensoryDescriptors?: Record<string, OverlayEntry>;
+    sensoryTags?: Record<string, OverlayEntry>;
   };
-  foods?: Record<string, Record<string, OverlayEntry>>;
-  compounds?: Record<string, Record<string, OverlayEntry>>;
+  foods?: Record<string, FoodOverlay>;
+  compounds?: Record<string, CompoundOverlay>;
   flavorNotes?: Record<string, Record<string, OverlayEntry>>;
-  techniques?: Record<string, Record<string, OverlayEntry>>;
+  techniques?: Record<string, TechniqueOverlay>;
   avoidPairings?: Record<string, Record<string, OverlayEntry>>;
+  // Wave 2 relationship prose, keyed "<leftId>|<rightId>" exactly as stored in seed-data.json
+  foodCompounds?: Record<string, { note?: OverlayEntry }>;
+  foodTechniques?: Record<string, { effect?: OverlayEntry }>;
+  foodPairings?: Record<string, { rationale?: OverlayEntry }>;
+};
+
+type FoodOverlay = {
+  name?: OverlayEntry;
+  dosageGuidance?: OverlayEntry;
+  description?: OverlayEntry;
+  flavorProfile?: OverlayEntry;
+  culinaryStructure?: { texture?: OverlayEntry };
+  persistenceCurve?: { note?: OverlayEntry };
+  // keyed by the exact English substitutions[].substitute label (unique per food)
+  substitutions?: Record<string, { substitute?: OverlayEntry; note?: OverlayEntry }>;
+};
+
+type CompoundOverlay = {
+  name?: OverlayEntry;
+  chemicalClass?: OverlayEntry;
+  solubility?: { note?: OverlayEntry };
+  volatility?: { heatNote?: OverlayEntry };
+  odorThreshold?: { note?: OverlayEntry };
+  persistenceCurve?: { note?: OverlayEntry };
+  // keyed by receptor code (unique per compound in v1.4.1), e.g. "OR", "TRPV1"
+  receptors?: Record<string, { sensation?: OverlayEntry; note?: OverlayEntry }>;
+};
+
+type TechniqueOverlay = {
+  name?: OverlayEntry;
+  description?: OverlayEntry;
+  mechanism?: OverlayEntry;
+  parameters?: {
+    temp?: OverlayEntry;
+    time?: OverlayEntry;
+    phOrSalinity?: OverlayEntry;
+    thermalMode?: OverlayEntry;
+    solventOrMedium?: OverlayEntry;
+  };
 };
 
 const EN_STRINGS: Record<string, string> = (uiEnJson as { strings?: Record<string, string> }).strings ?? {};
@@ -181,6 +223,15 @@ function dataOverlayFor(locale: Locale): DataOverlayFile | null {
   return DATA_OVERLAYS[locale] ?? null;
 }
 
+/**
+ * Test-only hook: swap a locale's data overlay (pass null to restore the bundled file).
+ * Not used by the app; lets unit tests mock Wave 2 entries without touching locales/data/*.json.
+ */
+const BUNDLED_DATA_OVERLAYS = { ...DATA_OVERLAYS };
+export function __setDataOverlayForTests(locale: Exclude<Locale, "en">, file: unknown | null): void {
+  DATA_OVERLAYS[locale] = (file ?? BUNDLED_DATA_OVERLAYS[locale]) as DataOverlayFile;
+}
+
 export function localizedAllergenLabel(raw: string, locale: Locale): string {
   const en = allergenLabel(raw);
   const ov = dataOverlayFor(locale)?.taxonomies?.allergens;
@@ -233,39 +284,88 @@ export function localizedTechniqueCategory(category: string, locale: Locale): st
   return resolveOverlay(ov[category], category);
 }
 
+function ro(entry: OverlayEntry | undefined | null, en: string | undefined | null): string {
+  if (typeof en !== "string" || en === "") return (en ?? "") as string;
+  return resolveOverlay(entry, en);
+}
+
 export function localizeFood(food: Food, locale: Locale): Food {
   const ov = dataOverlayFor(locale);
   if (!ov) return food;
   const fOv = ov.foods?.[food.id];
-  const name = resolveOverlay(fOv?.name, food.name);
-  const dosageGuidance = food.dosageGuidance
-    ? resolveOverlay(fOv?.dosageGuidance, food.dosageGuidance)
-    : food.dosageGuidance;
-  const description = resolveOverlay(fOv?.description, food.description);
-  const flavorProfile = resolveOverlay(fOv?.flavorProfile, food.flavorProfile);
-  if (
-    name === food.name &&
-    dosageGuidance === food.dosageGuidance &&
-    description === food.description &&
-    flavorProfile === food.flavorProfile
-  ) {
-    return food;
-  }
-  return {
+  if (!fOv) return food;
+  const out: Food = {
     ...food,
-    name,
-    dosageGuidance,
-    description,
-    flavorProfile,
+    name: ro(fOv.name, food.name),
+    dosageGuidance: food.dosageGuidance ? ro(fOv.dosageGuidance, food.dosageGuidance) : food.dosageGuidance,
+    description: ro(fOv.description, food.description),
+    flavorProfile: ro(fOv.flavorProfile, food.flavorProfile),
   };
+  if (food.culinaryStructure && typeof food.culinaryStructure.texture === "string") {
+    out.culinaryStructure = { ...food.culinaryStructure, texture: ro(fOv.culinaryStructure?.texture, food.culinaryStructure.texture) };
+  }
+  if (food.persistenceCurve && typeof food.persistenceCurve.note === "string") {
+    out.persistenceCurve = { ...food.persistenceCurve, note: ro(fOv.persistenceCurve?.note, food.persistenceCurve.note) };
+  }
+  if (Array.isArray(food.substitutions)) {
+    out.substitutions = food.substitutions.map((sub) => {
+      const sOv = fOv.substitutions?.[sub.substitute];
+      let substitute = ro(sOv?.substitute, sub.substitute);
+      if (substitute === sub.substitute && sub.foodId) {
+        const linked = ov.foods?.[sub.foodId]?.name;
+        // only reuse the linked food's localized name when the English label equals that food's English name
+        if (linked && sha1Hex(sub.substitute) === linked.srcHash) substitute = ro(linked, sub.substitute);
+      }
+      return { ...sub, substitute, note: ro(sOv?.note, sub.note) };
+    });
+  }
+  return out;
+}
+
+export function localizedSensoryDescriptor(raw: string, locale: Locale): string {
+  return ro(dataOverlayFor(locale)?.taxonomies?.sensoryDescriptors?.[raw], raw);
+}
+
+export function localizedSensoryTag(raw: string, locale: Locale): string {
+  return ro(dataOverlayFor(locale)?.taxonomies?.sensoryTags?.[raw], raw);
 }
 
 export function localizeCompound(compound: Compound, locale: Locale): Compound {
   const ov = dataOverlayFor(locale);
   if (!ov) return compound;
   const cOv = ov.compounds?.[compound.id];
-  const name = resolveOverlay(cOv?.name, compound.name);
-  return name === compound.name ? compound : { ...compound, name };
+  const tax = ov.taxonomies;
+  const out: Compound = { ...compound, name: ro(cOv?.name, compound.name) };
+  if (typeof compound.chemicalClass === "string") out.chemicalClass = ro(cOv?.chemicalClass, compound.chemicalClass);
+  if (Array.isArray(compound.sensoryDescriptors) && tax?.sensoryDescriptors) {
+    out.sensoryDescriptors = compound.sensoryDescriptors.map((d) => ro(tax.sensoryDescriptors?.[d], d));
+  }
+  if (Array.isArray(compound.sensoryTags) && tax?.sensoryTags) {
+    out.sensoryTags = compound.sensoryTags.map((d) => ro(tax.sensoryTags?.[d], d));
+  }
+  if (cOv) {
+    if (compound.solubility && typeof compound.solubility.note === "string") {
+      out.solubility = { ...compound.solubility, note: ro(cOv.solubility?.note, compound.solubility.note) };
+    }
+    if (compound.volatility && typeof compound.volatility.heatNote === "string") {
+      out.volatility = { ...compound.volatility, heatNote: ro(cOv.volatility?.heatNote, compound.volatility.heatNote) };
+    }
+    if (compound.odorThreshold && typeof compound.odorThreshold.note === "string") {
+      out.odorThreshold = { ...compound.odorThreshold, note: ro(cOv.odorThreshold?.note, compound.odorThreshold.note) };
+    }
+    if (compound.persistenceCurve && typeof compound.persistenceCurve.note === "string") {
+      out.persistenceCurve = { ...compound.persistenceCurve, note: ro(cOv.persistenceCurve?.note, compound.persistenceCurve.note) };
+    }
+    if (Array.isArray(compound.receptors)) {
+      // receptor codes, pathway, potency, subtypes, regions and source stay universal
+      out.receptors = compound.receptors.map((r) => {
+        const rOv = cOv.receptors?.[r.receptor];
+        if (!rOv) return r;
+        return { ...r, sensation: ro(rOv.sensation, r.sensation), note: ro(rOv.note, r.note) };
+      });
+    }
+  }
+  return out;
 }
 
 export function localizeNote(note: FlavorNote, locale: Locale): FlavorNote {
@@ -278,21 +378,44 @@ export function localizeNote(note: FlavorNote, locale: Locale): FlavorNote {
   return { ...note, name, description };
 }
 
+const TECH_PARAM_KEYS = ["temp", "time", "phOrSalinity", "thermalMode", "solventOrMedium"] as const;
+
 export function localizeTechnique(technique: Technique, locale: Locale): Technique {
   const ov = dataOverlayFor(locale);
   if (!ov) return technique;
   const tOv = ov.techniques?.[technique.id];
-  const name = resolveOverlay(tOv?.name, technique.name);
-  const description = resolveOverlay(tOv?.description, technique.description);
-  const mechanism = resolveOverlay(tOv?.mechanism, technique.mechanism);
-  if (
-    name === technique.name &&
-    description === technique.description &&
-    mechanism === technique.mechanism
-  ) {
-    return technique;
+  if (!tOv) return technique;
+  const out: Technique = {
+    ...technique,
+    name: ro(tOv.name, technique.name),
+    description: ro(tOv.description, technique.description),
+    mechanism: ro(tOv.mechanism, technique.mechanism),
+  };
+  if (technique.parameters) {
+    const params = { ...technique.parameters } as Record<string, unknown>;
+    for (const k of TECH_PARAM_KEYS) {
+      const v = params[k];
+      if (typeof v === "string") params[k] = ro(tOv.parameters?.[k], v);
+    }
+    out.parameters = params as Technique["parameters"];
   }
-  return { ...technique, name, description, mechanism };
+  return out;
+}
+
+/** Wave 2 relationship prose. Keys are "<foodId>|<compoundId>", "<foodId>|<techniqueId>", "<foodAId>|<foodBId>" (seed order). */
+export function localizedFoodCompoundNote(foodId: string, compoundId: string, english: string, locale: Locale): string {
+  return ro(dataOverlayFor(locale)?.foodCompounds?.[foodId + "|" + compoundId]?.note, english);
+}
+
+export function localizedFoodTechniqueEffect(foodId: string, techniqueId: string, english: string, locale: Locale): string {
+  return ro(dataOverlayFor(locale)?.foodTechniques?.[foodId + "|" + techniqueId]?.effect, english);
+}
+
+/** Tries the seed-order key first, then the reversed key, so callers that normalise pair order still resolve. */
+export function localizedPairingRationale(foodAId: string, foodBId: string, english: string, locale: Locale): string {
+  const fp = dataOverlayFor(locale)?.foodPairings;
+  if (!fp) return english;
+  return ro(fp[foodAId + "|" + foodBId]?.rationale ?? fp[foodBId + "|" + foodAId]?.rationale, english);
 }
 
 export function localizeAvoidPairing(ap: AvoidPairing, locale: Locale): AvoidPairing {
@@ -394,4 +517,28 @@ const COMPOUND_HEADING_KEY_MAP: Record<string, string> = {
 export function localizedCompoundSectionHeading(englishHeading: string, locale: Locale): string {
   const key = COMPOUND_HEADING_KEY_MAP[englishHeading];
   return key ? t(locale, key) : englishHeading;
+}
+
+/** Serving-temperature free text from beverageStructure.servingTempC: localize the word phrases, keep numbers/units verbatim. */
+const SERVING_TEMP_PHRASES: Array<[RegExp, string]> = [
+  [/\bChilled in cocktails\b/g, "beverage.serve.chilledInCocktails"],
+  [/\bBar Modifier\b/g, "beverage.serve.barModifier"],
+  [/\bChilled\b/g, "beverage.serve.chilled"],
+  [/\bNeat\b/g, "beverage.serve.neat"],
+  [/\bAmbient\b/g, "beverage.serve.ambient"],
+  [/\bIced\b/g, "beverage.serve.iced"],
+  [/\bDashed\b/g, "beverage.serve.dashed"],
+  [/\bModifier\b/g, "beverage.serve.modifier"],
+  [/ or /g, "beverage.serve.or"],
+];
+export function localizedServingTemp(raw: string, locale: Locale): string {
+  if (locale === "en" || !raw) return raw;
+  let out = raw;
+  for (const [re, key] of SERVING_TEMP_PHRASES) {
+    out = out.replace(re, (m) => {
+      const v = t(locale, key, {}, m.trim());
+      return m.startsWith(" ") ? " " + v + " " : v;
+    });
+  }
+  return out;
 }

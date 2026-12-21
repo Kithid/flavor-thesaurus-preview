@@ -7,6 +7,7 @@ import { FAMILIES, isFamilyId, WHEEL_ORDER, type FamilyId } from "./families";
 import { DEFAULT_LOCALE, type Locale } from "./i18n";
 import {
   localizeAvoidPairing,
+  localizedPairingRationale,
   localizeCompound,
   localizeFood,
   localizeNote,
@@ -150,6 +151,13 @@ function compoundSensoryTags(compound: Compound): string[] {
     .map((l) => NOTE_BY_ID.get(l.flavorNoteId)?.name)
     .filter((v): v is string => !!v)
     .slice(0, 4);
+}
+
+/** Wave 2: localize a curated pairing's rationale (srcHash-checked, English fallback). */
+function localizePairingRow<T extends { foodAId: string; foodBId: string; rationale: string } | null | undefined>(p: T, locale: Locale): T {
+  if (!p || locale === DEFAULT_LOCALE) return p;
+  const rationale = localizedPairingRationale(p.foodAId, p.foodBId, p.rationale, locale);
+  return rationale === p.rationale ? p : ({ ...p, rationale } as T);
 }
 
 export function staticCounts() {
@@ -857,7 +865,7 @@ export function matrixData(rowFoodIds: string[], colFoodIds?: string[], locale: 
       }
       const a = compoundSets.get(rowId) ?? new Set();
       const sharedIds = [...(compoundSets.get(colId) ?? [])].filter((cid) => a.has(cid));
-      const pairing = getPairing(rowId, colId);
+      const pairing = localizePairingRow(getPairing(rowId, colId), locale);
       const rawAvoid = getAvoidPairing(rowId, colId);
       const avoid = rawAvoid ? localizeAvoidPairing(rawAvoid, locale) : null;
       const molecularScore = sharedIds.length > 0 ? Math.min(82, 22 + sharedIds.length * 15) : 0;
@@ -921,7 +929,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[], locale
           persistenceCurve: locFood.persistenceCurve,
           compounds: d.compounds.map((c) => ({
             ...localizeCompound(c.compound!, locale),
-            sensoryTags: compoundSensoryTags(c.compound!),
+            sensoryTags: compoundSensoryTags(localizeCompound(c.compound!, locale)),
           })),
           techniques: d.techniques.map((t) => localizeTechnique(t.technique!, locale)),
           customFields: d.customFields,
@@ -931,7 +939,7 @@ export function compareEntities(kind: "food" | "compound", ids: string[], locale
       sharedCompoundIds: sharedIds,
       pairings: items.flatMap((a, i) =>
         items.slice(i + 1).map((b) => {
-          const pairing = getPairing(a.food.id, b.food.id);
+          const pairing = localizePairingRow(getPairing(a.food.id, b.food.id), locale);
           const rawAvoid = getAvoidPairing(a.food.id, b.food.id);
           const avoid = rawAvoid ? localizeAvoidPairing(rawAvoid, locale) : null;
           return {

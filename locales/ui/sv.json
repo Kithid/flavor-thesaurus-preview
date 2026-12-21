@@ -2343,6 +2343,546 @@
       "text": "Välj 2 till 6 aromämnen ovan för att jämföra deras smakprofiler och sensoriska avklingningskurvor sida vid sida.",
       "srcHash": "53591e385a160b0cccec526fe9a82b3a1f701331",
       "status": "draft"
+    },
+    "charts.tongueCardTitle": {
+      "text": "Receptorer i munnen & tungan",
+      "srcHash": "8b06958bb732cc3420e57982e2ea8aeaee801a66",
+      "status": "draft"
+    },
+    "charts.tongueCardTitleOR": {
+      "text": "Retronasal aromväg",
+      "srcHash": "d0f79b08bb07e5fb51317584ff69e07aa01a063f",
+      "status": "draft"
+    },
+    "charts.tongueKicker": {
+      "text": "Receptorer & munnens anatomi",
+      "srcHash": "1762eed66ffd4ab454c04f845d01cbacdf8ac7ef",
+      "status": "draft"
+    },
+    "charts.tongueKickerOR": {
+      "text": "Retronasal lukt · OR",
+      "srcHash": "f5dfd804c5f69199532a5c87930bf9dad92f82c2",
+      "status": "draft"
+    },
+    "charts.tongueBadgeZones": {
+      "text": "5 ärliga zoner",
+      "srcHash": "abc231064683d686b6ee89168ddddae1aa3df46b",
+      "status": "draft"
+    },
+    "charts.tongueBadgeOR": {
+      "text": "Retronasal OR",
+      "srcHash": "7e9c9bb716c4dca4f5e6906bc5261f2fb2df7b49",
+      "status": "draft"
+    },
+    "charts.tongueSvgTitleSuffix": {
+      "text": "Karta över smak- och trigeminusreceptorer i munnen (5 ärliga anatomiska regioner)",
+      "srcHash": "12ebf7d103f214e673acb9386162439a0dfb7dc3",
+      "status": "draft"
+    },
+    "charts.tongueSvgTitleSuffixOR": {
+      "text": "Retronasal luktväg (OR)",
+      "srcHash": "aa11f2dae964f06604d8566b20e7327ba6e859d5",
+      "status": "draft"
+    },
+    "charts.tongueAria": {
+      "text": "Anatomiskt diagram över receptorer i munnen för {name}, med svampformiga, bladformiga och vallgravspapiller, trigeminusslemhinna och mjuka gommens retronasala båge.",
+      "srcHash": "7fa4a154f4d2f875eb9335507f5cbd9331b632e5",
+      "status": "draft"
+    },
+    "charts.tongueAriaOR": {
+      "text": "Retronasalt luktdiagram för {name}: flyktig arom stiger via mjuka gommen till luktreceptorerna (OR), inte till tungans smaklökar.",
+      "srcHash": "31ea9e962440ed41fb44d5dbf5b7ea9106b9cd28",
+      "status": "draft"
+    },
+    "charts.tongueSvgDesc": {
+      "text": "Inte 1901 års tungkarta: alla fem grundsmaker uppfattas i varje smaklöksregion på tungan och mjuka gommen.",
+      "srcHash": "2be6571cf8a28b924c2441ec3a3e3e7017bb6227",
+      "status": "draft"
+    },
+    "charts.tongueRegionSoftPalate": {
+      "text": "Mjuk gom",
+      "srcHash": "f3312ccad7ac76c85f4594e465afb5ef58c671db",
+      "status": "draft"
+    },
+    "charts.tongueRegionCircumvallate": {
+      "text": "Vallgrav",
+      "srcHash": "3df84ac229eb7bccd3c2c086db8ac8e2b2748945",
+      "status": "draft"
+    },
+    "charts.tongueRegionFoliate": {
+      "text": "Bladformiga",
+      "srcHash": "f85e0df30003a36070bf7b261dbd6c8573b608ec",
+      "status": "draft"
+    },
+    "charts.tongueRegionTrigeminal": {
+      "text": "Trigeminus",
+      "srcHash": "f2d6553c293dc9664583fd2dd1681b14db600077",
+      "status": "draft"
+    },
+    "charts.tongueRegionMucosa": {
+      "text": "slemhinna",
+      "srcHash": "2af37374f3895735c4e4754b20d775242bfcaf0c",
+      "status": "draft"
+    },
+    "charts.tongueRegionFungiform": {
+      "text": "Svampformiga",
+      "srcHash": "50b6d4746d963b915ba51a4e4e12e2b998285bd7",
+      "status": "draft"
+    },
+    "charts.tongueAnteriorTip": {
+      "text": "TUNGSPETS · OVANIFRÅN",
+      "srcHash": "1271202db12712e99635ea8a716b7782d007462e",
+      "status": "draft"
+    },
+    "charts.tongueActiveReceptorsAria": {
+      "text": "Aktiva receptorer i munnen",
+      "srcHash": "18b066f1f23debe967a5b497af91b4d3193ea594",
+      "status": "draft"
+    },
+    "oralRegion.fungiform.label": {
+      "text": "Svampformiga papiller",
+      "srcHash": "071b83d7f238b4372121bb299696ff289b8b01c6",
+      "status": "draft"
+    },
+    "oralRegion.fungiform.description": {
+      "text": "Svampformade papiller över de främre två tredjedelarna och spetsen, med smaklökar som reagerar på alla fem grundsmaker.",
+      "srcHash": "7a04d8f502683fdfdcd6037300b9b33d473cd7cb",
+      "status": "draft"
+    },
+    "oralRegion.foliate.label": {
+      "text": "Bladformiga papiller",
+      "srcHash": "1f49033eb70d41c574336582bc0b2f4348f77f23",
+      "status": "draft"
+    },
+    "oralRegion.foliate.description": {
+      "text": "Parallella slemhinneveck längs tungans sidor, tätt packade med smaklökar för alla fem grundsmaker och väl genomsköljda vid tuggning.",
+      "srcHash": "1d67e17a7611155e3dc7234c724580a7c594672e",
+      "status": "draft"
+    },
+    "oralRegion.circumvallate.label": {
+      "text": "Vallgravspapiller",
+      "srcHash": "bf7315df225d0080f2621c16a0c1f88a48cc4784",
+      "status": "draft"
+    },
+    "oralRegion.circumvallate.description": {
+      "text": "Bakre V-formad rad av stora kupolformade papiller med högst smaklökstäthet, särskilt rik på TAS2R-bitter- och umamiuttryck.",
+      "srcHash": "fd29bea70a67ba1621ddbc94c603c5d2b69790b7",
+      "status": "draft"
+    },
+    "oralRegion.trigeminal-mucosa.label": {
+      "text": "Trigeminusslemhinna & trådformig yta",
+      "srcHash": "046bbcbe847710dc667db4f6f632f138ca5a853e",
+      "status": "draft"
+    },
+    "oralRegion.trigeminal-mucosa.description": {
+      "text": "Trådformiga papiller saknar smaklökar och ger textur, medan fria trigeminusnervändar förmedlar hetta, kyla, skarp stickighet och tanninernas strävhet.",
+      "srcHash": "3b3163046c7a01e1676f9d8f95f85f88ac820d2b",
+      "status": "draft"
+    },
+    "oralRegion.soft-palate.label": {
+      "text": "Mjuka gommen & retronasal båge",
+      "srcHash": "7023d9fbc53139a572eeb7a89d141c2afe429ab2",
+      "status": "draft"
+    },
+    "oralRegion.soft-palate.description": {
+      "text": "Har smaklökar för alla fem grundsmaker och utgör porten till nässvalget, där flyktiga aromer stiger till luktreceptorerna (OR).",
+      "srcHash": "4af034f59e99e780c7445bac3afaa943ac2e6f74",
+      "status": "draft"
+    },
+    "explore.wheel.modeFoods": {
+      "text": "Livsmedel",
+      "srcHash": "bd32ee72cd51715d5d7b5f62e06a4a17f2dda6b4",
+      "status": "draft"
+    },
+    "explore.wheel.modeCompounds": {
+      "text": "Ämnen",
+      "srcHash": "15e62a8c091e05255589316d12fe177b69e79d6e",
+      "status": "draft"
+    },
+    "explore.wheel.viewFullPage": {
+      "text": "Visa hela sidan",
+      "srcHash": "ef80a403560522e5043511bbf95190d8f2b6f88f",
+      "status": "draft"
+    },
+    "explore.wheel.activeCount": {
+      "text": "{count} av {total} aktiva",
+      "srcHash": "dda9685992306ddd37ea5cef2345bcc82dc4d1ad",
+      "status": "draft"
+    },
+    "explore.wheel.rankHint": {
+      "text": "Rankat index 0–100. Klicka på en rad för att fästa dess undernoter och molekyler nedan.",
+      "srcHash": "46bad9e3171fe35a6fe86d71c3623ef2cc775323",
+      "status": "draft"
+    },
+    "explore.compare.alignedFlavorProfile": {
+      "text": "Jämförd smakprofil",
+      "srcHash": "027ba954a71c89ce8ef873f93189afd785837996",
+      "status": "draft"
+    },
+    "explore.compare.techniques": {
+      "text": "Tekniker",
+      "srcHash": "0b4b058a048fc58f7cc9589f239b42e939508324",
+      "status": "draft"
+    },
+    "explore.compare.substitutions": {
+      "text": "Ersättningar",
+      "srcHash": "c97fbb53eca73c319aff1e431ee81f01ded30886",
+      "status": "draft"
+    },
+    "technique.mechanismLabel": {
+      "text": "Så fungerar kemin:",
+      "srcHash": "b19142525b305b3c5c831bebf76b9f63be3b86f3",
+      "status": "draft"
+    },
+    "technique.param.temp": {
+      "text": "Temperatur",
+      "srcHash": "0a9062a9cb51995dea9fad8d50a651dd75a226f9",
+      "status": "draft"
+    },
+    "technique.param.time": {
+      "text": "Tid",
+      "srcHash": "6c82e6dd86807ee3db07e3c82bec1ae1ce00b08b",
+      "status": "draft"
+    },
+    "technique.param.phOrSalinity": {
+      "text": "pH / salthalt",
+      "srcHash": "784ca12daadac8cf0bb4cf6d5f7eaa6458102254",
+      "status": "draft"
+    },
+    "technique.param.solventOrMedium": {
+      "text": "Lösningsmedel / medium",
+      "srcHash": "6ac4b9cef29bceef1980227d7ac39c4724cfcb5c",
+      "status": "draft"
+    },
+    "technique.param.thermalMode": {
+      "text": "Värmemetod",
+      "srcHash": "c506d905b5ca3f6ed5528649cb433dea38ffe0b5",
+      "status": "draft"
+    },
+    "receptor.T1R2-T1R3.sensation": {
+      "text": "Sötma",
+      "srcHash": "ea7c9c676f3889cc99d3469c4795e590f202f18e",
+      "status": "draft"
+    },
+    "receptor.T1R2-T1R3.mechanism": {
+      "text": "Heterodimer GPCR på smakceller av typ II som känner av sockerarter, söta aminosyror och sötsmakande ämnen i alla smaklöksregioner.",
+      "srcHash": "0858db39551f4e1b44b4b64f3793df8d476b0fb5",
+      "status": "draft"
+    },
+    "receptor.T1R1-T1R3.sensation": {
+      "text": "Umami",
+      "srcHash": "845d1978fe6f0ed49d08903853abbb3e8a45fc5f",
+      "status": "draft"
+    },
+    "receptor.T1R1-T1R3.mechanism": {
+      "text": "Heterodimer GPCR (tillsammans med mGluR1/mGluR4) som känner av L-glutamat och L-teanin och förstärks kraftigt av 5'-ribonukleotider (IMP, GMP).",
+      "srcHash": "d9f864ba117e311f49ac4848f91e99229d6363d7",
+      "status": "draft"
+    },
+    "receptor.OTOP1.sensation": {
+      "text": "Syra",
+      "srcHash": "50517f58bc0fd37412918e3b0c9f5623e63ceb93",
+      "status": "draft"
+    },
+    "receptor.OTOP1.mechanism": {
+      "text": "Protonselektiv jonkanal på smakreceptorceller av typ III som öppnas av organiska och oorganiska syror (H+).",
+      "srcHash": "ce0423d40954007e52e9ed2b65904ca58e329e1e",
+      "status": "draft"
+    },
+    "receptor.ENaC.sensation": {
+      "text": "Sälta",
+      "srcHash": "5387bb338b312c004e9022a7432a25282fc29ad5",
+      "status": "draft"
+    },
+    "receptor.ENaC.mechanism": {
+      "text": "Epitelial natriumkanal som förmedlar saltupplevelse vid låga Na+-koncentrationer i främre och laterala smaklökar.",
+      "srcHash": "20836ce834c714a244c2e2a8efb6c83f210e687f",
+      "status": "draft"
+    },
+    "receptor.TAS2R.sensation": {
+      "text": "Beska",
+      "srcHash": "0a7590ccf98fc7de6b575e94772b3e9be003c949",
+      "status": "draft"
+    },
+    "receptor.TAS2R.mechanism": {
+      "text": "Familj av ~25 humana beska GPCR-receptorer på smakceller av typ II som känner av alkaloider, humleisohumuloner och polyfenoler.",
+      "srcHash": "08bf9bda7b4ad5cb0eedf234776ea4969564c180",
+      "status": "draft"
+    },
+    "receptor.TRPV1.sensation": {
+      "text": "Stickande hetta",
+      "srcHash": "f1c4bfa94b1980573710d0503c2573d57ba0f9fc",
+      "status": "draft"
+    },
+    "receptor.TRPV1.mechanism": {
+      "text": "Vanilloidkatjonkanal på trigeminusnervens nociceptorer som aktiveras av kapsaicin, piperin och gingeroler samt förstärks av etanol.",
+      "srcHash": "5ebe6a54ca8cfb0447bca1dbeacd4ac79a82b377",
+      "status": "draft"
+    },
+    "receptor.TRPM8.sensation": {
+      "text": "Svalka",
+      "srcHash": "5569ac434d68d7134f00d91d4eef3a817115141e",
+      "status": "draft"
+    },
+    "receptor.TRPM8.mechanism": {
+      "text": "Köld- och mentolkänslig katjonkanal på trigeminusfibrer som ger en frisk, svalkande känsla utan att sänka temperaturen.",
+      "srcHash": "cf17b044489aa9e1b7df38b38704aec5be1e732e",
+      "status": "draft"
+    },
+    "receptor.TRPA1.sensation": {
+      "text": "Skarp stickighet",
+      "srcHash": "260410714c9f082e0ea547efc6ac45c4d0feea88",
+      "status": "draft"
+    },
+    "receptor.TRPA1.mechanism": {
+      "text": "Elektrofilkänslig trigeminuskanal som aktiveras av senapsolja (allylisotiocyanat), allicin, kanelaldehyd och flyktiga syror.",
+      "srcHash": "30a989d951cf3ba53df68f4067a013d778b206c4",
+      "status": "draft"
+    },
+    "receptor.TRPV3.sensation": {
+      "text": "Varm örtighet",
+      "srcHash": "06583b770a639d1af5d0802f53613daff78aa75d",
+      "status": "draft"
+    },
+    "receptor.TRPV3.mechanism": {
+      "text": "Värmekänslig TRP-kanal i munslemhinnan som aktiveras av karvakrol från oregano, tymol från timjan och eugenol från kryddnejlika.",
+      "srcHash": "159c0a028511a13fcbff52b9aecda91a7adcb5dd",
+      "status": "draft"
+    },
+    "receptor.PRP-Astringency.sensation": {
+      "text": "Strävhet",
+      "srcHash": "b671c483afabdace98ac4825f40cc452dd39d0ab",
+      "status": "draft"
+    },
+    "receptor.PRP-Astringency.mechanism": {
+      "text": "Utfällning av prolinrika salivproteiner och tvärbindning av mucin genom tanniner och katekiner, som upplevs taktilt som torr strävhet snarare än en grundsmak.",
+      "srcHash": "36f4605f66408807aee99decbd5ee3a57c9a3c88",
+      "status": "draft"
+    },
+    "receptor.OR.sensation": {
+      "text": "Retronasal arom",
+      "srcHash": "8a909b661d29628bcc10d840fdbd3f391cc117e4",
+      "status": "draft"
+    },
+    "receptor.OR.mechanism": {
+      "text": "~400 humana luktreceptorer (GPCR) i näsans luktepitel som nås via retronasalt luftflöde bakom mjuka gommen vid tuggning och utandning.",
+      "srcHash": "af65cb10fcfb36ade928409fc49cced142629528",
+      "status": "draft"
+    },
+    "charts.tongueSubtypes": {
+      "text": "Undertyper:",
+      "srcHash": "0f3bc94857a6d7ac6575f67a8b6b08d3f61de879",
+      "status": "draft"
+    },
+    "charts.tongueActivatedBy": {
+      "text": "Aktiveras av:",
+      "srcHash": "58fc85d70e975b583e1a9a20bbbe8f8e551f77ba",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalLabel": {
+      "text": "Retronasal arom",
+      "srcHash": "8a909b661d29628bcc10d840fdbd3f391cc117e4",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalCountOne": {
+      "text": "{count} av {total} kopplad aromförening verkar via luktreceptorer",
+      "srcHash": "fafd9cb9747fe325f52203b40b9e019bc34771e5",
+      "status": "draft"
+    },
+    "charts.tongueRetronasalCountMany": {
+      "text": "{count} av {total} kopplade aromföreningar verkar via luktreceptorer",
+      "srcHash": "f4453ddad015a52a4eb19d72edd4b981d8121d5e",
+      "status": "draft"
+    },
+    "charts.tongueMore": {
+      "text": "+{count} till",
+      "srcHash": "7a7938b5bc227982ea5046c001d975830ecd170c",
+      "status": "draft"
+    },
+    "charts.tongueDisclaimer": {
+      "text": "Inte 1901 års tungkarta: alla fem grundsmaker uppfattas i varje smaklöksregion på tungan och mjuka gommen. Diagrammet lyfter fram aktiva molekylära receptorer, deras huvudsakliga anatomiska papiller, trigeminusbanor för munkänsla och retronasal arom.",
+      "srcHash": "538faceea570b861087bb62dbd373a5c22e4ad8a",
+      "status": "draft"
+    },
+    "charts.tongueMythSummary": {
+      "text": "Varför är det här inte 1901 års tungkarta?",
+      "srcHash": "5deae95cab0525eed2b039b02b65e515c92b14eb",
+      "status": "draft"
+    },
+    "charts.tongueMythBody": {
+      "text": "År 1901 mätte David Hänig små relativa tröskelskillnader längs tungans kant – varje område kände av alla fyra smaker han testade. När Edwin Boring ritade om figuren 1942 utelämnades baslinjen, vilket gav upphov till läroboksmyten som senare motbevisades genom punkttestning (Collings, 1974) och kartläggning av molekylära receptorer (Chandrashekar et al., 2006).",
+      "srcHash": "9c26e24877d793aa0bf855c4b08a003c894f9a6b",
+      "status": "draft"
+    },
+    "compound.solWater": {
+      "text": "Vatten",
+      "srcHash": "de9b1be49dae27efd757dc48f1ad55ec95a5e9e5",
+      "status": "draft"
+    },
+    "compound.solEthanol": {
+      "text": "Etanol",
+      "srcHash": "e0b07e189caac139aad203d550b0a852ed2003be",
+      "status": "draft"
+    },
+    "compound.solFat": {
+      "text": "Fett",
+      "srcHash": "7b71bd0c3d7679a8e2749e3877c27f8e48900246",
+      "status": "draft"
+    },
+    "compound.volatilityLevel": {
+      "text": "Nivå",
+      "srcHash": "7c7f5d049fad2569721d446c4a811f9bd5da5393",
+      "status": "draft"
+    },
+    "compound.level.low": {
+      "text": "låg",
+      "srcHash": "36a883e762d4a1748155c266a886e7dbb18edf8a",
+      "status": "draft"
+    },
+    "compound.level.moderate": {
+      "text": "måttlig",
+      "srcHash": "78cd1257c37fda821c7ab40fa6cff7339858ddba",
+      "status": "draft"
+    },
+    "compound.level.high": {
+      "text": "hög",
+      "srcHash": "9235afd3e98802411861a961aa9cf61e90c1c977",
+      "status": "draft"
+    },
+    "compound.odorThresholdLabel": {
+      "text": "Lukttröskel",
+      "srcHash": "af5f2230d09bf53d1db8bc6c30b521b53187569c",
+      "status": "draft"
+    },
+    "compound.threshold.trace": {
+      "text": "Spårnivå (extrem styrka)",
+      "srcHash": "67bd935048228980da9745847180c98cd901d099",
+      "status": "draft"
+    },
+    "compound.threshold.low": {
+      "text": "Låg (hög styrka)",
+      "srcHash": "52140224e07806ece54743d3826569f6628f282d",
+      "status": "draft"
+    },
+    "compound.threshold.moderate": {
+      "text": "Måttlig (medelstyrka)",
+      "srcHash": "8bff4978b7d2ef3e0426586015bf5fc500559c74",
+      "status": "draft"
+    },
+    "compound.threshold.high": {
+      "text": "Hög (subtil styrka)",
+      "srcHash": "489e5ff7635d76aea80146ac1eb24b16435ea52d",
+      "status": "draft"
+    },
+    "compound.nonVolatileTastant": {
+      "text": "Icke-flyktigt smakämne (gomdrivet)",
+      "srcHash": "6534c9c5c680bd9564ffc41d748e44c8371740d6",
+      "status": "draft"
+    },
+    "compound.thresholdCaption": {
+      "text": "Lägre lukttröskel = kraftigare arom redan vid mycket små koncentrationer.",
+      "srcHash": "e1b4d6dcfc75db22fdd8a72e93590c29ce45e239",
+      "status": "draft"
+    },
+    "compound.tastantCaption": {
+      "text": "Uppfattas på tungan (smak eller trigeminuskänsla) snarare än via näsans arom.",
+      "srcHash": "68926cdc779646366b70963ff2b0fefc3be76195",
+      "status": "draft"
+    },
+    "beverage.serve.chilled": {
+      "text": "Kyld",
+      "srcHash": "0506327f02abfb1504a226793e3079ef01bc7a96",
+      "status": "draft"
+    },
+    "beverage.serve.chilledInCocktails": {
+      "text": "Kyld i cocktails",
+      "srcHash": "6252f04fa0069ec5250bf0772da928891516e6ea",
+      "status": "draft"
+    },
+    "beverage.serve.neat": {
+      "text": "Rent",
+      "srcHash": "f4e778bdb13ad670dbfbde4bdcd182c9cf53436d",
+      "status": "draft"
+    },
+    "beverage.serve.ambient": {
+      "text": "Rumstempererad",
+      "srcHash": "c10e8f39fcc65e8c0a75b0aa59b9c0be4b989ee3",
+      "status": "draft"
+    },
+    "beverage.serve.iced": {
+      "text": "Över is",
+      "srcHash": "87ca2d429fb7189e9a6a7f77eb1e94fc141512a0",
+      "status": "draft"
+    },
+    "beverage.serve.dashed": {
+      "text": "Stänkt (dash)",
+      "srcHash": "7b0a09ba9cd87d5214cfe43bb3a9c318250bffc4",
+      "status": "draft"
+    },
+    "beverage.serve.barModifier": {
+      "text": "Barmodifierare",
+      "srcHash": "ea3347a91c535b218ba9419b8a51f60d96ee48f2",
+      "status": "draft"
+    },
+    "beverage.serve.modifier": {
+      "text": "Modifierare",
+      "srcHash": "f260e757cec75096bc3eefbfb1c4a14720832017",
+      "status": "draft"
+    },
+    "beverage.serve.or": {
+      "text": "eller",
+      "srcHash": "1758356db21759f7c5a0da9b4dd1db8fd6feab3f",
+      "status": "draft"
+    },
+    "explore.compare.ratioLabel": {
+      "text": "Proportion",
+      "srcHash": "794f65e9d2064ab6bfab0fa351dcff2763db23d3",
+      "status": "draft"
+    },
+    "explore.compare.ratioDash": {
+      "text": "stänk",
+      "srcHash": "f3319963720d2293ed504bb1f5c1c4a879147a34",
+      "status": "draft"
+    },
+    "explore.compare.ratioAria": {
+      "text": "Proportionsvikt för {name}",
+      "srcHash": "2ddb78f153707fdfc8c74b7dd2808dba870c90d5",
+      "status": "draft"
+    },
+    "explore.compare.clashAria": {
+      "text": "Varningar för parvisa krockar",
+      "srcHash": "61909bfcd02d8256be99c3d74802ef625c669ec7",
+      "status": "draft"
+    },
+    "explore.compare.basicTastesAria": {
+      "text": "Jämförelse av grundsmaker",
+      "srcHash": "3786fb64dda1381c4d256f668fc1bed5554674c2",
+      "status": "draft"
+    },
+    "charts.falloffSvgTitle": {
+      "text": "Tids-intensitetskurva: anslag {onset}, topp {peak}, eftersmak {finish}",
+      "srcHash": "d41db6b1bd352f7f70a7f8b9d5348059a1a97926",
+      "status": "draft"
+    },
+    "charts.falloffOverlaySvgTitle": {
+      "text": "Överlagring av sensoriska avklingningskurvor",
+      "srcHash": "fe931ace85a0cf1a00a100fa1c2e09e48e159056",
+      "status": "draft"
+    },
+    "receptor.implicit.trpv1Alcohol": {
+      "text": "Etanolmatrisen sensibiliserar och aktiverar TRPV1 (Trevisani et al., 2002).",
+      "srcHash": "900b0ba46315c2a377ebcd2d5544f09e9fed1c16",
+      "status": "draft"
+    },
+    "receptor.implicit.trpa1Pungent": {
+      "text": "Trigeminusdriven skärpa och stickande bett i slemhinnan från flyktiga retämnen.",
+      "srcHash": "c7d045e362dc7c0059532343783e36b1b3c68482",
+      "status": "draft"
+    },
+    "receptor.implicit.pureOlfactory": {
+      "text": "Flyktig arommolekyl som uppfattas via retronasalt luftflöde bakom mjuka gommen till luktreceptorer (OR), snarare än via tungans smaklökar.",
+      "srcHash": "13cb55a3d00d1e583b3db3138642ea5361fd733d",
+      "status": "draft"
     }
   }
 }

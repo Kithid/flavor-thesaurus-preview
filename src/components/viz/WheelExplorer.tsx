@@ -165,10 +165,10 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
       <PlainCanvas />
       <div className="toolbar">
         <button className="pill" aria-pressed={kind === "food"} onClick={() => { setKind("food"); setId("strawberry"); }}>
-          Foods
+          {t("explore.wheel.modeFoods")}
         </button>
         <button className="pill" aria-pressed={kind === "compound"} onClick={() => { setKind("compound"); setId("linalool"); }}>
-          Compounds
+          {t("explore.wheel.modeCompounds")}
         </button>
         <input className="field" placeholder={t("explore.wheel.filterPlaceholder")} value={query} onChange={(e) => setQuery(e.target.value)} />
         <select className="field" value={id} onChange={(e) => setId(e.target.value)}>
@@ -178,7 +178,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
         </select>
         {entity ? (
           <Link className="btn btn-secondary" href={lhref(kind === "food" ? `/foods/${entity.id}` : `/compounds/${entity.id}`)}>
-            View full page
+            {t("explore.wheel.viewFullPage")}
           </Link>
         ) : null}
       </div>
@@ -398,11 +398,11 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                 <h2 style={{ margin: "4px 0 6px", fontSize: 24 }}>{t("explore.wheel.dominantRegisters")}</h2>
               </div>
               <span className="tnum" style={{ fontSize: 12.5, color: "var(--ink-3)", whiteSpace: "nowrap" }}>
-                {rankedActive.length} of 15 active
+                {t("explore.wheel.activeCount", { count: rankedActive.length, total: 15 })}
               </span>
             </div>
             <p className="score-caption" style={{ marginBottom: 16 }}>
-              Ranked 0–100 index. Click any row to pin its sub-notes and molecules below.
+              {t("explore.wheel.rankHint")}
             </p>
             {rankedActive.length ? (
               <div style={{ display: "grid", gap: 10 }}>
@@ -421,7 +421,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                     >
                       <span className="ranked-family-label">
                         <FamilyGlyph familyId={p.familyId} size={15} />
-                        <span style={{ color: isFocused && fam ? fam.deep : "var(--ink)" }}>{p.name}</span>
+                        <span title={p.name} style={{ color: isFocused && fam ? fam.deep : "var(--ink)" }}>{p.name}</span>
                       </span>
                       <span className="ranked-family-track">
                         <span

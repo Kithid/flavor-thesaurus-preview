@@ -178,7 +178,7 @@ export function SensoryFalloffChart({
         </div>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" style={{ display: "block", marginTop: 8, height: "auto" }}>
-        <title>{`Time-intensity curve: onset ${formatSeconds(curve.onsetSeconds)}, peak ${formatSeconds(curve.peakSeconds)}, finish ${formatSeconds(curve.lingerSeconds)}`}</title>
+        <title>{t(locale, "charts.falloffSvgTitle", { onset: formatSeconds(curve.onsetSeconds), peak: formatSeconds(curve.peakSeconds), finish: formatSeconds(curve.lingerSeconds) })}</title>
         <defs>
           <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor={accent} stopOpacity={0.32} />
@@ -229,7 +229,7 @@ export function SensoryFalloffOverlay({ series, locale = DEFAULT_LOCALE }: { ser
       <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, color: INK }}>{t(locale, "charts.falloffOverlayTitle")}</h3>
       <p style={{ margin: "4px 0 0", fontSize: 13, color: INK_2 }}>{t(locale, "charts.falloffOverlaySubtitle")}</p>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" style={{ display: "block", marginTop: 8, height: "auto" }}>
-        <title>Overlay of sensory falloff curves</title>
+        <title>{t(locale, "charts.falloffOverlaySvgTitle")}</title>
         <Axes max={max} step={step} />
         {usable.map((s, i) => {
           const color = OVERLAY_COLORS[i % OVERLAY_COLORS.length];
