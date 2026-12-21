@@ -1,18 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { Fragment } from "react";
+import {
+  LOCALE_CODES,
+  LOCALE_NAMES,
+  SUPPORTED_LOCALES,
+  localePath,
+  stripLocalePrefix,
+  type Locale,
+} from "@/lib/i18n";
+import { useLocale, useLocaleHref, useT } from "./LocaleContext";
 import { SearchBar } from "./SearchBar";
 
-const LINKS = [
-  { href: "/search", label: "Search" },
-  { href: "/explore/network", label: "Network" },
-  { href: "/explore/wheel", label: "Wheel" },
-  { href: "/explore/matrix", label: "Matrix" },
-  { href: "/explore/compare", label: "Compare" },
-];
+const LINK_DEFS = [
+  { href: "/search", key: "nav.search" },
+  { href: "/explore/network", key: "nav.network" },
+  { href: "/explore/wheel", key: "nav.wheel" },
+  { href: "/explore/matrix", key: "nav.matrix" },
+  { href: "/explore/compare", key: "nav.compare" },
+] as const;
 
-const MOBILE_LINKS = LINKS.filter((link) => link.href !== "/search");
+const MOBILE_LINK_DEFS = LINK_DEFS.filter((link) => link.href !== "/search");
 
 const PETALS = [
   { angle: -90, color: "#B5532F" },
@@ -22,8 +32,6 @@ const PETALS = [
   { angle: 150, color: "#8E4A8C" },
   { angle: 210, color: "#A0643A" },
 ];
-
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function AromaWheelMark() {
   return (
@@ -71,25 +79,79 @@ function AromaWheelMark() {
   );
 }
 
+function LanguageSwitcher({
+  currentLocale,
+  pathWithoutLocale,
+  className,
+  showSeparators,
+}: {
+  currentLocale: Locale;
+  pathWithoutLocale: string;
+  className: string;
+  showSeparators: boolean;
+}) {
+  const router = useRouter();
+  const t = useT();
+
+  return (
+    <nav className={className} aria-label={t("nav.languageLabel")}>
+      {SUPPORTED_LOCALES.map((loc, idx) => {
+        const target = localePath(loc, pathWithoutLocale);
+        const isCurrent = loc === currentLocale;
+        return (
+          <Fragment key={loc}>
+            {showSeparators && idx > 0 ? (
+              <span className="lang-switch-sep" aria-hidden="true">
+                ·
+              </span>
+            ) : null}
+            <Link
+              href={target}
+              hrefLang={loc}
+              lang={loc}
+              title={LOCALE_NAMES[loc]}
+              aria-current={isCurrent ? "true" : undefined}
+              onClick={(e) => {
+                if (typeof window !== "undefined") {
+                  const qs = window.location.search || "";
+                  const hash = window.location.hash || "";
+                  if (qs || hash) {
+                    e.preventDefault();
+                    router.push(`${target}${qs}${hash}`);
+                  }
+                }
+              }}
+            >
+              {LOCALE_CODES[loc]}
+            </Link>
+          </Fragment>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function Masthead({ foodCount }: { foodCount?: number }) {
+  const locale = useLocale();
+  const t = useT();
+  const lhref = useLocaleHref();
   const rawPath = usePathname() ?? "";
-  const withoutBase =
-    BASE_PATH && rawPath.startsWith(BASE_PATH) ? rawPath.slice(BASE_PATH.length) : rawPath;
-  const normalized = withoutBase.replace(/\/$/, "") || "/";
-  const volumeLabel = `Vol. 1 · ${foodCount ?? "—"} foods & drinks`;
+  const { pathWithoutLocale } = stripLocalePrefix(rawPath);
+  const normalized = pathWithoutLocale.replace(/\/$/, "") || "/";
+  const volumeLabel = t("masthead.volume", { count: foodCount ?? "—" });
 
   return (
     <header className="masthead">
       <div className="masthead-shell">
         <div className="masthead-top">
-          <Link href="/" className="masthead-brand">
+          <Link href={lhref("/")} className="masthead-brand">
             <AromaWheelMark />
             <span className="masthead-brand-text">
               <span className="wordmark masthead-wordmark">
                 Aroma <em>Concordance</em>
               </span>
               <span className="masthead-subtitle-desktop">
-                FOODS · AROMA COMPOUNDS · SENSORY NOTES · TECHNIQUES
+                {t("brand.subtitle")}
               </span>
             </span>
           </Link>
@@ -99,44 +161,59 @@ export function Masthead({ foodCount }: { foodCount?: number }) {
             </div>
             <span className="issue-meta">{volumeLabel}</span>
             <Link
-              href="/search"
+              href={lhref("/search")}
               className="mast-search-link"
               aria-current={normalized === "/search" ? "page" : undefined}
             >
-              Search
+              {t("nav.search")}
             </Link>
           </div>
         </div>
         <div className="masthead-mobile-meta">
           <div className="masthead-subtitle-mobile">
-            <span>FOODS · AROMA COMPOUNDS</span>
-            <span>SENSORY NOTES · TECHNIQUES</span>
+            <span>{t("brand.subtitlePart1")}</span>
+            <span>{t("brand.subtitlePart2")}</span>
           </div>
-          <span className="masthead-volume-mobile">{volumeLabel}</span>
+          <div className="masthead-mobile-vol-row">
+            <span className="masthead-volume-mobile">{volumeLabel}</span>
+            <span className="lang-switch-sep" aria-hidden="true">·</span>
+            <LanguageSwitcher
+              currentLocale={locale}
+              pathWithoutLocale={pathWithoutLocale}
+              className="lang-switch-mobile"
+              showSeparators={false}
+            />
+          </div>
         </div>
         <div className="masthead-nav-row">
-          <nav className="nav" aria-label="Primary">
-            {LINKS.map((link) => (
+          <nav className="nav" aria-label={t("nav.primaryLabel")}>
+            {LINK_DEFS.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={lhref(link.href)}
                 aria-current={normalized === link.href ? "page" : undefined}
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             ))}
           </nav>
+          <LanguageSwitcher
+            currentLocale={locale}
+            pathWithoutLocale={pathWithoutLocale}
+            className="lang-switch"
+            showSeparators
+          />
         </div>
       </div>
-      <nav className="mobile-nav" aria-label="Mobile navigation">
+      <nav className="mobile-nav" aria-label={t("nav.mobileLabel")}>
         <div className="mobile-nav-inner">
-          {MOBILE_LINKS.map((link) => (
+          {MOBILE_LINK_DEFS.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={lhref(link.href)}
               aria-current={normalized === link.href ? "page" : undefined}
             >
-              {link.label}
+              {t(link.key)}
             </Link>
           ))}
         </div>

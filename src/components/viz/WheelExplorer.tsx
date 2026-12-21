@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiProfile, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import Link from "next/link";
+import { useLocale, useLocaleHref, useT } from "@/components/LocaleContext";
+import { localizedFamilyName } from "@/lib/localeOverlay";
 import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
 import type { FamilyScore } from "@/lib/types";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -91,6 +93,9 @@ function wrapCenterLabel(text: string): { lines: string[]; fontSize: number } {
 }
 
 export function WheelExplorer({ initialKind, initialId }: { initialKind?: string; initialId?: string }) {
+  const locale = useLocale();
+  const lhref = useLocaleHref();
+  const t = useT();
   const sp = useSearchParams();
   const spKind = sp.get("kind") ?? initialKind;
   const spId = sp.get("id") ?? initialId;
@@ -108,7 +113,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
     setPinned(null);
     setHover(null);
     if (IS_STATIC_EXPORT) {
-      const d = apiProfile(kind, id);
+      const d = apiProfile(kind, id, locale);
       if (d) {
         setProfile(d.profile);
         setEntity(d.entity);
@@ -125,7 +130,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
         setFoods(d.foods ?? []);
         setCompounds(d.compounds ?? []);
       });
-  }, [kind, id]);
+  }, [kind, id, locale]);
 
   const list = kind === "food" ? foods : compounds;
   const filtered = useMemo(
@@ -165,24 +170,24 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
         <button className="pill" aria-pressed={kind === "compound"} onClick={() => { setKind("compound"); setId("linalool"); }}>
           Compounds
         </button>
-        <input className="field" placeholder="Filter entries…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input className="field" placeholder={t("explore.wheel.filterPlaceholder")} value={query} onChange={(e) => setQuery(e.target.value)} />
         <select className="field" value={id} onChange={(e) => setId(e.target.value)}>
           {filtered.map((item) => (
             <option key={item.id} value={item.id}>{item.name}</option>
           ))}
         </select>
         {entity ? (
-          <Link className="btn btn-secondary" href={kind === "food" ? `/foods/${entity.id}` : `/compounds/${entity.id}`}>
+          <Link className="btn btn-secondary" href={lhref(kind === "food" ? `/foods/${entity.id}` : `/compounds/${entity.id}`)}>
             View full page
           </Link>
         ) : null}
       </div>
       <div className="editorial section" style={{ paddingTop: 40 }}>
-        <p className="kicker">Flavor wheel &amp; active profile</p>
+        <p className="kicker">{t("explore.wheel.heading")}</p>
         <h1 className="page-title">{entity?.name ?? id}</h1>
         <div className="grid-2" style={{ alignItems: "start" }}>
           <div className="wheel-wrap">
-            <svg viewBox="0 0 480 480" width="100%" role="img" aria-label={`Flavor wheel for ${entity?.name ?? id}`}>
+            <svg viewBox="-40 0 560 480" width="100%" role="img" aria-label={`Flavor wheel for ${entity?.name ?? id}`}>
               {/* Base dial plate */}
               <circle cx={CX} cy={CY} r={R_MAX} fill="#FFFDF9" stroke="#E4DCCF" strokeWidth={1} />
 
@@ -261,7 +266,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                     key={fid}
                     role="button"
                     tabIndex={0}
-                    aria-label={`${fam.name}: ${score100} out of 100`}
+                    aria-label={`${localizedFamilyName(fid, locale)}: ${score100} out of 100`}
                     style={{ cursor: "pointer", outline: "none" }}
                     onMouseEnter={() => setHover(fid)}
                     onMouseLeave={() => setHover(null)}
@@ -275,7 +280,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                       }
                     }}
                   >
-                    <title>{`${fam.name}: ${score100} / 100`}</title>
+                    <title>{`${localizedFamilyName(fid, locale)}: ${score100} / 100`}</title>
 
                     <path
                       d={fullTrackPath}
@@ -341,7 +346,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                       fill={isFocused ? fam.deep : score > 0 ? "#2A211C" : "#6F6458"}
                       opacity={isDimmed ? 0.45 : score > 0 || isFocused ? 1 : 0.72}
                     >
-                      {fam.name.split(" ")[0]}
+                      {localizedFamilyName(fid, locale).split(" ")[0]}
                     </text>
                   </g>
                 );
@@ -353,7 +358,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                 x={CX}
                 y={CY}
                 textAnchor="middle"
-                fontFamily="Fraunces, serif"
+                fontFamily="var(--font-display)"
                 fontSize={centerLabel.fontSize}
                 fontWeight={500}
                 fill="#2A211C"
@@ -373,7 +378,7 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
 
             {tipFamily ? (
               <p className="radar-tip">
-                <strong style={{ color: tipFamily.deep }}>{tipFamily.name}</strong>
+                <strong style={{ color: tipFamily.deep }}>{focusedId ? localizedFamilyName(focusedId, locale) : tipFamily.name}</strong>
                 {" — "}
                 <span className="tnum">{tipScore} / 100</span>
                 {pinned === focusedId ? " (pinned · click again to unpin)" : " · click wedge to pin"}
@@ -389,8 +394,8 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
           <div className="card" style={{ padding: 20 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
               <div>
-                <p className="kicker" style={{ margin: 0 }}>Top active families</p>
-                <h2 style={{ margin: "4px 0 6px", fontSize: 24 }}>Dominant sensory registers</h2>
+                <p className="kicker" style={{ margin: 0 }}>{t("explore.wheel.topActiveFamilies")}</p>
+                <h2 style={{ margin: "4px 0 6px", fontSize: 24 }}>{t("explore.wheel.dominantRegisters")}</h2>
               </div>
               <span className="tnum" style={{ fontSize: 12.5, color: "var(--ink-3)", whiteSpace: "nowrap" }}>
                 {rankedActive.length} of 15 active
@@ -433,11 +438,11 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
                 })}
               </div>
             ) : (
-              <p style={{ color: "var(--ink-3)", margin: 0 }}>No active flavor families recorded for this entry.</p>
+              <p style={{ color: "var(--ink-3)", margin: 0 }}>{t("explore.wheel.noActiveFamilies")}</p>
             )}
             {absentCount > 0 ? (
               <p style={{ fontSize: 12.5, color: "var(--ink-3)", margin: "16px 0 0", borderTop: "1px solid var(--hairline)", paddingTop: 12 }}>
-                {absentCount} other {absentCount === 1 ? "family scores" : "families score"} 0 (recessed on the wheel).
+                {absentCount === 1 ? t("explore.wheel.absentSingular") : t("explore.wheel.absentPlural", { count: absentCount })}
               </p>
             ) : null}
           </div>
@@ -450,23 +455,23 @@ export function WheelExplorer({ initialKind, initialId }: { initialKind?: string
               <h2 style={{ margin: 0 }}>{active.name}</h2>
               <span className="tnum">{Math.round(active.score * 100)}</span>
             </div>
-            <p className="score-caption">This 0–100 score is a relative qualitative index, not a concentration or ppm measurement.</p>
+            <p className="score-caption">{t("explore.wheel.scoreCaption")}</p>
             {active.notes.length ? (
               <>
-                <p className="kicker" style={{ marginTop: 16 }}>Sub-notes</p>
+                <p className="kicker" style={{ marginTop: 16 }}>{t("explore.wheel.subNotes")}</p>
                 <div className="filters">
                   {active.notes.map((n) => (
-                    <Link key={n.id} href={`/notes/${n.id}`} className="pill">{n.name}</Link>
+                    <Link key={n.id} href={lhref(`/notes/${n.id}`)} className="pill">{n.name}</Link>
                   ))}
                 </div>
               </>
             ) : null}
             {active.compounds.length ? (
               <>
-                <p className="kicker">Contributing compounds</p>
+                <p className="kicker">{t("explore.wheel.contributingCompounds")}</p>
                 <div className="filters">
                   {active.compounds.map((c) => (
-                    <Link key={c.id} href={`/compounds/${c.id}`} className="chip chip-mono">
+                    <Link key={c.id} href={lhref(`/compounds/${c.id}`)} className="chip chip-mono">
                       {c.name} <Formula value={c.formula} />
                     </Link>
                   ))}

@@ -1,32 +1,34 @@
 import Link from "next/link";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
+import { t } from "@/lib/localeOverlay";
 
 const FOOTER_PETALS = [
   { angle: -90, color: "#E07A52" },
-  { angle: -30, color: "#E8B04A" },
-  { angle: 30, color: "#93BC7E" },
-  { angle: 90, color: "#7FB0AA" },
-  { angle: 150, color: "#B97DB7" },
-  { angle: 210, color: "#C98F62" },
+  { angle: -30, color: "#E5B454" },
+  { angle: 30, color: "#89B775" },
+  { angle: 90, color: "#73ADA7" },
+  { angle: 150, color: "#B878B6" },
+  { angle: 210, color: "#C48A5E" },
 ];
 
 function FooterAromaWheel() {
   return (
     <svg
-      className="footer-wheel"
+      className="footer-wheel-mark"
       viewBox="0 0 72 72"
-      width="72"
-      height="72"
+      width="44"
+      height="44"
       aria-hidden="true"
       focusable="false"
     >
       <circle
         cx="36"
         cy="36"
-        r="34.56"
+        r="34"
         fill="none"
-        stroke="rgba(250,247,242,.35)"
-        strokeWidth="0.9"
-        strokeDasharray="3.2 2.56"
+        stroke="rgba(250, 247, 242, 0.25)"
+        strokeWidth="1.05"
+        strokeDasharray="3.2 2.4"
       />
       {FOOTER_PETALS.map(({ angle, color }) => (
         <g key={angle} transform={`translate(36,36) rotate(${angle})`}>
@@ -55,7 +57,7 @@ function FooterAromaWheel() {
   );
 }
 
-export function Footer() {
+export function Footer({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
   return (
     <footer className="footer">
       <div className="editorial footer-inner">
@@ -64,22 +66,21 @@ export function Footer() {
           Aroma <em>Concordance</em>
         </p>
         <p className="footer-subtitle">
-          <span>FOODS · AROMA COMPOUNDS</span>
+          <span>{t(locale, "brand.subtitlePart1")}</span>
           <span className="footer-subtitle-sep" aria-hidden="true"> · </span>
-          <span>SENSORY NOTES · TECHNIQUES</span>
+          <span>{t(locale, "brand.subtitlePart2")}</span>
         </p>
-        <p className="footer-desc">
-          A public field guide to culinary aroma. Chemical identifiers are verified against PubChem;
-          pairing notes distinguish harmonic, contrasting, and bridge relationships.
-        </p>
+        <p className="footer-desc">{t(locale, "footer.description")}</p>
         <div className="rule" />
-        <nav className="footer-links" aria-label="Footer navigation">
-          <Link href="/foods">Foods</Link>
-          <Link href="/compounds">Compounds</Link>
-          <Link href="/notes">Flavor notes</Link>
-          <Link href="/techniques">Techniques</Link>
-          <Link href="/search">Search</Link>
-          {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? <Link href="/admin">Admin</Link> : null}
+        <nav className="footer-links" aria-label={t(locale, "nav.footerLabel")}>
+          <Link href={localePath(locale, "/foods")}>{t(locale, "nav.foods")}</Link>
+          <Link href={localePath(locale, "/compounds")}>{t(locale, "nav.compounds")}</Link>
+          <Link href={localePath(locale, "/notes")}>{t(locale, "nav.notes")}</Link>
+          <Link href={localePath(locale, "/techniques")}>{t(locale, "nav.techniques")}</Link>
+          <Link href={localePath(locale, "/search")}>{t(locale, "nav.search")}</Link>
+          {process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1" ? (
+            <Link href={localePath(locale, "/admin")}>{t(locale, "nav.admin")}</Link>
+          ) : null}
         </nav>
       </div>
     </footer>

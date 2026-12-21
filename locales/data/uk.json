@@ -1,0 +1,4700 @@
+{
+  "$schema": "../schema/data-overlay.schema.json",
+  "schemaVersion": "1.0",
+  "locale": "uk",
+  "baseDatasetVersion": "1.4.1",
+  "hashAlgorithm": "sha1",
+  "wave": 1,
+  "taxonomies": {
+    "allergens": {
+      "gluten": {
+        "text": "Глютен",
+        "srcHash": "90f42d4e79f79d048403c179404cb690f51419de",
+        "status": "draft"
+      },
+      "crustaceans": {
+        "text": "Ракоподібні",
+        "srcHash": "a362ca5110a826240ccfc0c3972b4405b33e5471",
+        "status": "draft"
+      },
+      "eggs": {
+        "text": "Яйця",
+        "srcHash": "2d52658f23e1d93c3a6144473bb460de077de071",
+        "status": "draft"
+      },
+      "fish": {
+        "text": "Риба",
+        "srcHash": "3030e8ec7633ec1a524bb246aee7dbda6fb3e4bc",
+        "status": "draft"
+      },
+      "peanuts": {
+        "text": "Арахіс",
+        "srcHash": "039109b05909616221fa67bdb1eb17cbff762b84",
+        "status": "draft"
+      },
+      "soybeans": {
+        "text": "Соя",
+        "srcHash": "ba40f0bc40b813ba5866c81eac6ef8d3ae9824cd",
+        "status": "draft"
+      },
+      "milk": {
+        "text": "Молоко",
+        "srcHash": "f2f4decd56d814d6a535fcf190ee0011a4ac223d",
+        "status": "draft"
+      },
+      "nuts": {
+        "text": "Горіхи",
+        "srcHash": "6f2c6e21b436a4b109ad02c01641bc33a9fb4504",
+        "status": "draft"
+      },
+      "celery": {
+        "text": "Селера",
+        "srcHash": "5e66f5dcada08cd27c050f2114330be919acb3af",
+        "status": "draft"
+      },
+      "mustard": {
+        "text": "Гірчиця",
+        "srcHash": "931e8d8cc7286798b1633cc33805cf51193e14f9",
+        "status": "draft"
+      },
+      "sesame": {
+        "text": "Кунжут",
+        "srcHash": "4a371f0dfb3139f8070516f3e534746b0ad8cdf8",
+        "status": "draft"
+      },
+      "sulphites": {
+        "text": "Сульфіти",
+        "srcHash": "3c85531f02b029fbb81d93b1f5d86ff3dc34edf0",
+        "status": "draft"
+      },
+      "lupin": {
+        "text": "Люпин",
+        "srcHash": "8f69f598c271d48bc3bab173ba65156210cf5959",
+        "status": "draft"
+      },
+      "molluscs": {
+        "text": "Молюски",
+        "srcHash": "a9d0ca1398b583f98043bf80360736b0508bf2a2",
+        "status": "draft"
+      }
+    },
+    "dietaryTags": {
+      "vegan": {
+        "text": "Веганське",
+        "srcHash": "f50322ad183cfb22e350855e2129cba22153071c",
+        "status": "draft"
+      },
+      "vegetarian": {
+        "text": "Вегетаріанське",
+        "srcHash": "599271d9491b1c317fd3d625f2a37a45361aaab8",
+        "status": "draft"
+      },
+      "gluten-free": {
+        "text": "Без глютену",
+        "srcHash": "9ce60bdc57674f021794b43a90218c283e49e661",
+        "status": "draft"
+      },
+      "alcohol-free": {
+        "text": "Безалкогольне",
+        "srcHash": "bd308385fe7c199d7b1a785adbea03f91e161f3e",
+        "status": "draft"
+      }
+    },
+    "foodCategories": {
+      "Fruits": {
+        "text": "Фрукти та ягоди",
+        "srcHash": "cb05f92ab14b45af61d8e23f90fe5584007ec130",
+        "status": "draft"
+      },
+      "Vegetables": {
+        "text": "Овочі",
+        "srcHash": "2a4dba76ead08154f3a1eb6cb751962208044fa9",
+        "status": "draft"
+      },
+      "Herbs": {
+        "text": "Трави",
+        "srcHash": "bd629b84235b2a195d822979153731f7410f4671",
+        "status": "draft"
+      },
+      "Spices": {
+        "text": "Прянощі",
+        "srcHash": "d4dcbb3f4af5cfc86586c25426a3a0d6880b947b",
+        "status": "draft"
+      },
+      "Dairy & Eggs": {
+        "text": "Молочні продукти та яйця",
+        "srcHash": "3b8459c7bc2ae8dbc23d5238278413af3ee403bf",
+        "status": "draft"
+      },
+      "Meats & Seafood": {
+        "text": "М’ясо та морепродукти",
+        "srcHash": "44b201ee64faf44da65befad152c856a5c2010fe",
+        "status": "draft"
+      },
+      "Nuts & Seeds": {
+        "text": "Горіхи та насіння",
+        "srcHash": "312c3fe82f1af49615e3fceede0994e6afe962f5",
+        "status": "draft"
+      },
+      "Grains & Legumes": {
+        "text": "Зернові та бобові",
+        "srcHash": "cc002ec5aee29270ab5425ea7cd3f2ec581a2b50",
+        "status": "draft"
+      },
+      "Fermented & Condiments": {
+        "text": "Ферментовані продукти та приправи",
+        "srcHash": "e0ad4f38d1b334996d37fdfaed0a94ca4f356dd2",
+        "status": "draft"
+      },
+      "Sweets & Chocolates": {
+        "text": "Солодощі та шоколад",
+        "srcHash": "569f1e56913b8607e58287277d6663a402369d11",
+        "status": "draft"
+      },
+      "Non-Alcoholic Beverages": {
+        "text": "Безалкогольні напої",
+        "srcHash": "223c01c8ce8dbd255c2b764ad8fa15b373ac8637",
+        "status": "draft"
+      },
+      "Spirits & Liqueurs": {
+        "text": "Міцні напої та лікери",
+        "srcHash": "5ed274122ac9532e7e5ea0a16ca285d75dec9596",
+        "status": "draft"
+      },
+      "Wine": {
+        "text": "Вино",
+        "srcHash": "80ed1492c7690df12e90d25c2cfc90a7125c86d1",
+        "status": "draft"
+      },
+      "Oils & Fats": {
+        "text": "Олії та жири",
+        "srcHash": "bf5c48c19fda6ffa25994a0857da37def2886681",
+        "status": "draft"
+      },
+      "Beer": {
+        "text": "Пиво",
+        "srcHash": "6a9d220b874dd2322d5e3e5666e7dde03ca51bcf",
+        "status": "draft"
+      }
+    },
+    "foodSubcategories": {
+      "Berries": {
+        "text": "Ягоди",
+        "srcHash": "0ce86084786174d9fe059d223b6b3955fc5a976d",
+        "status": "draft"
+      },
+      "Citrus": {
+        "text": "Цитрусові",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      },
+      "Orchard Fruit": {
+        "text": "Садові фрукти",
+        "srcHash": "d44730baf74125750cb5e4b575d208095b22835b",
+        "status": "draft"
+      },
+      "Stone Fruit": {
+        "text": "Кісточкові фрукти",
+        "srcHash": "c4c3bf0fb2f5f32ebde5379e9d6147050ed2d27e",
+        "status": "draft"
+      },
+      "Tropical": {
+        "text": "Тропічні",
+        "srcHash": "e2c6952dfb0aa2f79d41284d69953c1f84b12c14",
+        "status": "draft"
+      },
+      "Melons": {
+        "text": "Баштанні",
+        "srcHash": "7205855ab3c54366d0c77afa6a107807d674354c",
+        "status": "draft"
+      },
+      "Mediterranean Fruit": {
+        "text": "Середземноморські фрукти",
+        "srcHash": "86544780164f59dd0df92ee98bfb995b21baaddb",
+        "status": "draft"
+      },
+      "Nightshades": {
+        "text": "Пасльонові",
+        "srcHash": "8ddd0d7938503ea8cda942e4a40da2099a065a4b",
+        "status": "draft"
+      },
+      "Alliums": {
+        "text": "Цибулеві",
+        "srcHash": "d7cd02758ab91857a35cea76ca69c39112249191",
+        "status": "draft"
+      },
+      "Roots": {
+        "text": "Коренеплоди",
+        "srcHash": "4d78ec7d11785b1a4e09dcd627cb5ba543db6c8b",
+        "status": "draft"
+      },
+      "Fungi": {
+        "text": "Гриби",
+        "srcHash": "73be16d6b27a87513f7a44fcb8ac6428680451d2",
+        "status": "draft"
+      },
+      "Tubers": {
+        "text": "Бульбоплоди",
+        "srcHash": "4c720df4ee9dc5619e1acb7595ff10c37117afa4",
+        "status": "draft"
+      },
+      "Aromatic Vegetables": {
+        "text": "Ароматні овочі",
+        "srcHash": "3b5ab07e8bdc7bcbff83ff1a0c7292c805fa38ed",
+        "status": "draft"
+      },
+      "Gourds": {
+        "text": "Гарбузові",
+        "srcHash": "93a0efd473e87cfd3ec017998188a0dbd3e99be9",
+        "status": "draft"
+      },
+      "Grains & Vegetables": {
+        "text": "Зернові та овочі",
+        "srcHash": "58048bd63934a661b8e907848767c0a50643d328",
+        "status": "draft"
+      },
+      "Shoots": {
+        "text": "Пагони",
+        "srcHash": "5aa3fa7bced851dd4e3a565b96edd828249de070",
+        "status": "draft"
+      },
+      "Soft Herbs": {
+        "text": "Ніжні трави",
+        "srcHash": "47c1974848536154535763d5767f0d17fe346dcd",
+        "status": "draft"
+      },
+      "Woody Herbs": {
+        "text": "Деревні трави",
+        "srcHash": "76cdf6705907a7999a87ead7d2dbc4bf1cb26e88",
+        "status": "draft"
+      },
+      "Aromatic Stalks": {
+        "text": "Ароматні стебла",
+        "srcHash": "578823b809ee435f8dff624da3c9e222260154eb",
+        "status": "draft"
+      },
+      "Peppercorns": {
+        "text": "Перець горошком",
+        "srcHash": "0e7659291def7f882fc859e66f39a90d90726fc8",
+        "status": "draft"
+      },
+      "Warm Spices": {
+        "text": "Теплі прянощі",
+        "srcHash": "559a74dd46933bf2482495379170ad1be9591219",
+        "status": "draft"
+      },
+      "Aromatic Pods": {
+        "text": "Ароматні стручки",
+        "srcHash": "899317776144d5da5d789061c2d11257c83aa916",
+        "status": "draft"
+      },
+      "Earthy Spices": {
+        "text": "Землисті прянощі",
+        "srcHash": "960cc7466463e5b9e8f22e61155d593a08886554",
+        "status": "draft"
+      },
+      "Anise Spices": {
+        "text": "Анісові прянощі",
+        "srcHash": "4c5a60968a8351a39f427408931cb817ab6630b0",
+        "status": "draft"
+      },
+      "Floral Spices": {
+        "text": "Квіткові прянощі",
+        "srcHash": "31a36ebcc864e43fbb7db5a49bfc2ae4ce067603",
+        "status": "draft"
+      },
+      "Rhizomes": {
+        "text": "Кореневища",
+        "srcHash": "ac4126551842a7801557d3532e5025f661a24d0c",
+        "status": "draft"
+      },
+      "Capsicums": {
+        "text": "Перці роду Capsicum",
+        "srcHash": "14e2b584fc23ea8525a6891bca138c016ea31ffe",
+        "status": "draft"
+      },
+      "Pungent Seeds": {
+        "text": "Пекуче насіння",
+        "srcHash": "6c0236bb5883ca5133c6da50c71026de39382580",
+        "status": "draft"
+      },
+      "Aromatic Seeds": {
+        "text": "Ароматне насіння",
+        "srcHash": "c77c6d2ddfb69504d7d17228b4ee9afa4a551249",
+        "status": "draft"
+      },
+      "Fats & Cream": {
+        "text": "Жири та вершки",
+        "srcHash": "9b50c459cb7ffba582cb54f94fde4cf64a592597",
+        "status": "draft"
+      },
+      "Aged Cheeses": {
+        "text": "Витримані сири",
+        "srcHash": "65b186abf69f8fcdf493525c5d2a9ec5c34f2e71",
+        "status": "draft"
+      },
+      "Mold-Ripened Cheeses": {
+        "text": "Сири з пліснявою",
+        "srcHash": "03853386357a8ab407479220677888b3b207f2ac",
+        "status": "draft"
+      },
+      "Fresh Cheeses": {
+        "text": "Свіжі сири",
+        "srcHash": "2039f13aae1a08b1ee68c0e2b428d31114ad35d1",
+        "status": "draft"
+      },
+      "Brined Cheeses": {
+        "text": "Розсільні сири",
+        "srcHash": "d7ea397e7ea38c5d17dd9cf6db4d07616ff619d4",
+        "status": "draft"
+      },
+      "Red Meat": {
+        "text": "Червоне м’ясо",
+        "srcHash": "bf5309cc2688b2b1154f2656958a33551253c02b",
+        "status": "draft"
+      },
+      "Cured Meats": {
+        "text": "В’ялене м’ясо",
+        "srcHash": "dabc871ccf2ee0eb209363f33bf37abb129a4054",
+        "status": "draft"
+      },
+      "Fatty Fish": {
+        "text": "Жирна риба",
+        "srcHash": "451a69a6e891dc4f5888affe8c5f1f8be1263286",
+        "status": "draft"
+      },
+      "Shellfish": {
+        "text": "Молюски та ракоподібні",
+        "srcHash": "55e801fff310f8a7ab3db910bc7690dd5d9e66f7",
+        "status": "draft"
+      },
+      "Cured Fish": {
+        "text": "Солона риба",
+        "srcHash": "073bff0c0dbd941c76499e2a4782d42afceb402a",
+        "status": "draft"
+      },
+      "Poultry": {
+        "text": "Птиця",
+        "srcHash": "f14d50cf8e7beabf568f0cbdecc954f695f49a92",
+        "status": "draft"
+      },
+      "Tree Nuts": {
+        "text": "Деревні горіхи",
+        "srcHash": "14f1da5ef427fdb5f28735e4a90c7d8509ab2b9f",
+        "status": "draft"
+      },
+      "Legume Nuts": {
+        "text": "Бобові «горіхи»",
+        "srcHash": "6a047357dfde8afc2fdd8a5921d652ce452baba6",
+        "status": "draft"
+      },
+      "Seeds": {
+        "text": "Насіння",
+        "srcHash": "505d6a6ad497585f79a1117cc14ae425515cf832",
+        "status": "draft"
+      },
+      "Tropical Nuts": {
+        "text": "Тропічні горіхи",
+        "srcHash": "79cb202437123af5a589090ec6680f96008f806e",
+        "status": "draft"
+      },
+      "Aromatic Grains": {
+        "text": "Ароматні крупи",
+        "srcHash": "c27763006061070a757e28a144312fb095db7ca9",
+        "status": "draft"
+      },
+      "Breads": {
+        "text": "Хліб",
+        "srcHash": "e338534b7e15ac070bcc7100ca5c5a09935a557d",
+        "status": "draft"
+      },
+      "Whole Grains": {
+        "text": "Цільні зерна",
+        "srcHash": "b166b8d7dd07f54d3155e492786b8231adcaa82b",
+        "status": "draft"
+      },
+      "Legumes": {
+        "text": "Бобові",
+        "srcHash": "afc25b55d0481d7e6bc7fbe50791d54ac70ed4b1",
+        "status": "draft"
+      },
+      "Fermented Sauces": {
+        "text": "Ферментовані соуси",
+        "srcHash": "9b5ea7968bb00cd235fe7936e3cb590c33d675f2",
+        "status": "draft"
+      },
+      "Fermented Pastes": {
+        "text": "Ферментовані пасти",
+        "srcHash": "544c6a633a6a9439ebcc05c615bf42a0637640ba",
+        "status": "draft"
+      },
+      "Vinegars": {
+        "text": "Оцти",
+        "srcHash": "9d3626412c000fb05712fe4ded1fb844ba6555ab",
+        "status": "draft"
+      },
+      "Fermented Vegetables": {
+        "text": "Ферментовані овочі",
+        "srcHash": "c4e330aeec433bb42d0b1158b59bb2f425e0cdc7",
+        "status": "draft"
+      },
+      "Pickled Buds": {
+        "text": "Мариновані бутони",
+        "srcHash": "08e79e5aad6d8f14001d706bf1eb5a28989dec8c",
+        "status": "draft"
+      },
+      "Cacao": {
+        "text": "Какао",
+        "srcHash": "e0abdd9fcc439c92833d7d8338d7026435d1f819",
+        "status": "draft"
+      },
+      "Syrups": {
+        "text": "Сиропи",
+        "srcHash": "ec46da168d03b3b0ae4bc566e2607075e599661a",
+        "status": "draft"
+      },
+      "Sweeteners": {
+        "text": "Підсолоджувачі",
+        "srcHash": "3730264a96a5aaf64a4d79f4b5157703266af94a",
+        "status": "draft"
+      },
+      "Confections": {
+        "text": "Кондитерські вироби",
+        "srcHash": "e827473fc029fe713efdc3a9608b9f3c0b9cca83",
+        "status": "draft"
+      },
+      "Caffeinated": {
+        "text": "З кофеїном",
+        "srcHash": "66d3c39d4e9d04199239b428ce9a1d114802933d",
+        "status": "draft"
+      },
+      "Teas": {
+        "text": "Чаї",
+        "srcHash": "9db0ebdba8069d544498bbf3af13b25877db3125",
+        "status": "draft"
+      },
+      "Loose-Leaf Green Tea": {
+        "text": "Листовий зелений чай",
+        "srcHash": "2cda4e6ea3550152157a943b5277ebf1695d57ec",
+        "status": "draft"
+      },
+      "Spirits": {
+        "text": "Міцні напої",
+        "srcHash": "4c654c86edc249017bb5c45eba8de04e060a9d79",
+        "status": "draft"
+      },
+      "Rice Wine (Sake)": {
+        "text": "Рисове вино (саке)",
+        "srcHash": "eb09cd2efaf9e8c632627136229fbe6249456365",
+        "status": "draft"
+      },
+      "Plant Oils": {
+        "text": "Рослинні олії",
+        "srcHash": "08caa28acc359e6587dc137d205ea2093ff51b7f",
+        "status": "draft"
+      },
+      "Nut & Seed Oils": {
+        "text": "Олії з горіхів і насіння",
+        "srcHash": "8eeaa500c12818b60b6e10bc36965be581691a32",
+        "status": "draft"
+      },
+      "Dairy Fats": {
+        "text": "Молочні жири",
+        "srcHash": "ee828a1aad9aeebf761e244475c06f82501ed1f9",
+        "status": "draft"
+      },
+      "White Wine": {
+        "text": "Біле вино",
+        "srcHash": "778fd72e9e563ed2f7c8cfeb08a1ef5825f0cd4a",
+        "status": "draft"
+      },
+      "Red Wine": {
+        "text": "Червоне вино",
+        "srcHash": "c3541d02e497d85b7b3bbc6cfed0eaf6423766ba",
+        "status": "draft"
+      },
+      "Sparkling Wine": {
+        "text": "Ігристе вино",
+        "srcHash": "805a68b11512ec296820045793c0f0855ef5bf71",
+        "status": "draft"
+      },
+      "Rosé Wine": {
+        "text": "Рожеве вино",
+        "srcHash": "b5a6b22a2d3afdd25620e73cb3ce25c51ee6e545",
+        "status": "draft"
+      },
+      "Fortified Wine": {
+        "text": "Кріплене вино",
+        "srcHash": "cd663efef7741509553649afb97d8c1dbf5e374b",
+        "status": "draft"
+      },
+      "Hop-Forward Ale": {
+        "text": "Хмельовий ель",
+        "srcHash": "d86400aec5f49f1dec018c892014a118bb070d82",
+        "status": "draft"
+      },
+      "Pale Lager": {
+        "text": "Світлий лагер",
+        "srcHash": "53b946e8157f13fe15fe7bd23a770b5d244794ee",
+        "status": "draft"
+      },
+      "Wheat Beer": {
+        "text": "Пшеничне пиво",
+        "srcHash": "afeba8af70da0c9276b54e97e1cedd688f7b5fb1",
+        "status": "draft"
+      },
+      "Dark Ale": {
+        "text": "Темний ель",
+        "srcHash": "3d5efb891c8aa57c8189b280c9488cd9117e2943",
+        "status": "draft"
+      },
+      "Abbey Ale": {
+        "text": "Абатський ель",
+        "srcHash": "74540649a2568d3cf62fec9d453650b9a4ee84c7",
+        "status": "draft"
+      },
+      "Spontaneous Sour Ale": {
+        "text": "Кислий ель спонтанного бродіння",
+        "srcHash": "365e5e6f1c1bfa29076bda03bdab90910f3f40c9",
+        "status": "draft"
+      },
+      "Botanical Spirit": {
+        "text": "Ботанічний дистилят",
+        "srcHash": "39741b6db5318a9e79954f5a3ed8b78cd379e9f2",
+        "status": "draft"
+      },
+      "Agave Spirit": {
+        "text": "Дистилят агави",
+        "srcHash": "5c87365192ec73bbac3ee84c900e2e3a62b035e9",
+        "status": "draft"
+      },
+      "Bitter Liqueur": {
+        "text": "Гіркий лікер",
+        "srcHash": "780a62b8ed9a9b917cbe9473f8720e1ecbd11bdf",
+        "status": "draft"
+      },
+      "Aromatized Wine": {
+        "text": "Ароматизоване вино",
+        "srcHash": "07e99889653b54f44e805cffc22048b779104d80",
+        "status": "draft"
+      },
+      "Single Malt Whisky": {
+        "text": "Односолодове віскі",
+        "srcHash": "64f169e0b29b885f80bdb7148084193d3f3c9ce1",
+        "status": "draft"
+      },
+      "Cane Spirit": {
+        "text": "Дистилят цукрової тростини",
+        "srcHash": "7cf91d5fb76e37643ebbc6b6ef9a17513fc6337c",
+        "status": "draft"
+      },
+      "Powdered Green Tea": {
+        "text": "Порошковий зелений чай",
+        "srcHash": "d63fdd87c37f1b133f656806ece6ef794f7a166a",
+        "status": "draft"
+      },
+      "Cold-Extracted Coffee": {
+        "text": "Кава холодної екстракції",
+        "srcHash": "06dd5a97684f62559b32e4bd9072875b75e634b4",
+        "status": "draft"
+      },
+      "Scented Black Tea": {
+        "text": "Ароматизований чорний чай",
+        "srcHash": "7db75fde3a1777a9ccd9c5d96056ec1768f23f56",
+        "status": "draft"
+      },
+      "Fermented Tea": {
+        "text": "Ферментований чай",
+        "srcHash": "52c3b94c44bf6de37a8332cdb8449571c9a41298",
+        "status": "draft"
+      },
+      "Botanical Mixer": {
+        "text": "Ботанічний міксер",
+        "srcHash": "fda03d5c9850acb728ae4f75f9460b6a799cdd21",
+        "status": "draft"
+      },
+      "Unripe Grape Juice": {
+        "text": "Сік недостиглого винограду",
+        "srcHash": "113c14e5080e5777df1d5dd8fb9eea383790e329",
+        "status": "draft"
+      },
+      "Capsicum & Smoke": {
+        "text": "Перець і дим",
+        "srcHash": "abd55facb0aa59c2e88ff1e66fdcada4d4927fbb",
+        "status": "draft"
+      },
+      "Tropical & Tart": {
+        "text": "Тропічне та кисле",
+        "srcHash": "780678179f937801d7132feb681e6951d03eeb9a",
+        "status": "draft"
+      },
+      "Tart & Berry Spices": {
+        "text": "Кислі та ягідні прянощі",
+        "srcHash": "07514be028543604ca4015ccf61dbf4c4028dd80",
+        "status": "draft"
+      },
+      "Bitters & Modifiers": {
+        "text": "Біттери та модифікатори",
+        "srcHash": "842c368f952da59111eb7867b2b00ec0d8bc9d5e",
+        "status": "draft"
+      },
+      "Edible Flowers": {
+        "text": "Їстівні квіти",
+        "srcHash": "5f5f1a2f0fc38d66fe94fc5e4595b8481329ca2d",
+        "status": "draft"
+      },
+      "American Whiskey": {
+        "text": "Американське віскі",
+        "srcHash": "747bc9e1d178718940a6ecbc108a2d38bca78c25",
+        "status": "draft"
+      },
+      "Brandy": {
+        "text": "Бренді",
+        "srcHash": "730edbfe54bf825afd2da01786c71f0c1164b212",
+        "status": "draft"
+      },
+      "Citrus Liqueur": {
+        "text": "Цитрусовий лікер",
+        "srcHash": "1ba96c5ca465e8d0ac998eeb5cb93999eafc38c0",
+        "status": "draft"
+      },
+      "Cocktail Syrups": {
+        "text": "Коктейльні сиропи",
+        "srcHash": "c06839bbbb9ebd608490c64af62ddd64fec42faf",
+        "status": "draft"
+      },
+      "Fruit Liqueur": {
+        "text": "Фруктовий лікер",
+        "srcHash": "402f429a8cde915b77800789e92a48d0980638b6",
+        "status": "draft"
+      },
+      "Dessert Wine": {
+        "text": "Десертне вино",
+        "srcHash": "424b01d8e76cd7a5bf071787519e033b6e30968e",
+        "status": "draft"
+      },
+      "Eggs": {
+        "text": "Яйця",
+        "srcHash": "2d52658f23e1d93c3a6144473bb460de077de071",
+        "status": "draft"
+      },
+      "Cultured Cream": {
+        "text": "Сквашені вершки",
+        "srcHash": "56a84c2f524de1039ac3e43b049965f1d55e1cbe",
+        "status": "draft"
+      },
+      "Cultured Dairy": {
+        "text": "Кисломолочні продукти",
+        "srcHash": "1009a62c15be5b1223914d93eeed5eddc0bcad3d",
+        "status": "draft"
+      },
+      "Poultry & Game": {
+        "text": "Птиця та дичина",
+        "srcHash": "acb0ae0f789cb63bcb3f2c22bc3f7b07ab85fe29",
+        "status": "draft"
+      },
+      "Lean Fish": {
+        "text": "Нежирна риба",
+        "srcHash": "8c37eacbdfa67903f7488a53ee19cf41f78848d9",
+        "status": "draft"
+      },
+      "Soy Proteins": {
+        "text": "Соєві білки",
+        "srcHash": "d86b6806b86c675addf843c28f31326064acb50f",
+        "status": "draft"
+      },
+      "Cooking Wines & Vinegars": {
+        "text": "Кулінарні вина та оцти",
+        "srcHash": "424b2bd3144912ca51c60c164c8400eb111b4630",
+        "status": "draft"
+      },
+      "Condiments": {
+        "text": "Приправи",
+        "srcHash": "821f0831970851957d5597f287f68bc4eaf477d4",
+        "status": "draft"
+      }
+    },
+    "flavorFamilies": {
+      "floral": {
+        "text": "Квітковий",
+        "srcHash": "cecd9ef83e213689be0fe51b77a60db2f109ad37",
+        "status": "draft"
+      },
+      "citrus": {
+        "text": "Цитрусовий",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      },
+      "fruity": {
+        "text": "Фруктовий",
+        "srcHash": "df65725fda02661dbc91121940937a2fe836e082",
+        "status": "draft"
+      },
+      "green-vegetal": {
+        "text": "Зелений і рослинний",
+        "srcHash": "24b52645fb0f6cc74d5755a33c98179f24acd653",
+        "status": "draft"
+      },
+      "herbal": {
+        "text": "Трав’янистий",
+        "srcHash": "f56f84ee76fbed392e30404f4b53a500af37b10d",
+        "status": "draft"
+      },
+      "spicy": {
+        "text": "Пряний",
+        "srcHash": "8a59efd58ac43b86c9e176ada1222b49208585a2",
+        "status": "draft"
+      },
+      "woody-resinous": {
+        "text": "Деревний і смолистий",
+        "srcHash": "9d2ac3d6f071e2394fcb88692dd3e633c2b83275",
+        "status": "draft"
+      },
+      "roasted-toasty": {
+        "text": "Смажений і підсмажений",
+        "srcHash": "b6f39a0c7628758cbe235d5852171b712ec8c39d",
+        "status": "draft"
+      },
+      "earthy-musty": {
+        "text": "Землистий і затхлий",
+        "srcHash": "c552a934dc9d489f37b24c8957577b635276a73e",
+        "status": "draft"
+      },
+      "sweet-caramel": {
+        "text": "Солодкий і карамельний",
+        "srcHash": "87d885161f683ef53987875f13a9c3167d0b5a6d",
+        "status": "draft"
+      },
+      "creamy-dairy": {
+        "text": "Вершковий і молочний",
+        "srcHash": "63b33fc5ed4cf11d6bd50450b7b59f8d2d0f6400",
+        "status": "draft"
+      },
+      "savory-umami": {
+        "text": "Пікантний і умамі",
+        "srcHash": "f1f24f289050fa3a2d9ec97e20323b65641ae777",
+        "status": "draft"
+      },
+      "sulfurous-allium": {
+        "text": "Сірчистий і цибулевий",
+        "srcHash": "48565dc4ebb7ff5e7e508ff6e2a680443810b1e7",
+        "status": "draft"
+      },
+      "smoky-phenolic": {
+        "text": "Димний і фенольний",
+        "srcHash": "f5f9c62c375c6b0eab89d839fb8d0213ca91acd0",
+        "status": "draft"
+      },
+      "nutty": {
+        "text": "Горіховий",
+        "srcHash": "6d4208d0bf89de320674e06a32f67752e7d50d1a",
+        "status": "draft"
+      }
+    },
+    "techniqueCategories": {
+      "Thermal": {
+        "text": "Термічна обробка",
+        "srcHash": "5438c31263c7aa3b2a1cb1d9aa8b16f53fb72233",
+        "status": "draft"
+      },
+      "Extraction": {
+        "text": "Екстракція",
+        "srcHash": "2552a425fb8790e0f695ca92b27048d76d1f3804",
+        "status": "draft"
+      },
+      "Fermentation": {
+        "text": "Бродіння",
+        "srcHash": "cf8d24ae9a38e454a94096ec314246b46971923a",
+        "status": "draft"
+      },
+      "Mechanical / Enzymatic": {
+        "text": "Механічна / ферментативна",
+        "srcHash": "ae951be36633bc3706aa7e0813f9c74c9767aa7a",
+        "status": "draft"
+      },
+      "Thermal / Pyrolysis": {
+        "text": "Термічна / піроліз",
+        "srcHash": "0bd56fc40bd1a2b6fb080a501d79f1dbd64dde4c",
+        "status": "draft"
+      },
+      "Enzymatic / Aging": {
+        "text": "Ферментативна / витримка",
+        "srcHash": "e9a197b2b6d1b51ccc388b3adf4c5cb6e254f67d",
+        "status": "draft"
+      },
+      "Thermal / Hydrolysis": {
+        "text": "Термічна / гідроліз",
+        "srcHash": "f62133a9b5cdec06b2e410d3e880f4ad08ca535e",
+        "status": "draft"
+      },
+      "Chemical / Preservation": {
+        "text": "Хімічна / консервування",
+        "srcHash": "73c2023abad83b996fe2bfd80c95b903627255c5",
+        "status": "draft"
+      },
+      "Enzymatic / Thermal": {
+        "text": "Ферментативна / термічна",
+        "srcHash": "ecf64134b74613ede50b8e514321026756ae64e3",
+        "status": "draft"
+      },
+      "Chemical": {
+        "text": "Хімічна",
+        "srcHash": "f238c7f009564ee35f2f08a9f477b565f09a068e",
+        "status": "draft"
+      },
+      "Concentration": {
+        "text": "Концентрування",
+        "srcHash": "c3bc4cee55ed40f07305cce3d847454ca3fcb199",
+        "status": "draft"
+      },
+      "Osmotic / Enzymatic": {
+        "text": "Осмотична / ферментативна",
+        "srcHash": "61e855401f3503171494ad773971d9b3351c05ad",
+        "status": "draft"
+      },
+      "Physical": {
+        "text": "Фізична",
+        "srcHash": "919b82a0b4b5d5896760f3a05f1930eaf0d6d1e1",
+        "status": "draft"
+      },
+      "Extraction / Oxidation": {
+        "text": "Екстракція / окиснення",
+        "srcHash": "2879414e5a8472383af896db1352aad4611105ea",
+        "status": "draft"
+      }
+    }
+  },
+  "foods": {
+    "strawberry": {
+      "name": {
+        "text": "Полуниця",
+        "srcHash": "393d46da8467a9e4437aa15a2eef178693e18f06",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте сирою або злегка мацерованою з цукром і кислотою; тривале кип’ятіння руйнує ніжні естери й залишає джемовий фуранеол.",
+        "srcHash": "be960c9ab09584627a0f95aae8be9eabf40916e2",
+        "status": "draft"
+      }
+    },
+    "lemon": {
+      "name": {
+        "text": "Лимон",
+        "srcHash": "4459b791a680572873dc2cf033487dc21edfcb9c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте цедру поза вогнем або в останню хвилину, щоб зберегти леткий цитраль; сік додавайте наприкінці, щоб освіжити соуси й урівноважити жир.",
+        "srcHash": "f1b86354d7cf8e4b11ba1dadcd0cf9c0b40a918f",
+        "status": "draft"
+      }
+    },
+    "lime": {
+      "name": {
+        "text": "Лайм",
+        "srcHash": "7e845d62d2ff38633cd16021f0b03eb78640abe0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Вичавлюйте свіжим безпосередньо перед подачею; сік лайма окиснюється й набуває гірко-терпенового присмаку вже за кілька годин після віджиму.",
+        "srcHash": "785de640b9df34bdc46197f293b86403b8004ecc",
+        "status": "draft"
+      }
+    },
+    "orange": {
+      "name": {
+        "text": "Солодкий апельсин",
+        "srcHash": "c2730715e7d6077022e000f977b681c35568b80b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте кольоровий шар цедри (флаведо) для концентрованого аромату без гіркоти білої шкірки; сік уварюйте обережно для глазурі.",
+        "srcHash": "2aa443459e6df772d4505d8901d7953757d67e3e",
+        "status": "draft"
+      }
+    },
+    "grapefruit": {
+      "name": {
+        "text": "Грейпфрут",
+        "srcHash": "cc797fd9ea63cfa77f1e398b460092f4eb6cbc8e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для салатів вирізайте філе без гірких білих перетинок; видавлюйте ефірні олії свіжої шкірки безпосередньо над коктейлем.",
+        "srcHash": "0a4cd3fd431f9bb503b35d5bb129ba43a62cf582",
+        "status": "draft"
+      }
+    },
+    "apple": {
+      "name": {
+        "text": "Яблуко",
+        "srcHash": "476432a3e85a0aa21c23f5abd2975a89b6820d63",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для випічки та пікантних страв зі свининою обирайте кислі щільні сорти (Granny Smith, Honeycrisp); сирі скибочки збризкуйте кислотою, щоб не темніли.",
+        "srcHash": "6f764cdfed7bc77db14328f4de7bfa48d01ead28",
+        "status": "draft"
+      }
+    },
+    "pear": {
+      "name": {
+        "text": "Груша",
+        "srcHash": "547a82ee0d8700eed69fd310f4138d46af5b2379",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для пошування й запікання беріть злегка недостиглі груші, щоб тримали форму; цілком стиглі подавайте сирими із солоними сирами.",
+        "srcHash": "c78108c416e512477be8d744cbea47f753ef2eb9",
+        "status": "draft"
+      }
+    },
+    "peach": {
+      "name": {
+        "text": "Персик",
+        "srcHash": "9d572da1024594cb0ffa3ca7f0e020f962f27a26",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте кімнатної температури, щоб розкрити лактоновий аромат; короткий гриль на сильному вогні концентрує цукри, не розм’якшуючи м’якуш.",
+        "srcHash": "de6770c8e49e520314532131fafc2d9de2f4c06e",
+        "status": "draft"
+      }
+    },
+    "apricot": {
+      "name": {
+        "text": "Абрикос",
+        "srcHash": "a569f065ec60cae4f6f00d921d29dbb2dc565cfc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Свіжі абрикоси найкращі запечені або пошовані з медом і прянощами; сушені дають концентрований кисло-солодкий акцент у таджинах.",
+        "srcHash": "4cef618843b2ec9078367b792e4f3640b5a6229b",
+        "status": "draft"
+      }
+    },
+    "mango": {
+      "name": {
+        "text": "Манго",
+        "srcHash": "fbc34dccfdfcf9a1a9dcf4c2a76a9db1912f712e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Поєднуйте стигле манго з лаймом, чилі або сіллю, щоб збити його сиропну насиченість; зелене недостигле манго дає різку кислинку й хрусткість у салатах.",
+        "srcHash": "edc746103a54fe0fc1b9bb4ac41f675dbde26ca0",
+        "status": "draft"
+      }
+    },
+    "banana": {
+      "name": {
+        "text": "Банан",
+        "srcHash": "fc6fae10db2bd0b625077d7c6d1b9a96925fd2b7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для випічки беріть банани з рясними цятками — у них максимум аромату ізоамілацетату; для десертів коротко карамелізуйте у вершковому маслі з ромом.",
+        "srcHash": "08eeaeb7edf1eb795d0756bfd423ba436cfd83b8",
+        "status": "draft"
+      }
+    },
+    "raspberry": {
+      "name": {
+        "text": "Малина",
+        "srcHash": "b7870749a82019bec25fcc2db279951e62cdbd42",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для кулі й вінегретів обережно розімніть і протріть від кісточок; уникайте тривалого сильного нагріву, щоб зберегти яскраву фіалкову ноту β-іонону.",
+        "srcHash": "e7a2d71e74900a74bdb824ec11eb12d6a97cbded",
+        "status": "draft"
+      }
+    },
+    "cherry": {
+      "name": {
+        "text": "Вишня та черешня",
+        "srcHash": "11b7516c1457a08886591f160b1722ba298d0640",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для пирогів і соусів до качки беріть кислу вишню Montmorency; черешню мацеруйте в бурбоні або кірші, щоб підсилити глибину бензальдегіду.",
+        "srcHash": "36fab8c43dad5cfb1029869a157be699d1f0f805",
+        "status": "draft"
+      }
+    },
+    "pineapple": {
+      "name": {
+        "text": "Ананас",
+        "srcHash": "347aecd593ec2bc501b2e5e751e16bedee81b5f8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Готуйте на грилі або запікайте, щоб карамелізувати фуранеол і дезактивувати бромелаїн (інакше він розщеплює желатин і згортає молочні продукти).",
+        "srcHash": "95ba4ee6a666b04fb5319aaff84fb3143189b0ab",
+        "status": "draft"
+      }
+    },
+    "watermelon": {
+      "name": {
+        "text": "Кавун",
+        "srcHash": "654a5083667369ba4ea98c6fad0fba9b362d84f9",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим і сирим; дрібка пластівцевої солі та сік лайма притлумлюють гірко-зелені ноти й посилюють відчуття солодкості.",
+        "srcHash": "4157d0fb2863af7acf675a375cb1c9295ac47c7d",
+        "status": "draft"
+      }
+    },
+    "fig": {
+      "name": {
+        "text": "Чорний інжир",
+        "srcHash": "3a51ca98aa1bdf609a2d68f5be1b9e77024a8845",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Стиглий інжир подавайте сирим із солоним сиром або коротко запікайте при 200 °C з медом і чебрецем, щоб сконцентрувати джемові цукри.",
+        "srcHash": "7bbef4f62fc7cae146b4ccfd1a2e77e65dd9af65",
+        "status": "draft"
+      }
+    },
+    "tomato": {
+      "name": {
+        "text": "Стиглий томат",
+        "srcHash": "ab85d555c499d34ade10e9afb04f188003793755",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Зберігайте стиглі томати при кімнатній температурі (охолодження пригнічує синтез леткого цис-3-гексенолу); повільно запікайте або тушкуйте з оливковою олією, щоб сконцентрувати глутамат і розчинити β-іонон.",
+        "srcHash": "372a14dc098acb0cd8dc903a896b6d5e5236ebb0",
+        "status": "draft"
+      }
+    },
+    "garlic": {
+      "name": {
+        "text": "Часник",
+        "srcHash": "364d8c0e3791019d33fcf19728271628e1c15089",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для найгострішого сирого аліцину розчавіть і залиште на 5–10 хвилин або м’яко пасеруйте в олії нижче 140 °C, щоб діалілдисульфід лишався солодким і горіховим, а не їдким.",
+        "srcHash": "4b24b512ec915d5e8da88f2f5afc1c7134835530",
+        "status": "draft"
+      }
+    },
+    "onion": {
+      "name": {
+        "text": "Жовта цибуля",
+        "srcHash": "9f67626efc467bb4d4ec041510ddf6aeb987e812",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Нарізану сиру цибулю промийте холодною водою, щоб приборкати сірчисту гостроту; повільно карамелізуйте 35–45 хвилин із дрібкою солі, щоб розкрити глибоку солодкість фуранеолу.",
+        "srcHash": "7aaafe3e553156a0869778d7c965cbd5220b062f",
+        "status": "draft"
+      }
+    },
+    "shallot": {
+      "name": {
+        "text": "Шалот",
+        "srcHash": "a86072d0c7efacdd368520b287a01d73893e73b0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дрібно посічіть і мацеруйте в оцті для міньйонету й вінегретів або м’яко пасеруйте у вершковому маслі без підрум’янення для класичних французьких соусів.",
+        "srcHash": "6b0d02b13c5ccc21b65880af4b7854735ae433ac",
+        "status": "draft"
+      }
+    },
+    "bell-pepper": {
+      "name": {
+        "text": "Зелений і червоний солодкий перець",
+        "srcHash": "2fdb866fe69e4dd2217b62d02fff07af5ad01f4d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Сирий зелений перець використовуйте помірно заради хрусткої метоксипіразинової свіжості; червоний перець обпаліть на відкритому вогні й очистьте, щоб розкрити солодкий димний м’якуш.",
+        "srcHash": "7c1a907dd1db86961c3161199b536be03830bc46",
+        "status": "draft"
+      }
+    },
+    "beetroot": {
+      "name": {
+        "text": "Буряк",
+        "srcHash": "12f07768f1eb0ebd4fa93624b62d9740ab8f6e2f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Запікайте загорнутим у фольгу при 200 °C, щоб сконцентрувати природні цукри; завжди завершуйте кислотою (оцет або цитрус), щоб освіжити смак і пом’якшити землистість геосміну.",
+        "srcHash": "1efd7de291ba480cde0bb181c3ea8fa04ad11521",
+        "status": "draft"
+      }
+    },
+    "button-mushroom": {
+      "name": {
+        "text": "Печериця та креміні",
+        "srcHash": "c2fb9d21d6ac5f6027bfbcf69a14a1e991fd76c7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Готуйте на розпеченій сковороді без тісноти, доки не випарується вся вода, і лише потім соліть, щоб гриби обсмажилися й набули горіхових нот реакції Маяра, а не тушкувалися.",
+        "srcHash": "33e71d5dbf5e5ebbf975dd3c3ee75eba26436d0a",
+        "status": "draft"
+      }
+    },
+    "shiitake-mushroom": {
+      "name": {
+        "text": "Шиїтаке",
+        "srcHash": "1c2ddf758d294e3233c3c7ab5b651327ff239648",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Жорсткі ніжки видаліть для бульйону; сушені шиїтаке замочіть у холодній або теплій воді на 30–60 хвилин і збережіть багату на лентіонін рідину.",
+        "srcHash": "d4b11328196cd9ad0e550b3a8ca2680e979aa86a",
+        "status": "draft"
+      }
+    },
+    "potato": {
+      "name": {
+        "text": "Картопля",
+        "srcHash": "cd9830ae76f94f43b9a8b67825bc439167d99567",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Запікайте або смажте при 190–220 °C, щоб утворилися метіональ і хрусткі піразини; воду для варіння щедро соліть, а пюре збагачуйте теплим жиром.",
+        "srcHash": "332a63d72d2b3ae1c9b14126ddb0946afc2a5759",
+        "status": "draft"
+      }
+    },
+    "celery": {
+      "name": {
+        "text": "Селера",
+        "srcHash": "5e66f5dcada08cd27c050f2114330be919acb3af",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "М’яко пасеруйте нарізані стебла в мірпуа як пікантно-трав’янисту основу; ніжне світле внутрішнє листя залиште для свіжої сирої прикраси.",
+        "srcHash": "78fc3e5ee18cc3754f5cd28fd9f89a6d1d202556",
+        "status": "draft"
+      }
+    },
+    "cucumber": {
+      "name": {
+        "text": "Огірок",
+        "srcHash": "2270b4873eb9e505087d1cdb7abf8226ebfab5a4",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте сирим, злегка посоленим або швидко маринованим; нагрів руйнує свіжі зелені леткі сполуки й робить м’якуш водянистим.",
+        "srcHash": "91ae76edc3a19255aedf2f0bc597c9b938ed061e",
+        "status": "draft"
+      }
+    },
+    "carrot": {
+      "name": {
+        "text": "Морква",
+        "srcHash": "617fec0ebd8f2fad4acd6ce1b8db5e52f905bce1",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Запікайте при 205 °C або глазуруйте у вершковому маслі, щоб карамелізувати природні цукри й пом’якшити сирі хвойні терпени; незамінна для солодкого балансу в мірпуа.",
+        "srcHash": "a1581924135be77efa6af8af4936dacc78968871",
+        "status": "draft"
+      }
+    },
+    "sweet-corn": {
+      "name": {
+        "text": "Цукрова кукурудза",
+        "srcHash": "cab4c64a3dc735fe064b147b4681f290c07a6dab",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Готуйте коротко (3–5 хв на пару або обпалювання на сильному вогні), щоб зберегти солодкий диметилсульфід і хрусткість; з качанів без зерен зваріть солодкий кукурудзяний бульйон.",
+        "srcHash": "0f2112689438eb84481103c26f3c403ca0e5d6d4",
+        "status": "draft"
+      }
+    },
+    "asparagus": {
+      "name": {
+        "text": "Спаржа",
+        "srcHash": "09f8d308889b894d14a31887f50e6b1ffe1f231d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Відламайте дерев’янисті кінці й готуйте коротко (бланшування 2–3 хв або запікання на сильному жару 8–10 хв), щоб стебла лишалися яскраво-зеленими без розм’якшення й сірчистого розпаду.",
+        "srcHash": "42612089e281518f998730d6ce6617245836d6e6",
+        "status": "draft"
+      }
+    },
+    "sweet-basil": {
+      "name": {
+        "text": "Базилік",
+        "srcHash": "b95ee057f1e26533d6f3ec28dece7b5cbe247bc5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Рвіть або нарізайте шифонадом безпосередньо перед подачею й додавайте поза вогнем; тривале тушкування притлумлює ліналоол і чорнить листя.",
+        "srcHash": "56ca1b00f879c493108412e0cad4a94942e283a6",
+        "status": "draft"
+      }
+    },
+    "rosemary": {
+      "name": {
+        "text": "Розмарин",
+        "srcHash": "f92b42ea72e316c3eff29eac7a5c7f01eaa36e56",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Зніміть голки з дерев’янистих стебел і дрібно посічіть або настоюйте цілі гілочки в олії чи вершковому маслі; витримує тривале запікання, але в надлишку дає мильний присмак.",
+        "srcHash": "87b12232aa7bc42349335ccd5373e15fd000653e",
+        "status": "draft"
+      }
+    },
+    "thyme": {
+      "name": {
+        "text": "Чебрець",
+        "srcHash": "d7b0e60d9cf4979e9983c6e01a1a1a36c25ec2cd",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте рано в бульйони, тушковані страви й печеню — тимол термостійкий і поступово розкривається в жирі та вині.",
+        "srcHash": "d917b8752cc0fc9bd1674e99dcea37b30556ff36",
+        "status": "draft"
+      }
+    },
+    "oregano": {
+      "name": {
+        "text": "Орегано",
+        "srcHash": "584a30b8cb3c5d4f0599b58d7b4cb599263e8876",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розітріть сушене грецьке або мексиканське орегано між долонями, щоб розчавити олійні залозки, і розкрийте в оливковій олії чи томатному соусі; свіже орегано м’якше й добре працює сирим.",
+        "srcHash": "3fdef1121cf2e6736ceec646afd9ff4de18b4c96",
+        "status": "draft"
+      }
+    },
+    "mint": {
+      "name": {
+        "text": "М’ята кучерява та перцева",
+        "srcHash": "5878e2a3ce718247f0df7b5ee6f51149c535fcb6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Кучеряву м’яту використовуйте для пікантних страв із баранини, салатів і мохіто (м’якший карвон), а перцеву — для шоколаду й чаїв (інтенсивний ментол); м’яко розминайте мадлером, не подрібнюючи, щоб уникнути гіркоти.",
+        "srcHash": "622a7b41572113aebe67e18e40ad231eb1bae34d",
+        "status": "draft"
+      }
+    },
+    "cilantro": {
+      "name": {
+        "text": "Кінза (листя коріандру)",
+        "srcHash": "d67ec1d1625110c94d186b6b678e4a2678e12aa7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Листя додавайте поза вогнем як фінішну зелень; дрібно посічені ніжні стебла мають концентрований смак, і їх можна коротко обсмажити в пастах карі.",
+        "srcHash": "f60f9932761e9328970dafbeb49b3d51d482696e",
+        "status": "draft"
+      }
+    },
+    "dill": {
+      "name": {
+        "text": "Свіжий кріп",
+        "srcHash": "33792fa35247801bf1f28f72b28f3d606fd4142c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Свіжі гілочки посічіть і вмішайте в самому кінці готування; ціле насіння кропу додавайте рано в розсоли для маринування та житній хліб.",
+        "srcHash": "605e9a2562b1e6f8f656f94555fdf18bb5f048a6",
+        "status": "draft"
+      }
+    },
+    "tarragon": {
+      "name": {
+        "text": "Французький естрагон",
+        "srcHash": "17d49310654abf0e87ea58e95c7576011260f4d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Французький естрагон використовуйте помірно — його потужний естрагол розкривається в оцтових редукціях (беарнез), ароматизованому маслі й печеній курці, якщо додати наприкінці.",
+        "srcHash": "06cbf7c872613420d7bbd4e95c511fc63329cb2c",
+        "status": "draft"
+      }
+    },
+    "sage": {
+      "name": {
+        "text": "Шавлія лікарська",
+        "srcHash": "d8624169eb77bb5c3c11a80ee5e816495b7942ae",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Обсмажте ціле листя до хрусткості в пінистому вершковому маслі (140–150 °C), щоб приборкати сиру гіркоту й ароматизувати жир; дозуйте обережно, щоб камфорні ноти не домінували.",
+        "srcHash": "e34917de20e4e00a16ce3868d74912cbd10d3ed0",
+        "status": "draft"
+      }
+    },
+    "bay-leaf": {
+      "name": {
+        "text": "Лавровий лист",
+        "srcHash": "2f991223ffc95255daff5522b6c459131af86949",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте 1–2 цілі сушені листки на кварту бульйону, тушкованої страви або рису й томіть щонайменше 20 хвилин для повільного вивільнення 1,8-цинеолу та евгенолу; перед подачею вийміть.",
+        "srcHash": "17bff1a8d3bec39dc0f710591ef675d833198afd",
+        "status": "draft"
+      }
+    },
+    "parsley": {
+      "name": {
+        "text": "Листова петрушка",
+        "srcHash": "8782fc5d0c88980079f48f2767b6256fd5ff62d3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Щедро використовуйте листову (італійську) петрушку як сирий фініш (гремолата, чимічурі, табуле), щоб збити часник і жир; стебла варіть у бульйонах.",
+        "srcHash": "2ba1da19b5885795833908aee3881b8f30bf0d5b",
+        "status": "draft"
+      }
+    },
+    "lemongrass": {
+      "name": {
+        "text": "Лемонграс",
+        "srcHash": "68cba9de56ae7ff2534e8de473d8095405987d92",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для бульйонів і карі розбийте нижню світлу частину стебел обухом ножа або надзвичайно дрібно посічіть ніжну серцевину для паст; настоюйте м’яко, щоб цитраль лишався яскравим.",
+        "srcHash": "15f013e5fee639c8f7905c89e9687336e88d55ac",
+        "status": "draft"
+      }
+    },
+    "black-pepper": {
+      "name": {
+        "text": "Чорний перець",
+        "srcHash": "116660e69ad4bfc0bf799e710af1517c548c5185",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розколюйте цілий перець Tellicherry або Kampot безпосередньо перед подачею, щоб уловити леткі ротундон і пінен; для cacio e pepe коротко прогрійте в теплому вершковому маслі.",
+        "srcHash": "7f36244e60a9e8c255bd171656873512fe3a82c8",
+        "status": "draft"
+      }
+    },
+    "clove": {
+      "name": {
+        "text": "Гвоздика",
+        "srcHash": "cb4358a0cd3eb81c46ce2933f8b8ac228a06bd3f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте надзвичайно стримано — 1–3 цілі бутони ароматизують цілу каструлю тушкованої страви чи глінтвейну; надлишок евгенолу дає онімілий, аптечний присмак.",
+        "srcHash": "0ba929ce343bbde976fd83af703df84e650447f5",
+        "status": "draft"
+      }
+    },
+    "cinnamon": {
+      "name": {
+        "text": "Кориця",
+        "srcHash": "9514c73226b68635bcf5ab86f6c3091d62cdde8d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Цілі палички настоюйте в тушкованих стравах, біріані та сиропах для чистої екстракції; цейлонська кориця — для ніжної квіткової солодкості, касія — для потужного акценту у випічці.",
+        "srcHash": "d806cf14bf0e73ee4af2bdcd0b136c4913ea5085",
+        "status": "draft"
+      }
+    },
+    "vanilla-bean": {
+      "name": {
+        "text": "Стручок ванілі",
+        "srcHash": "945138c83d9e9ffb825ea4c768010a34cafd584c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розріжте стручок уздовж, вишкребіть насіння в теплі вершки чи сироп і настоюйте порожній стручок (потім висушіть його для ванільного цукру); спиртовий екстракт додавайте поза вогнем. Примітка: відчутна «солодкість» здебільшого є ретроназальним ароматом (ванілін, лактони, естери); смакового цукру мало.",
+        "srcHash": "5caca7385cb462f042ca1f22327d2284110176f9",
+        "status": "draft"
+      }
+    },
+    "cumin": {
+      "name": {
+        "text": "Зіра (насіння куміну)",
+        "srcHash": "00aed09cb1143953bd9cedc3bf40deae3fed27e6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте ціле насіння насухо 1–2 хвилини до появи аромату, потім змеліть свіжим або прогрійте цілим у гарячій олії (тадка); пригоріла зіра стає різко гіркою.",
+        "srcHash": "10e2ceee8d7817ba4d18a316b1a62442ff332816",
+        "status": "draft"
+      }
+    },
+    "cardamom": {
+      "name": {
+        "text": "Зелений кардамон",
+        "srcHash": "243fee7edbcbcb3c2ee947d6d67512d008d1ce80",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розколюйте цілі зелені коробочки безпосередньо перед настоюванням у чаї, рисі чи сиропах або свіжо змелюйте чорне насіння — мелений кардамон швидко втрачає леткий цинеол.",
+        "srcHash": "56defb1a0d9af5d5ed466c32bca9be423473a1df",
+        "status": "draft"
+      }
+    },
+    "star-anise": {
+      "name": {
+        "text": "Бадьян",
+        "srcHash": "f91497b4d6623b86c708769ac701c770213cae13",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте 1–2 цілі зірочки на тушковану страву, бульйон для фо чи гарячий міцний напій; анетол екстрагується повільно й поглиблює м’ясний пікантний смак, а за легкого дозування не нагадує цукерки.",
+        "srcHash": "2f6df6c4626ff78fe74952b7c0666884c235b572",
+        "status": "draft"
+      }
+    },
+    "fennel-seed": {
+      "name": {
+        "text": "Насіння фенхелю",
+        "srcHash": "0ecd55f18f65781eba982b663fc413fa8611af83",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Злегка підсмажте насухо й грубо розтовчіть у ступці для ковбас, печеної свинини й хліба; чисто розкривається в оливковій олії.",
+        "srcHash": "5060cbee7df1a2a30590c60cfb3396c293d7863b",
+        "status": "draft"
+      }
+    },
+    "nutmeg": {
+      "name": {
+        "text": "Мускатний горіх",
+        "srcHash": "7f37abf2aa4924626979e374d8a3c85021bcf8d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Завжди натирайте цілий мускатний горіх свіжим на мікротерці наприкінці готування; 3–4 проходи підносять бешамель, шпинат і егног без мильного присмаку.",
+        "srcHash": "1282c800188227758ac2eeb206655bd1507b1b88",
+        "status": "draft"
+      }
+    },
+    "saffron": {
+      "name": {
+        "text": "Шафран",
+        "srcHash": "69c38e17b47064a77fa24734f255f030b9120789",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розітріть 15–25 ниточок із дрібкою солі чи цукру й настоюйте 15–20 хвилин у теплій воді, молоці або білому вині, перш ніж вмішати в рис, буябес чи заварні креми.",
+        "srcHash": "f887ed17af005af251c953b18103e1e28ca54c8e",
+        "status": "draft"
+      }
+    },
+    "ginger": {
+      "name": {
+        "text": "Свіжий і сушений імбир",
+        "srcHash": "960ec41529b0cd64c714d237d97ee2cd00fe8169",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Тертий свіжий імбир додавайте пізно заради яскравої цитрусової гостроти 6-гінгеролу або пасеруйте/томіть довше заради солодшої, теплішої глибини зингерону; для випічки використовуйте сушений мелений імбир.",
+        "srcHash": "681727e43686a5ee81325966bd4ea7f10cafe792",
+        "status": "draft"
+      }
+    },
+    "turmeric": {
+      "name": {
+        "text": "Куркума",
+        "srcHash": "f795fe9e2bce2bfa0dc95c693d04bfac1ce6905a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Коротко (30–60 с) прогрійте мелену куркуму в теплій олії чи гхі з чорним перцем, щоб розчинити куркумін і прибрати сирий крейдяний присмак; не допускайте пригоряння.",
+        "srcHash": "9bc55d5ae09db127b947c46c18b01c7d3e526766",
+        "status": "draft"
+      }
+    },
+    "chili-pepper": {
+      "name": {
+        "text": "Перець чилі",
+        "srcHash": "921f1bfee3c4220c5dbf59c3f1c78c4f0ee57b69",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Видаліть світлі внутрішні перегородки й насіння, щоб зменшити гостроту капсаїцину; сушені чилі прогрійте в теплій олії, щоб екстрагувати жиророзчинну гостроту та фруктово-димні аромати.",
+        "srcHash": "7d18938ae056e300ee4af47b9ec82ca62e288221",
+        "status": "draft"
+      }
+    },
+    "mustard-seed": {
+      "name": {
+        "text": "Гірчичне насіння",
+        "srcHash": "2a329b08ab448cfab09bce932a71366ffcfe78ad",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Обсмажте ціле насіння в гарячій олії до лопання (тадка) для горіхової теплоти або замочіть подрібнене насіння в прохолодній воді на 10 хвилин перед додаванням оцту, щоб максимізувати різкий алілізотіоціанат.",
+        "srcHash": "cdeeeed7e1d00a699f8e0814095a933c7256d57c",
+        "status": "draft"
+      }
+    },
+    "fenugreek": {
+      "name": {
+        "text": "Насіння пажитника",
+        "srcHash": "0088058bbb7914d6897809edaeeabf30c382ec13",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте обережно (1/4–1/2 ч. л. на карі) і підсмажуйте лише коротко до золотистого кольору — пересмажений пажитник стає дуже гірким.",
+        "srcHash": "ea4c406184a041757827ddf834b4268ac55bad2f",
+        "status": "draft"
+      }
+    },
+    "butter": {
+      "name": {
+        "text": "Сквашене вершкове масло",
+        "srcHash": "33dd932f85bbf165d32ebd0d8ee65c1f42fc02a7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для точного солення використовуйте несолоне масло; холодні кубики вбивайте в гарячі соуси поза вогнем (monter au beurre), щоб зберегти леткий діацетил і глянцеву емульсію.",
+        "srcHash": "229eeed54731f1587c5a96022b9b8ee8918a40c2",
+        "status": "draft"
+      }
+    },
+    "browned-butter": {
+      "name": {
+        "text": "Підрум’янене вершкове масло (бер-нуазет)",
+        "srcHash": "c0b22f117b3e9a3cffe080fb5444c06278d54475",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Покручуйте масло у світлій сковороді, доки сухі речовини молока не стануть горіхово-коричневими (140–150 °C) і не з’явиться запах підсмаженого; одразу перелийте в холодну миску, щоб зупинити пригоряння.",
+        "srcHash": "6cc784ce77c3ba5e984dc3eb1680a3b746fd1af5",
+        "status": "draft"
+      }
+    },
+    "parmigiano-reggiano": {
+      "name": {
+        "text": "Пармиджано-Реджано",
+        "srcHash": "e05fb4c37c082f502473256f12ada9d237b63ef7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дрібно натирайте безпосередньо перед фінішем пасти чи різото поза вогнем, щоб білки плавилися рівно, а не грудками; залишки скоринок варіть у супах і рагу для дармового умамі.",
+        "srcHash": "66598331a120c515c65c13bceddbbd7ea74afa91",
+        "status": "draft"
+      }
+    },
+    "blue-cheese": {
+      "name": {
+        "text": "Блакитний сир (рокфор / горгонзола)",
+        "srcHash": "d498e47714a2b1af423f0ebf90dcab964afebd18",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте кімнатної температури на сирних тарілках або кришіть у теплі соуси поза вогнем, щоб леткий 2-гептанон лишався ароматним, а не різким; поєднуйте із солодкими фруктами чи медом. Дієтична примітка: рокфор PDO та горгонзола DOP за законом вимагають тваринного сичужного ферменту; для вегетаріанської подачі перевіряйте блакитні сири на мікробному ферменті.",
+        "srcHash": "7b6bf73691a32898955933d7eab4404a420d9d27",
+        "status": "draft"
+      }
+    },
+    "goat-cheese": {
+      "name": {
+        "text": "Свіжий козячий сир (шевр)",
+        "srcHash": "a75f3eee83f7c04fdf679b8989f355e90ea9fc7b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Кришіть холодним або збийте з краплею вершків і оливкової олії для намазок; коротко запікайте (5–8 хв), щоб прогріти й розм’якшити, не розплавивши до плоского стану.",
+        "srcHash": "bb44a2a8b32a49bbaea852f4ac4760e85d4fc4b9",
+        "status": "draft"
+      }
+    },
+    "cheddar": {
+      "name": {
+        "text": "Витриманий чедер",
+        "srcHash": "a7d840de5e4b5c0355c7eac60296bde9605c0da8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Натирайте з цільного шматка, а не купуйте тертий (крохмаль проти злипання заважає рівному плавленню); м’яко розплавляйте в ру або в соусі з цитратом натрію нижче 80 °C.",
+        "srcHash": "9c187f0be53f94633f4ece01f88af325563f562a",
+        "status": "draft"
+      }
+    },
+    "cream": {
+      "name": {
+        "text": "Жирні вершки",
+        "srcHash": "e679fd4517a39c38c3c88e7deef54cebed1cbb93",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Повільно томіть, щоб уварити й загустити без пригоряння; настоюйте прянощі, каву чи ваніль у теплих вершках (75–85 °C) 20–30 хвилин, щоб екстрагувати ліпофільні аромати.",
+        "srcHash": "4eaccd6c09c86633a786c1092be8fe1c86fcd23e",
+        "status": "draft"
+      }
+    },
+    "feta": {
+      "name": {
+        "text": "Сир фета",
+        "srcHash": "408a677287aad454f85e3488ff966d712eaf6e5b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Купуйте фету з овечого молока, що зберігається в розсолі, і обсушіть перед кришінням; скуштуйте, перш ніж досолювати, або збийте з оливковою олією та лимоном для шовковистого дипу. Дієтична примітка: грецька фета PDO за законом вимагає тваринного сичужного ферменту; для вегетаріанської подачі перевіряйте виробників, що використовують мікробний фермент.",
+        "srcHash": "ffd39d5e676769e023644ac9c10a361cc727fba1",
+        "status": "draft"
+      }
+    },
+    "roasted-beef": {
+      "name": {
+        "text": "Запечена та обсмажена яловичина",
+        "srcHash": "1091c606c86a400adc846b7a58538e0679bd3ebe",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ретельно обсушіть поверхню й обсмажуйте вище 200 °C, щоб максимізувати піразини реакції Маяра та 2-ацетилтіазол; деглазуйте підрум’янений фонд вином чи бульйоном і дайте м’ясу відпочити перед нарізанням.",
+        "srcHash": "0915ccdc244931148f592d388d27986256330504",
+        "status": "draft"
+      }
+    },
+    "pork": {
+      "name": {
+        "text": "Запечена свинина",
+        "srcHash": "ff5292581489d406dab53638e018f43a83aaa628",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Сухий посол 12–24 години із сіллю та ароматами; пісну корейку знімайте при 62–63 °C заради соковитості, а жирну лопатку тушкуйте до 93 °C, щоб розчинити колаген.",
+        "srcHash": "e2a0a2d8501a479972034e7e7bf51a715e081a0b",
+        "status": "draft"
+      }
+    },
+    "lamb": {
+      "name": {
+        "text": "Запечена баранина",
+        "srcHash": "dd3d3a732de92b2699d0c8fe0e8fbddceaa71052",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Поєднуйте насичені жири баранини з розгалуженими ланцюгами з виразними ароматами (розмарин, часник, зіра) і яскравою кислотою (лимон, м’ятний оцет), щоб зберегти чистоту смаку.",
+        "srcHash": "38380f78aa382506950aac98e538da51a9e6e775",
+        "status": "draft"
+      }
+    },
+    "bacon": {
+      "name": {
+        "text": "Копчений бекон",
+        "srcHash": "8b6f1095e340cfe6e17404c447f3a139738e8f58",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Починайте на холодній сковороді на середньо-слабкому вогні, щоб жир витоплювався рівно без пригоряння цукрів; витоплений жир бекону використовуйте для розкриття ароматів або заправки теплої зелені.",
+        "srcHash": "e46b177b70bfbe1ff1ee0b69009d4fc9b6f6a800",
+        "status": "draft"
+      }
+    },
+    "salmon": {
+      "name": {
+        "text": "Лосось",
+        "srcHash": "0eb183206648b37ee50f3c44656d36e0dac2cd06",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Обсмажуйте шкірою донизу до хрусткості й знімайте при 50–52 °C (medium rare) заради шовковистого жиру; жирність, багату на омега-3, врівноважуйте кропом, лимоном, місо або гірчицею.",
+        "srcHash": "abe6e743f5d1929a21f538038b11b7ee44c25a09",
+        "status": "draft"
+      }
+    },
+    "oyster": {
+      "name": {
+        "text": "Свіжа устриця",
+        "srcHash": "fd76dc1da45b8f8f8f84eca2faa570ae4ba33073",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Відкривайте безпосередньо перед подачею на колотому льоду, зберігаючи природний сік; злегка заправляйте лимоном або міньйонетом із шалоту, щоб ніжні огірково-динні леткі сполуки розкрилися.",
+        "srcHash": "247af80818590abb9086f4ef304fc10d30aeff42",
+        "status": "draft"
+      }
+    },
+    "anchovy": {
+      "name": {
+        "text": "Солоний анчоус",
+        "srcHash": "9206ace7d71d9f3c12b6d597f1946dc273d243e2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "На початку готування розтопіть 1–3 філе в олії прямо в теплій оливковій олії з часником — вони повністю розчиняються в чисту пікантність IMP/глутамату без рибного присмаку.",
+        "srcHash": "196ef778df8f34b9e55db7c061fc596d33964c65",
+        "status": "draft"
+      }
+    },
+    "shrimp": {
+      "name": {
+        "text": "Обсмажені креветки",
+        "srcHash": "7956c8f7bf9a3e1750218bb7f8e420e3e40359f2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Швидко обсмажуйте на сильному вогні (1–2 хв з кожного боку), лише доки не скрутяться й не стануть непрозорими; панцирі збережіть і томіть в олії чи бульйоні для інтенсивно солодкого смаженого аромату біску.",
+        "srcHash": "53fa808470b789c22d4f11c12ccde74b6bc5dd46",
+        "status": "draft"
+      }
+    },
+    "roasted-chicken": {
+      "name": {
+        "text": "Запечена курка",
+        "srcHash": "450a98968e03ffaa7c13a1e56aacad5bdd609cf6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Посолену шкірку підсушіть непокритою в холодильнику протягом ночі й запікайте при 220 °C для хрусткої скоринки Маяра; грудку знімайте при 68 °C і дайте відпочити 10 хв для пастеризації залишковим теплом (миттєвий безпечний стандарт USDA — 74 °C / 165 °F), стегна — при 78–82 °C.",
+        "srcHash": "46ef3dc8690ebe399281722230b25fb5e45e5d88",
+        "status": "draft"
+      }
+    },
+    "almond": {
+      "name": {
+        "text": "Підсмажений мигдаль",
+        "srcHash": "51f7f1fed0d563d954ff8c9e797f4014acf859ca",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажуйте цілий або пелюстковий мигдаль при 165 °C 8–10 хвилин, доки не стане золотистим усередині, щоб пробудити піразини; екстракт гіркого мигдалю використовуйте помірно (1/4 ч. л. на партію).",
+        "srcHash": "dff4c86b71da7c458a05558e97ea821842b51600",
+        "status": "draft"
+      }
+    },
+    "hazelnut": {
+      "name": {
+        "text": "Смажений фундук",
+        "srcHash": "f429a763a06eb6ec66f69089070245a40f6699e6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Обсмажуйте при 175 °C 12–15 хвилин і енергійно розітріть у кухонному рушнику, щоб зняти гірку паперову шкірку; поєднуйте з шоколадом, кавою або підрум’яненим вершковим маслом.",
+        "srcHash": "8f0756418d8b306b47840b508b4d7fcb1575efe9",
+        "status": "draft"
+      }
+    },
+    "peanut": {
+      "name": {
+        "text": "Смажений арахіс",
+        "srcHash": "864414c4f6554e76b47305193a55e9f72cc75c12",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте свіжосмажений арахіс (подрібнений безпосередньо перед подачею) для хрусткості та яскравого аромату 2,5-диметилпіразину; для соусів розводьте арахісову пасту теплою водою, лаймом і чилі.",
+        "srcHash": "ad54e014a8d9026aec1baf25f6ef148c28111c0a",
+        "status": "draft"
+      }
+    },
+    "walnut": {
+      "name": {
+        "text": "Волоський горіх",
+        "srcHash": "691ecbcbc1753bbd5eddf1ff0c26db4143f148a7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Зберігайте в морозильнику, щоб ніжні поліненасичені олії не згіркли; злегка підсмажте (160 °C, 7–8 хв), щоб пом’якшити терпку шкірку.",
+        "srcHash": "e29f15ad4a49f5d78d310a3db7a0028faea7f770",
+        "status": "draft"
+      }
+    },
+    "sesame-seed": {
+      "name": {
+        "text": "Підсмажений кунжут",
+        "srcHash": "bab9341e794e39cc1c23ee067c5c81e0c88866fb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте біле насіння на сухій сковороді до золотистого кольору й потріскування, потім злегка розітріть у ступці (сурібаті) безпосередньо перед подачею, щоб вивільнити ароматні олії.",
+        "srcHash": "0c83b22715c4aa13b2a92f6570a111bbbff3703f",
+        "status": "draft"
+      }
+    },
+    "coconut": {
+      "name": {
+        "text": "Кокос",
+        "srcHash": "3a0f02a0558acbe82e748ae48b41ad99bd97c0f8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте кокосову стружку насухо при 165 °C, щоб розкрити горіхові лактони; консервоване кокосове молоко добре струсіть і томіть м’яко (уникайте бурхливого кипіння, що розшаровує емульсію).",
+        "srcHash": "66949b1b1315838ee900e925cda98f4e6ba593e1",
+        "status": "draft"
+      }
+    },
+    "pistachio": {
+      "name": {
+        "text": "Фісташка",
+        "srcHash": "684f7802c91ed7e0ade6b6b76c4e7a7409958e20",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте сирі несолоні сицилійські або іранські фісташки, злегка підсмажені (150 °C, 6–8 хв), щоб зберегти смарагдовий колір і ніжну хвойно-солодку горіховість.",
+        "srcHash": "8c2f63030380baaebdcf16963aec55c5f4ec5541",
+        "status": "draft"
+      }
+    },
+    "basmati-rice": {
+      "name": {
+        "text": "Рис басматі та жасмин",
+        "srcHash": "c1da10b2094d2563489fb1feb2d9554aa9689b83",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Промивайте, доки вода не стане прозорою, і замочіть на 20–30 хвилин, перш ніж готувати під кришкою на пару; подавайте одразу, поки аромат попкорну від леткого 2-ацетил-1-піроліну на піку.",
+        "srcHash": "042f480e689085345e45a194fb0a17e017d2772c",
+        "status": "draft"
+      }
+    },
+    "sourdough-bread": {
+      "name": {
+        "text": "Хліб на заквасці з хрусткою скоринкою",
+        "srcHash": "e776b96547d6f52f4e38e398f24e99a84f01bfba",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте або зробіть на грилі товсті скибки з оливковою олією чи вершковим маслом, щоб повернути леткість піразинам скоринки та 2-ацетил-1-піроліну; черствий хліб чудово підходить для панцанели й панграттато.",
+        "srcHash": "51b0765c414fb27ae6a566d38d368ba2fe5d9cab",
+        "status": "draft"
+      }
+    },
+    "oats": {
+      "name": {
+        "text": "Підсмажений овес",
+        "srcHash": "e64d5d9987b85969fbf3f6c578f6cce461d4a3de",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте пластівці чи дроблений овес на сухій сковороді зі шматочком вершкового масла 3–4 хвилини, перш ніж додавати рідину, — це різко підсилює мальтол і горіхові піразини.",
+        "srcHash": "47e35e53e10b15f6a74893f66f456be0b90c43cf",
+        "status": "draft"
+      }
+    },
+    "popcorn": {
+      "name": {
+        "text": "Попкорн",
+        "srcHash": "166ac88bb364e9b6e290ea5cf9e7b1b094539a36",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Готуйте свіжим у нейтральній олії або освітленому вершковому маслі й приправляйте гарячим; настоюйте щойно приготований попкорн у теплих вершках чи бульйоні 20 хвилин, щоб уловити інтенсивний аромат підсмаженої кукурудзи.",
+        "srcHash": "d6411235f4df8bb3907cda53acea507a2e8b9c7c",
+        "status": "draft"
+      }
+    },
+    "chickpea": {
+      "name": {
+        "text": "Нут",
+        "srcHash": "a053fa349815c7e93766e2d0c6d7f3cd0a0a8c90",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для надзвичайно кремового хумусу варіть сухий нут із дрібкою харчової соди або ретельно обсушіть і запікайте при 210 °C з олією та прянощами для хрусткої горіхової закуски.",
+        "srcHash": "af65f89126be73510b46fe9eb40bce26726d5774",
+        "status": "draft"
+      }
+    },
+    "toasted-barley": {
+      "name": {
+        "text": "Солодований і підсмажений ячмінь",
+        "srcHash": "4263be6ba74436cd53395ba02fa666dd33c67b3f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Підсмажте перловий ячмінь насухо перед варінням у супах і різото або заварюйте темно-обсмажений ячмінь (мугіча) у гарячій чи холодній воді для горіхового напою без кофеїну.",
+        "srcHash": "b6ffc6c523fb77f6230a1c967e37235f7994971d",
+        "status": "draft"
+      }
+    },
+    "soy-sauce": {
+      "name": {
+        "text": "Соєвий соус природного бродіння",
+        "srcHash": "149311049fa28c98ef1d57e7d0e2a6746463cd87",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Влийте на гарячий край вока, щоб карамелізувати аромати, або додавайте наприкінці поза вогнем, щоб зберегти ніжні 4-етилгваякол і сотолон; відповідно зменште кількість солі. Дієтична примітка: соєвий соус природного бродіння містить ~1,5–2,5 % ABV внаслідок бродіння; для суворо безалкогольної подачі використовуйте сертифіковані альтернативи 0,0 % / халяль.",
+        "srcHash": "5299d4db5d4817bc753ce9d064dd2e02a1d49db2",
+        "status": "draft"
+      }
+    },
+    "miso": {
+      "name": {
+        "text": "Витримана паста місо",
+        "srcHash": "eea5dc56d9c4882dbfa450df71f88a51d0eb7aee",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розчиняйте місо в теплому бульйоні чи соусах поза вогнем (нижче 75 °C), щоб захистити ніжні квітково-ферментовані леткі сполуки й живі ферменти; білу місо обирайте заради солодкості, червону — для насичених тушкованих страв. Примітка щодо алергенів: рисова (коме) і чисто соєва (хаччо) місо не містять глютену, тоді як ячмінна (мугі) та місо на пшеничному кодзі містять глютен.",
+        "srcHash": "6d567f1f3ef07f6622ad8e93c7a5561c90011aa3",
+        "status": "draft"
+      }
+    },
+    "balsamic-vinegar": {
+      "name": {
+        "text": "Витриманий бальзамічний оцет",
+        "srcHash": "b5fc59e91b9e595a88097b9785e90b4924eda725",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Витриманий традиційний бальзамічний оцет скрапуйте сирим як фінішний акцент на ягоди, Пармиджано чи м’ясо з гриля — ніколи не кип’ятіть витриманий бальзамік; для редукцій і вінегретів використовуйте повсякденний бальзамік IGP.",
+        "srcHash": "24167e07efc72a8b2d68dd091b9392177ab00983",
+        "status": "draft"
+      }
+    },
+    "fish-sauce": {
+      "name": {
+        "text": "Рибний соус",
+        "srcHash": "a3c330c7bab0097f7658a69aab308f09638db982",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте 1/2–1 ч. л. як непомітний підсилювач умамі в рагу, заправках і маринадах; урівноважуйте його сиру гостроту соком лайма, чилі та цукром (нуок чам).",
+        "srcHash": "3997f534a599836ee3255c84c411a3ef7c8240da",
+        "status": "draft"
+      }
+    },
+    "sauerkraut": {
+      "name": {
+        "text": "Квашена капуста",
+        "srcHash": "6a96e3897dea71a27749cd2fb24263e7450cb05f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Непастеризовану квашену капусту подавайте холодною або злегка підігрітою, щоб зберегти хрусткість і яскраву молочнокислу кислинку; якщо надто солона, коротко промийте перед тушкуванням зі свининою й кмином.",
+        "srcHash": "78f75910d8d6700827e20224259d4a62e209f050",
+        "status": "draft"
+      }
+    },
+    "kimchi": {
+      "name": {
+        "text": "Кімчі з пекінської капусти",
+        "srcHash": "3a298184d6d4120bc1e7dbf3b32ca11e4e85b6d2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Молоде хрустке кімчі подавайте сирим як панчхан, а старіше, кисліше кімчі (разом із розсолом) залиште для смаження, рагу чхіге та смаженого рису. Примітка щодо алергенів: традиційне кімчі з пекінської капусти (печху-кімчі) містить солоні ферментовані креветки (сеуджот) і рибний соус; веганські версії та версії без ракоподібних готують без морепродуктів.",
+        "srcHash": "026c05f2ed4c1600d2559f28ec873107ac12ebee",
+        "status": "draft"
+      }
+    },
+    "apple-cider-vinegar": {
+      "name": {
+        "text": "Яблучний оцет",
+        "srcHash": "f4b85f9e57eb9e8891cbfabaa28954fb1346cd51",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Збийте 1 частину оцту з 3 частинами олії для яскравого вінегрету або додайте 1–2 ч. л. у тушковану зелень, салати з капусти чи соуси до свинини безпосередньо перед подачею, щоб зняти важкість.",
+        "srcHash": "3de156e7ba465f443b80b1051a9bbf14ecdebae3",
+        "status": "draft"
+      }
+    },
+    "caper": {
+      "name": {
+        "text": "Солоні каперси",
+        "srcHash": "453a8695246637d0e954940270636913e71095f3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ретельно промийте каперси в солі (з розсолу — відцідіть) і додавайте ближче до кінця готування, щоб зберегти яскраву квітково-солону свіжість; обсушіть і смажте в гарячій олії, доки не розкриються й не стануть хрусткими.",
+        "srcHash": "11adf148e52ace50edecf21b15adc036c9474609",
+        "status": "draft"
+      }
+    },
+    "dark-chocolate": {
+      "name": {
+        "text": "Чорний шоколад (70 %+)",
+        "srcHash": "d83a2f3d22efa45a877a084d1757a8542e073751",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розтоплюйте м’яко над ледь киплячою водою (нижче 48 °C), щоб уникнути загусання й пригоряння; дрібка пластівцевої солі або еспресо загострює глибину какао й приборкує гіркоту.",
+        "srcHash": "978c6fd7166101fd52bedf301eaf546196f4bbd2",
+        "status": "draft"
+      }
+    },
+    "maple-syrup": {
+      "name": {
+        "text": "Натуральний кленовий сироп",
+        "srcHash": "69ca3bef13b3cd9d2444acc806a0d1ab6faf403f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Для готування, глазурі та коктейлів із бурбоном обирайте Grade A Dark Color / Robust Taste, щоб сотолон і деревна карамель витримали сусідство з сильними смаками; під час глазурування зменшуйте вогонь, щоб не пригоріло.",
+        "srcHash": "de51f8cf6c0c760b80623c7c3bebec0495a3ed6a",
+        "status": "draft"
+      }
+    },
+    "honey": {
+      "name": {
+        "text": "Різнотравний мед",
+        "srcHash": "57c0b2c904dd726179803dfb56fc71d755e0c972",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Поливайте сирим сири, запечені овочі або додавайте в теплі (не окріп) чаї та коктейлі, щоб зберегти леткі квіткові аромати 2-фенілетанолу; поєднуйте з кислотою для балансу солодкості.",
+        "srcHash": "867d3b8a8f13dad1b8058539d883c25851d43e30",
+        "status": "draft"
+      }
+    },
+    "caramel": {
+      "name": {
+        "text": "Бурштинова карамель",
+        "srcHash": "565cbfcbabb5a1c9be56b86c5c2390a8b1c44015",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Уварюйте цукор до глибокого бурштинового кольору (170–178 °C) заради складного гірко-солодкого балансу, а не нудотної солодкості. Для карамелі без молочних продуктів / веганської зупиняйте варіння гарячою водою, кокосовими вершками або дрібкою солі; фініш із вершковим маслом чи жирними вершками дає класичну молочну карамель (містить молоко й не є веганською).",
+        "srcHash": "3c625440bab7c92cda330541db003ecf60529a35",
+        "status": "draft"
+      }
+    },
+    "molasses": {
+      "name": {
+        "text": "Темна меляса",
+        "srcHash": "775cf87b262183a76f16842129c95d23ea20f6bc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Несульфітовану темну мелясу використовуйте для імбирних пряників, барбекю-глазурі й печеної квасолі; інтенсивну мелясу blackstrap залиште для малих доз пікантної глибини (1–2 ч. л.), щоб уникнути надмірної гіркоти.",
+        "srcHash": "b72289c73720120119cc0bfb56783af6fa2c74d4",
+        "status": "draft"
+      }
+    },
+    "roasted-coffee": {
+      "name": {
+        "text": "Обсмажена кава",
+        "srcHash": "fb99669160962eb9229d1bbb6ba9ed350aa31d96",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Меліть цілі зерна безпосередньо перед заварюванням чи настоюванням, щоб уловити швидкоплинний 2-фурфурилтіол; додайте трохи міцного еспресо в шоколадне тісто чи суху маринаду для яловичини заради смаженої глибини без явного смаку кави.",
+        "srcHash": "574270078d454ecd295657975ead92579df903d8",
+        "status": "draft"
+      }
+    },
+    "black-tea": {
+      "name": {
+        "text": "Чорний чай",
+        "srcHash": "70bf1454dc17a41da1e8a1e41a5feb8aed780580",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Заварюйте при 92–98 °C 3–4 хвилини, щоб екстрагувати квіткові ліналоол/гераніол і збалансовані таніни; для заварних кремів і коктейлів настоюйте безпосередньо в теплому молоці, вершках або міцних спиртних напоях (15–30 хв).",
+        "srcHash": "c93029c065201cf866277be91f3becb91ec7e120",
+        "status": "draft"
+      }
+    },
+    "green-tea": {
+      "name": {
+        "text": "Японський зелений чай сенча",
+        "srcHash": "5f863cc8aff1ee431c8264ee83b13601229f4c64",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Сенчу заварюйте м’яко при 70–80 °C 1–2 хвилини (окріп обпалює катехіни, даючи різку гіркоту); холодно заварене листя настоюйте в бульйонах, даші чи легких сиропах, щоб зберегти трав’янисто-морську свіжість.",
+        "srcHash": "fdca6f5a9930aa495e208f9e73e3781a3c6b8f09",
+        "status": "draft"
+      }
+    },
+    "bourbon": {
+      "name": {
+        "text": "Бурбон, витриманий у дубі",
+        "srcHash": "dfc1b4cb27801c3d06eabc3ad90334d2b0e1d186",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте поза вогнем або коротко фламбуйте, щоб випалити сирий етанол, зберігши екстраговані з дуба ванілін, віскі-лактон і дим обпаленої бочки; у коктейлях перемішуйте з великим прозорим льодом, щоб контролювати розведення. Примітка: відчутна «солодкість» здебільшого є ретроназальним ароматом (ванілін, лактони, естери); смакового цукру мало (у чистому міцному напої немає доданого цукру).",
+        "srcHash": "05a376aff2f3689ef1ace4733d83c1f650de68d0",
+        "status": "draft"
+      }
+    },
+    "sake": {
+      "name": {
+        "text": "Саке дзюммай гіндзьо",
+        "srcHash": "c9dd1f681c0847800185c760e1da5c31d82c5607",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дзюммай гіндзьо подавайте злегка охолодженим (10–12 °C), щоб розкрити ніжні естери ізоамілацетату; повсякденне саке дзюммай використовуйте в маринадах, глазурі й бульйонах, щоб зробити м’якшим і підсилити умамі.",
+        "srcHash": "1c906866e8ced16ac7627a2307ab438072b8e578",
+        "status": "draft"
+      }
+    },
+    "extra-virgin-olive-oil": {
+      "name": {
+        "text": "Оливкова олія екстра вірджин",
+        "srcHash": "22b1e1c1df41f06d48bb2458bc254829faf921d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Насичену оливкову олію EVOO свіжого врожаю поливайте сирою як фінішну олію, щоб зберегти трав’янистий цис-3-гексенол і перцевий олеокантал; для софріто й часникових настоянок м’яко пасеруйте нижче 180 °C.",
+        "srcHash": "6494993e8a2e604f2615a0877b62bd5dcd17a73c",
+        "status": "draft"
+      }
+    },
+    "toasted-sesame-oil": {
+      "name": {
+        "text": "Олія з підсмаженого кунжуту",
+        "srcHash": "b80721134c70b38b40a2588c1f100fbb2c8f3abb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте як потужну фінішну приправу (1/2–1 ч. л. на страву поза вогнем), а не як олію для смаження на сильному вогні — її смажені піразини й гваякол швидко пригоряють і гіркнуть.",
+        "srcHash": "87efc9b79d39c0d592765d5c0b3f986972820702",
+        "status": "draft"
+      }
+    },
+    "ghee": {
+      "name": {
+        "text": "Гхі (топлене масло)",
+        "srcHash": "46ed9358b455b97899b039ca8ba26dc387b9ee86",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ідеальне для обсмажування на сильному вогні й темперування прянощів (точка димлення ~250 °C), бо молочні білки й воду видалено; для фінішу полийте теплою ложкою дал або рис.",
+        "srcHash": "570651779f156d2cbfc8072ade7317877b546e19",
+        "status": "draft"
+      }
+    },
+    "sauvignon-blanc": {
+      "name": {
+        "text": "Совіньйон блан",
+        "srcHash": "2b756424e174a27c74b6b9a6d155acf3fd6cb8a6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим до 7–9 °C у келиху-тюльпані для білого вина; у кулінарії використовуйте для швидкого деглазування з молюсками й ракоподібними та редукцій із трав’яним маслом без тривалого кипіння. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "997e06eb989b50f9fc864f9d1b079ae2133e1cff",
+        "status": "draft"
+      }
+    },
+    "pinot-noir": {
+      "name": {
+        "text": "Піно нуар",
+        "srcHash": "e2b9cffe7da9aed200dcac31adc91b27aa62834c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте злегка охолодженим до 14-16 °C у широкому бургундському келиху; чудово пасує до делікатних редукцій із грибами, качкою чи шалотом. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "34eb2fbca3272f0ee1fbeec16a566651a00fcac5",
+        "status": "draft"
+      }
+    },
+    "cabernet-sauvignon": {
+      "name": {
+        "text": "Каберне совіньйон",
+        "srcHash": "3776cd4e69914cc3189abcddb8396ae25b16133c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 16–18 °C після 30-60 хв декантування; поєднуйте з багатою на білки та жир обсмаженою яловичиною або твердими витриманими сирами, щоб пом’якшити щільні таніни. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "675d93fe30527c405d6520d75cce2f00a091b5b9",
+        "status": "draft"
+      }
+    },
+    "oaked-chardonnay": {
+      "name": {
+        "text": "Шардоне з дубом",
+        "srcHash": "e8bbff590dd0bdbfafcad7af283668de9937c02b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте прохолодним (не крижаним) при 10–12 °C у широкому келиху для білого, щоб розкрилися дубові й діацетилові аромати; ідеальне до соусів на підрум’яненому вершковому маслі та запеченої птиці. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "f3cae8b4fb7e17c6a57ba8f1fdcaacc141575ab0",
+        "status": "draft"
+      }
+    },
+    "dry-riesling": {
+      "name": {
+        "text": "Сухий рислінг",
+        "srcHash": "2dccf3e1e1b56f605a3d652bacc594f29e03b2fa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим до 7–9 °C; висока кислотність і ароматний фрукт прорізають насичену свинину, качку й помірно пряні страви з імбиром (для пекучого капсаїцину обирайте напівсухий рислінг із залишковим цукром, щоб пом’якшити жар). Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "e8278594ec0e1e2f3e23aad87ccfc677ee510056",
+        "status": "draft"
+      }
+    },
+    "syrah": {
+      "name": {
+        "text": "Сіра / Шираз",
+        "srcHash": "161d1f84fbfb23c6da050f8f831df5a1fb2c2851",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 16-18 °C; пасує до м’яса в перцевій скоринці, обпаленої баранини й димних тушкованих страв завдяки спільним ротундону та фенольному диму. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "5520be53f48dff79245421bc4c28f2162cda78bb",
+        "status": "draft"
+      }
+    },
+    "brut-champagne": {
+      "name": {
+        "text": "Брют шампань (Champagne) / ігристе вино",
+        "srcHash": "f38a14ab6d016cce0587a2c8c81543c24a0010c8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте добре охолодженим до 6–8 °C у келиху-тюльпані (не у вузькому флюте), щоб вивільнити аромати бріоші; бульбашки й кислотність очищують смак після солоних, смажених і морських страв. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "ef0db6826c7915348ee9d91e986188d0f8353035",
+        "status": "draft"
+      }
+    },
+    "provence-rose": {
+      "name": {
+        "text": "Сухе прованське розе",
+        "srcHash": "fa038f430b649df9f29cc18cbabb0ef1a5c498aa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим до 8-10 °C; є містком для середземноморських страв із томатами, оливковою олією, часником і морепродуктами на грилі, де червоні вина домінують, а білі здаються тонкими. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "76593dcfebabe0038172f665f1c3f1a3ea313cec",
+        "status": "draft"
+      }
+    },
+    "fino-sherry": {
+      "name": {
+        "text": "Сухий херес фіно (Fino)",
+        "srcHash": "94de8dd1bfa9eb2e2b165dfe883f983b971ff6eb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте холодним при 6–8 °C зі щойно відкритої пляшки; додайте 15-30 мл у вершкові супи, смажені гриби або сковороду з молюсками й ракоподібними безпосередньо перед подачею. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "ab7ea2ef119eb0e525dd8fdd94a92318a610f4f0",
+        "status": "draft"
+      }
+    },
+    "tawny-port": {
+      "name": {
+        "text": "Порто Тоні (Tawny Port)",
+        "srcHash": "4d158f6b76ba412dcc1dee0582f81a14c5db6150",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте злегка прохолодним при 12-15 °C; легко поєднується з блакитним сиром, підсмаженими волоськими горіхами, тартами з чорним шоколадом або як глянцева глазур для качки. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "d198637c4a1dbac8264cb36bac60ed6fd489d48f",
+        "status": "draft"
+      }
+    },
+    "west-coast-ipa": {
+      "name": {
+        "text": "Вест-кост IPA",
+        "srcHash": "0690e8b7de51619ea2ba96e133a8c7f1677cf469",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 5–7 °C у келиху-тюльпані або келиху для IPA; не уварюйте в кулінарії (ізогумулони концентруються в різку гіркоту) — подавайте поруч із гострими, жирними стравами або стравами з чедером.",
+        "srcHash": "ee5f1d16c38ed89d63c17a424722ba25fa6a6ce3",
+        "status": "draft"
+      }
+    },
+    "hazy-ipa": {
+      "name": {
+        "text": "Каламутний нью-інгленд IPA",
+        "srcHash": "8a9afa9e667f6dbc80503f45bb2d827667db67bf",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте свіжим і холодним при 6-8 °C; соковиті тропічні терпени й м’яка вівсяна текстура пом’якшують гостроту чилі та перегукуються із сальсою з манго чи куркою в цитрусовій глазурі.",
+        "srcHash": "1ddbc80a6c750aa47183ed35f81ed3c89b596a91",
+        "status": "draft"
+      }
+    },
+    "czech-pilsner": {
+      "name": {
+        "text": "Чеський пілснер",
+        "srcHash": "2c279c9677cc1aef889a88a81d4f9fb45674acfa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте холодним при 5-7 °C зі щільною пінною шапкою; універсальна основа для пивного кляру (гіркота досить низька для чистого смаження) і класична пара до солоних смажених морепродуктів чи запеченої свинини.",
+        "srcHash": "1d4a011d8fcab47c5c17487da1163fee032fb311",
+        "status": "draft"
+      }
+    },
+    "belgian-witbier": {
+      "name": {
+        "text": "Бельгійський вітбір",
+        "srcHash": "76264cd46b34ba5c29d1fd3d0b93742b1c23d182",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 5-7 °C; утворює ароматний бульйон для приготування мідій і креветок на пару та бездоганно пасує до салатів із козячим сиром і цитрусового севіче.",
+        "srcHash": "52f7c1b1cddc9612f3cb517e99ded57363bfc6c3",
+        "status": "draft"
+      }
+    },
+    "dry-irish-stout": {
+      "name": {
+        "text": "Сухий ірландський стаут",
+        "srcHash": "0cb9826aaa1889e39a6ab291cee5dc793cdf68d7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 8-10 °C; класичний сухий контраст до солоних устриць і насичених тортів із чорного шоколаду, а також додає глибокої основи смаженого солоду тушкованій яловичині.",
+        "srcHash": "55141ed87f867207c561972ee115438e404b69b0",
+        "status": "draft"
+      }
+    },
+    "belgian-dubbel": {
+      "name": {
+        "text": "Бельгійський дюббель",
+        "srcHash": "fd6d6780b85f49ea929273a9cb4c8c4fad110fea",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 10-12 °C у келиху-чаші; чудова рідина для тушкування карбонади по-фламандськи (рагу з яловичини й цибулі) та природний партнер для сирів із митою скоринкою чи витриманих сирів.",
+        "srcHash": "b08e32e632be5f057c07e896e2d2d355814f862a",
+        "status": "draft"
+      }
+    },
+    "bavarian-hefeweizen": {
+      "name": {
+        "text": "Баварський гефевайцен (пшеничне пиво)",
+        "srcHash": "4664f8ae34021657d1d279f1f956be5b918c1514",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 6-8 °C у високому пшеничному келиху, обережно збовтавши дріжджовий осад; пасує до сніданкових ковбасок, м’якого козячого сиру та бананово-карамельних десертів.",
+        "srcHash": "a8c4ae8ebc81b43d8cb711fb0cb3f16b75263fb0",
+        "status": "draft"
+      }
+    },
+    "lambic-gueuze": {
+      "name": {
+        "text": "Ламбік / гьоз",
+        "srcHash": "7989a2255712c4040f6cf4657c8fc975186035fc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 8-10 °C у склянці-тамблері або тюльпані; за столом працює як сухий ігристий сидр чи шампань (Champagne), прорізаючи потрійно-вершкові сири, свинячі ріет і мідії.",
+        "srcHash": "f5b7c6735df7c7bb06906b4fe710912d28e9f5be",
+        "status": "draft"
+      }
+    },
+    "london-dry-gin": {
+      "name": {
+        "text": "Лондонський сухий джин",
+        "srcHash": "2e18fc282c09b8ab2c696fb6354ed95ebff53108",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Тримайте холодним для хрустких мартіні й тоніків; у кулінарії додавайте поза вогнем у посол для гравлаксу, томатно-вершкові соуси чи ягідні компоти, щоб зберегти леткі терпени.",
+        "srcHash": "77c1dca2505dc362289ee0a137685799df7ef334",
+        "status": "draft"
+      }
+    },
+    "espadin-mezcal": {
+      "name": {
+        "text": "Мескаль еспадін",
+        "srcHash": "2ce2df2e925ac69b8f4ec8f1478d1a191b235cb0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Смакуйте чистим при кімнатній температурі з апельсином і sal de gusano або використовуйте 15-30 мл як димну часткову основу в цитрусових коктейлях і глазурі з обпаленого ананаса. Примітка: відчутна «солодкість» здебільшого є ретроназальним ароматом (естери печеної агави, фуранони, терпени); смакового цукру мало (у чистому міцному напої немає доданого цукру).",
+        "srcHash": "83ee5d153f7043b71e0a2248bba0f2d68c6dee38",
+        "status": "draft"
+      }
+    },
+    "red-bitter-aperitivo": {
+      "name": {
+        "text": "Червоний гіркий аперитив (у стилі Campari)",
+        "srcHash": "a7c08de1a607be91eb5f40fabb05abb09943071a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте 15-30 мл у негроні, шприци або гіркі цитрусові сорбети; солодкість підсилює відчуття цитрусу, а гіркота пробуджує апетит і прорізає жирні антипасті.",
+        "srcHash": "a820d156741c4f3a1fc379ff9155b1d745f7ca91",
+        "status": "draft"
+      }
+    },
+    "sweet-vermouth": {
+      "name": {
+        "text": "Солодкий червоний вермут (россо)",
+        "srcHash": "910a0c13b4c6af16a0e4a91f970554cf8dfafef1",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Після відкриття зберігайте в холодильнику й використайте протягом 4-6 тижнів; основа манхеттенів і негроні, збагачує соуси з тушкованих реберець чи вишневі соуси. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "f359f9f0bcfb5344d508e250c04f7995d5486a3a",
+        "status": "draft"
+      }
+    },
+    "dry-vermouth": {
+      "name": {
+        "text": "Сухий вермут",
+        "srcHash": "dc08f59b4e3e5fa61409ab512e8b06721fbabe19",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Після відкриття зберігайте в холодильнику; незамінна для шефа рідина для деглазування курки, шалоту й морепродуктів, бо його ботанічні компоненти витримують повільне томління краще за ніжні столові вина. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "d31f3216350eb3f6da7a8153c6c403f649c50885",
+        "status": "draft"
+      }
+    },
+    "peated-islay-scotch": {
+      "name": {
+        "text": "Торф’яний скотч з Айли",
+        "srcHash": "0d5dd3943c09df9fccefcd83a4f3dc7d775a356d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте як спрей/ополіскування (2-5 мл) у коктейлях на кшталт Penicillin або смакуйте чистим із краплею води, щоб вивільнити феноли; ефектно поєднується з чорним шоколадом, блакитним сиром і копченим лососем. Примітка: відчутна «солодкість» здебільшого є ретроназальним ароматом (ванілін, лактони, естери); смакового цукру мало (у чистому міцному напої немає доданого цукру).",
+        "srcHash": "bb69f17ca0f458f783423675641dfe7864f5aa04",
+        "status": "draft"
+      }
+    },
+    "aged-dark-rum": {
+      "name": {
+        "text": "Витриманий темний ром",
+        "srcHash": "dfe282bb0dfa56f823026868c3f45b6ddd05992c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Додавайте поза вогнем (або коротко фламбуйте) у банани Фостер, ананасову глазур чи пряні пироги; у коктейлях бездоганно поєднується з лаймом, імбиром і ароматичними біттерами. Примітка: несолоджені витримані роми сухі (0 г/л цукру, відчутна солодкість — від дубового ваніліну, лактонів і естерів), тоді як багато комерційних темних ромів містять до 20 г/л доданого дозажу (напівсухі).",
+        "srcHash": "38d00ec282aea743437e0431e174d8b3c560a50c",
+        "status": "draft"
+      }
+    },
+    "ceremonial-matcha": {
+      "name": {
+        "text": "Церемоніальна матча",
+        "srcHash": "006e364a03d601388faccea8022a7639ef87978f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Просійте 2 г на 60-70 мл води температурою 70-75 °C (ніколи не окріп, який обпалює катехіни до різкої гіркоти) й енергійно збийте; вмішуйте в білий шоколад, заварні креми з юдзу чи кунжутні фінансьє.",
+        "srcHash": "a00bf494c99524e3abeaa9bce7689af8d586b392",
+        "status": "draft"
+      }
+    },
+    "cold-brew-coffee": {
+      "name": {
+        "text": "Колд брю",
+        "srcHash": "a0b54d12bd9df3d14dbfb04c1eab3cb7e8b59c97",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Розводьте 1:1 водою, молоком або тоніком з льодом; ідеальний малокислотний кавовий концентрат для еспресо-мартіні, просочення тірамісу й шоколадних ганашів без згортання молочних продуктів.",
+        "srcHash": "c873c8bf2941677c2471a16a99f1db07bf637812",
+        "status": "draft"
+      }
+    },
+    "earl-grey-tea": {
+      "name": {
+        "text": "Ерл Грей (чай з бергамотом)",
+        "srcHash": "acb0f8774b4bf67a18b257d476db884f96703f53",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Заварюйте 3-4 хв при 90-95 °C (надмірне заварювання робить таніни в’язкими, терпкими); настоюйте безпосередньо в теплих вершках для заварних кремів, пісочного печива чи джин-сауерів.",
+        "srcHash": "40671e3a67f0ed50a1c0e762382a70ec1a7dffd2",
+        "status": "draft"
+      }
+    },
+    "ginger-citrus-kombucha": {
+      "name": {
+        "text": "Імбирно-цитрусова комбуча",
+        "srcHash": "3564c73daf73d7f0252250a0894f76a9e7389b85",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженою до 4-6 °C як висококислотну безалкогольну пару до дамплінгів, смаженої курки чи жирної свинини; може також замінити легкий оцет у яскравих заправках. Дієтична примітка: сира комбуча містить слідові кількості спирту від бродіння (~0,4 % ABV) і не є суворо 0,0 % ABV.",
+        "srcHash": "a0c2d8919a237e19e67cac0826879fc621d7fd89",
+        "status": "draft"
+      }
+    },
+    "quinine-tonic-water": {
+      "name": {
+        "text": "Хінний тонік",
+        "srcHash": "42b4de80d7ef16374d2e1306c9f5610223aacc5a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Наливайте холодним на великий прозорий лід безпосередньо перед подачею, щоб зберегти різку газованість; однаково підносить лондонський сухий джин, колд брю та сухий вермут.",
+        "srcHash": "25b7689426d74acce58e312a7d1cc91bca7a2365",
+        "status": "draft"
+      }
+    },
+    "verjus": {
+      "name": {
+        "text": "Вержус (сік недостиглого винограду)",
+        "srcHash": "b2a640d6d8e28efd2425276f4d93bd1011059cc3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте 1:1 замість оцту чи білого вина у вінегретах, деглазуванні та безалкогольних шприцах, коли потрібна яскрава кислотність, що не конфліктуватиме з добрими столовими винами.",
+        "srcHash": "a22c1d11522db263de611c1555d36b4c0372ecdf",
+        "status": "draft"
+      }
+    },
+    "yuzu": {
+      "name": {
+        "text": "Юдзу",
+        "srcHash": "a38936f59da5c8f83879e44232530352a7e62e3a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте цедру й сік суто як фінішний акцент (5-15 мл) у понзу, крудо, джин-сауерах чи десертах із білим шоколадом — нагрів швидко руйнує його ніжні квіткові верхні ноти.",
+        "srcHash": "c4f6e74f6c85f81d1493794f74e6304deb14ea50",
+        "status": "draft"
+      }
+    },
+    "smoked-paprika": {
+      "name": {
+        "text": "Копчена паприка (піментон)",
+        "srcHash": "be9b6d930ff50c08b79dd83de72f0109dad35421",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Прогрійте 1-2 ч. л. у теплій оливковій олії поза вогнем 15-30 секунд — сильний жар за лічені секунди обпалює її природні цукри до їдкої гіркоти.",
+        "srcHash": "abc77559bc101f8a2feeb349051b5919423ddfcb",
+        "status": "draft"
+      }
+    },
+    "tamarind": {
+      "name": {
+        "text": "Тамаринд",
+        "srcHash": "2af04b89167448ef3a985a89fe918711789d5789",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Замочіть брикет м’якоті в гарячій воді й процідіть або вмішайте 1-2 ст. л. пасти в соуси посеред томління; її нелетка винна кислота лишається гострою навіть за тривалого готування.",
+        "srcHash": "8fec0445c9c3a1c3b1442337181c375a5f802f4f",
+        "status": "draft"
+      }
+    },
+    "sumac": {
+      "name": {
+        "text": "Сумах",
+        "srcHash": "fca072eee500b5decf7bf6afd937ac84807fcbda",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Щедро посипайте як суху фінішну кислинку на запечені овочі, баранину з гриля, цибулю чи йогуртові дипи — дає яскраву лимонну свіжість без додавання рідини.",
+        "srcHash": "a4b48416b16a91e6d8a797556e11f4aeecc333c4",
+        "status": "draft"
+      }
+    },
+    "aromatic-bitters": {
+      "name": {
+        "text": "Ароматичний біттер (типу Angostura)",
+        "srcHash": "c2b2a15802b4aec62cbf70075fbbbfa52039e559",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте суворо дешами (2-4 деші, ~1-2 мл), щоб поєднати спирт, цукор і цитрус в олд фешенд, сауерах, збитих вершках чи пряних фруктових компотах.",
+        "srcHash": "8d2046b6b41a0779b41b8d5b5e734ddaef898a18",
+        "status": "draft"
+      }
+    },
+    "elderflower": {
+      "name": {
+        "text": "Цвіт бузини",
+        "srcHash": "a09a718de37dfa0326d40a0e387b8c59b981d9ef",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Настоюйте свіжі суцвіття холодним способом у цукровому сиропі, міцному напої чи шампані (Champagne) 24-48 год (уникайте кип’ятіння, яке робить ніжні квіткові ноти трав’янистими); поєднуйте з джином, огірком, грейпфрутом і аґрусом.",
+        "srcHash": "68dd9b271e80f0890acfcaa3333868d4cb0bf960",
+        "status": "draft"
+      }
+    },
+    "rye-whiskey": {
+      "name": {
+        "text": "Житнє віскі",
+        "srcHash": "c1875ac3fd9d5cc22b8665f56cc6e6a495ab671e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте чистим при 18–20 °C або перемішаним 2:1 із солодким вермутом у манхеттені чи сазераку; міцне житнє віскі 100 proof bottled-in-bond зберігає пряну структуру при розведенні.",
+        "srcHash": "a106b8a1bbeb4a8bc0abd040af00ce6bfcbb8db3",
+        "status": "draft"
+      }
+    },
+    "tequila-blanco": {
+      "name": {
+        "text": "Текіла бланко (100 % агава)",
+        "srcHash": "f736663f281e890a5ba2f7e01cad545935d6453e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте чистою при 16–18 °C у копіті або збитою холодною зі свіжим лаймом і трипл-секом/агавою; уникайте важких темних модифікаторів, що ховають ніжні аромати печеної агави.",
+        "srcHash": "24b7ca8ee9a77efe5c5d76858e61d6809aed7eb5",
+        "status": "draft"
+      }
+    },
+    "cognac": {
+      "name": {
+        "text": "Коньяк Cognac (VSOP / XO)",
+        "srcHash": "d8ec412e7a2e8b1696bac22be19e8f1ff5a7fa6c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте чистим при 18–20 °C у келиху-тюльпані (відмовтеся від завеликих підігрітих снифтерів, що вивільняють пекучість етанолу); VSOP використовуйте для коктейлів на кшталт Sidecar або для фламбування соусів.",
+        "srcHash": "107c10ad0147a002622b6ce772e6c8ede727c802",
+        "status": "draft"
+      }
+    },
+    "white-rum": {
+      "name": {
+        "text": "Білий ром (срібний / бланко)",
+        "srcHash": "754501f7753a662ea63d87234b1292ec9e23d660",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Енергійно струсіть зі свіжим лаймом і цукром (2:0,75:0,75) для гостро-чистого дайкірі; легко поєднується з м’ятою, кокосом, ананасом і квітковими модифікаторами.",
+        "srcHash": "9fd61e01f3488caa48ab430d67e890fbb0c98613",
+        "status": "draft"
+      }
+    },
+    "amaro-averna": {
+      "name": {
+        "text": "Амаро (сицилійський стиль, як Averna)",
+        "srcHash": "26c9530a93b8b63355e1fb516a31aafb71da9dcd",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим на великому кубику льоду з вичавленою апельсиновою цедрою при 6–10 °C або перемішайте 1 oz із 2 oz житнього віскі й біттерами для Black Manhattan.",
+        "srcHash": "2a32529db8a1a84e45036bf2c7d3b2d8f119a3d6",
+        "status": "draft"
+      }
+    },
+    "triple-sec": {
+      "name": {
+        "text": "Трипл-сек / апельсиновий лікер",
+        "srcHash": "cb075a075cc3bdb70418b1f643abae5ff4657136",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте 0,5–0,75 oz у струшених цитрусових сауерах (Margarita, Sidecar, Corpse Reviver #2), щоб дати і солодкість, і потужний аромат апельсинової олії; також чудовий у млинцях крепах і ганаші.",
+        "srcHash": "84ed961f61c2b9d4c1aef1200bb115813d1f9b01",
+        "status": "draft"
+      }
+    },
+    "aperol": {
+      "name": {
+        "text": "Aperol (легкий гіркий аперитив)",
+        "srcHash": "c5abecbb6117b33be3de35148d63bb8ce29801c0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Будуйте 3:2:1 (ігристе вино : Aperol : содова) з великою кількістю льоду при 4–6 °C зі свіжою скибочкою апельсина або струсіть по 0,75 oz у рівних частинах із бурбоном, амаро й лимоном для Paper Plane.",
+        "srcHash": "29de3d522e40bdebf258b719ec79067e24e99b77",
+        "status": "draft"
+      }
+    },
+    "orgeat": {
+      "name": {
+        "text": "Оршад (мигдальний сироп)",
+        "srcHash": "3db65ec3b1e99d84b11963cba63ec9c34f77da9a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Струсіть 0,5–0,75 oz із лаймом і ромом, коньяком Cognac чи джином, щоб утворити оксамитову піну й марципаново-квіткову насиченість; струшуйте пляшку перед наливанням, бо природні мигдальні олії розшаровуються.",
+        "srcHash": "28e9b37b15a8056da93a7cff0f579c4f6e1024b0",
+        "status": "draft"
+      }
+    },
+    "maraschino-liqueur": {
+      "name": {
+        "text": "Лікер мараскіно",
+        "srcHash": "d6428f1e66bf539ddb0bdcb46f2ef5507132f934",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Дозуйте помірно (0,25–0,5 oz) як модифікатор — надлишок домінує в цитрусових сауерах різкою солодкістю вишневої кісточки; розкривається поруч із джином, житнім віскі, лаймом, грейпфрутом і шартрезом.",
+        "srcHash": "924836da1b8d0427dfb02f3d8e1f0dcd6bdf4e49",
+        "status": "draft"
+      }
+    },
+    "nebbiolo-barolo": {
+      "name": {
+        "text": "Неббіоло (Бароло)",
+        "srcHash": "ce129c063e882ec563a4bf1d507e4a4be2f5272d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Молоде Бароло декантуйте 1–2 години й подавайте при 16–18 °C у широкому бургундському келиху / келиху для неббіоло; завжди поєднуйте з насиченим жиром, колагеном або витриманим сиром, щоб пом’якшити потужні таніни. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "d06004e0934020195bf2134829b438d36a69f93f",
+        "status": "draft"
+      }
+    },
+    "sangiovese-chianti": {
+      "name": {
+        "text": "Санджовезе (К’янті Класико)",
+        "srcHash": "ef79b3ee2c063a1d15c9d19a90181bbb02c8aa3d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте при 16–18 °C; висока природна кислотність віддзеркалює стиглі томатні соуси, не стаючи металевою чи пласкою, — це одне з найуніверсальніших гастрономічних вин на келихи у винній карті. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "9fe3035681b79afd93b2e0ca9c71d0b154763781",
+        "status": "draft"
+      }
+    },
+    "chablis": {
+      "name": {
+        "text": "Шаблі (шардоне без дуба)",
+        "srcHash": "5faf3415f818552854e9433267c226303dd71148",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте добре охолодженим до 8–10 °C; висока кислотність, солонуватість і повна відсутність дуба чисто прорізають сирі устриці, бер-блан і козячий сир там, де шардоне з дубом конфліктувало б. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "14f8bfb628f1b43dbdfbc24bc9125c9604d2e4a2",
+        "status": "draft"
+      }
+    },
+    "albarino": {
+      "name": {
+        "text": "Альбаріньйо",
+        "srcHash": "a2114e02c89d0abd7916b212e0b976e3d7751b81",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим до 8–10 °C; легкий цедрово-солонуватий фініш легко справляється і з ніжними сирими молюсками й ракоподібними, і з часниково-трав’янистими стравами з морепродуктів. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "448f34d62ae240dd41731d8876679eb7e0c0a26d",
+        "status": "draft"
+      }
+    },
+    "gamay-beaujolais": {
+      "name": {
+        "text": "Гаме (крю Божоле)",
+        "srcHash": "0fd2afaf57961e899ec933e3ee432a41e60816d0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте злегка охолодженим до 12–14 °C; низькі таніни й жвава червоноягідна кислотність дозволяють чисто поєднувати його з рибою (лосось, тунець) і пряною птицею там, де важкі червоні конфліктують. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "303b5271719960f51f680a7b09315e6a5a0671b4",
+        "status": "draft"
+      }
+    },
+    "sauternes": {
+      "name": {
+        "text": "Сотерн",
+        "srcHash": "5fa0e39cba6f75540281f91c866aec05eeb6c086",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Подавайте охолодженим до 8–10 °C невеликими порціями по 2–3 oz; поєднуйте із солоним блакитним сиром (рокфор) для класичного солодко-солоного контрасту або з десертами, менш солодкими за саме вино. Дієтична примітка: перевіряйте оклеювання у виробника — традиційні вина можуть оклеювати яєчним білком, казеїном (молоко), желатином або риб’ячим клеєм; для веганської/вегетаріанської подачі обирайте неоклеєні або сертифіковано веганські вина.",
+        "srcHash": "aace9ef68b1e5eae22ba426b1d06b6d8ed911448",
+        "status": "draft"
+      }
+    },
+    "whole-egg": {
+      "name": {
+        "text": "Ціле яйце",
+        "srcHash": "ce3b8483df51557ad0c78a9c433ee6d546204204",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Готуйте м’яко (63–70 °C для шовковистих заварних кремів і ніжних пашот-жовтків); перегрівання вище 85 °C викликає сірчисті сторонні ноти й гумові білки. Повільно темперуйте жовтки, додаючи гарячі рідини чи кислоти.",
+        "srcHash": "b704b11e5c2cae8798fc1ac977e59da5ebe5d10f",
+        "status": "draft"
+      }
+    },
+    "creme-fraiche": {
+      "name": {
+        "text": "Крем-фреш",
+        "srcHash": "6db5ed671e29d32d822d9bef18567df6cc2f7ee9",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Вмішуйте в теплі соуси, велюте чи тушковані страви — на відміну від сметани чи молока, висока жирність не дає йому розшаровуватися під час томління; також кладіть холодним на копчений лосось, запечений буряк чи тарти з кісточковими фруктами.",
+        "srcHash": "700ccedb6733d4e96c1922ab3cd22bce83892565",
+        "status": "draft"
+      }
+    },
+    "greek-yogurt": {
+      "name": {
+        "text": "Грецький йогурт",
+        "srcHash": "15432297754706ff7239f38c94d5725a96012876",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте холодним для цацикі, раїти й декоративних мазків на тарілці або як м’який молочнокислий маринад для розм’якшення з часником, зірою та лимоном; у гарячі соуси вмішуйте лише поза вогнем, щоб білки не згорнулися.",
+        "srcHash": "dcf6e3b1772e06ecde27c9a3d252961b1a53e78d",
+        "status": "draft"
+      }
+    },
+    "duck-breast": {
+      "name": {
+        "text": "Качина грудка",
+        "srcHash": "e105f7780d8b9d4eac12fb494fc797fbfd65f8ed",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Акуратно надріжте шкіру, не зачіпаючи м’яса, починайте шкірою донизу на холодній сковороді на середньо-слабкому вогні, щоб витопити жир до хрусткості, потім знімайте при 54–56 °C (medium rare) і дайте відпочити 8 хвилин.",
+        "srcHash": "540d79e32f29feede57d2a63a2e961db253a922d",
+        "status": "draft"
+      }
+    },
+    "sea-scallop": {
+      "name": {
+        "text": "Морський гребінець",
+        "srcHash": "c0b0cea64856bfce0fbb5f18aaa671a6a597abf4",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте гребінці сухого пакування (без хімікатів), ретельно обсушіть, обсмажуйте по 90 секунд з кожного боку в розпеченій нейтральній олії, поливаючи підрум’яненим вершковим маслом, і знімайте при 48–50 °C з напівпрозорою серединою.",
+        "srcHash": "69697a8ed22d1fc153f5f97dadeb7ea82f3a6da8",
+        "status": "draft"
+      }
+    },
+    "white-fish": {
+      "name": {
+        "text": "Біла риба (тріска / палтус)",
+        "srcHash": "fba8d38179fca35b365bb2c79a8cedf3711e6032",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Витримайте 15 хвилин у 3 % сольовому розчині для соковитих пластівців, потім обсмажте й доведіть у духовці або м’яко припустіть до 52–54 °C усередині; уникайте густого диму, агресивних танінів чи надто сильних прянощів, що стирають ніжну солодкість.",
+        "srcHash": "051658a9b223adeb0c075bef00ce0583ad8ead24",
+        "status": "draft"
+      }
+    },
+    "firm-tofu": {
+      "name": {
+        "text": "Щільний тофу",
+        "srcHash": "d7d917cfc82d29d0be96ba1005991a728ce210ed",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Пресуйте 15–20 хвилин або коротко бланшуйте в підсоленій воді, щоб вивести зайву вологу й ущільнити текстуру перед обсмажуванням чи маринуванням; легко вбирає імбир, соєвий соус, місо, чилі та кунжутну олію.",
+        "srcHash": "1966975e3d8afbd96f008b19a756e607c8f804c4",
+        "status": "draft"
+      }
+    },
+    "mirin": {
+      "name": {
+        "text": "Хон-мірин (солодке рисове вино)",
+        "srcHash": "0bdb7e824780fb3dbf07c8323a69769ec260007b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Коротко проваріть, щоб випарувати сирий спирт (нікірі), для холодних заправок чи соусів до суші або уваріть 1:1 із соєвим соусом для глянцевої глазурі якіторі й лосося.",
+        "srcHash": "1067d1e054e3c5ec03537a2e2b214a53f527361f",
+        "status": "draft"
+      }
+    },
+    "rice-vinegar": {
+      "name": {
+        "text": "Рисовий оцет",
+        "srcHash": "517f9b7a0808b1afe2f5c974860cd10ee5c44545",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Використовуйте неприправлений рисовий оцет для повного контролю солі й цукру; додавайте в бульйони, салати з капусти й соуси для вмочання безпосередньо перед подачею, щоб пробудити умамі, не перебиваючи ніжну рибу чи трави.",
+        "srcHash": "2525fb374043597869825fd753b6b454f6e78e47",
+        "status": "draft"
+      }
+    },
+    "dijon-mustard": {
+      "name": {
+        "text": "Діжонська гірчиця",
+        "srcHash": "5fe66275f8ac6128fecfd50a79b40e19bf04960d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Збивайте 1 ч. л. на 3 ст. л. олії у вінегретах для надійної емульсії; вмішуйте у вершки чи соус із сковороди поза вогнем, щоб висока температура не випарувала леткої носової гостроти.",
+        "srcHash": "7d15802a17788f45ac9a8222e0b644bcf7505d94",
+        "status": "draft"
+      }
+    },
+    "gochujang": {
+      "name": {
+        "text": "Кочхуджан",
+        "srcHash": "f3acd2a1569dfe605309ba471700d8c62c70cf6c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Збийте з рисовим оцтом, олією з підсмаженого кунжуту та мірином/медом, щоб розрідити густу пасту для глазурі чи соусів для вмочання; стежте за вогнем під час обсмажування, бо високий вміст мальтози швидко карамелізується й пригоряє.",
+        "srcHash": "045a9a1a063c0c288772a0e31f046952144cf4f9",
+        "status": "draft"
+      }
+    }
+  },
+  "compounds": {
+    "vanillin": {
+      "name": {
+        "text": "Ванілін",
+        "srcHash": "6a323d7f7d8eed2ec564083169b5fc0e3b57f1e5",
+        "status": "draft"
+      }
+    },
+    "d-limonene": {
+      "name": {
+        "text": "D-Лімонен",
+        "srcHash": "eb3365d5bf3e9065ee6f5d51a21194edabd9f3e3",
+        "status": "draft"
+      }
+    },
+    "linalool": {
+      "name": {
+        "text": "Ліналоол",
+        "srcHash": "f1347ba4c0c953e178f3650c114a79b114661511",
+        "status": "draft"
+      }
+    },
+    "eugenol": {
+      "name": {
+        "text": "Евгенол",
+        "srcHash": "d80726a5ae044dd03aeb938c21e994ad6d4b4be2",
+        "status": "draft"
+      }
+    },
+    "cinnamaldehyde": {
+      "name": {
+        "text": "Коричний альдегід",
+        "srcHash": "241d7f8e48854a6dc27572eca36f76ada0380be5",
+        "status": "draft"
+      }
+    },
+    "2-acetyl-1-pyrroline": {
+      "name": {
+        "text": "2-Ацетил-1-піролін",
+        "srcHash": "86f06617e971ef23ace2c5728d095457af2d0dbe",
+        "status": "draft"
+      }
+    },
+    "sotolon": {
+      "name": {
+        "text": "Сотолон",
+        "srcHash": "e07ba57127f333a71033a249196f855fbd545f6c",
+        "status": "draft"
+      }
+    },
+    "furaneol": {
+      "name": {
+        "text": "Фуранеол",
+        "srcHash": "2def821e42f2bd52abc9a6bfaaa9b5111dfdc465",
+        "status": "draft"
+      }
+    },
+    "beta-ionone": {
+      "name": {
+        "text": "β-Іонон",
+        "srcHash": "ad79ec7fc105b4afc32386b81a0b6e9ebdd5c7fc",
+        "status": "draft"
+      }
+    },
+    "alpha-pinene": {
+      "name": {
+        "text": "α-Пінен",
+        "srcHash": "4f7dbc88a09898a7472e1c2873aea98876aad6da",
+        "status": "draft"
+      }
+    },
+    "geosmin": {
+      "name": {
+        "text": "Геосмін",
+        "srcHash": "57d5587a28b7764e0415c2f7fb34f33fcb86e188",
+        "status": "draft"
+      }
+    },
+    "allicin": {
+      "name": {
+        "text": "Аліцин",
+        "srcHash": "df1515a29b22c0e1cba4584b5b361d11bcc0aa13",
+        "status": "draft"
+      }
+    },
+    "diallyl-disulfide": {
+      "name": {
+        "text": "Діалілдисульфід",
+        "srcHash": "b091fbf2132884c6a500f7213d495547a8022c83",
+        "status": "draft"
+      }
+    },
+    "capsaicin": {
+      "name": {
+        "text": "Капсаїцин",
+        "srcHash": "44a31f9b7a2915505b495e7f80c4dc233fb0aa09",
+        "status": "draft"
+      }
+    },
+    "piperine": {
+      "name": {
+        "text": "Піперин",
+        "srcHash": "b0671460844e2fcef065a8755d2ca8b353f47151",
+        "status": "draft"
+      }
+    },
+    "benzaldehyde": {
+      "name": {
+        "text": "Бензальдегід",
+        "srcHash": "e7d1118e0291a8b21495912a07851979b9e33924",
+        "status": "draft"
+      }
+    },
+    "isoamyl-acetate": {
+      "name": {
+        "text": "Ізоамілацетат",
+        "srcHash": "362f807de4ec3309bbfb9db7ecbd0dcaacf78289",
+        "status": "draft"
+      }
+    },
+    "hexanal": {
+      "name": {
+        "text": "Гексаналь",
+        "srcHash": "6b51a6641017ce4ef85a79fcb35518ed5f4ed742",
+        "status": "draft"
+      }
+    },
+    "cis-3-hexenol": {
+      "name": {
+        "text": "цис-3-Гексен-1-ол",
+        "srcHash": "53a7511547f0f43285ca21b3b3cae3f735c5ea66",
+        "status": "draft"
+      }
+    },
+    "1-octen-3-ol": {
+      "name": {
+        "text": "1-Октен-3-ол",
+        "srcHash": "c6f5dabb7b0b3b0408975f7cb6b8cb0be26ef2fa",
+        "status": "draft"
+      }
+    },
+    "guaiacol": {
+      "name": {
+        "text": "Гваякол",
+        "srcHash": "6792e8b84cce0d411f558eb352a6b9d622fb49f5",
+        "status": "draft"
+      }
+    },
+    "4-ethylguaiacol": {
+      "name": {
+        "text": "4-Етилгваякол",
+        "srcHash": "c7025ff1dc6e122932bb77ae283db3290ccb14e4",
+        "status": "draft"
+      }
+    },
+    "methional": {
+      "name": {
+        "text": "Метіональ",
+        "srcHash": "1456dc73d6eed1056a121e0e00b8fdc7bab2a649",
+        "status": "draft"
+      }
+    },
+    "diacetyl": {
+      "name": {
+        "text": "Діацетил",
+        "srcHash": "44582a92e46b2dca83afca1db0f191ec6daca00d",
+        "status": "draft"
+      }
+    },
+    "butyric-acid": {
+      "name": {
+        "text": "Масляна кислота",
+        "srcHash": "e620047c76f59f04855630e828ade81cba987233",
+        "status": "draft"
+      }
+    },
+    "ethyl-butyrate": {
+      "name": {
+        "text": "Етилбутират",
+        "srcHash": "2d293ccfb741d77a485457cc2c6be7352f71edfd",
+        "status": "draft"
+      }
+    },
+    "methyl-salicylate": {
+      "name": {
+        "text": "Метилсаліцилат",
+        "srcHash": "85221af19b1258811eaaea587dc98efd7adeec7d",
+        "status": "draft"
+      }
+    },
+    "thymol": {
+      "name": {
+        "text": "Тимол",
+        "srcHash": "c32ebedc395ecd57c8f62ff7bc9a7b7813e1b96e",
+        "status": "draft"
+      }
+    },
+    "carvacrol": {
+      "name": {
+        "text": "Карвакрол",
+        "srcHash": "bb95909786009933eb7ebd354e3ee85969c2322d",
+        "status": "draft"
+      }
+    },
+    "menthol": {
+      "name": {
+        "text": "Ментол",
+        "srcHash": "61447b4bd8ba8b8d3ccc9c3a1d4e27751c2a0304",
+        "status": "draft"
+      }
+    },
+    "geraniol": {
+      "name": {
+        "text": "Гераніол",
+        "srcHash": "a92ec499c633587c1f87841f144d0a8dac7f9cb1",
+        "status": "draft"
+      }
+    },
+    "citral": {
+      "name": {
+        "text": "Цитраль",
+        "srcHash": "1ac4f70b5ce3b0ce7b17471c7ed4fe32ee85e7ed",
+        "status": "draft"
+      }
+    },
+    "anethole": {
+      "name": {
+        "text": "Анетол",
+        "srcHash": "fb927e1543fb60ee34ca6e46eeaeecfdc49ddf99",
+        "status": "draft"
+      }
+    },
+    "estragole": {
+      "name": {
+        "text": "Естрагол",
+        "srcHash": "fe07390399d3ca7ba91cd94066df0a595d72e5ca",
+        "status": "draft"
+      }
+    },
+    "cuminaldehyde": {
+      "name": {
+        "text": "Кумінальдегід",
+        "srcHash": "3e64455540ec7a0e50fe2e2e0d0dce428bf73442",
+        "status": "draft"
+      }
+    },
+    "safranal": {
+      "name": {
+        "text": "Сафраналь",
+        "srcHash": "de0d88714707f93e77bc146128759a9ae0c89fdc",
+        "status": "draft"
+      }
+    },
+    "rotundone": {
+      "name": {
+        "text": "Ротундон",
+        "srcHash": "b86f80eeccf39f153376b7e64808e447b2ee9a43",
+        "status": "draft"
+      }
+    },
+    "2-isobutyl-3-methoxypyrazine": {
+      "name": {
+        "text": "2-Ізобутил-3-метоксипіразин",
+        "srcHash": "30fa112f95a1ba342f7a896f3256b694e9463ca5",
+        "status": "draft"
+      }
+    },
+    "dimethyl-sulfide": {
+      "name": {
+        "text": "Диметилсульфід",
+        "srcHash": "ef2f8c2464bb8c9bbeee369ea3457b1b7d6b47f1",
+        "status": "draft"
+      }
+    },
+    "lenthionine": {
+      "name": {
+        "text": "Лентіонін",
+        "srcHash": "14b81410c9e678adc33f1d9cf251e29b1bab68a6",
+        "status": "draft"
+      }
+    },
+    "2-phenylethanol": {
+      "name": {
+        "text": "2-Фенілетанол",
+        "srcHash": "3aeca98950531fd098b7baa42fdc19c7204a6aed",
+        "status": "draft"
+      }
+    },
+    "gamma-decalactone": {
+      "name": {
+        "text": "γ-Декалактон",
+        "srcHash": "6d6a04c8bc5e9c27c2846e247f77560fbb032498",
+        "status": "draft"
+      }
+    },
+    "delta-decalactone": {
+      "name": {
+        "text": "δ-Декалактон",
+        "srcHash": "b1c8d972a27b292fb00923f1729d21c56fd7cf5a",
+        "status": "draft"
+      }
+    },
+    "maltol": {
+      "name": {
+        "text": "Мальтол",
+        "srcHash": "6aa49a31030ac134d8fec6ef7da900513b22845f",
+        "status": "draft"
+      }
+    },
+    "2-5-dimethylpyrazine": {
+      "name": {
+        "text": "2,5-Диметилпіразин",
+        "srcHash": "157c5eec65f249b01a1aa63d5e19dfafabbee237",
+        "status": "draft"
+      }
+    },
+    "2-acetylthiazole": {
+      "name": {
+        "text": "2-Ацетилтіазол",
+        "srcHash": "4024d63146462c30ac3905dc99d97928eab070dc",
+        "status": "draft"
+      }
+    },
+    "allyl-isothiocyanate": {
+      "name": {
+        "text": "Алілізотіоціанат",
+        "srcHash": "57d8fb57f22424799f070097cf820a2783eb3f4c",
+        "status": "draft"
+      }
+    },
+    "zingerone": {
+      "name": {
+        "text": "Зингерон",
+        "srcHash": "67bad3d7cd5c81e0881df718ade90c988f0e0091",
+        "status": "draft"
+      }
+    },
+    "6-gingerol": {
+      "name": {
+        "text": "6-Гінгерол",
+        "srcHash": "d35f74543936c9cd6a1384c456578beeb63e3fca",
+        "status": "draft"
+      }
+    },
+    "curcumin": {
+      "name": {
+        "text": "Куркумін",
+        "srcHash": "ed52bafe4bc94f361f3108f3ff7b0b32dd6936dc",
+        "status": "draft"
+      }
+    },
+    "myristicin": {
+      "name": {
+        "text": "Міристицин",
+        "srcHash": "fa12b6c785bb857c20ff0e834229fc9496f2323d",
+        "status": "draft"
+      }
+    },
+    "carvone": {
+      "name": {
+        "text": "Карвон",
+        "srcHash": "6c95d505f603425e45e3e7eceb5991503f7f11a7",
+        "status": "draft"
+      }
+    },
+    "1-8-cineole": {
+      "name": {
+        "text": "1,8-Цинеол (евкаліптол)",
+        "srcHash": "040735067ae7f671ce9d76ef7f5a1148e43cc42e",
+        "status": "draft"
+      }
+    },
+    "beta-caryophyllene": {
+      "name": {
+        "text": "β-Каріофілен",
+        "srcHash": "4f6ef0821e7c93dd161abfe76efd2b2a1e06334a",
+        "status": "draft"
+      }
+    },
+    "alpha-humulene": {
+      "name": {
+        "text": "α-Гумулен",
+        "srcHash": "e6b9c3eae934934211935f78096ec29619f128c0",
+        "status": "draft"
+      }
+    },
+    "2-furfurylthiol": {
+      "name": {
+        "text": "2-Фурфурилтіол",
+        "srcHash": "50f45f441d904865626dd8003289c20bbfb482d3",
+        "status": "draft"
+      }
+    },
+    "syringol": {
+      "name": {
+        "text": "Сирингол",
+        "srcHash": "3f9c61b5d98740b293cf32b80ecdb3c1d3d1cec9",
+        "status": "draft"
+      }
+    },
+    "glutamic-acid": {
+      "name": {
+        "text": "L-Глутамінова кислота",
+        "srcHash": "72fc05152705779c08eb38880a689145d93b9fa7",
+        "status": "draft"
+      }
+    },
+    "inosine-monophosphate": {
+      "name": {
+        "text": "Інозинмонофосфат (IMP)",
+        "srcHash": "4004b08a38520f0814c08a205fcb8f499f29a356",
+        "status": "draft"
+      }
+    },
+    "theobromine": {
+      "name": {
+        "text": "Теобромін",
+        "srcHash": "c4db1737e5d79d9f74dbc0e0175bcd9d361fa181",
+        "status": "draft"
+      }
+    },
+    "caffeine": {
+      "name": {
+        "text": "Кофеїн",
+        "srcHash": "22859fa3d4076d7a55f9ca6b2c7659d499f52440",
+        "status": "draft"
+      }
+    },
+    "lactic-acid": {
+      "name": {
+        "text": "Молочна кислота",
+        "srcHash": "1a662c20dcc0cbbcc5f2c75361bcc9192c3ec96d",
+        "status": "draft"
+      }
+    },
+    "acetic-acid": {
+      "name": {
+        "text": "Оцтова кислота",
+        "srcHash": "3a904e83c36fa992c5f92d93a5bd622fa8459020",
+        "status": "draft"
+      }
+    },
+    "citric-acid": {
+      "name": {
+        "text": "Лимонна кислота",
+        "srcHash": "1f5069ef4578e957c221b3cb649f05b6dd3652fc",
+        "status": "draft"
+      }
+    },
+    "3-methylbutanal": {
+      "name": {
+        "text": "3-Метилбутаналь",
+        "srcHash": "236f286e11f48cbdd8ba2b76dd7f8815c21f3e36",
+        "status": "draft"
+      }
+    },
+    "2-methylbutanal": {
+      "name": {
+        "text": "2-Метилбутаналь",
+        "srcHash": "c4a49becd7e2ed2b8a703616cb66eb5b56dd9171",
+        "status": "draft"
+      }
+    },
+    "gamma-nonalactone": {
+      "name": {
+        "text": "γ-Ноналактон",
+        "srcHash": "be563a5cd6b2dc360983374fe92b6f1092cb1add",
+        "status": "draft"
+      }
+    },
+    "methyl-cinnamate": {
+      "name": {
+        "text": "Метилцинамат",
+        "srcHash": "9d4026a4daed8bfcf3d981fff1ca616a2d4e2de5",
+        "status": "draft"
+      }
+    },
+    "alpha-terpineol": {
+      "name": {
+        "text": "α-Терпінеол",
+        "srcHash": "2984846a846534c235061124ab2ac2307a2c07c0",
+        "status": "draft"
+      }
+    },
+    "2-heptanone": {
+      "name": {
+        "text": "2-Гептанон",
+        "srcHash": "82a325f186a58fc41092847dd825683605484558",
+        "status": "draft"
+      }
+    },
+    "beta-myrcene": {
+      "name": {
+        "text": "β-Мірцен",
+        "srcHash": "ae4ac687e6b13f34584e854900edad27aba68335",
+        "status": "draft"
+      }
+    },
+    "3-mercaptohexan-1-ol": {
+      "name": {
+        "text": "3-Меркаптогексан-1-ол (3-MH)",
+        "srcHash": "5e71295b43baf850f7ec8dcdd1d96bf951ea5a89",
+        "status": "draft"
+      }
+    },
+    "3-mercaptohexyl-acetate": {
+      "name": {
+        "text": "3-Меркаптогексилацетат (3-MHA)",
+        "srcHash": "0e15b2ffc719704ac20bc38a8f645ba85b3310ae",
+        "status": "draft"
+      }
+    },
+    "4-ethylphenol": {
+      "name": {
+        "text": "4-Етилфенол",
+        "srcHash": "6044526d577e12187d1563edf4f49a2222a7de0b",
+        "status": "draft"
+      }
+    },
+    "4-vinylguaiacol": {
+      "name": {
+        "text": "4-Вінілгваякол",
+        "srcHash": "c1dfa3b22e62e3464866956da2d47a88fd71e1a5",
+        "status": "draft"
+      }
+    },
+    "isohumulone": {
+      "name": {
+        "text": "Ізогумулон",
+        "srcHash": "b006a5540549f622ec19ab83260acfe0d798b392",
+        "status": "draft"
+      }
+    },
+    "quinine": {
+      "name": {
+        "text": "Хінін",
+        "srcHash": "4d29bee16a2dcf904985cfb1e92558aefc8f11bb",
+        "status": "draft"
+      }
+    },
+    "citronellol": {
+      "name": {
+        "text": "Цитронелол",
+        "srcHash": "af5711ae2eb0e1f836aaba6e0fe1f8364f391382",
+        "status": "draft"
+      }
+    },
+    "tdn": {
+      "name": {
+        "text": "TDN (1,1,6-триметил-1,2-дигідронафталін)",
+        "srcHash": "f1709b17b8ca9efbbc6b59903f5008970c74c483",
+        "status": "draft"
+      }
+    },
+    "catechin": {
+      "name": {
+        "text": "(+)-Катехін",
+        "srcHash": "71deffef19b25301671982af987cc64eecd819b4",
+        "status": "draft"
+      }
+    },
+    "l-theanine": {
+      "name": {
+        "text": "L-Теанін",
+        "srcHash": "175a48240578c407e501ab89c2b706007364009d",
+        "status": "draft"
+      }
+    },
+    "beta-damascenone": {
+      "name": {
+        "text": "β-Дамаскенон",
+        "srcHash": "62f44dfefd49e436222110e0fecabd92518721de",
+        "status": "draft"
+      }
+    },
+    "linalyl-acetate": {
+      "name": {
+        "text": "Ліналілацетат",
+        "srcHash": "470c95747999a319ca0c89c4da9d57f2cdef6a0e",
+        "status": "draft"
+      }
+    },
+    "ethyl-hexanoate": {
+      "name": {
+        "text": "Етилгексаноат",
+        "srcHash": "4e13a193d9cd33b55288532e3eb68fbd785d1dfe",
+        "status": "draft"
+      }
+    },
+    "whisky-lactone": {
+      "name": {
+        "text": "Дубовий лактон (віскі-лактон)",
+        "srcHash": "a8bcf5a8f02334d391c99d945941fd20ce0c02a4",
+        "status": "draft"
+      }
+    },
+    "tartaric-acid": {
+      "name": {
+        "text": "L-(+)-Винна кислота",
+        "srcHash": "add1dfc49d3d4d49f55ce222b423d38650f2222d",
+        "status": "draft"
+      }
+    }
+  },
+  "flavorNotes": {
+    "floral": {
+      "name": {
+        "text": "Квітковий",
+        "srcHash": "cecd9ef83e213689be0fe51b77a60db2f109ad37",
+        "status": "draft"
+      }
+    },
+    "rose": {
+      "name": {
+        "text": "Троянда",
+        "srcHash": "51ad0eae3f66ecd3c72bfac9373650513d6f6603",
+        "status": "draft"
+      }
+    },
+    "violet": {
+      "name": {
+        "text": "Фіалка",
+        "srcHash": "ddcd2f2e783a0ee9fa8d93732423a0504c651596",
+        "status": "draft"
+      }
+    },
+    "blossom-lavender": {
+      "name": {
+        "text": "Цвіт і лаванда",
+        "srcHash": "d22756a02d2b1e37ddb09b616335b0f4561bc6c9",
+        "status": "draft"
+      }
+    },
+    "citrus": {
+      "name": {
+        "text": "Цитрусовий",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      }
+    },
+    "lemon-zest": {
+      "name": {
+        "text": "Лимонна цедра",
+        "srcHash": "c1227a2e7a1dcc199acdb5057d83df148ee65b15",
+        "status": "draft"
+      }
+    },
+    "sweet-orange": {
+      "name": {
+        "text": "Солодкий апельсин",
+        "srcHash": "c2730715e7d6077022e000f977b681c35568b80b",
+        "status": "draft"
+      }
+    },
+    "tart-acidic": {
+      "name": {
+        "text": "Терпкий і кислий",
+        "srcHash": "7fef9c643d7cad654b3ef6cbd58e83c2acd12212",
+        "status": "draft"
+      }
+    },
+    "fruity": {
+      "name": {
+        "text": "Фруктовий",
+        "srcHash": "df65725fda02661dbc91121940937a2fe836e082",
+        "status": "draft"
+      }
+    },
+    "berry": {
+      "name": {
+        "text": "Ягідний",
+        "srcHash": "790456c61a24b82fdf2acd866fe9722919cb6358",
+        "status": "draft"
+      }
+    },
+    "stone-fruit": {
+      "name": {
+        "text": "Кісточкові фрукти",
+        "srcHash": "c4c3bf0fb2f5f32ebde5379e9d6147050ed2d27e",
+        "status": "draft"
+      }
+    },
+    "tropical": {
+      "name": {
+        "text": "Тропічний",
+        "srcHash": "e2c6952dfb0aa2f79d41284d69953c1f84b12c14",
+        "status": "draft"
+      }
+    },
+    "orchard-banana": {
+      "name": {
+        "text": "Садові фрукти й банан",
+        "srcHash": "1d9076c78abd15fd12e64007da2830f276fa53f6",
+        "status": "draft"
+      }
+    },
+    "green-vegetal": {
+      "name": {
+        "text": "Зелений і рослинний",
+        "srcHash": "24b52645fb0f6cc74d5755a33c98179f24acd653",
+        "status": "draft"
+      }
+    },
+    "fresh-cut-grass": {
+      "name": {
+        "text": "Свіжоскошена трава",
+        "srcHash": "18e59160208e0f6ef15d770ad21fee0a05a30cfc",
+        "status": "draft"
+      }
+    },
+    "green-bell-pepper": {
+      "name": {
+        "text": "Зелений солодкий перець",
+        "srcHash": "dd5c7e0cfb086a3fcfaa7c73d72c40e74cf01d00",
+        "status": "draft"
+      }
+    },
+    "vegetal-cucumber": {
+      "name": {
+        "text": "Свіжий рослинний",
+        "srcHash": "cb06a7a9b9b337edd77e396d481641f646ea3390",
+        "status": "draft"
+      }
+    },
+    "herbal": {
+      "name": {
+        "text": "Трав’янистий",
+        "srcHash": "f56f84ee76fbed392e30404f4b53a500af37b10d",
+        "status": "draft"
+      }
+    },
+    "minty-cooling": {
+      "name": {
+        "text": "М’ятний і освіжальний",
+        "srcHash": "9910ad84d4bae3449ec2503f2f6efa2b255860c8",
+        "status": "draft"
+      }
+    },
+    "anise-licorice": {
+      "name": {
+        "text": "Аніс і солодка",
+        "srcHash": "de7da1773954fc9c10008ebc51b27422eea74f6e",
+        "status": "draft"
+      }
+    },
+    "camphoraceous": {
+      "name": {
+        "text": "Камфорний і евкаліптовий",
+        "srcHash": "eb5826a39701c7c5d3eff658c9d257fa7fef7aa2",
+        "status": "draft"
+      }
+    },
+    "savory-herb": {
+      "name": {
+        "text": "Середземноморські трави",
+        "srcHash": "f0a6050f8e6b7b5fd60707ddb1ca5b2f66106c18",
+        "status": "draft"
+      }
+    },
+    "spicy": {
+      "name": {
+        "text": "Пряний",
+        "srcHash": "8a59efd58ac43b86c9e176ada1222b49208585a2",
+        "status": "draft"
+      }
+    },
+    "pungent-heat": {
+      "name": {
+        "text": "Пекучий жар",
+        "srcHash": "874dcf6f7fc5257f2ce7899fa7596516baa6369f",
+        "status": "draft"
+      }
+    },
+    "warm-baking-spice": {
+      "name": {
+        "text": "Теплі прянощі для випічки",
+        "srcHash": "cd5259cbf83f6109871be6759230f87746698702",
+        "status": "draft"
+      }
+    },
+    "clove-spicy": {
+      "name": {
+        "text": "Гвоздика й запашний перець",
+        "srcHash": "a696d06847b6c7ed666e35cc447ebf8dcbab7f50",
+        "status": "draft"
+      }
+    },
+    "peppery": {
+      "name": {
+        "text": "Перець і зіра",
+        "srcHash": "8be71a0e349142315e2f31c14b0623459c7ca711",
+        "status": "draft"
+      }
+    },
+    "woody-resinous": {
+      "name": {
+        "text": "Деревний і смолистий",
+        "srcHash": "9d2ac3d6f071e2394fcb88692dd3e633c2b83275",
+        "status": "draft"
+      }
+    },
+    "pine-resinous": {
+      "name": {
+        "text": "Сосна й смола",
+        "srcHash": "1342263811989296c961488c23ba32cb18da99a4",
+        "status": "draft"
+      }
+    },
+    "cedar-woody": {
+      "name": {
+        "text": "Кедр і дуб",
+        "srcHash": "13ed1995bcb53f40ef34a65f9d74e8f0cd7c355c",
+        "status": "draft"
+      }
+    },
+    "balsamic-spice-wood": {
+      "name": {
+        "text": "Бальзамічний і тепла деревина",
+        "srcHash": "95bd7e0f92f812b4a7c516fc61a9df726f8f5f5a",
+        "status": "draft"
+      }
+    },
+    "roasted-toasty": {
+      "name": {
+        "text": "Смажений і підсмажений",
+        "srcHash": "b6f39a0c7628758cbe235d5852171b712ec8c39d",
+        "status": "draft"
+      }
+    },
+    "coffee-roast": {
+      "name": {
+        "text": "Обсмажена кава",
+        "srcHash": "497cb3bfee41e0e49e56565ee724d136ac8d54ea",
+        "status": "draft"
+      }
+    },
+    "toasted-bread": {
+      "name": {
+        "text": "Тост і попкорн",
+        "srcHash": "b829054d50146d0eaec230579119203506deb814",
+        "status": "draft"
+      }
+    },
+    "cocoa-malty": {
+      "name": {
+        "text": "Какао й солод",
+        "srcHash": "48337aa5f2dc3fb8a46afe7972bd9d25aa8eac5c",
+        "status": "draft"
+      }
+    },
+    "earthy-musty": {
+      "name": {
+        "text": "Землистий і затхлий",
+        "srcHash": "c552a934dc9d489f37b24c8957577b635276a73e",
+        "status": "draft"
+      }
+    },
+    "damp-soil": {
+      "name": {
+        "text": "Волога земля й буряк",
+        "srcHash": "21a25d546d46b121c07208b5ef470d5f6cb6feae",
+        "status": "draft"
+      }
+    },
+    "mushroom-forest": {
+      "name": {
+        "text": "Гриби й лісова підстилка",
+        "srcHash": "5eb5d7b50f48abbf8f7245ea7520eb5e913df2a5",
+        "status": "draft"
+      }
+    },
+    "bitter-earthy": {
+      "name": {
+        "text": "Гіркий і терпкий",
+        "srcHash": "3fa370c07c5c2c2719c6e3d3539e3bd961673280",
+        "status": "draft"
+      }
+    },
+    "sweet-caramel": {
+      "name": {
+        "text": "Солодкий і карамельний",
+        "srcHash": "87d885161f683ef53987875f13a9c3167d0b5a6d",
+        "status": "draft"
+      }
+    },
+    "vanilla-sweet": {
+      "name": {
+        "text": "Ваніль",
+        "srcHash": "bd1a4899e98207775c7d6912ae1623b81507d429",
+        "status": "draft"
+      }
+    },
+    "caramel-burnt-sugar": {
+      "name": {
+        "text": "Карамель і цукрова вата",
+        "srcHash": "20719952ee125e54594bfcef9e9d76411ab53dab",
+        "status": "draft"
+      }
+    },
+    "maple-fenugreek": {
+      "name": {
+        "text": "Клен і солодкувате карі",
+        "srcHash": "b869f362d22a1da4920295e22d5cd6a8079b1f87",
+        "status": "draft"
+      }
+    },
+    "creamy-dairy": {
+      "name": {
+        "text": "Вершковий і молочний",
+        "srcHash": "63b33fc5ed4cf11d6bd50450b7b59f8d2d0f6400",
+        "status": "draft"
+      }
+    },
+    "buttery": {
+      "name": {
+        "text": "Вершково-масляний",
+        "srcHash": "43e9a3746db62681fea74e2bb8bf106d494641ab",
+        "status": "draft"
+      }
+    },
+    "milky-lactonic": {
+      "name": {
+        "text": "Молоко й кокосові вершки",
+        "srcHash": "1b2baff9e0168d217bec3691963b780f3af7e79b",
+        "status": "draft"
+      }
+    },
+    "cheesy-tangy": {
+      "name": {
+        "text": "Сирний і кисломолочний",
+        "srcHash": "b133eebc561476e25b00b180b7a7df60319b8404",
+        "status": "draft"
+      }
+    },
+    "savory-umami": {
+      "name": {
+        "text": "Пікантний і умамі",
+        "srcHash": "f1f24f289050fa3a2d9ec97e20323b65641ae777",
+        "status": "draft"
+      }
+    },
+    "meaty-brothy": {
+      "name": {
+        "text": "М’ясний і бульйонний",
+        "srcHash": "1425424e49413b84424a60fcb9a29f3b2d27ce22",
+        "status": "draft"
+      }
+    },
+    "roasted-savory": {
+      "name": {
+        "text": "Печена картопля й пікантне",
+        "srcHash": "642e630a4d7629fa9aec17124f6445f3bfc3bdb3",
+        "status": "draft"
+      }
+    },
+    "fermented-savory": {
+      "name": {
+        "text": "Ферментоване й соя",
+        "srcHash": "27dbd19804048de9c11b01109d3c3c767d81f41b",
+        "status": "draft"
+      }
+    },
+    "sulfurous-allium": {
+      "name": {
+        "text": "Сірчистий і цибулевий",
+        "srcHash": "48565dc4ebb7ff5e7e508ff6e2a680443810b1e7",
+        "status": "draft"
+      }
+    },
+    "pungent-allium": {
+      "name": {
+        "text": "Гострий часник і цибуля",
+        "srcHash": "e3bfbc8688572598d02cb069d3240696a8995839",
+        "status": "draft"
+      }
+    },
+    "cooked-sulfurous": {
+      "name": {
+        "text": "Варена кукурудза й морська солоність",
+        "srcHash": "9153d12ada9dfb323b696a71b889d2c6130b9e2a",
+        "status": "draft"
+      }
+    },
+    "mustard-horseradish": {
+      "name": {
+        "text": "Гострота гірчиці й васабі",
+        "srcHash": "f531f1ccac092aec0becbf01b3244ca6edf9aebd",
+        "status": "draft"
+      }
+    },
+    "smoky-phenolic": {
+      "name": {
+        "text": "Димний і фенольний",
+        "srcHash": "f5f9c62c375c6b0eab89d839fb8d0213ca91acd0",
+        "status": "draft"
+      }
+    },
+    "wood-smoke": {
+      "name": {
+        "text": "Деревний дим",
+        "srcHash": "2754a6a4670105340f2d3d4af338258b0ad8dffe",
+        "status": "draft"
+      }
+    },
+    "charred-phenolic": {
+      "name": {
+        "text": "Обвуглене й пряно-димне",
+        "srcHash": "ce62231b1506a16b140e87db5381b43f1352a020",
+        "status": "draft"
+      }
+    },
+    "nutty": {
+      "name": {
+        "text": "Горіховий",
+        "srcHash": "6d4208d0bf89de320674e06a32f67752e7d50d1a",
+        "status": "draft"
+      }
+    },
+    "toasted-nut": {
+      "name": {
+        "text": "Підсмажені горіхи й насіння",
+        "srcHash": "5142c633c8176b2623a1e3d539690815e88015e7",
+        "status": "draft"
+      }
+    },
+    "bitter-almond": {
+      "name": {
+        "text": "Гіркий мигдаль і марципан",
+        "srcHash": "e6735f4ece662c49138d1cc45b2a2450742e1cb2",
+        "status": "draft"
+      }
+    }
+  },
+  "techniques": {
+    "maillard-browning": {
+      "name": {
+        "text": "Реакція Маяра (обсмажування до скоринки)",
+        "srcHash": "6db1036c048cf152c4f865b271f2fdb2535340a1",
+        "status": "draft"
+      }
+    },
+    "caramelization": {
+      "name": {
+        "text": "Карамелізація",
+        "srcHash": "cc6753c4fb6edde98465215377cc5e70b1d2b641",
+        "status": "draft"
+      }
+    },
+    "dry-toasting-spices": {
+      "name": {
+        "text": "Підсмажування прянощів на сухій сковороді",
+        "srcHash": "1542d87d6257fdbf50bec2d3324201088a7e33b1",
+        "status": "draft"
+      }
+    },
+    "oil-blooming": {
+      "name": {
+        "text": "Розкриття прянощів в олії (тадка)",
+        "srcHash": "f1cf6bfc556a0febfe27ac83538efe16d22c79d8",
+        "status": "draft"
+      }
+    },
+    "lactic-fermentation": {
+      "name": {
+        "text": "Молочнокисле бродіння",
+        "srcHash": "674c2d86f15d711d1d187408dec0471a8fdfd4ab",
+        "status": "draft"
+      }
+    },
+    "koji-fermentation": {
+      "name": {
+        "text": "Ферментація кодзі та ферментами",
+        "srcHash": "7cef94a990dfebca5c72a44c3031e92cbbfafc33",
+        "status": "draft"
+      }
+    },
+    "enzymatic-cleavage": {
+      "name": {
+        "text": "Ферментативне розщеплення (подрібнення й рубання)",
+        "srcHash": "43d7371cc370e600f98c5d3ccb02e6d66938669e",
+        "status": "draft"
+      }
+    },
+    "wood-smoking": {
+      "name": {
+        "text": "Копчення на деревині",
+        "srcHash": "649b144d35de0ad5a402f9e0a689edb1a33f9074",
+        "status": "draft"
+      }
+    },
+    "dry-aging": {
+      "name": {
+        "text": "Сухе визрівання та дозрівання",
+        "srcHash": "bf9a0534b17cbf86d9dce0adc13b6da220b46437",
+        "status": "draft"
+      }
+    },
+    "slow-braising": {
+      "name": {
+        "text": "Тривале тушкування та томління",
+        "srcHash": "a6cbcb52ba3086d107dbd38b01f184460caec85c",
+        "status": "draft"
+      }
+    },
+    "charring-grilling": {
+      "name": {
+        "text": "Обпалювання та гриль на відкритому вогні",
+        "srcHash": "cdd017cd9a7173f9781e558c62bf795583fb319c",
+        "status": "draft"
+      }
+    },
+    "pickling-acidification": {
+      "name": {
+        "text": "Маринування та підкислення",
+        "srcHash": "164f466962be330c1090e6bb32925566b912de9c",
+        "status": "draft"
+      }
+    },
+    "steeping-infusion": {
+      "name": {
+        "text": "Заварювання та настоювання у воді",
+        "srcHash": "6a55b64e43cf696ccb628e7ed9a5cb5e781ef66d",
+        "status": "draft"
+      }
+    },
+    "alcohol-extraction": {
+      "name": {
+        "text": "Спиртова екстракція та деглазування",
+        "srcHash": "5014b7eed6c4a0c6da5dbfefb69644b0619dccd8",
+        "status": "draft"
+      }
+    },
+    "browning-butter": {
+      "name": {
+        "text": "Підрум’янювання вершкового масла (бер-нуазет)",
+        "srcHash": "699929d2d81a8a6c638011d75a944fd04aab15a9",
+        "status": "draft"
+      }
+    },
+    "malting": {
+      "name": {
+        "text": "Солодження та сушіння солоду",
+        "srcHash": "a05d599acc86e1c9ea7be3397a99b3eb826ffe97",
+        "status": "draft"
+      }
+    },
+    "nixtamalization": {
+      "name": {
+        "text": "Лужна обробка (ніштамалізація)",
+        "srcHash": "a94f9edd84d21fc7630546a1515d57c7ca1dc002",
+        "status": "draft"
+      }
+    },
+    "sun-drying-dehydrating": {
+      "name": {
+        "text": "Сушіння на сонці та дегідрування",
+        "srcHash": "03ff5dda9f0d61054d8772f8ebc5b9e6d0fe445b",
+        "status": "draft"
+      }
+    },
+    "salt-curing": {
+      "name": {
+        "text": "Засолювання та ферментація",
+        "srcHash": "2543b164888c8c84a8319233e9448cab103b3fb0",
+        "status": "draft"
+      }
+    },
+    "roasting-baking": {
+      "name": {
+        "text": "Запікання та випікання",
+        "srcHash": "1043349eb0e233ab99d71e3e25e652dc45c9872a",
+        "status": "draft"
+      }
+    },
+    "emulsification": {
+      "name": {
+        "text": "Емульгування",
+        "srcHash": "063b36525c4a5281b223a3e31007c99224dddc23",
+        "status": "draft"
+      }
+    },
+    "oak-barrel-aging": {
+      "name": {
+        "text": "Витримка в дубових бочках",
+        "srcHash": "7d85dbe63807c85b95e55940254697c9841bd5a1",
+        "status": "draft"
+      }
+    }
+  },
+  "avoidPairings": {
+    "avoid-cabernet-sauvignon-oyster": {
+      "reason": {
+        "text": "Вищий вміст двовалентного заліза в каберне каталізує окиснення ліпідів поліненасичених жирних кислот сирої устриці до рибно-металевих альдегідів (Tamura et al. 2009), а важкі терпкі виноградні таніни це посилюють.",
+        "srcHash": "aa23f7938efb1f844003b4c12b98cff8d4420c8b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + морські поліненасичені ліпіди й важкі таніни → рибно-металеве окиснення",
+        "srcHash": "74d86835abfd8d48ea42e7ce74670d72709baba6",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-oyster": {
+      "reason": {
+        "text": "Двовалентне залізо Бароло каталізує рибно-металеве окиснення ліпідів сирої устриці, а потужні терпкі таніни стирають її ніжну морську солоність.",
+        "srcHash": "383ef2c874045d0ca3359c58f7b46f1d724329c1",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + морські ліпіди й високі таніни → рибно-металева терпкість",
+        "srcHash": "f61ea35d831fe0156e92cec80998b5b6715948df",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-sea-scallop": {
+      "reason": {
+        "text": "Двовалентне залізо й щільні виноградні таніни витриманого в дубі каберне каталізують жерстяні ліпідні сторонні ноти й руйнують солодку ніжну глікогенову скоринку обсмажених морських гребінців.",
+        "srcHash": "b2032cf99716de5ea43e68a12249af3052ee18e0",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + ніжні ліпіди молюсків і високі таніни → металевий конфлікт",
+        "srcHash": "dd3a3c73d67cd4ce09a59d0c04e39f91e9ea88da",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-sea-scallop": {
+      "reason": {
+        "text": "Люті п’ємонтські таніни, висока міцність і двовалентне залізо червоного вина пригнічують ніжну солодкість гребінця й запускають металеве окиснення ліпідів.",
+        "srcHash": "99b37e134669b6088b7fe33d6be6fb191395dbe9",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + ніжні ліпіди молюсків і високі таніни → металеве окиснення",
+        "srcHash": "4e931827627dc1983f037c8573a101e19de27720",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-white-fish": {
+      "reason": {
+        "text": "Важкий дуб, щільні таніни й двовалентне залізо червоного вина пригнічують пісну пластівчасту білу рибу й окиснюють морські ліпіди до різкої рибно-металевої гіркоти.",
+        "srcHash": "804926b1fdc06e1c0f34d91f1bf3831795130347",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + ліпіди пісної риби й високі таніни → рибно-металева гіркота",
+        "srcHash": "327eae1abaca2b3947b0a6d59eba71a15fc70d19",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-white-fish": {
+      "reason": {
+        "text": "Високотанінне Бароло домінує над ніжною тріскою чи палтусом, руйнуючи текстуру, а двовалентне залізо вина робить тонкі морські ліпіди металевими.",
+        "srcHash": "dfbb24c337a24b1e7d50046331fd8e8e968cfbad",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + ніжні ліпіди білої риби й високі таніни → металеве пригнічення",
+        "srcHash": "3c225fc045e68230e4c9573bc889f117eafada45",
+        "status": "draft"
+      }
+    },
+    "avoid-syrah-oyster": {
+      "reason": {
+        "text": "Двовалентне залізо повнотілої сіри каталізує рибно-металеве окиснення ліпідів сирої устриці, а перцева танінна хватка посилює конфлікт із ніжною морською солоністю.",
+        "srcHash": "f96c2b892898dafecec567ef2edaac3a89fbe8ab",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + морські ліпіди й щільні таніни → рибно-металевий післясмак",
+        "srcHash": "9203a639140686afe7f6e4d05f5785751cab6e03",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-anchovy": {
+      "reason": {
+        "text": "Інтенсивні солоні олії в’яленої риби стикаються зі щільними танінами каберне, посилюючи рибну прогірклість і терпкість.",
+        "srcHash": "438d1d5f2e9c9b3a166e9b220b7531de6020f96a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Високі таніни + інтенсивні рибні олії/сіль → різка металева гіркота",
+        "srcHash": "abbcfb8eaa67a602d7e21d871ffb67deae41363b",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-shrimp": {
+      "reason": {
+        "text": "Щільні таніни неббіоло й двовалентне залізо червоного вина конфліктують із солодким м’ясом ракоподібних, окиснюючи морські ліпіди до терпкого металевого післясмаку.",
+        "srcHash": "8cd50d720630ad21eaa746d28b42c5b3c201149a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Двовалентне залізо червоного вина + ліпіди ракоподібних і високі таніни → металева терпкість",
+        "srcHash": "ebe9e5c0ec65d98afe8988f57b7146247f856ba3",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-asparagus": {
+      "reason": {
+        "text": "Сірчиста аспарагусова кислота й рослинні зелені ноти спаржі різко конфліктують із лактонами підсмаженого дуба та вершковим діацетилом, роблячи вино кислим і металевим.",
+        "srcHash": "3a20a0578500f8278a4c6e2f2470e5a6f15a0adb",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Сірчисті рослинні сполуки + підсмажений дуб/діацетил → кисло-металевий конфлікт",
+        "srcHash": "8c4ecbf99caa8adebacfedd7a182c4c44b7dae2d",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-garlic": {
+      "reason": {
+        "text": "Сирий пекучий аліцин б’є по вершковому підсмаженому дубу й масляній малолактичній насиченості, роблячи вино незграбним і гірким.",
+        "srcHash": "c1ef609b59dc292129de44f4a059847454ba48d0",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Пекучий сирий аліцин + масляний дуб → різкий структурний конфлікт",
+        "srcHash": "e613e4b8436a5cbda003ee9692e852bebe00b712",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-apple-cider-vinegar": {
+      "reason": {
+        "text": "Різка оцтова кислота оцту стирає вершкову середину смаку шардоне з дубом, оголюючи сирі дубові таніни й кислий спирт.",
+        "srcHash": "a5026f4bc88d4de7e7ff68c69999a7a2a2e4973b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Різка оцтова кислота + повнотілий дуб → пласкі фрукти й різка деревина",
+        "srcHash": "34c8ed533bc1bab74f534ec67952217b6386cc5a",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-kimchi": {
+      "reason": {
+        "text": "Сірка ферментованої капусти, різка молочно-оцтова кислинка й гострота капсаїцину розривають масляне шардоне з дубом на гіркий, жерстяний жар.",
+        "srcHash": "04022aa03da51fcf338275f239c3cb269d033039",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Капсаїцин + ферментована сірка + підсмажений дуб → гіркий, пекучий конфлікт",
+        "srcHash": "92ab3d6a1df32458c588112471d54c7a0c588e72",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-sauerkraut": {
+      "reason": {
+        "text": "Жвава кислотність квашеної капусти й сірка конфліктують із ванільно-дубовими лактонами, роблячи вино пласким і деревним.",
+        "srcHash": "b09bcfd4dad8a0cbb035cf080a02619288f0b719",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока ферментована кислотність + підсмажений дуб → деревно-кислий конфлікт",
+        "srcHash": "38afe254782fcc9ab23b236c68d2dd422a137157",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-chili-pepper": {
+      "reason": {
+        "text": "Високий вміст етанолу (14 %+) і чіпкі таніни посилюють печіння капсаїцину через TRPV1 і стирають фруктову солодкість, роблячи і вино, і страву агресивно пекучими та гіркими.",
+        "srcHash": "1005f72b583eec205f71649e0a955a02e42c5b01",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока міцність ABV + високі таніни + капсаїцин → посилене печіння TRPV1 і гіркота",
+        "srcHash": "a106ece47d0a42aabfd1854a56dbbf9ec406913d",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-chili-pepper": {
+      "reason": {
+        "text": "Люті таніни Бароло й 14,5 % спирту розпалюють капсаїцин чилі до болісного терпкого жару, а залишкового цукру, який би це пом’якшив, немає зовсім.",
+        "srcHash": "f8ed42fb51baf3b79f9b745a80abc5659eaf896b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока міцність ABV + високі таніни + капсаїцин → посилене печіння TRPV1",
+        "srcHash": "616570c873347a72a358bf4249fe5f9ff4a387a7",
+        "status": "draft"
+      }
+    },
+    "avoid-syrah-chili-pepper": {
+      "reason": {
+        "text": "Хоча сіра любить свіжомелений чорний перець (ротундон), пекучий капсаїцин посилює її високу міцність і сухі таніни до різкого печіння.",
+        "srcHash": "473c5280702ee6d4631194cbfa351fa72168be45",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока міцність ABV + таніни + капсаїцин → обпалена середина смаку",
+        "srcHash": "90f8b6d6f5e68165fc96b8753f34d279c70aae31",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-gochujang": {
+      "reason": {
+        "text": "Солодко-гостра ферментована паста чилі конфліктує із сухими дубовими танінами, посилюючи печіння капсаїцину й лишаючи гіркий, каламутний післясмак.",
+        "srcHash": "644ee3a96331f473081d3cd66eb084ae4de0b079",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Капсаїцин + ферментована соя + сухі таніни → посилення гіркого жару",
+        "srcHash": "fa25106801250e27a19aad4ddca43886d0ddb34a",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-dijon-mustard": {
+      "reason": {
+        "text": "Різкий носовий алілізотіоціанат і оцтова кислотність борються зі строгими танінами Бароло, перебільшуючи гіркоту.",
+        "srcHash": "9f8f8a724b8bf44afb2c4d3451318a44e189ab2f",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Гірчична гострота TRPA1 + оцтова кислота + високі таніни → різка терпкість",
+        "srcHash": "339fea1e9d22111540b7ecd0dc95a39fdee0ca96",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-white-fish": {
+      "reason": {
+        "text": "Важкий аптечний торф’яний дим (гваякол/4-етилфенол) повністю знищує ніжну солодкість пластівчастої білої риби.",
+        "srcHash": "aa9198f9f7c4d06e32bd1c365924f4beeb03351d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Важкий фенольний торф’яний дим + ніжний білок → ароматичне знищення",
+        "srcHash": "2a32b44007640c329052076c3445271431703bf0",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-sea-scallop": {
+      "reason": {
+        "text": "Інтенсивний дим багаття й 46 % ABV пригнічують солодку, крихку глікогенову карамелізацію обсмажених морських гребінців.",
+        "srcHash": "e9a1753630cc720e610f120a39afaf4d6e564817",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Важкий фенольний дим + ніжні молюски → ароматичне пригнічення",
+        "srcHash": "fb9c5b7af6ca6c36535b52c4ae72c967bcba5c63",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-cucumber": {
+      "reason": {
+        "text": "Водянистий хрусткий зелений огірок набуває дивного металевого присмаку попільнички на тлі важких аптечних торф’яних фенолів Айли.",
+        "srcHash": "67b00a4797e53d5d9ca0363478931fae64221e2d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Ніжні водянисті зелені альдегіди + важкі торф’яні феноли → стороння нота попільнички",
+        "srcHash": "588066593e59c4595a3276d89e320348ed1d8b7f",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-elderflower": {
+      "reason": {
+        "text": "Невагомий квітковий аромат цвіту бузини миттєво зникає під щільним торф’яним димом Айли й жаром міцного спирту.",
+        "srcHash": "53933ba946e993a07c1c3e763c4c28b97242a16c",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Важкий фенольний дим + ніжні квіткові верхні ноти → повне маскування",
+        "srcHash": "c444ddca19665675ae04e56be7f726b442c2bc31",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-asparagus": {
+      "reason": {
+        "text": "Сірчисті зелені пагони спаржі конфліктують із дьогтярно-димними торф’яними фенолами, даючи їдкий, гіркий металевий післясмак.",
+        "srcHash": "89ab8a4ecee26c549824d4fa55daf9fa28c710c9",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Сірчисті рослинні сполуки + важкі торф’яні феноли → їдкий конфлікт",
+        "srcHash": "a88f28391c8ee9b892be1c6b7a45cdedc1845934",
+        "status": "draft"
+      }
+    },
+    "avoid-cream-apple-cider-vinegar": {
+      "reason": {
+        "text": "Різка оцтова кислота розшаровує нестабілізовані жирні вершки на зернисті згустки й різку кислоту.",
+        "srcHash": "4199f7b1a10652b5e3bf990801f86e3335bea753",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Різка оцтова кислота + молочний казеїн → миттєве згортання",
+        "srcHash": "7d33c020a6b1cf05a114ccf28f34137d2d1e589b",
+        "status": "draft"
+      }
+    },
+    "avoid-cream-rice-vinegar": {
+      "reason": {
+        "text": "Додавання оцту безпосередньо в гарячі жирні вершки запускає коагуляцію казеїну й руйнує оксамитову текстуру соусу.",
+        "srcHash": "7443acf527b4bee29a573d7bae15018070b18c9d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Оцтова кислота + нагріті вершки → розшарування соусу",
+        "srcHash": "f59b8f933d320acd6817aa5315f9d5c41cb76575",
+        "status": "draft"
+      }
+    },
+    "avoid-greek-yogurt-balsamic-vinegar": {
+      "reason": {
+        "text": "Висококислотний витриманий оцет конфліктує з терпкою молочнокислою кислинкою процідженого йогурту, набуваючи каламутного кольору й різко кислого смаку.",
+        "srcHash": "d10718eb3f6020538de5e857b0afdae70980cf69",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Подвійна кислотність (оцтова + молочна) + молочне → різка згорнута текстура",
+        "srcHash": "0d9e9049d1eb387572edee47da5114fbeaf4e31a",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-brut-champagne": {
+      "reason": {
+        "text": "Якщо подати хрусткий сухий брют шампань (Champagne) поруч із медовим сотерном або після нього, шампань смакуватиме нестерпно кислою, тонкою й позбавленою фруктів.",
+        "srcHash": "619fd0ab3dffdfe9733bb39498c477e2afbd708a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Високий залишковий цукор + суха висока кислотність → кислота, що «роздягає» смак",
+        "srcHash": "a774093e6fef7a21e4cce9453ce357bcdebc9d58",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-fino-sherry": {
+      "reason": {
+        "text": "Залишковий цукор ботритису робить абсолютно сухий херес фіно біологічної витримки різко гірким і суворим на контрасті.",
+        "srcHash": "4cea42ae3e3bd1b57be79c2cf2f4690153ffb24d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Високий залишковий цукор + абсолютно суха солонуватість флору → різкий гіркий контраст",
+        "srcHash": "564c57cfbc486c177aafabef7e1efbe53b2092b4",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-chablis": {
+      "reason": {
+        "text": "Пишна солодкість сотерну робить гостре, зовсім без дуба шаблі агресивно кислим і металевим.",
+        "srcHash": "afca8dc57ec44870adfb35eb50a378258c6fd428",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Високий залишковий цукор + абсолютно суха висока кислотність → кисло-металевий зсув",
+        "srcHash": "ab1bcde4c6f3dff965f6fa1f4015df145e805e75",
+        "status": "draft"
+      }
+    },
+    "avoid-tawny-port-sauvignon-blanc": {
+      "reason": {
+        "text": "Солодкий окиснювальний Порто 20 % ABV різко конфліктує з абсолютно сухим трав’янистим совіньйон бланом, перебільшуючи кислинку й зелену піразинову гіркоту.",
+        "srcHash": "665d894e445a8a532080d69c9d355b0bd7ec3d0a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Солодке кріплене окиснювальне + сухі зелені тіоли → різкий кислотний конфлікт",
+        "srcHash": "9a75cd5b9ef53d803ffa6e09fb196271a0bb1453",
+        "status": "draft"
+      }
+    },
+    "avoid-tawny-port-oyster": {
+      "reason": {
+        "text": "Солодке горіхове кріплене Порто 20 % ABV робить сирі солоні устриці нудотно-металевими й важкими.",
+        "srcHash": "4764193e29422b9d6e2eb881d1ee62794de8c864",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Високий цукор + висока міцність ABV + сирий морський розсіл → нудотно-металевий конфлікт",
+        "srcHash": "47cbdfdbcb1c4ac61ede738ad58f0626c2b0f1a6",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-whole-egg": {
+      "reason": {
+        "text": "Насичений яєчний жовток обволікає язик, а сірка звареного яйця реагує з танінами каберне, роблячи вино тьмяним, пласким і металевим.",
+        "srcHash": "51c2150b5f5543f2e9e634b48e07ae217800f9fe",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Ліпідне обволікання жовтком + яєчна сірка + високі таніни → металева пласкість",
+        "srcHash": "92adb3ea364267bdffef5f2e31920ee2ca0ad8b9",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-whole-egg": {
+      "reason": {
+        "text": "Сірчисті яєчні ноти й оксамитовий жовток різко конфліктують із сухими терпкими танінами Бароло, оголюючи гірку хватку.",
+        "srcHash": "98b471e7b32b1e73812d6eab5c9dbcd8a159714c",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Яєчна сірка + високі таніни → гіркий металевий конфлікт",
+        "srcHash": "2d7cfa994bad943d33fa99913e897b07d461da79",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-white-fish": {
+      "reason": {
+        "text": "Агресивна хмельова гіркота ізогумулонів (65+ IBU) розчавлює ніжну тріску чи палтус і лишає тривалу цедрову гіркоту.",
+        "srcHash": "4967bdf8dec357736e9ac149a2fe71538ea876c1",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока хмельова гіркота ізогумулонів + пісна ніжна риба → повне пригнічення",
+        "srcHash": "766c520ab75551a2d7c0f850d987506b08e3402b",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-sea-scallop": {
+      "reason": {
+        "text": "Смолиста хвойна хмельова гіркота конфліктує з солодкими обсмаженими морськими гребінцями, маскуючи ніжну карамелізацію молюсків.",
+        "srcHash": "f419bab6b22bf1e52d76715a671f31fa0e6bbe11",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока гіркота хмелю IBU + ніжна солодкість молюсків → гірке маскування",
+        "srcHash": "68b704ec27923fc3f1e6025412fc7e156960b338",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-vanilla-bean": {
+      "reason": {
+        "text": "Різка смолиста хвойна гіркота бореться з солодким ніжним ароматом стручка ванілі, якщо її не заякорює темний смажений солод стауту.",
+        "srcHash": "4a61b6b21c72b6a4e240f9a6fce2ada14e96208d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока хвойна гіркота IBU + ніжний ванілін → розрізнений гірко-солодкий конфлікт",
+        "srcHash": "d57639deeb26e2ed55c36a79565889347a340d64",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-watermelon": {
+      "reason": {
+        "text": "Хрустка водяниста солодкість кавуна набуває дивного мильного й металевого присмаку на тлі агресивної смолистої хмельової гіркоти West Coast.",
+        "srcHash": "2a4a53e1a96cf693c9fb49c98aaf69a4fb81b917",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Ніжний водянистий кавун + хвойний хміль із високим IBU → мильно-гіркий конфлікт",
+        "srcHash": "cbcb9fb85ea4af7afbe92a9a04c260471bc44ce5",
+        "status": "draft"
+      }
+    },
+    "avoid-green-tea-garlic": {
+      "reason": {
+        "text": "Сирий пекучий аліцин знищує ніжний трав’янистий цис-3-гексенол і умамі L-теаніну сенчі, лишаючи різкий гіркий післясмак.",
+        "srcHash": "82baf5331312cc23270b46ebbdc541657cfbc92e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Пекуча цибулева сірка + ніжні чайні катехіни → гірке маскування",
+        "srcHash": "5db6476989d9fb1593af5aed8f3ed5ebe26e5926",
+        "status": "draft"
+      }
+    },
+    "avoid-green-tea-blue-cheese": {
+      "reason": {
+        "text": "Інтенсивні метилкетони й сіль рокфору пригнічують ніжний зелений чай сенча й посилюють терпкість чайних катехінів.",
+        "srcHash": "0f020a7798d75bc3560cb4e568c8a5c4c37e4d3e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Висока сіль/кетоновий фанк + ніжні чайні катехіни → різка терпкість",
+        "srcHash": "dd0b9250c39e8b9d326ea711efa867e329f395fb",
+        "status": "draft"
+      }
+    },
+    "avoid-ceremonial-matcha-bacon": {
+      "reason": {
+        "text": "Важкий дим твердих порід деревини й жир в’яленої свинини заглушують спокійне рослинне умамі церемоніальної матчі й роблять катехіни крейдяними.",
+        "srcHash": "140ddd93c2661184c4c1c3893fc0745bae6338e3",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Важкий дим + в’ялений жир + ніжна матча → крейдяний ароматичний конфлікт",
+        "srcHash": "9789aeb819bb87933ad65d8e4d83e9c2da0dd7b8",
+        "status": "draft"
+      }
+    },
+    "avoid-ceremonial-matcha-peated-islay-scotch": {
+      "reason": {
+        "text": "Аптечний торф’яний дим і 46 % етанолу стирають тонку солодкість затіненого листа матчі й посилюють різку гіркоту.",
+        "srcHash": "4d02141f17783bb02b29a92a5e3effdfe7935c70",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Важкі торф’яні феноли + катехінова гіркота → їдке перевантаження",
+        "srcHash": "7494c90e7cec6aee8b2dff581806cd0cf173790a",
+        "status": "draft"
+      }
+    },
+    "avoid-anchovy-dark-chocolate": {
+      "reason": {
+        "text": "Інтенсивні олії в’яленої риби й розсіл різко конфліктують із какао-маслом і гірким теоброміном, даючи тривалу рибну гіркоту.",
+        "srcHash": "680789f6f32816ed5d5023fe32d78f0b51e73f19",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Олії в’яленої риби + гіркі алкалоїди какао → рибно-металева гіркота",
+        "srcHash": "07f541554d8c0ff6fbe8e4af625d0c95bcf33591",
+        "status": "draft"
+      }
+    },
+    "avoid-fish-sauce-vanilla-bean": {
+      "reason": {
+        "text": "Їдкі аміни ферментованого анчоуса пригнічують ніжний вершковий ванілін різким пікантно-солодким дисонансом.",
+        "srcHash": "9b8439cffc93a027a1a77dc7da3fe6ac6e037585",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Аміни ферментованої риби + солодкий ванілін → нюховий дисонанс",
+        "srcHash": "5af8c24f0f79cc00198ad4cb836b322c2f9700cd",
+        "status": "draft"
+      }
+    },
+    "avoid-oyster-dark-chocolate": {
+      "reason": {
+        "text": "Сирий морський йод і солоний сік устриці стикаються з гірким, багатим на поліфеноли чорним шоколадом, створюючи металевий, крейдяний післясмак.",
+        "srcHash": "c02b351bc0ad4c318a659820d77f0fcdbab81b6e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Морський йод + таніни/теобромін какао → металева терпкість",
+        "srcHash": "6bb69e60b9f60448b9074ae7bfda4ca5e27cf7c2",
+        "status": "draft"
+      }
+    },
+    "avoid-sauvignon-blanc-dark-chocolate": {
+      "reason": {
+        "text": "Абсолютно сухий, пронизливо кислий совіньйон блан поруч із гірко-солодким 70 % чорним шоколадом смакує тонким, кислим і агресивно зеленим.",
+        "srcHash": "9c112d7e1e52dc178e4a2750c80df9cb09680721",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Абсолютно суха висока кислотність + гірко-солодкий жир какао → кисло-терпкий конфлікт",
+        "srcHash": "043fb732cab7ca9a23739b6b26f05a633070a9c2",
+        "status": "draft"
+      }
+    },
+    "avoid-pinot-noir-oyster": {
+      "reason": {
+        "text": "Навіть малотанінне червоне вино несе достатньо виноградних поліфенолів і червоноягідної ваги, щоб сік сирої устриці набув легкого металевого присмаку.",
+        "srcHash": "7d6d63f73c2e80d0059752fed22b6d39033b7a69",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Поліфеноли червоного вина + залізо сирих морепродуктів → легкий металевий відтінок",
+        "srcHash": "bd0512dff89d4323587417b55a99be461df305e5",
+        "status": "draft"
+      }
+    },
+    "avoid-dry-riesling-blue-cheese": {
+      "reason": {
+        "text": "Сухому рислінгу бракує залишкового цукру, щоб пом’якшити інтенсивну сіль і пекучий 2-гептанон рокфору, тож вино смакує різко кислим.",
+        "srcHash": "d1c087ce7253ee5bb45f13a72b9e722bc101d2f6",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Суха висока кислотність + солоний/пікантний сир → різкий кислий конфлікт",
+        "srcHash": "cd8f4dfb1c820df44f498b37a4ea562fa851f996",
+        "status": "draft"
+      }
+    },
+    "avoid-espadin-mezcal-white-fish": {
+      "reason": {
+        "text": "Сільський дим печеної агави й 45 % ABV легко пригнічують ніжну білу рибу, приготовану на пару чи припущену, якщо їх не врівноважує яскравий цитрусовий маринад севіче.",
+        "srcHash": "e7a39cb86a9325d3b2a1b055ddcdece1a57dfa76",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Димна міцна агава + ніжна пісна риба → ароматичне домінування",
+        "srcHash": "489c3bae371b4a28a0c6682d1c8d105428241223",
+        "status": "draft"
+      }
+    }
+  }
+}

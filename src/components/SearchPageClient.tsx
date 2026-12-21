@@ -1,10 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useLocaleHref, useT } from "@/components/LocaleContext";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiCatalog, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
-import { ENTITY_LABEL, type EntityType, type SearchHit } from "@/lib/types";
+import { type EntityType, type SearchHit } from "@/lib/types";
+import {
+  localizedAllergenLabel,
+  localizedBarRole,
+  localizedDietaryLabel,
+  localizedEntityLabel,
+  localizedFamilyName,
+  localizedFoodCategory,
+  localizedTechniqueCategory,
+} from "@/lib/localeOverlay";
 import { FAMILIES, WHEEL_ORDER } from "@/lib/families";
 import { BAR_ROLES, DIETARY_TAGS, EU_ALLERGENS, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
 import { AssetPicture } from "./AssetPicture";
@@ -12,11 +22,11 @@ import { getCompoundArtUrl, getFoodArt, getTechniqueThumbUrl } from "@/lib/artMa
 import { FamilyChip } from "./FamilyChip";
 import { Formula } from "./Formula";
 
-const TYPES: { id: EntityType; label: string }[] = [
-  { id: "food", label: "Foods" },
-  { id: "compound", label: "Compounds" },
-  { id: "note", label: "Flavor notes" },
-  { id: "technique", label: "Techniques" },
+const TYPES: { id: EntityType; labelKey: string }[] = [
+  { id: "food", labelKey: "nav.foods" },
+  { id: "compound", labelKey: "nav.compounds" },
+  { id: "note", labelKey: "nav.notes" },
+  { id: "technique", labelKey: "nav.techniques" },
 ];
 
 const ENTITY_TYPES = new Set<string>(TYPES.map((t) => t.id));
@@ -35,28 +45,31 @@ export function SearchPageClient({
   initialRelatedId?: string;
   initialFamily?: string;
 }) {
+  const locale = useLocale();
+  const lhref = useLocaleHref();
+  const t = useT();
   const sp = useSearchParams();
   const spQ = sp.get("q") ?? initialQuery;
   const spFamily = sp.get("family") ?? initialFamily;
   const spRelatedType = sp.get("relatedType") ?? initialRelatedType;
   const spRelatedId = sp.get("relatedId") ?? initialRelatedId;
 
-  const [query, setQuery] = useState(spQ);
+  const [query, setQuery] = useState(initialQuery);
   const [types, setTypes] = useState<EntityType[]>(["food", "compound", "note", "technique"]);
   const [category, setCategory] = useState("");
   const [foodCategories, setFoodCategories] = useState<string[]>([]);
-  const [family, setFamily] = useState(spFamily);
+  const [family, setFamily] = useState(initialFamily);
   const [excludedAllergens, setExcludedAllergens] = useState<string[]>([]);
   const [allergenOpen, setAllergenOpen] = useState(false);
   const [dietary, setDietary] = useState("");
   const [barRole, setBarRole] = useState("");
   const [relatedType, setRelatedType] = useState<EntityType | "">(
-    ENTITY_TYPES.has(spRelatedType) ? (spRelatedType as EntityType) : "",
+    ENTITY_TYPES.has(initialRelatedType) ? (initialRelatedType as EntityType) : "",
   );
-  const [relatedId, setRelatedId] = useState(spRelatedId);
+  const [relatedId, setRelatedId] = useState(initialRelatedId);
   const [relatedInput, setRelatedInput] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [moreFiltersOpen, setMoreFiltersOpen] = useState(Boolean(spRelatedType || spRelatedId));
+  const [moreFiltersOpen, setMoreFiltersOpen] = useState(Boolean(initialRelatedType || initialRelatedId));
   const [catalogOptions, setCatalogOptions] = useState<PickerOption[]>([]);
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [total, setTotal] = useState(0);
@@ -80,25 +93,25 @@ export function SearchPageClient({
       techniques?: { id: string; name: string; category?: string }[];
     }) => {
       const opts: PickerOption[] = [
-        ...(d.foods ?? []).map((f) => ({ type: "food" as const, id: f.id, name: f.name, meta: f.category ?? "Food" })),
-        ...(d.compounds ?? []).map((c) => ({ type: "compound" as const, id: c.id, name: c.name, meta: c.formula ?? "Compound" })),
-        ...(d.notes ?? []).map((n) => ({ type: "note" as const, id: n.id, name: n.name, meta: "Flavor note" })),
-        ...(d.techniques ?? []).map((t) => ({ type: "technique" as const, id: t.id, name: t.name, meta: t.category ?? "Technique" })),
+        ...(d.foods ?? []).map((f) => ({ type: "food" as const, id: f.id, name: f.name, meta: f.category ? localizedFoodCategory(f.category, locale) : localizedEntityLabel("food", locale) })),
+        ...(d.compounds ?? []).map((c) => ({ type: "compound" as const, id: c.id, name: c.name, meta: c.formula ?? localizedEntityLabel("compound", locale) })),
+        ...(d.notes ?? []).map((n) => ({ type: "note" as const, id: n.id, name: n.name, meta: localizedEntityLabel("note", locale) })),
+        ...(d.techniques ?? []).map((tech) => ({ type: "technique" as const, id: tech.id, name: tech.name, meta: tech.category ? localizedTechniqueCategory(tech.category, locale) : localizedEntityLabel("technique", locale) })),
       ];
       setCatalogOptions(opts);
       const cats = [...new Set((d.foods ?? []).map((f) => f.category).filter((c): c is string => Boolean(c)))];
-      setFoodCategories(cats.sort((a, b) => a.localeCompare(b)));
+      setFoodCategories(cats.sort((a, b) => localizedFoodCategory(a, locale).localeCompare(localizedFoodCategory(b, locale), locale)));
     };
 
     if (IS_STATIC_EXPORT) {
-      buildOptions(apiCatalog());
+      buildOptions(apiCatalog(locale));
       return;
     }
     fetch("/api/catalog")
       .then((r) => r.json())
       .then(buildOptions)
       .catch(() => setCatalogOptions([]));
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -140,6 +153,7 @@ export function SearchPageClient({
   useEffect(() => {
     if (IS_STATIC_EXPORT) {
       const d = apiSearch({
+          locale,
         q: query,
         types: types.length ? types : undefined,
         category: category || undefined,
@@ -182,7 +196,7 @@ export function SearchPageClient({
         .finally(() => setLoading(false));
     }, 90);
     return () => clearTimeout(timer);
-  }, [query, types, category, family, relatedType, relatedId, excludedAllergens, dietary, barRole]);
+  }, [query, types, category, family, relatedType, relatedId, excludedAllergens, dietary, barRole, locale]);
 
   function clearAllFilters() {
     setQuery("");
@@ -201,16 +215,16 @@ export function SearchPageClient({
 
   return (
     <div className="editorial section search-page">
-      <p className="kicker">Cross-search</p>
-      <h1 className="page-title">Find anything that shares a flavor.</h1>
-      <p className="dek">Search foods, compounds, notes, and techniques — or pivot from one entity to everything linked to it.</p>
+      <p className="kicker">{t("search.kicker")}</p>
+      <h1 className="page-title">{t("search.heroHeading")}</h1>
+      <p className="dek">{t("search.heroDek")}</p>
 
       {/* Live-filtering primary search input */}
       <div className="search" style={{ margin: "20px 0 16px" }}>
         <span className="mag" aria-hidden>⌕</span>
         <input
           value={query}
-          placeholder="Filter foods, molecules, notes, allergens, dietary…"
+          placeholder={t("search.filterInputPlaceholder")}
           aria-label="Filter catalog results"
           onChange={(e) => setQuery(e.target.value)}
         />
@@ -222,22 +236,22 @@ export function SearchPageClient({
             onClick={() => setQuery("")}
             aria-label="Clear search query"
           >
-            Clear ×
+            {t("search.clearQuery")}
           </button>
         ) : null}
       </div>
 
       <div className="filters search-type-pills">
-        {TYPES.map((t) => (
+        {TYPES.map((item) => (
           <button
-            key={t.id}
+            key={item.id}
             className="pill"
-            aria-pressed={types.includes(t.id)}
+            aria-pressed={types.includes(item.id)}
             onClick={() =>
-              setTypes((cur) => (cur.includes(t.id) ? cur.filter((x) => x !== t.id) : [...cur, t.id]))
+              setTypes((cur) => (cur.includes(item.id) ? cur.filter((x) => x !== item.id) : [...cur, item.id]))
             }
           >
-            {t.label}
+            {t(item.labelKey)}
           </button>
         ))}
       </div>
@@ -245,17 +259,17 @@ export function SearchPageClient({
       {/* Primary filters: Category, Flavor family, Free from (allergen), Dietary, Bar role */}
       <div className="filters search-primary-filters" style={{ alignItems: "center" }}>
         <select className="field" value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Food category">
-          <option value="">All food categories</option>
+          <option value="">{t("search.allFoodCategories")}</option>
           {foodCategories.map((c) => (
-            <option key={c}>{c}</option>
+            <option key={c} value={c}>{localizedFoodCategory(c, locale)}</option>
           ))}
         </select>
 
         <select className="field" value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Flavor family">
-          <option value="">All flavor families</option>
+          <option value="">{t("search.allFamilies")}</option>
           {WHEEL_ORDER.map((id) => (
             <option key={id} value={id}>
-              {FAMILIES[id].name}
+              {localizedFamilyName(id, locale)}
             </option>
           ))}
         </select>
@@ -272,8 +286,8 @@ export function SearchPageClient({
           >
             <span>
               {excludedAllergens.length > 0
-                ? `Free from (${excludedAllergens.length})`
-                : "Free from (allergen)"}
+                ? t("search.freeFromCount", { count: excludedAllergens.length })
+                : t("search.freeFromAllergen")}
             </span>
             <span aria-hidden="true">{allergenOpen ? "▴" : "▾"}</span>
           </button>
@@ -281,7 +295,7 @@ export function SearchPageClient({
             <div className="allergen-popover card" role="dialog" aria-label="Free from EU 14 allergens">
               <div className="allergen-popover-head">
                 <span className="kicker" style={{ margin: 0 }} title={EU_ALLERGEN_SOURCE}>
-                  Free from (EU 14 allergens)
+                  {t("search.freeFromEu14")}
                 </span>
                 {excludedAllergens.length > 0 ? (
                   <button
@@ -290,7 +304,7 @@ export function SearchPageClient({
                     style={{ padding: "2px 8px", fontSize: 12 }}
                     onClick={() => setExcludedAllergens([])}
                   >
-                    Clear
+                    {t("search.clear")}
                   </button>
                 ) : null}
               </div>
@@ -305,7 +319,7 @@ export function SearchPageClient({
                     onClick={() => toggleAllergen(al.id)}
                   >
                     {excludedAllergens.includes(al.id) ? "✕ " : ""}
-                    {al.label}
+                    {localizedAllergenLabel(al.id, locale)}
                   </button>
                 ))}
               </div>
@@ -315,20 +329,20 @@ export function SearchPageClient({
 
         {/* B4: Dietary filter */}
         <select className="field" value={dietary} onChange={(e) => setDietary(e.target.value)} aria-label="Dietary filter">
-          <option value="">All dietary</option>
+          <option value="">{t("search.allDietary")}</option>
           {DIETARY_TAGS.map((tag) => (
             <option key={tag.id} value={tag.id}>
-              {tag.label}
+              {localizedDietaryLabel(tag.id, locale)}
             </option>
           ))}
         </select>
 
         {/* B14: Bar role filter */}
         <select className="field" value={barRole} onChange={(e) => setBarRole(e.target.value)} aria-label="Bar role filter">
-          <option value="">All bar roles</option>
+          <option value="">{t("search.allBarRoles")}</option>
           {BAR_ROLES.map((r) => (
             <option key={r.id} value={r.id}>
-              {r.label}
+              {localizedBarRole(r.id, locale)}
             </option>
           ))}
         </select>
@@ -340,7 +354,7 @@ export function SearchPageClient({
           aria-expanded={moreFiltersOpen}
           onClick={() => setMoreFiltersOpen((v) => !v)}
         >
-          <span>More filters{relationActiveCount > 0 ? ` (${relationActiveCount})` : ""}</span>
+          <span>{t("search.moreFilters")}{relationActiveCount > 0 ? ` (${relationActiveCount})` : ""}</span>
           <span aria-hidden="true">{moreFiltersOpen ? "▴" : "▾"}</span>
         </button>
 
@@ -359,19 +373,19 @@ export function SearchPageClient({
               }
             }}
           >
-            <option value="">Pairs with or contains…</option>
-            <option value="food">Pairs with a food</option>
-            <option value="compound">Contains compound</option>
-            <option value="note">Has flavor note</option>
-            <option value="technique">Uses technique</option>
+            <option value="">{t("search.pairsWithOrContains")}</option>
+            <option value="food">{t("search.pairsWithFood")}</option>
+            <option value="compound">{t("search.containsCompound")}</option>
+            <option value="note">{t("search.hasFlavorNote")}</option>
+            <option value="technique">{t("search.usesTechnique")}</option>
           </select>
 
           <div className="related-picker" ref={pickerRef}>
             {relatedId ? (
               <div className="pill" aria-pressed="true" style={{ display: "inline-flex", alignItems: "center", gap: 8, minHeight: 40 }}>
                 <span>
-                  Linked to: <strong>{selectedRelatedOption?.name ?? relatedId}</strong>
-                  {relatedType ? ` (${ENTITY_LABEL[relatedType]})` : ""}
+                  {t("search.linkedTo")}: <strong>{selectedRelatedOption?.name ?? relatedId}</strong>
+                  {relatedType ? ` (${localizedEntityLabel(relatedType, locale)})` : ""}
                 </span>
                 <button
                   type="button"
@@ -387,7 +401,7 @@ export function SearchPageClient({
                 <input
                   className="field"
                   style={{ minWidth: 240 }}
-                  placeholder="Linked to… (e.g. Linalool)"
+                  placeholder={t("search.linkedToPlaceholder")}
                   aria-label="Linked to entity"
                   value={relatedInput}
                   onFocus={() => setPickerOpen(true)}
@@ -414,7 +428,7 @@ export function SearchPageClient({
                           <strong>{opt.name}</strong>
                           <span style={{ fontSize: 12, color: "var(--ink-3)", marginLeft: 6 }}>{opt.meta}</span>
                         </span>
-                        <span className="kicker" style={{ fontSize: 10.5, margin: 0 }}>{ENTITY_LABEL[opt.type]}</span>
+                        <span className="kicker" style={{ fontSize: 10.5, margin: 0 }}>{localizedEntityLabel(opt.type, locale)}</span>
                       </button>
                     ))}
                   </div>
@@ -437,7 +451,7 @@ export function SearchPageClient({
                 aria-pressed="true"
                 onClick={() => toggleAllergen(id)}
               >
-                Free from: {found?.label ?? id} ×
+                {t("search.freeFromChip", { label: localizedAllergenLabel(id, locale) })} ×
               </button>
             );
           })}
@@ -445,8 +459,8 @@ export function SearchPageClient({
       ) : null}
 
       <p style={{ color: "var(--ink-3)" }}>
-        {loading ? "Searching…" : `${total} ${total === 1 ? "match" : "matches"}`}
-        {query.trim() ? ` for “${query.trim()}”` : ""}
+        {loading ? t("search.searching") : total === 1 ? t("search.matchSingular") : t("search.matchesCount", { count: total })}
+        {query.trim() ? ` ${t("search.forQuery", { q: query.trim() })}` : ""}
       </p>
 
       <div style={{ display: "grid", gap: 12 }}>
@@ -462,7 +476,7 @@ export function SearchPageClient({
                   : null;
           const isWebpThumb = (hit.type === "food" && Boolean(foodArt)) || hit.type === "technique";
           return (
-          <Link key={`${hit.type}-${hit.id}`} href={hit.href} className="card search-result-card" style={{ textDecoration: "none", color: "inherit" }}>
+          <Link key={`${hit.type}-${hit.id}`} href={lhref(hit.href)} className="card search-result-card" style={{ textDecoration: "none", color: "inherit" }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 14, alignItems: "flex-start" }}>
               <div style={{ display: "flex", gap: 14, alignItems: "flex-start", minWidth: 0 }}>
                 {thumbUrl ? (
@@ -478,7 +492,7 @@ export function SearchPageClient({
                   </div>
                 ) : null}
                 <div style={{ minWidth: 0 }}>
-                <p className="kicker" style={{ margin: 0 }}>{ENTITY_LABEL[hit.type]}</p>
+                <p className="kicker" style={{ margin: 0 }}>{localizedEntityLabel(hit.type, locale)}</p>
                 <h3 style={{ margin: "4px 0" }}>{hit.name}</h3>
                 <p style={{ margin: 0, color: "var(--ink-2)" }}>{hit.subtitle}</p>
                 {hit.type === "compound" && hit.sensoryTags && hit.sensoryTags.length > 0 ? (
@@ -497,7 +511,7 @@ export function SearchPageClient({
                 ) : null}
                 </div>
               </div>
-              {hit.familyId ? <FamilyChip familyId={hit.familyId} /> : null}
+              {hit.familyId ? <FamilyChip familyId={hit.familyId} locale={locale} /> : null}
             </div>
           </Link>
           );
@@ -508,9 +522,9 @@ export function SearchPageClient({
         <div className="empty empty-compact">
           <AssetPicture name="spot-aroma-botanicals" alt="Orange blossom, basil, cinnamon and peppercorns" />
           <p style={{ fontSize: 17, color: "var(--ink)" }}>
-            No matches{query.trim() ? ` for “${query.trim()}”` : ""}.
+            {t("search.noMatches")}{query.trim() ? ` ${t("search.forQuery", { q: query.trim() })}` : ""}.
           </p>
-          <p style={{ color: "var(--ink-3)", marginTop: 4 }}>Try one of these starting points or reset your filters:</p>
+          <p style={{ color: "var(--ink-3)", marginTop: 4 }}>{t("search.emptyTryThese")}</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", marginTop: 14 }}>
             {EMPTY_SUGGESTIONS.map((s) => (
               <button
@@ -526,7 +540,7 @@ export function SearchPageClient({
               </button>
             ))}
             <button type="button" className="btn btn-secondary" onClick={clearAllFilters}>
-              Reset filters
+              {t("search.resetFilters")}
             </button>
           </div>
         </div>

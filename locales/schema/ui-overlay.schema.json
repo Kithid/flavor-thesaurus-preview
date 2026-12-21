@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aroma-concordance/locales/schema/ui-overlay.schema.json",
+  "title": "Aroma Concordance UI locale overlay (sv, uk)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "locale",
+    "hashAlgorithm",
+    "strings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "enum": [
+        "sv",
+        "uk"
+      ]
+    },
+    "hashAlgorithm": {
+      "const": "sha1"
+    },
+    "strings": {
+      "type": "object",
+      "description": "Flat dotted keys matching locales/ui/en.json 'strings'. brand.* keys are brand-locked English and must not appear.",
+      "propertyNames": {
+        "pattern": "^(?!brand\\.)[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9][A-Za-z0-9_-]*)+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "text",
+        "srcHash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "srcHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "sha1(UTF-8 English source string, exact as stored).hexdigest()"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved"
+          ],
+          "default": "draft"
+        },
+        "reviewNote": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,6 @@
 import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
+import { localizedFamilyName, t } from "@/lib/localeOverlay";
 import type { EntityType } from "@/lib/types";
 
 export type NetworkLayoutMode = "force" | "circular" | "concentric" | "layered";
@@ -103,12 +105,12 @@ function familyOrderKey(familyId: string | null): number {
   return FAMILY_INDEX.get(familyId) ?? WHEEL_ORDER.length;
 }
 
-function familyMeta(familyId: string) {
+function familyMeta(familyId: string, locale: Locale = DEFAULT_LOCALE) {
   if (familyId in FAMILIES) {
     const f = FAMILIES[familyId as FamilyId];
-    return { label: f.name, primary: f.primary, deep: f.deep, tint: f.tint };
+    return { label: localizedFamilyName(familyId, locale), primary: f.primary, deep: f.deep, tint: f.tint };
   }
-  return { label: "Other & Techniques", primary: "#8A7E71", deep: "#4E453D", tint: "#EFE8DC" };
+  return { label: t(locale, "explore.network.otherAndTechniques"), primary: "#8A7E71", deep: "#4E453D", tint: "#EFE8DC" };
 }
 
 function circularMeanAngle(angles: number[]): number | null {
@@ -150,6 +152,7 @@ function buildAdjacency(edges: LayoutEdgeInput[]): Map<string, Set<string>> {
  */
 export function computeCircularLayout(
   nodes: LayoutNodeInput[],
+  locale: Locale = DEFAULT_LOCALE,
 ): ComputedLayout {
   const groups = new Map<string, LayoutNodeInput[]>();
   for (const n of nodes) {
@@ -186,7 +189,7 @@ export function computeCircularLayout(
     const startAngle = cursor;
     const endAngle = cursor + span;
     const midAngle = (startAngle + endAngle) / 2;
-    const meta = familyMeta(key);
+    const meta = familyMeta(key, locale);
     const bundleR = ringRadius * 0.36;
     const bundleX = bundleR * Math.cos(midAngle);
     const bundleY = bundleR * Math.sin(midAngle);
@@ -269,6 +272,7 @@ export function computeCircularLayout(
 export function computeConcentricLayout(
   nodes: LayoutNodeInput[],
   edges: LayoutEdgeInput[],
+  locale: Locale = DEFAULT_LOCALE,
 ): ComputedLayout {
   const foods = nodes.filter((n) => n.entityType === "food");
   const compounds = nodes.filter((n) => n.entityType === "compound");
@@ -277,11 +281,15 @@ export function computeConcentricLayout(
   const hasNotes = notesAndTech.some((n) => n.entityType === "note");
   const hasTech = notesAndTech.some((n) => n.entityType === "technique");
   const innerLabel =
-    hasNotes && hasTech ? "NOTES & TECHNIQUES" : hasNotes ? "FLAVOR NOTES" : "TECHNIQUES";
+    hasNotes && hasTech
+      ? t(locale, "explore.network.colNotesTechniques")
+      : hasNotes
+        ? t(locale, "explore.network.colFlavorNotes")
+        : t(locale, "explore.network.colTechniques");
 
   const ringSpecs: Array<{ label: string; items: LayoutNodeInput[]; isOuter: boolean }> = [];
-  if (foods.length > 0) ringSpecs.push({ label: "FOODS & DRINKS", items: foods, isOuter: true });
-  if (compounds.length > 0) ringSpecs.push({ label: "AROMA COMPOUNDS", items: compounds, isOuter: false });
+  if (foods.length > 0) ringSpecs.push({ label: t(locale, "explore.network.colFoodsDrinks"), items: foods, isOuter: true });
+  if (compounds.length > 0) ringSpecs.push({ label: t(locale, "explore.network.colAromaCompounds"), items: compounds, isOuter: false });
   if (notesAndTech.length > 0) ringSpecs.push({ label: innerLabel, items: notesAndTech, isOuter: false });
 
   const outerCount = ringSpecs[0]?.items.length ?? 1;
@@ -372,8 +380,10 @@ export function computeConcentricLayout(
   }
 
   const maxR = radii[0] ?? 295;
-  const padX = maxR + 150;
-  const padY = maxR + 170;
+  const longestOuter = ringSpecs[0]?.items.reduce((m, n) => Math.max(m, n.name.length), 14) ?? 14;
+  const labelAllowance = Math.max(210, Math.min(280, Math.round(longestOuter * 8.5) + 80));
+  const padX = maxR + labelAllowance;
+  const padY = maxR + labelAllowance + 30;
 
   const edgePath = (sourceId: string, targetId: string) => {
     const s = positions.get(sourceId);
@@ -412,6 +422,7 @@ export function computeConcentricLayout(
 export function computeLayeredLayout(
   nodes: LayoutNodeInput[],
   edges: LayoutEdgeInput[],
+  locale: Locale = DEFAULT_LOCALE,
 ): ComputedLayout {
   const foods = nodes.filter((n) => n.entityType === "food");
   const compounds = nodes.filter((n) => n.entityType === "compound");
@@ -420,11 +431,15 @@ export function computeLayeredLayout(
   const hasNotes = notesAndTech.some((n) => n.entityType === "note");
   const hasTech = notesAndTech.some((n) => n.entityType === "technique");
   const rightLabel =
-    hasNotes && hasTech ? "FLAVOR NOTES & TECHNIQUES" : hasNotes ? "FLAVOR NOTES" : "TECHNIQUES";
+    hasNotes && hasTech
+      ? t(locale, "explore.network.colNotesTechniques")
+      : hasNotes
+        ? t(locale, "explore.network.colFlavorNotes")
+        : t(locale, "explore.network.colTechniques");
 
   const colSpecs: Array<{ label: string; items: LayoutNodeInput[]; isFoodCol: boolean }> = [];
-  if (foods.length > 0) colSpecs.push({ label: "FOODS & DRINKS", items: foods, isFoodCol: true });
-  if (compounds.length > 0) colSpecs.push({ label: "AROMA COMPOUNDS", items: compounds, isFoodCol: false });
+  if (foods.length > 0) colSpecs.push({ label: t(locale, "explore.network.colFoodsDrinks"), items: foods, isFoodCol: true });
+  if (compounds.length > 0) colSpecs.push({ label: t(locale, "explore.network.colAromaCompounds"), items: compounds, isFoodCol: false });
   if (notesAndTech.length > 0) colSpecs.push({ label: rightLabel, items: notesAndTech, isFoodCol: false });
 
   const numCols = colSpecs.length;

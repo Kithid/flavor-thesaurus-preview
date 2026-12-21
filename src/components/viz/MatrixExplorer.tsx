@@ -4,6 +4,13 @@ import { EU_ALLERGENS, EU_ALLERGEN_SOURCE, normalizeAllergen } from "@/lib/aller
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useLocale, useLocaleHref, useT } from "@/components/LocaleContext";
+import {
+  localizedAllergenLabel,
+  localizedFoodCategory,
+  localizedPairingTier,
+  localizedPairingType,
+} from "@/lib/localeOverlay";
 import { apiMatrix, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import { AFFINITY_RAMP, RAMP_TEXT, FAMILIES, rampStep, type FamilyId } from "@/lib/families";
 import { Formula } from "@/components/Formula";
@@ -53,6 +60,7 @@ function GroupedTypeahead({
   excludeIds: Set<string>;
   onSelect: (id: string) => void;
 }) {
+  const locale = useLocale();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -127,6 +135,9 @@ function GroupedTypeahead({
 }
 
 export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
+  const locale = useLocale();
+  const lhref = useLocaleHref();
+  const t = useT();
   const sp = useSearchParams();
   const initialMode: "symmetric" | "asymmetric" =
     sp.get("mode") === "asymmetric" || Boolean(sp.get("rows") || sp.get("cols"))
@@ -193,7 +204,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", nextUrl);
-  }, [mode, preset, ids, rowIdsStr, colIdsStr, isBlank]);
+  }, [mode, preset, ids, rowIdsStr, colIdsStr, isBlank, locale]);
 
   // Load matrix data
   useEffect(() => {
@@ -212,11 +223,13 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
               rows: rowIdsStr ? rowIdsStr.split(",").filter(Boolean) : undefined,
               cols: colIdsStr ? colIdsStr.split(",").filter(Boolean) : undefined,
               preset: !rowIdsStr && !colIdsStr ? preset : undefined,
+              locale,
             }
           : {
               mode: "symmetric",
               ids: ids ? ids.split(",").filter(Boolean) : undefined,
               preset: ids ? undefined : preset,
+              locale,
             },
       );
       setRows(d.rows as FoodItem[]);
@@ -409,10 +422,10 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
   const activePresetLabel =
     mode === "asymmetric"
       ? rowIdsStr || colIdsStr
-        ? `Custom (${rows.length}×${cols.length})`
+        ? t("explore.matrix.customLabel", { rows: rows.length, cols: cols.length })
         : (asymPresets[preset]?.label ?? preset)
       : ids
-        ? `Custom (${rows.length}×${rows.length})`
+        ? t("explore.matrix.customLabel", { rows: rows.length, cols: rows.length })
         : (presets[preset]?.label ?? preset);
 
   return (
@@ -429,7 +442,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             aria-expanded={mobileFiltersOpen}
             onClick={() => setMobileFiltersOpen((v) => !v)}
           >
-            <span>Filters &amp; Controls</span>
+            <span>{t("explore.matrixFiltersToggle")}</span>
             <span aria-hidden="true">{mobileFiltersOpen ? "▴" : "▾"}</span>
           </button>
         </div>
@@ -451,7 +464,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                   setActive(null);
                 }}
               >
-                Asymmetric (Rows × Cols)
+                {t("explore.matrix.asymmetric")}
               </button>
               <button
                 type="button"
@@ -465,21 +478,21 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                   setActive(null);
                 }}
               >
-                Symmetric (N×N)
+                {t("explore.matrix.symmetric")}
               </button>
             </div>
 
             <select className="field" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Sort order">
-              <option value="family">Sort by flavor family</option>
-              <option value="affinity">Sort by total affinity</option>
-              <option value="az">Sort A–Z</option>
+              <option value="family">{t("explore.matrix.sortFamily")}</option>
+              <option value="affinity">{t("explore.matrix.sortAffinity")}</option>
+              <option value="az">{t("explore.matrix.sortAz")}</option>
             </select>
 
             <button type="button" className="btn btn-secondary" onClick={handleClearBlank}>
-              Clear / Start Blank
+              {t("explore.matrix.clearBlank")}
             </button>
 
-            <PrintBriefButton label="Print Matrix" />
+            <PrintBriefButton label={t("explore.matrix.printMatrix")} />
           </div>
 
           {/* Presets Row */}
@@ -525,13 +538,13 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             {mode === "asymmetric" ? (
               <>
                 <GroupedTypeahead
-                  placeholder="+ Add row (dish / spirit)…"
+                  placeholder={t("explore.matrix.addRowPlaceholder")}
                   options={index}
                   excludeIds={new Set(rows.map((f) => f.id))}
                   onSelect={addRow}
                 />
                 <GroupedTypeahead
-                  placeholder="+ Add column (wine / modifier)…"
+                  placeholder={t("explore.matrix.addColPlaceholder")}
                   options={index}
                   excludeIds={new Set(cols.map((f) => f.id))}
                   onSelect={addCol}
@@ -539,7 +552,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
               </>
             ) : (
               <GroupedTypeahead
-                placeholder="+ Add entry to palette…"
+                placeholder={t("explore.matrix.addEntryPlaceholder")}
                 options={index}
                 excludeIds={new Set(rows.map((f) => f.id))}
                 onSelect={addSymmetric}
@@ -552,24 +565,24 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
               onChange={(e) => setCategoryFilter(e.target.value)}
               aria-label="Filter by category"
             >
-              <option value="">All categories</option>
+              <option value="">{t("search.allCategories")}</option>
               {categories.map((c) => (
-                <option key={c} value={c}>{c}</option>
+                <option key={c} value={c}>{localizedFoodCategory(c, locale)}</option>
               ))}
             </select>
           </div>
 
           {/* Filter Bar: Pairing Tier + Allergen Exclusions */}
           <div className="matrix-toolbar-row matrix-filter-bar">
-            <span className="matrix-filter-label">Show:</span>
+            <span className="matrix-filter-label">{t("explore.matrix.showLabel")}</span>
             {(
               [
-                ["all", "All cells"],
-                ["curated", "Curated only"],
-                ["classic", "Classic"],
-                ["unexpected", "Unexpected"],
-                ["bridge", "Bridge"],
-                ["clashes", `Clashes (!)${clashCount ? ` (${clashCount})` : ""}`],
+                ["all", t("explore.matrix.filterAll")],
+                ["curated", t("explore.matrix.filterCurated")],
+                ["classic", t("pairing.tierClassic")],
+                ["unexpected", t("pairing.tierUnexpected")],
+                ["bridge", t("pairing.tierBridge")],
+                ["clashes", `${t("explore.matrix.filterClashes")}${clashCount ? ` (${clashCount})` : ""}`],
               ] as const
             ).map(([val, label]) => (
               <button
@@ -594,7 +607,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                 onClick={() => setAllergenPopoverOpen((v) => !v)}
               >
                 <span>
-                  Exclude allergens (EU 14)
+                  {t("explore.matrixExcludeAllergens")}
                   {excludedAllergens.length > 0 ? ` · ${excludedAllergens.length}` : ""}
                 </span>
                 <span aria-hidden="true">{allergenPopoverOpen ? "▴" : "▾"}</span>
@@ -603,7 +616,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                 <div className="allergen-popover card" role="dialog" aria-label="Exclude EU 14 allergens">
                   <div className="allergen-popover-head">
                     <span className="kicker" style={{ margin: 0 }} title={EU_ALLERGEN_SOURCE}>
-                      Exclude allergens (EU 14)
+                      {t("explore.matrixExcludeAllergens")}
                     </span>
                     {excludedAllergens.length > 0 ? (
                       <button
@@ -612,7 +625,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                         style={{ padding: "2px 8px", fontSize: 12 }}
                         onClick={() => setExcludedAllergens([])}
                       >
-                        Clear all
+                        {t("explore.matrix.clearAll")}
                       </button>
                     ) : null}
                   </div>
@@ -627,7 +640,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                         onClick={() => toggleAllergen(al.id)}
                       >
                         {excludedAllergens.includes(al.id) ? "✕ " : ""}
-                        {al.label}
+                        {localizedAllergenLabel(al.id, locale)}
                       </button>
                     ))}
                   </div>
@@ -648,7 +661,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                       onClick={() => toggleAllergen(id)}
                       title="Click to remove allergen exclusion"
                     >
-                      ✕ {found?.label ?? id}
+                      ✕ {localizedAllergenLabel(id, locale)}
                     </button>
                   );
                 })}
@@ -660,13 +673,13 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
 
       {/* Print-only header */}
       <div className="print-only-header">
-        <h1>Aroma Concordance · Pairing Matrix — {activePresetLabel}</h1>
-        <p>Solid cells = curated hospitality pairings · Dotted cells = shared volatile molecules only · Red ! = structural clash / avoid</p>
+        <h1>Aroma Concordance · {t("explore.matrixTitle")} — {activePresetLabel}</h1>
+        <p>{t("explore.matrix.printLegend")}</p>
       </div>
 
       <div className="matrix-legend">
         <span className="legend-group">
-          <strong>Curated affinity:</strong>
+          <strong>{t("explore.matrix.legendCurated")}</strong>
           {AFFINITY_RAMP.map((bg, i) => (
             <span
               key={i}
@@ -679,11 +692,11 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
         </span>
         <span className="legend-group">
           <span className="legend-swatch legend-swatch--mol">·</span>
-          <span>Molecular overlap only</span>
+          <span>{t("explore.matrix.legendMolecular")}</span>
         </span>
         <span className="legend-group">
           <span className="legend-swatch legend-swatch--clash">!</span>
-          <span>Structural clash / avoid</span>
+          <span>{t("explore.matrix.legendClash")}</span>
         </span>
       </div>
 
@@ -692,11 +705,11 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
         <div className="matrix-scroll">
           {finalRows.length === 0 || finalCols.length === 0 ? (
             <div className="card" style={{ padding: 28, textAlign: "center", maxWidth: 520, margin: "24px auto" }}>
-              <p className="kicker" style={{ marginTop: 0 }}>Blank canvas</p>
+              <p className="kicker" style={{ marginTop: 0 }}>{t("explore.matrix.blankCanvas")}</p>
               <p style={{ margin: "6px 0 0", color: "var(--ink-2)" }}>
                 {mode === "asymmetric"
-                  ? "Use the Row and Column search boxes above to build a custom cross-table, or pick a 1-click hospitality preset."
-                  : "Search and add entries above to build your custom pairing palette, or select a preset."}
+                  ? t("explore.matrix.blankAsymHelp")
+                  : t("explore.matrix.blankSymHelp")}
               </p>
             </div>
           ) : (
@@ -706,7 +719,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                   <th className="matrix-corner">
                     {mode === "asymmetric" ? (
                       <span style={{ fontSize: 11, color: "var(--ink-3)", fontWeight: 500 }}>
-                        Rows ↓ · Cols →
+                        {t("explore.matrix.rowsColsCorner")}
                       </span>
                     ) : null}
                   </th>
@@ -716,7 +729,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                       className={`matrix-col-head ${hover?.col === col.id ? "is-hi" : ""}`}
                     >
                       <div className="matrix-col-head-inner">
-                        <Link href={`/foods/${col.id}`}>{col.name}</Link>
+                        <Link href={lhref(`/foods/${col.id}`)}>{col.name}</Link>
                         <button
                           type="button"
                           className="matrix-remove-btn no-print"
@@ -745,7 +758,7 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                                 : "var(--ink-3)",
                           }}
                         />
-                        <Link href={`/foods/${row.id}`}>{row.name}</Link>
+                        <Link href={lhref(`/foods/${row.id}`)}>{row.name}</Link>
                         <button
                           type="button"
                           className="matrix-remove-btn no-print"
@@ -846,11 +859,11 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
                           : "No direct link"}
                 </p>
                 <h3 style={{ margin: "4px 0 0", fontSize: 19 }}>
-                  <Link href={`/foods/${active.rowId}`}>{foodLookup.get(active.rowId)?.name ?? active.rowId}</Link>
+                  <Link href={lhref(`/foods/${active.rowId}`)}>{foodLookup.get(active.rowId)?.name ?? active.rowId}</Link>
                   {!active.self ? (
                     <>
                       {" × "}
-                      <Link href={`/foods/${active.colId}`}>{foodLookup.get(active.colId)?.name ?? active.colId}</Link>
+                      <Link href={lhref(`/foods/${active.colId}`)}>{foodLookup.get(active.colId)?.name ?? active.colId}</Link>
                     </>
                   ) : null}
                 </h3>
@@ -869,16 +882,16 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             {active.avoid ? (
               <div className="clash-callout" style={{ marginTop: 14 }}>
                 <div className="clash-callout-head">
-                  <span className="clash-badge">! CLASH</span>
+                  <span className="clash-badge">{t("pairing.badgeClash")}</span>
                   {active.avoid.clashType ? <span className="clash-type">{active.avoid.clashType}</span> : null}
-                  {active.avoid.severity ? <span className="clash-sev">{active.avoid.severity}</span> : null}
+                  {active.avoid.severity ? <span className="clash-sev">{active.avoid.severity === "strong-clash" ? t("food.severityStrongClash") : active.avoid.severity === "caution" ? t("food.severityCaution") : active.avoid.severity}</span> : null}
                 </div>
                 <p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--ink)" }}>
                   {active.avoid.reason || active.avoid.rationale || active.avoid.mechanism || "Structural or sensory conflict."}
                 </p>
                 {active.avoid.mitigation ? (
                   <p style={{ margin: "8px 0 0", fontSize: 13, color: "var(--ink-2)" }}>
-                    <strong>Workaround:</strong> {active.avoid.mitigation}
+                    <strong>{t("pairing.mitigation")}</strong> {active.avoid.mitigation}
                   </p>
                 ) : null}
               </div>
@@ -887,31 +900,31 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
             {active.pairing ? (
               <div style={{ marginTop: 14 }}>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
-                  <span className={`badge badge-${active.pairing.pairingType}`}>{active.pairing.pairingType}</span>
+                  <span className={`badge badge-${active.pairing.pairingType}`}>{localizedPairingType(active.pairing.pairingType, locale)}</span>
                   {active.pairing.tier ? (
-                    <span className={`badge badge-tier-${active.pairing.tier}`}>{active.pairing.tier}</span>
+                    <span className={`badge badge-tier-${active.pairing.tier}`}>{localizedPairingTier(active.pairing.tier, locale)}</span>
                   ) : null}
                   <span className="tnum" style={{ fontWeight: 600, fontSize: 14, marginLeft: "auto" }}>
-                    Affinity {active.affinityScore}/100
+                    {t("pairing.affinity", { score: active.affinityScore })}
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: 14.5, color: "var(--ink)" }}>{active.pairing.rationale}</p>
               </div>
             ) : !active.self && !active.avoid && active.sharedCount > 0 ? (
               <p style={{ marginTop: 12, fontSize: 13.5, color: "var(--ink-2)" }}>
-                Not a curated culinary pairing—these entries share {active.sharedCount} volatile molecule{active.sharedCount > 1 ? "s" : ""} (molecular index {active.molecularScore ?? active.affinityScore}/100). Taste-test structure (acid, fat, tannin) before plating.
+                {t("explore.matrix.molecularNote", { count: active.sharedCount, score: active.molecularScore ?? active.affinityScore })}
               </p>
             ) : null}
 
             {active.shared.length > 0 ? (
               <div style={{ marginTop: 16 }}>
                 <p className="kicker" style={{ margin: "0 0 8px" }}>
-                  {active.self ? `Key compounds (${active.shared.length})` : `Shared molecules (${active.shared.length})`}
+                  {active.self ? t("explore.network.keyCompounds", { count: active.shared.length }) : `${t("spotlight.sharedMolecules")} (${active.shared.length})`}
                 </p>
                 <ul className="matrix-shared-list">
                   {active.shared.slice(0, 10).map((c) => (
                     <li key={c.id}>
-                      <Link href={`/compounds/${c.id}`}>{c.name}</Link>
+                      <Link href={lhref(`/compounds/${c.id}`)}>{c.name}</Link>
                       <span className="mono" style={{ fontSize: 12, color: "var(--ink-3)" }}>
                         <Formula value={c.formula} />
                       </span>
@@ -925,9 +938,9 @@ export function MatrixExplorer({ initialIds }: { initialIds?: string }) {
               <div style={{ marginTop: 16, display: "flex", gap: 8, flexWrap: "wrap" }} className="no-print">
                 <Link
                   className="btn btn-primary"
-                  href={`/explore/compare?foods=${active.rowId},${active.colId}`}
+                  href={lhref(`/explore/compare?foods=${active.rowId},${active.colId}`)}
                 >
-                  Compare side by side →
+                  {t("explore.matrix.compareSideBySide")}
                 </Link>
               </div>
             ) : null}

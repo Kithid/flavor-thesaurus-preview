@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aroma-concordance/locales/schema/data-overlay.schema.json",
+  "title": "Aroma Concordance data locale overlay (sv, uk)",
+  "description": "Keyed by stable seed-data.json ids. Scientific identifiers (formula, casNumber, pubchemCid, smiles, receptors, ids, sources, urls) are never overlaid: every entry object has additionalProperties:false. Unknown-id and staleness checks are done by scripts/validate_data.py.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "locale",
+    "baseDatasetVersion",
+    "hashAlgorithm",
+    "wave"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "locale": {
+      "enum": [
+        "sv",
+        "uk"
+      ]
+    },
+    "baseDatasetVersion": {
+      "type": "string",
+      "examples": [
+        "1.4.1"
+      ]
+    },
+    "hashAlgorithm": {
+      "const": "sha1"
+    },
+    "wave": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "taxonomies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allergens": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "gluten": {
+              "$ref": "#/$defs/entry"
+            },
+            "crustaceans": {
+              "$ref": "#/$defs/entry"
+            },
+            "eggs": {
+              "$ref": "#/$defs/entry"
+            },
+            "fish": {
+              "$ref": "#/$defs/entry"
+            },
+            "peanuts": {
+              "$ref": "#/$defs/entry"
+            },
+            "soybeans": {
+              "$ref": "#/$defs/entry"
+            },
+            "milk": {
+              "$ref": "#/$defs/entry"
+            },
+            "nuts": {
+              "$ref": "#/$defs/entry"
+            },
+            "celery": {
+              "$ref": "#/$defs/entry"
+            },
+            "mustard": {
+              "$ref": "#/$defs/entry"
+            },
+            "sesame": {
+              "$ref": "#/$defs/entry"
+            },
+            "sulphites": {
+              "$ref": "#/$defs/entry"
+            },
+            "lupin": {
+              "$ref": "#/$defs/entry"
+            },
+            "molluscs": {
+              "$ref": "#/$defs/entry"
+            }
+          }
+        },
+        "dietaryTags": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vegan": {
+              "$ref": "#/$defs/entry"
+            },
+            "vegetarian": {
+              "$ref": "#/$defs/entry"
+            },
+            "gluten-free": {
+              "$ref": "#/$defs/entry"
+            },
+            "alcohol-free": {
+              "$ref": "#/$defs/entry"
+            }
+          }
+        },
+        "foodCategories": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "foodSubcategories": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "flavorFamilies": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "techniqueCategories": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "foods": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/entry"
+          },
+          "dosageGuidance": {
+            "$ref": "#/$defs/entry"
+          },
+          "description": {
+            "$ref": "#/$defs/entry"
+          },
+          "flavorProfile": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "compounds": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "flavorNotes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/entry"
+          },
+          "description": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "techniques": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/entry"
+          },
+          "description": {
+            "$ref": "#/$defs/entry"
+          },
+          "mechanism": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    },
+    "avoidPairings": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "$ref": "#/$defs/entry"
+          },
+          "structuralCause": {
+            "$ref": "#/$defs/entry"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "text",
+        "srcHash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "srcHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "sha1(UTF-8 English source string, exact as stored).hexdigest()"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "reviewed",
+            "approved"
+          ],
+          "default": "draft"
+        },
+        "reviewNote": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

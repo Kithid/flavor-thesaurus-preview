@@ -24,6 +24,14 @@ function findPages(dir, acc = []) {
 const backups = new Map();
 
 try {
+  // 0. Sync canonical locales from ../locales into app/locales if present
+  const parentLocales = path.resolve(root, "..", "locales");
+  const appLocales = path.join(root, "locales");
+  if (fs.existsSync(parentLocales)) {
+    fs.rmSync(appLocales, { recursive: true, force: true });
+    fs.cpSync(parentLocales, appLocales, { recursive: true });
+  }
+
   // 1. Restore static assets
   execFileSync(process.execPath, [path.join(root, "scripts", "restore-assets.mjs")], {
     stdio: "inherit",

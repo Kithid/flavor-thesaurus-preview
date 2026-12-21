@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n";
+import { localizedProminence, t } from "@/lib/localeOverlay";
 import type { OralRegion, ReceptorId } from "@/lib/types";
 import {
   ORAL_REGION_META,
@@ -130,13 +132,26 @@ function opacityForScore(score: number, isDimmed: boolean, isFocused: boolean): 
   return isFocused ? Math.min(0.98, base + 0.14) : base;
 }
 
+function locSensation(raw: string, locale: Locale): string {
+  const low = raw.toLowerCase().trim();
+  if (low === "sweet") return t(locale, "food.tasteSweet");
+  if (low === "sour") return t(locale, "food.tasteSour");
+  if (low === "salty") return t(locale, "food.tasteSalty");
+  if (low === "bitter") return t(locale, "food.tasteBitter");
+  if (low === "umami") return t(locale, "food.tasteUmami");
+  if (low === "pungent" || low === "pungent heat") return t(locale, "food.tastePungent");
+  return raw;
+}
+
 export function TongueReceptorChart({
+  locale = DEFAULT_LOCALE,
   profile,
   mode = "entry",
   accent = TERRACOTTA,
   standalone = false,
   idSuffix = "t",
 }: {
+  locale?: Locale;
   profile: ReceptorActivationProfile;
   mode?: "entry" | "compound";
   accent?: string;
@@ -443,7 +458,7 @@ export function TongueReceptorChart({
         </g>
 
         {/* Crisp non-overlapping anatomical margin labels + hairlines */}
-        <g fontFamily="'DM Sans', system-ui, sans-serif" fontSize="9.2" fill={INK_2}>
+        <g fontFamily="var(--font-sans)" fontSize="9.2" fill={INK_2}>
           <line x1="58" y1="30" x2="82" y2="41" stroke={INK_3} strokeWidth="0.65" strokeOpacity="0.55" />
           <text x="6" y="25" fontWeight={isPureOR || regionFocused("soft-palate") ? 700 : 500} fill={isPureOR || regionFocused("soft-palate") ? INK : INK_2}>
             Soft palate
@@ -504,7 +519,7 @@ export function TongueReceptorChart({
           textAnchor="middle"
           fontSize="8.4"
           letterSpacing="0.06em"
-          fontFamily="'DM Sans', system-ui, sans-serif"
+          fontFamily="var(--font-sans)"
           fill={INK_3}
         >
           ANTERIOR TIP · DORSAL VIEW
@@ -520,15 +535,15 @@ export function TongueReceptorChart({
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
             <PathwayGlyph receptor="OR" color={accent} />
             <span style={{ fontWeight: 600, fontSize: 13.5, color: INK }}>
-              Retronasal Olfactory Compound (<span className="mono">OR</span>)
+              {t(locale, "charts.tongueOrTitle")} (<span className="mono">OR</span>)
             </span>
           </div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: INK_2 }}>
             {profile.olfactoryNote ||
-              "Perceived via volatile aroma ascending through the soft palate to olfactory receptors (OR) rather than tongue taste buds."}
+              t(locale, "charts.tongueOrDefault")}
           </p>
           {profile.olfactorySource ? (
-            <p style={{ margin: "6px 0 0", fontSize: 11.5, color: INK_3 }}>Source: {profile.olfactorySource}</p>
+            <p style={{ margin: "6px 0 0", fontSize: 11.5, color: INK_3 }}>{t(locale, "charts.tongueSource")} {profile.olfactorySource}</p>
           ) : null}
         </div>
       ) : (
@@ -555,7 +570,7 @@ export function TongueReceptorChart({
                     onMouseLeave={() => setHoveredReceptor(null)}
                   >
                     <PathwayGlyph receptor={act.receptor} color={meta.color} />
-                    <span className="receptor-pill-label">{act.sensation}</span>
+                    <span className="receptor-pill-label">{locSensation(act.sensation, locale)}</span>
                     <span className="receptor-pill-symbol">{meta.shortSymbol}</span>
                     <span className="receptor-pill-score">{act.score}</span>
                   </button>
@@ -564,7 +579,7 @@ export function TongueReceptorChart({
             </div>
           ) : (
             <p style={{ margin: "0 0 10px", fontSize: 13, color: INK_2 }}>
-              Subtle direct taste activity; flavor impression is driven chiefly by volatile aroma.
+              {t(locale, "charts.tongueSubtle")}
             </p>
           )}
 
@@ -582,7 +597,7 @@ export function TongueReceptorChart({
                 <div className="receptor-readout-head">
                   <span>
                     <strong style={{ color: RECEPTOR_META[activeActivation.receptor].color }}>
-                      {activeActivation.sensation}
+                      {locSensation(activeActivation.sensation, locale)}
                     </strong>{" "}
                     <span className="mono" style={{ fontSize: 11.5, color: INK_2 }}>
                       {RECEPTOR_META[activeActivation.receptor].symbol}
@@ -590,11 +605,12 @@ export function TongueReceptorChart({
                   </span>
                   <span className="receptor-readout-meta">
                     {activeActivation.pathway === "gustatory"
-                      ? "All taste-bud regions"
+                      ? t(locale, "charts.tonguePathwayGustatory")
                       : activeActivation.pathway === "astringency"
-                        ? "Salivary PRP · Trigeminal"
-                        : "Trigeminal CN V"}
+                        ? t(locale, "charts.tonguePathwayAstringency")
+                        : t(locale, "charts.tonguePathwayTrigeminal")}
                   </span>
+
                 </div>
 
                 {activeActivation.subtypes.length > 0 ? (
@@ -611,16 +627,16 @@ export function TongueReceptorChart({
                   <div className="receptor-compound-links">
                     <span style={{ fontSize: 11.5, color: INK_3 }}>Activated by:</span>
                     {activeActivation.compounds.map((c) => (
-                      <Link key={c.compoundId} href={"/compounds/" + c.compoundId} className="chip chip-mono">
+                      <Link key={c.compoundId} href={localePath(locale, "/compounds/" + c.compoundId)} className="chip chip-mono">
                         {c.compoundName}
-                        <span style={{ opacity: 0.72, marginLeft: 4 }}>· {c.prominence}</span>
+                        <span style={{ opacity: 0.72, marginLeft: 4 }}>· {localizedProminence(c.prominence, locale)}</span>
                       </Link>
                     ))}
                   </div>
                 ) : null}
 
                 {activeActivation.source ? (
-                  <p className="receptor-readout-source">Source: {activeActivation.source}</p>
+                  <p className="receptor-readout-source">{t(locale, "charts.tongueSource")} {activeActivation.source}</p>
                 ) : null}
               </>
             ) : null}
@@ -642,7 +658,7 @@ export function TongueReceptorChart({
           </div>
           <div className="retronasal-chips">
             {profile.retronasalCompounds.slice(0, 6).map((c) => (
-              <Link key={c.id} href={"/compounds/" + c.id} className="chip chip-mono">
+              <Link key={c.id} href={localePath(locale, "/compounds/" + c.id)} className="chip chip-mono">
                 {c.name}
               </Link>
             ))}
@@ -665,7 +681,7 @@ export function TongueReceptorChart({
           <p className="kicker" style={{ margin: "0 0 2px", fontSize: 11 }}>
             {kickerText}
           </p>
-          <h3 style={{ margin: 0, fontFamily: "Fraunces, serif", fontSize: 20, color: INK }}>{cardTitle}</h3>
+          <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, color: INK }}>{cardTitle}</h3>
         </div>
         <span
           className="tongue-mode-badge"

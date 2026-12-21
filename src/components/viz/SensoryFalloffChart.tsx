@@ -1,4 +1,6 @@
 import type { PersistenceCurve } from "@/lib/types";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
+import { localizedFinishLabel, t } from "@/lib/localeOverlay";
 import { formatSeconds, PRECISION_LABEL } from "@/lib/persistence";
 
 const INK = "#2A211C";
@@ -129,13 +131,15 @@ const cardStyle: React.CSSProperties = {
 export function SensoryFalloffChart({
   curve,
   accent = TERRACOTTA,
-  title = "Sensory falloff",
+  title,
   idSuffix = "c",
+  locale = DEFAULT_LOCALE,
 }: {
   curve?: PersistenceCurve | null;
   accent?: string;
   title?: string;
   idSuffix?: string;
+  locale?: Locale;
 }) {
   if (!curve || !Array.isArray(curve.points) || curve.points.length < 2) return null;
   const points = [...curve.points].sort((a, b) => a.t - b.t);
@@ -145,28 +149,31 @@ export function SensoryFalloffChart({
   const line = monotonePath(pts);
   const area = `${line} L${pts[pts.length - 1].x.toFixed(1)},${s.y(0)} L${pts[0].x.toFixed(1)},${s.y(0)} Z`;
   const gid = `falloff-grad-${idSuffix}`;
+  const resolvedTitle = title ?? t(locale, "charts.falloffTitle", undefined, "Sensory falloff");
   const markers = [
-    { key: "Onset", t: curve.onsetSeconds },
-    { key: "Peak", t: curve.peakSeconds },
-    { key: "Finish", t: curve.lingerSeconds },
+    { key: "Onset", label: t(locale, "charts.falloffOnset"), t: curve.onsetSeconds },
+    { key: "Peak", label: t(locale, "charts.falloffPeak"), t: curve.peakSeconds },
+    { key: "Finish", label: t(locale, "charts.falloffFinish"), t: curve.lingerSeconds },
   ].filter((m) => Number.isFinite(m.t));
-  // Stagger label rows when markers are horizontally close.
+  // Stagger label rows when markers are horizontally close, with dynamic pill width (Art spec §6).
   let lastX = -Infinity;
   let row = 0;
   const placed = markers.map((m) => {
     const x = s.x(m.t);
-    row = x - lastX < 58 ? row + 1 : 0;
+    const w = Math.max(52, Math.round(m.label.length * 6.4) + 16);
+    row = x - lastX < Math.max(58, w + 6) ? row + 1 : 0;
     lastX = x;
-    return { ...m, x, px: Math.max(28, Math.min(W - 28, x)), row: row % 2 };
+    const half = w / 2;
+    return { ...m, x, w, px: Math.max(half, Math.min(W - half, x)), row: row % 2 };
   });
   return (
-    <section style={cardStyle} aria-label={title}>
+    <section style={cardStyle} aria-label={resolvedTitle}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
-        <h3 style={{ margin: 0, fontFamily: "Fraunces, serif", fontSize: 20, color: INK }}>{title}</h3>
+        <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, color: INK }}>{resolvedTitle}</h3>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {curve.finishLabel ? <Badge tone="ink">{curve.finishLabel} finish</Badge> : null}
+          {curve.finishLabel ? <Badge tone="ink">{t(locale, "charts.falloffFinishBadge", { label: localizedFinishLabel(curve.finishLabel, locale) })}</Badge> : null}
           <Badge tone={curve.precision === "literature-averaged" ? "accent" : "muted"}>
-            {PRECISION_LABEL[curve.precision] ?? curve.precision}
+            {curve.precision === "literature-averaged" ? t(locale, "charts.falloffLiterature") : curve.precision === "typical-estimate" ? t(locale, "charts.falloffEstimate") : (PRECISION_LABEL[curve.precision] ?? curve.precision)}
           </Badge>
         </div>
       </div>
@@ -184,9 +191,9 @@ export function SensoryFalloffChart({
         {placed.map((m) => (
           <g key={m.key}>
             <line x1={m.x} x2={m.x} y1={M.top - 27 + m.row * 18} y2={M.top + PH} stroke={INK} strokeOpacity={0.35} strokeDasharray="3 3" strokeWidth={0.9} />
-            <rect x={m.px - 26} y={M.top - 42 + m.row * 18} width={52} height={15} rx={7.5} fill="#FAF7F2" stroke={INK} strokeOpacity={0.4} strokeWidth={0.8} />
-            <text x={m.px} y={M.top - 31 + m.row * 18} textAnchor="middle" fontSize={9.5} fontWeight={600} fill={INK} fontFamily="Inter, 'DM Sans', sans-serif">
-              {m.key}
+            <rect x={m.px - m.w / 2} y={M.top - 42 + m.row * 18} width={m.w} height={15} rx={7.5} fill="#FAF7F2" stroke={INK} strokeOpacity={0.4} strokeWidth={0.8} />
+            <text x={m.px} y={M.top - 31 + m.row * 18} textAnchor="middle" fontSize={9.5} fontWeight={600} fill={INK} fontFamily="var(--font-sans)">
+              {m.label}
             </text>
           </g>
         ))}
@@ -197,14 +204,14 @@ export function SensoryFalloffChart({
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", borderTop: `1px solid ${RULE}`, marginTop: 8 }}>
         {markers.map((m) => (
           <div key={m.key} style={{ padding: "10px 4px 0", textAlign: "center" }}>
-            <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: INK_2 }}>{m.key}</div>
+            <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: INK_2 }}>{m.label}</div>
             <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 15, color: INK }}>{formatSeconds(m.t)}</div>
           </div>
         ))}
       </div>
       {curve.note ? <p style={{ margin: "12px 0 0", fontSize: 13.5, color: INK_2 }}>{curve.note}</p> : null}
       {curve.source ? (
-        <p style={{ margin: "6px 0 0", fontSize: 11.5, color: INK_2, opacity: 0.85 }}>Curve source: {curve.source}</p>
+        <p style={{ margin: "6px 0 0", fontSize: 11.5, color: INK_2, opacity: 0.85 }}>{t(locale, "charts.falloffCurveSource")} {curve.source}</p>
       ) : null}
     </section>
   );
@@ -212,15 +219,15 @@ export function SensoryFalloffChart({
 
 export type OverlaySeries = { id: string; name: string; curve: PersistenceCurve };
 
-export function SensoryFalloffOverlay({ series }: { series: OverlaySeries[] }) {
+export function SensoryFalloffOverlay({ series, locale = DEFAULT_LOCALE }: { series: OverlaySeries[]; locale?: Locale }) {
   const usable = series.filter((s) => s.curve && Array.isArray(s.curve.points) && s.curve.points.length >= 2);
   if (usable.length < 2) return null;
   const { max, step } = niceMax(Math.max(...usable.map((s) => curveMaxT(s.curve))));
   const sc = scale(max);
   return (
-    <section style={cardStyle} aria-label="Sensory falloff overlay">
-      <h3 style={{ margin: 0, fontFamily: "Fraunces, serif", fontSize: 20, color: INK }}>Sensory falloff overlay</h3>
-      <p style={{ margin: "4px 0 0", fontSize: 13, color: INK_2 }}>Time-intensity on a shared clock — compare a fast top-note with a long finish.</p>
+    <section style={cardStyle} aria-label={t(locale, "charts.falloffOverlayTitle")}>
+      <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, color: INK }}>{t(locale, "charts.falloffOverlayTitle")}</h3>
+      <p style={{ margin: "4px 0 0", fontSize: 13, color: INK_2 }}>{t(locale, "charts.falloffOverlaySubtitle")}</p>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" style={{ display: "block", marginTop: 8, height: "auto" }}>
         <title>Overlay of sensory falloff curves</title>
         <Axes max={max} step={step} />
@@ -242,9 +249,9 @@ export function SensoryFalloffOverlay({ series }: { series: OverlaySeries[] }) {
           <li key={s.id} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, color: INK }}>
             <span aria-hidden style={{ width: 18, height: 3, borderRadius: 2, background: OVERLAY_COLORS[i % OVERLAY_COLORS.length], flex: "none" }} />
             <strong style={{ fontWeight: 600 }}>{s.name}</strong>
-            {s.curve.finishLabel ? <Badge tone="muted">{s.curve.finishLabel}</Badge> : null}
+            {s.curve.finishLabel ? <Badge tone="muted">{localizedFinishLabel(s.curve.finishLabel, locale)}</Badge> : null}
             <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11.5, color: INK_2 }}>
-              peak {formatSeconds(s.curve.peakSeconds)} · linger {formatSeconds(s.curve.lingerSeconds)}
+              {t(locale, "charts.falloffPeakShort")} {formatSeconds(s.curve.peakSeconds)} · {t(locale, "charts.falloffLingerShort")} {formatSeconds(s.curve.lingerSeconds)}
             </span>
           </li>
         ))}

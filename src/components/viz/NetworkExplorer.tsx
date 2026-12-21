@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiGraph, apiSearch, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import Link from "next/link";
+import { useLocale, useLocaleHref, useT } from "@/components/LocaleContext";
+import { localizedEntityLabel, localizedFamilyName } from "@/lib/localeOverlay";
 import * as d3 from "d3";
 import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
 import { ENTITY_HREF, type EntityType } from "@/lib/types";
@@ -35,11 +37,11 @@ type Node = {
 };
 type Edge = { source: string | Node; target: string | Node; kind: string; weight: number };
 
-const TYPE_LABEL: Record<EntityType, string> = {
-  food: "Foods",
-  compound: "Compounds",
-  note: "Flavor notes",
-  technique: "Techniques",
+const TYPE_LABEL_KEY: Record<EntityType, string> = {
+  food: "nav.foods",
+  compound: "nav.compounds",
+  note: "nav.notes",
+  technique: "nav.techniques",
 };
 
 function edgeEnd(end: string | Node) {
@@ -105,6 +107,9 @@ export function NetworkExplorer({
   initialFocusType?: string;
   initialFocusId?: string;
 }) {
+  const locale = useLocale();
+  const lhref = useLocaleHref();
+  const t = useT();
   const sp = useSearchParams();
   const spFocusType = sp.get("focusType") ?? initialFocusType ?? "";
   const spFocusId = sp.get("focusId") ?? initialFocusId ?? "";
@@ -114,7 +119,7 @@ export function NetworkExplorer({
   const placementRef = useRef<Map<string, NodePlacement>>(new Map());
   const ringRadiusRef = useRef<number>(300);
 
-  const [layoutMode, setLayoutMode] = useState<NetworkLayoutMode>(spLayout);
+  const [layoutMode, setLayoutMode] = useState<NetworkLayoutMode>("force");
   const [types, setTypes] = useState<EntityType[]>(["food", "compound", "note"]);
   const [hops, setHops] = useState(1);
   const [cluster, setCluster] = useState(spFocusId ? "" : "mediterranean");
@@ -163,6 +168,7 @@ export function NetworkExplorer({
         focusType: focusType && focusId ? (focusType as EntityType) : undefined,
         focusId: focusType && focusId ? focusId : undefined,
         cluster: !(focusType && focusId) && cluster ? cluster : undefined,
+        locale,
       });
       setNodes(d.nodes);
       setEdges(d.edges);
@@ -275,11 +281,11 @@ export function NetworkExplorer({
         weight: e.weight,
       }));
       if (layoutMode === "circular") {
-        computed = computeCircularLayout(simNodes);
+        computed = computeCircularLayout(simNodes, locale);
       } else if (layoutMode === "concentric") {
-        computed = computeConcentricLayout(simNodes, normalizedEdges);
+        computed = computeConcentricLayout(simNodes, normalizedEdges, locale);
       } else {
-        computed = computeLayeredLayout(simNodes, normalizedEdges);
+        computed = computeLayeredLayout(simNodes, normalizedEdges, locale);
       }
       placementRef.current = computed.positions;
       ringRadiusRef.current =
@@ -414,7 +420,7 @@ export function NetworkExplorer({
         const labelText = `${ring.label} (${ring.count})`;
         const approxW = labelText.length * 7.2 + 20;
         const lg = guideLayer.append("g").attr("transform", `translate(0, ${-ring.radius})`);
-        lg.append("rect")
+        const pill = lg.append("rect")
           .attr("x", -approxW / 2)
           .attr("y", -10.5)
           .attr("width", approxW)
@@ -432,6 +438,13 @@ export function NetworkExplorer({
           .attr("letter-spacing", "0.09em")
           .attr("fill", "#8A7E71")
           .text(labelText);
+        // Size the pill to the measured text so longer sv/uk ring labels never spill out
+        const tn = lg.select<SVGTextElement>("text").node();
+        const measured = tn && typeof tn.getComputedTextLength === "function" ? tn.getComputedTextLength() : 0;
+        if (measured > 0) {
+          const w = Math.max(approxW, measured + 22);
+          pill.attr("x", -w / 2).attr("width", w);
+        }
       }
     } else if (computed?.mode === "layered" && computed.layeredColumns) {
       for (const col of computed.layeredColumns) {
@@ -597,9 +610,9 @@ export function NetworkExplorer({
       : node.append("text")
     )
       .attr("class", "node-label")
-      .text((d) => (layoutMode === "circular" ? truncateLabel(d.name, 20) : layoutMode === "layered" ? truncateLabel(d.name, 26) : d.name))
+      .text((d) => (layoutMode === "circular" ? truncateLabel(d.name, 20) : layoutMode === "layered" ? truncateLabel(d.name, 26) : locale === "en" ? d.name : truncateLabel(d.name, 28)))
       .attr("font-size", (d) => (isForce ? (d.entityType === "food" ? 12.5 : 11) : d.entityType === "food" ? 11.2 : 10))
-      .attr("font-family", "DM Sans, sans-serif")
+      .attr("font-family", "var(--font-sans)")
       .attr("font-weight", (d) => (d.entityType === "food" ? 600 : 400))
       .attr("fill", "#2A211C")
       .attr("stroke", "#FAF7F2")
@@ -680,7 +693,7 @@ export function NetworkExplorer({
         layoutRef.bounds.maxX,
         layoutRef.bounds.minY,
         layoutRef.bounds.maxY,
-        layoutMode === "concentric" ? 1.08 : 1.14,
+        1.14,
       );
       setLayoutReady((n) => n + 1);
       return;
@@ -764,7 +777,7 @@ export function NetworkExplorer({
       cancelled = true;
       sim.stop();
     };
-  }, [nodes, edges, maxDegree, defaultLabels, layoutMode]);
+  }, [nodes, edges, maxDegree, defaultLabels, layoutMode, locale]);
 
   // Highlight neighborhood for BOTH hover and clicked selection (highlighting compounds AND paired foods)
   useEffect(() => {
@@ -850,7 +863,7 @@ export function NetworkExplorer({
         if (activeId) return 0;
         return defaultLabels.has(d.id) ? 1 : 0;
       })
-      .attr("font-family", (d) => (focusedId && d.id === focusedId ? "Fraunces, serif" : "DM Sans, sans-serif"))
+      .attr("font-family", (d) => (focusedId && d.id === focusedId ? "var(--font-display)" : "var(--font-sans)"))
       .attr("font-size", (d) => {
         if (layoutMode === "force") {
           return (focusedId && d.id === focusedId ? 15 : d.entityType === "food" ? 12.5 : 11) / scale;
@@ -929,7 +942,7 @@ export function NetworkExplorer({
       setSelected(hit);
     } else if (query) {
       if (IS_STATIC_EXPORT) {
-        const first = apiSearch({ q: query }).hits[0];
+        const first = apiSearch({ q: query, locale }).hits[0];
         if (first) {
           setFocusType(first.type);
           setFocusId(first.id);
@@ -950,35 +963,44 @@ export function NetworkExplorer({
     }
   }
 
-  const activeModeMeta = NETWORK_LAYOUT_MODES.find((m) => m.id === layoutMode) ?? NETWORK_LAYOUT_MODES[0];
-  const activeClusterLabel = cluster ? (clusters[cluster]?.label ?? cluster) : "Full graph";
+  const modeMeta = (id: NetworkLayoutMode) => {
+    if (id === "circular") return { label: t("explore.network.modeCircular"), short: t("explore.network.modeCircularShort"), desc: t("explore.network.modeCircularDesc") };
+    if (id === "concentric") return { label: t("explore.network.modeConcentric"), short: t("explore.network.modeConcentricShort"), desc: t("explore.network.modeConcentricDesc") };
+    if (id === "layered") return { label: t("explore.network.modeLayered"), short: t("explore.network.modeLayeredShort"), desc: t("explore.network.modeLayeredDesc") };
+    return { label: t("explore.network.modeForce"), short: t("explore.network.modeForceShort"), desc: t("explore.network.modeForceDesc") };
+  };
+  const activeModeMeta = modeMeta(layoutMode);
+  const activeClusterLabel = cluster ? (clusters[cluster]?.label ?? cluster) : t("explore.network.fullGraph");
 
   return (
     <div className="explore-shell canvas-plain">
       <PlainCanvas />
       <div className="wrap network-heading">
-        <p className="kicker">View 1</p>
-        <h1 className="page-title">Network graph</h1>
+        <p className="kicker">{t("home.view1Kicker")}</p>
+        <h1 className="page-title">{t("explore.networkTitle")}</h1>
       </div>
       <div className="toolbar network-toolbar">
         <div className="network-toolbar-primary">
           <div className="segmented-control" role="group" aria-label="Network layout mode">
-            {NETWORK_LAYOUT_MODES.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                className="segmented-btn"
-                aria-pressed={layoutMode === m.id}
-                title={m.description}
-                onClick={() => changeLayout(m.id)}
-              >
-                <span className="segmented-label-full">{m.label}</span>
-                <span className="segmented-label-short">{m.shortLabel}</span>
-              </button>
-            ))}
+            {NETWORK_LAYOUT_MODES.map((m) => {
+              const mm = modeMeta(m.id);
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  className="segmented-btn"
+                  aria-pressed={layoutMode === m.id}
+                  title={mm.desc}
+                  onClick={() => changeLayout(m.id)}
+                >
+                  <span className="segmented-label-full">{mm.label}</span>
+                  <span className="segmented-label-short">{mm.short}</span>
+                </button>
+              );
+            })}
           </div>
-          <span className="network-mode-caption" title={activeModeMeta.description}>
-            {activeModeMeta.description}
+          <span className="network-mode-caption" title={activeModeMeta.desc}>
+            {activeModeMeta.desc}
           </span>
         </div>
         <div className="mobile-controls-row">
@@ -988,52 +1010,52 @@ export function NetworkExplorer({
             aria-expanded={mobileFiltersOpen}
             onClick={() => setMobileFiltersOpen((v) => !v)}
           >
-            <span>Filters &amp; Controls</span>
-            <span className="mobile-controls-meta">{activeClusterLabel} · {types.length} types</span>
+            <span>{t("explore.matrixFiltersToggle")}</span>
+            <span className="mobile-controls-meta">{activeClusterLabel} · {t("explore.network.typesCount", { count: types.length })}</span>
             <span aria-hidden="true">{mobileFiltersOpen ? "▴" : "▾"}</span>
           </button>
         </div>
         <span className="toolbar-sep" aria-hidden="true" />
         <div className={`network-toolbar-secondary ${mobileFiltersOpen ? "is-open" : ""}`}>
-          {(Object.keys(TYPE_LABEL) as EntityType[]).map((t) => (
+          {(Object.keys(TYPE_LABEL_KEY) as EntityType[]).map((et) => (
             <button
-              key={t}
+              key={et}
               type="button"
               className="pill"
-              aria-pressed={types.includes(t)}
+              aria-pressed={types.includes(et)}
               onClick={() => {
                 setTip(null);
-                setTypes((cur) => (cur.includes(t) ? cur.filter((x) => x !== t) : [...cur, t]));
+                setTypes((cur) => (cur.includes(et) ? cur.filter((x) => x !== et) : [...cur, et]));
               }}
             >
-              {TYPE_LABEL[t]}
+              {t(TYPE_LABEL_KEY[et])}
             </button>
           ))}
           <select className="field" value={cluster} onChange={(e) => { setTip(null); setSelected(null); setCluster(e.target.value); setFocusId(""); }}>
-            <option value="">Full graph</option>
+            <option value="">{t("explore.network.fullGraph")}</option>
             {Object.entries(clusters).map(([id, c]) => (
               <option key={id} value={id}>{c.label}</option>
             ))}
           </select>
           <select className="field" value={hops} onChange={(e) => { setTip(null); setHops(Number(e.target.value)); }}>
-            <option value={1}>1 hop</option>
-            <option value={2}>2 hops</option>
+            <option value={1}>{t("explore.network.hop1")}</option>
+            <option value={2}>{t("explore.network.hop2")}</option>
           </select>
           <input
             className="field network-focus-input"
-            placeholder="Search to focus…"
+            placeholder={t("explore.network.searchPlaceholder")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter") searchFocus(); }}
           />
-          <button type="button" className="btn btn-secondary" onClick={searchFocus}>Focus</button>
+          <button type="button" className="btn btn-secondary" onClick={searchFocus}>{t("explore.network.focusBtn")}</button>
           <button
             type="button"
             className="pill"
             aria-pressed={showAllLabels}
             onClick={() => setShowAllLabels((v) => !v)}
           >
-            All labels
+            {t("explore.network.allLabels")}
           </button>
           <button
             type="button"
@@ -1046,7 +1068,7 @@ export function NetworkExplorer({
               setShowAllLabels(false);
             }}
           >
-            Reset
+            {t("explore.network.reset")}
           </button>
         </div>
       </div>
@@ -1055,50 +1077,50 @@ export function NetworkExplorer({
         {tip ? (
           <div className="network-tip" style={{ left: tip.x + 12, top: tip.y + 12 }}>
             <strong>{tip.node.name}</strong>
-            <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>{tip.node.entityType}</div>
+            <div style={{ fontSize: 12.5, color: "var(--ink-3)" }}>{localizedEntityLabel(tip.node.entityType, locale)}</div>
           </div>
         ) : null}
         {!selected ? (
           <div className="card network-legend">
-            <p className="kicker" style={{ marginTop: 0 }}>Node shapes</p>
+            <p className="kicker" style={{ marginTop: 0 }}>{t("explore.network.nodeShapes")}</p>
             <div className="network-legend-shapes">
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <circle r="8.5" fill="#FAF7F2" stroke="#2A211C" strokeWidth="1.3" />
                   <circle r="5.8" fill="#B5532F" />
                 </svg>
-                <span>Food (double ring)</span>
+                <span>{t("explore.network.shapeFood")}</span>
               </div>
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <path d="M 0 -7 L 7 0 L 0 7 L -7 0 Z" fill="#F4EFE6" stroke="#5A4E45" strokeWidth="1.5" />
                 </svg>
-                <span>Compound (diamond)</span>
+                <span>{t("explore.network.shapeCompound")}</span>
               </div>
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <circle r="6.5" fill="#EFE8DC" stroke="#6F6458" strokeWidth="1.2" strokeDasharray="2.5 2" />
                 </svg>
-                <span>Flavor note (dashed)</span>
+                <span>{t("explore.network.shapeNote")}</span>
               </div>
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <rect x="-6.5" y="-6.5" width="13" height="13" rx="3" fill="#EDE3D5" stroke="#5A4E45" strokeWidth="1.4" />
                 </svg>
-                <span>Technique (rounded sq.)</span>
+                <span>{t("explore.network.shapeTechnique")}</span>
               </div>
               <div className="network-legend-item">
                 <svg width="18" height="18" viewBox="-10 -10 20 20" aria-hidden>
                   <line x1="-8" y1="0" x2="8" y2="0" stroke="#B5532F" strokeWidth="2" strokeDasharray="3 2" />
                 </svg>
-                <span>Food pairing edge</span>
+                <span>{t("explore.network.shapePairingEdge")}</span>
               </div>
             </div>
-            <p className="kicker" style={{ marginTop: 12 }}>Families</p>
+            <p className="kicker" style={{ marginTop: 12 }}>{t("explore.network.families")}</p>
             {WHEEL_ORDER.map((id) => (
               <div className="network-legend-item" key={id}>
-                <FamilyGlyph familyId={id} size={15} title={FAMILIES[id].name} />
-                <span>{FAMILIES[id].name}</span>
+                <FamilyGlyph familyId={id} size={15} title={localizedFamilyName(id, locale)} />
+                <span>{localizedFamilyName(id, locale)}</span>
               </div>
             ))}
           </div>
@@ -1106,31 +1128,31 @@ export function NetworkExplorer({
         {selected ? (
           <aside className="drawer drawer-stage">
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-              <p className="kicker" style={{ margin: 0 }}>{selected.entityType}</p>
-              <button type="button" className="btn btn-ghost" style={{ padding: "4px 10px" }} onClick={() => setSelected(null)}>Close ×</button>
+              <p className="kicker" style={{ margin: 0 }}>{localizedEntityLabel(selected.entityType, locale)}</p>
+              <button type="button" className="btn btn-ghost" style={{ padding: "4px 10px" }} onClick={() => setSelected(null)}>{t("explore.network.close")}</button>
             </div>
             <h2 className="page-title" style={{ fontSize: 32, margin: "6px 0 10px" }}>{selected.name}</h2>
-            <FamilyChip familyId={selected.familyId} />
+            <FamilyChip familyId={selected.familyId} locale={locale} />
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
-              <Link className="btn btn-primary" href={ENTITY_HREF[selected.entityType](selected.entityId)}>View full page</Link>
+              <Link className="btn btn-primary" href={lhref(ENTITY_HREF[selected.entityType](selected.entityId))}>{t("explore.viewFullPage")}</Link>
               <button
                 type="button"
                 className="btn btn-secondary"
                 onClick={() => { setTip(null); setFocusType(selected.entityType); setFocusId(selected.entityId); setCluster(""); }}
               >
-                Expand neighborhood
+                {t("explore.network.expandNeighborhood")}
               </button>
             </div>
             {selected.entityType === "food" ? (
               <p style={{ marginTop: 12, fontSize: 13.5 }}>
-                <Link href={`/explore/compare?foods=${selected.entityId}`}>Compare</Link>
+                <Link href={lhref(`/explore/compare?foods=${selected.entityId}`)}>{t("food.compareBtn")}</Link>
                 {" · "}
-                <Link href={`/explore/matrix?ids=${selected.entityId}`}>Open in matrix</Link>
+                <Link href={lhref(`/explore/matrix?ids=${selected.entityId}`)}>{t("explore.network.openInMatrix")}</Link>
               </p>
             ) : null}
             {selectedConnections.foods.length > 0 ? (
               <div style={{ marginTop: 16 }}>
-                <p className="kicker" style={{ marginBottom: 6 }}>Paired foods ({selectedConnections.foods.length})</p>
+                <p className="kicker" style={{ marginBottom: 6 }}>{t("explore.network.pairedFoods", { count: selectedConnections.foods.length })}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {selectedConnections.foods.map((f) => (
                     <button key={f.id} type="button" className="pill" onClick={() => setSelected(f)}>
@@ -1142,7 +1164,7 @@ export function NetworkExplorer({
             ) : null}
             {selectedConnections.compounds.length > 0 ? (
               <div style={{ marginTop: 16 }}>
-                <p className="kicker" style={{ marginBottom: 6 }}>Key compounds ({selectedConnections.compounds.length})</p>
+                <p className="kicker" style={{ marginBottom: 6 }}>{t("explore.network.keyCompounds", { count: selectedConnections.compounds.length })}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {selectedConnections.compounds.map((c) => (
                     <button key={c.id} type="button" className="chip chip-mono" style={{ cursor: "pointer" }} onClick={() => setSelected(c)}>
@@ -1154,7 +1176,7 @@ export function NetworkExplorer({
             ) : null}
             {selectedConnections.notes.length > 0 ? (
               <div style={{ marginTop: 16 }}>
-                <p className="kicker" style={{ marginBottom: 6 }}>Flavor notes ({selectedConnections.notes.length})</p>
+                <p className="kicker" style={{ marginBottom: 6 }}>{t("explore.network.flavorNotesCount", { count: selectedConnections.notes.length })}</p>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                   {selectedConnections.notes.map((n) => (
                     <button key={n.id} type="button" className="pill" onClick={() => setSelected(n)}>

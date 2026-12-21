@@ -1,4 +1,6 @@
-import { allergenLabel, filterDisplayDietaryTags, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
+import { filterDisplayDietaryTags, normalizeAllergenList, EU_ALLERGEN_SOURCE } from "@/lib/allergens";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
+import { localizedAllergenLabel, localizedDietaryLabel, localizedStructureValue, t } from "@/lib/localeOverlay";
 import type { BeverageStructure, CulinaryStructure, HospitalityMeta } from "@/lib/types";
 
 function fmtVal(v: unknown, suffix = ""): string | null {
@@ -12,10 +14,13 @@ function fmtVal(v: unknown, suffix = ""): string | null {
   return suffix && !s.endsWith(suffix) ? `${s}${suffix}` : s;
 }
 
-function prettyTag(s: string): string {
-  return s
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+function prettyTag(s: string, locale: Locale): string {
+  const parts = s.split(" · ").map((part) => {
+    const loc = localizedStructureValue(part, locale);
+    if (loc !== part) return loc;
+    return part.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  });
+  return parts.join(" · ");
 }
 
 export function HospitalityBadges({
@@ -26,6 +31,7 @@ export function HospitalityBadges({
   subcategory,
   name,
   compact = false,
+  locale = DEFAULT_LOCALE,
 }: {
   beverageStructure?: BeverageStructure;
   culinaryStructure?: CulinaryStructure;
@@ -34,45 +40,46 @@ export function HospitalityBadges({
   subcategory?: string;
   name?: string;
   compact?: boolean;
+  locale?: Locale;
 }) {
   const bevItems: { label: string; value: string }[] = [];
   if (beverageStructure) {
     const rawAbv = beverageStructure.abvPct ?? beverageStructure.abv;
     const abv = rawAbv !== undefined && rawAbv !== null ? fmtVal(rawAbv, typeof rawAbv === "number" ? "%" : "") : null;
-    if (abv) bevItems.push({ label: "ABV", value: abv });
+    if (abv) bevItems.push({ label: t(locale, "badges.abv"), value: abv });
     const acidity = fmtVal(beverageStructure.acidity);
-    if (acidity) bevItems.push({ label: "Acidity", value: prettyTag(acidity) });
+    if (acidity) bevItems.push({ label: t(locale, "badges.acidity"), value: prettyTag(acidity, locale) });
     const tannin = fmtVal(beverageStructure.tannin);
-    if (tannin && tannin !== "none") bevItems.push({ label: "Tannin", value: prettyTag(tannin) });
+    if (tannin && tannin !== "none") bevItems.push({ label: t(locale, "badges.tannin"), value: prettyTag(tannin, locale) });
     const body = fmtVal(beverageStructure.body);
-    if (body) bevItems.push({ label: "Body", value: prettyTag(body) });
+    if (body) bevItems.push({ label: t(locale, "badges.body"), value: prettyTag(body, locale) });
     const rs = fmtVal(beverageStructure.sweetnessRS ?? beverageStructure.residualSugar ?? beverageStructure.rs);
-    if (rs) bevItems.push({ label: "RS", value: prettyTag(rs) });
+    if (rs) bevItems.push({ label: t(locale, "badges.rs"), value: prettyTag(rs, locale) });
     const oak = fmtVal(beverageStructure.oak);
-    if (oak && oak !== "none") bevItems.push({ label: "Oak", value: prettyTag(oak) });
+    if (oak && oak !== "none") bevItems.push({ label: t(locale, "badges.oak"), value: prettyTag(oak, locale) });
     const carb = fmtVal(beverageStructure.effervescence ?? beverageStructure.carbonation);
-    if (carb && carb !== "still") bevItems.push({ label: "Bubbles", value: prettyTag(carb) });
+    if (carb && carb !== "still") bevItems.push({ label: t(locale, "badges.bubbles"), value: prettyTag(carb, locale) });
     const temp = fmtVal(
       beverageStructure.servingTempC ?? beverageStructure.servingTemp,
       typeof beverageStructure.servingTempC === "number" ? " °C" : "",
     );
-    if (temp) bevItems.push({ label: "Serve", value: temp });
+    if (temp) bevItems.push({ label: t(locale, "badges.serve"), value: temp });
     const role = fmtVal(beverageStructure.cocktailRole);
-    if (role) bevItems.push({ label: "Bar role", value: prettyTag(role) });
+    if (role) bevItems.push({ label: t(locale, "badges.barRole"), value: prettyTag(role, locale) });
   }
 
   const culItems: { label: string; value: string }[] = [];
   if (culinaryStructure) {
     const fat = fmtVal(culinaryStructure.fat);
-    if (fat) culItems.push({ label: "Fat", value: prettyTag(fat) });
+    if (fat) culItems.push({ label: t(locale, "badges.fat"), value: prettyTag(fat, locale) });
     const texture = fmtVal(culinaryStructure.texture);
-    if (texture) culItems.push({ label: "Texture", value: texture });
+    if (texture) culItems.push({ label: t(locale, "badges.texture"), value: texture });
     const season = fmtVal(culinaryStructure.seasonality);
-    if (season) culItems.push({ label: "Season", value: prettyTag(season) });
+    if (season) culItems.push({ label: t(locale, "badges.season"), value: prettyTag(season, locale) });
     const salt = fmtVal(culinaryStructure.saltLevel);
-    if (salt) culItems.push({ label: "Salt", value: prettyTag(salt) });
+    if (salt) culItems.push({ label: t(locale, "badges.salt"), value: prettyTag(salt, locale) });
     const heat = fmtVal(culinaryStructure.heatTolerance);
-    if (heat) culItems.push({ label: "Heat", value: prettyTag(heat) });
+    if (heat) culItems.push({ label: t(locale, "badges.heat"), value: prettyTag(heat, locale) });
   }
 
   const allergens = normalizeAllergenList(hospitalityMeta?.allergens);
@@ -93,7 +100,7 @@ export function HospitalityBadges({
     <section className={`hospitality-strip card ${compact ? "hospitality-strip--compact" : ""}`} aria-label="Structure and hospitality profile">
       {bevItems.length > 0 ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label">Beverage structure</span>
+          <span className="hospitality-row-label">{t(locale, "badges.beverageStructure")}</span>
           <div className="hospitality-pills">
             {bevItems.map((item) => (
               <span key={item.label} className="struct-badge">
@@ -107,7 +114,7 @@ export function HospitalityBadges({
 
       {culItems.length > 0 ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label">Culinary structure</span>
+          <span className="hospitality-row-label">{t(locale, "badges.culinaryStructure")}</span>
           <div className="hospitality-pills">
             {culItems.map((item) => (
               <span key={item.label} className="struct-badge">
@@ -121,11 +128,11 @@ export function HospitalityBadges({
 
       {allergens.length > 0 ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label" title={EU_ALLERGEN_SOURCE}>Allergens (EU 14)</span>
+          <span className="hospitality-row-label" title={EU_ALLERGEN_SOURCE}>{t(locale, "badges.allergensEu14")}</span>
           <div className="hospitality-pills">
             {allergens.map((a) => (
               <span key={`all-${a}`} className="hosp-tag hosp-tag--allergen" title={"Allergen: " + EU_ALLERGEN_SOURCE}>
-                <span aria-hidden="true">!</span> {allergenLabel(a)}
+                <span aria-hidden="true">!</span> {localizedAllergenLabel(a, locale)}
               </span>
             ))}
           </div>
@@ -134,11 +141,11 @@ export function HospitalityBadges({
 
       {dietary.length > 0 ? (
         <div className="hospitality-row">
-          <span className="hospitality-row-label">Dietary</span>
+          <span className="hospitality-row-label">{t(locale, "badges.dietary")}</span>
           <div className="hospitality-pills">
             {dietary.map((d) => (
               <span key={`diet-${d}`} className="hosp-tag hosp-tag--dietary">
-                {prettyTag(d)}
+                {localizedDietaryLabel(d, locale)}
               </span>
             ))}
           </div>

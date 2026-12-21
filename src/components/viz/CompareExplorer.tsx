@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { apiCatalog, apiCompare, IS_STATIC_EXPORT } from "@/lib/staticQueries";
 import Link from "next/link";
+import { useLocale, useLocaleHref, useT } from "@/components/LocaleContext";
+import { localizedFamilyName, localizedPairingTier, localizedPairingType } from "@/lib/localeOverlay";
 import { FAMILIES, WHEEL_ORDER, type FamilyId } from "@/lib/families";
 import { FamilyChip } from "@/components/FamilyChip";
 import { FamilyGlyph } from "@/components/FamilyGlyph";
@@ -22,12 +24,12 @@ const RATIO_WEIGHTS = [
 type RatioWeightId = (typeof RATIO_WEIGHTS)[number]["id"];
 
 const BASIC_TASTE_META = [
-  { key: "sweet", label: "Sweet", color: "#DB8A4E" },
-  { key: "sour", label: "Sour", color: "#E0B12E" },
-  { key: "salty", label: "Salty", color: "#6E8EA8" },
-  { key: "bitter", label: "Bitter", color: "#6B4E3D" },
-  { key: "umami", label: "Umami", color: "#4F7F7A" },
-  { key: "pungent", label: "Pungent", color: "#C2452D" },
+  { key: "sweet", labelKey: "food.tasteSweet", color: "#DB8A4E" },
+  { key: "sour", labelKey: "food.tasteSour", color: "#E0B12E" },
+  { key: "salty", labelKey: "food.tasteSalty", color: "#6E8EA8" },
+  { key: "bitter", labelKey: "food.tasteBitter", color: "#6B4E3D" },
+  { key: "umami", labelKey: "food.tasteUmami", color: "#4F7F7A" },
+  { key: "pungent", labelKey: "food.tastePungent", color: "#C2452D" },
 ] as const;
 
 type ComparedCompound = {
@@ -64,14 +66,27 @@ type Catalog = {
 };
 
 export function CompareExplorer({ initialKind, initialIds }: { initialKind?: string; initialIds?: string }) {
+  const locale = useLocale();
+  const lhref = useLocaleHref();
+  const t = useT();
   const sp = useSearchParams();
   const spFoods = sp.get("foods");
   const spKind = spFoods ? "food" : (sp.get("kind") ?? initialKind);
   const spIds = spFoods ?? sp.get("ids") ?? initialIds;
-  const [kind, setKind] = useState<"food" | "compound">(spKind === "compound" ? "compound" : "food");
+  // Static export: server HTML has no query string, so seed state from props only and
+  // apply URL params after mount to avoid a hydration text mismatch (React #418).
+  const [kind, setKind] = useState<"food" | "compound">(initialKind === "compound" ? "compound" : "food");
   const [ids, setIds] = useState(
-    (spIds ?? (spKind === "compound" ? "vanillin,linalool" : "strawberry,sweet-basil")).split(",").filter(Boolean),
+    (initialIds ?? (initialKind === "compound" ? "vanillin,linalool" : "strawberry,sweet-basil")).split(",").filter(Boolean),
   );
+  const [urlApplied, setUrlApplied] = useState(false);
+  useEffect(() => {
+    if (spKind === "compound" || spKind === "food") setKind(spKind === "compound" ? "compound" : "food");
+    if (spIds) setIds(spIds.split(",").filter(Boolean));
+    else if (spKind === "compound" && initialKind !== "compound") setIds(["vanillin", "linalool"]);
+    setUrlApplied(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
@@ -93,18 +108,18 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
   useEffect(() => {
     if (IS_STATIC_EXPORT) {
-      const d = apiCatalog();
+      const d = apiCatalog(locale);
       setCatalog({ foods: d.foods, compounds: d.compounds });
       return;
     }
     fetch("/api/catalog")
       .then((r) => r.json())
       .then((d) => setCatalog({ foods: d.foods ?? [], compounds: d.compounds ?? [] }));
-  }, []);
+  }, [locale]);
 
   // Sync URL query params (?foods=id1,id2 for foods, ?kind=compound&ids=... for compounds)
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !urlApplied) return;
     const url = new URL(window.location.href);
     if (kind === "food") {
       url.searchParams.delete("kind");
@@ -118,7 +133,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
       else url.searchParams.delete("ids");
     }
     window.history.replaceState(null, "", url.toString());
-  }, [kind, ids]);
+  }, [kind, ids, urlApplied]);
 
   useEffect(() => {
     if (ids.length < 2) {
@@ -127,7 +142,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
     }
     if (IS_STATIC_EXPORT) {
       try {
-        setData(apiCompare(kind, ids) as typeof data);
+        setData(apiCompare(kind, ids, locale) as typeof data);
         setError("");
       } catch (err) {
         setData(null);
@@ -146,7 +161,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
         setData(null);
         setError(err.message);
       });
-  }, [kind, ids]);
+  }, [kind, ids, locale]);
 
   // Shared union of active families across all compared cards, sorted highest max score first
   const alignedFamilyIds = useMemo(() => {
@@ -202,15 +217,15 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
   function addDraft() {
     const match = resolveDraft(draft);
     if (!match) {
-      setError(`No ${kind} matches “${draft.trim()}”.`);
+      setError(t("explore.compare.errNoMatch", { q: draft.trim() }));
       return;
     }
     if (ids.includes(match.id)) {
-      setError(`${match.name} is already in the comparison.`);
+      setError(t("explore.compare.errAlreadyAdded", { name: match.name }));
       return;
     }
     if (ids.length >= MAX_COMPARE) {
-      setError("Compare up to six entries.");
+      setError(t("explore.compare.errMaxSix"));
       return;
     }
     setIds([...ids, match.id]);
@@ -226,15 +241,15 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
   return (
     <div className="editorial section">
-      <p className="kicker">Side-by-side comparison</p>
-      <h1 className="page-title">Two to six, in the same light</h1>
+      <p className="kicker">{t("explore.compare.kicker")}</p>
+      <h1 className="page-title">{t("explore.compare.heading")}</h1>
       <div className="toolbar" style={{ paddingLeft: 0, background: "transparent", border: 0 }}>
-        <button className="pill" aria-pressed={kind === "food"} onClick={() => { setKind("food"); setIds(["strawberry", "sweet-basil"]); setError(""); }}>Foods</button>
-        <button className="pill" aria-pressed={kind === "compound"} onClick={() => { setKind("compound"); setIds(["linalool", "geraniol"]); setError(""); }}>Compounds</button>
+        <button className="pill" aria-pressed={kind === "food"} onClick={() => { setKind("food"); setIds(["strawberry", "sweet-basil"]); setError(""); }}>{t("nav.foods")}</button>
+        <button className="pill" aria-pressed={kind === "compound"} onClick={() => { setKind("compound"); setIds(["linalool", "geraniol"]); setError(""); }}>{t("nav.compounds")}</button>
         <input
           className="field"
           style={{ minWidth: 236, flex: "0 1 280px" }}
-          placeholder={kind === "food" ? "Add ingredient, e.g. tomato" : "Add compound, e.g. vanillin"}
+          placeholder={kind === "food" ? t("explore.compare.addFoodPlaceholder") : t("explore.compare.addCompoundPlaceholder")}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -244,9 +259,9 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             }
           }}
         />
-        <button className="btn btn-secondary" onClick={addDraft}>Add</button>
-        <button className="btn btn-ghost" onClick={() => { setIds([]); setData(null); setError(""); }}>Clear</button>
-        <PrintBriefButton label="Print Staff Brief" />
+        <button className="btn btn-secondary" onClick={addDraft}>{t("explore.compare.addBtn")}</button>
+        <button className="btn btn-ghost" onClick={() => { setIds([]); setData(null); setError(""); }}>{t("explore.compare.clearBtn")}</button>
+        <PrintBriefButton label={t("print.staffBrief")} />
       </div>
       {ids.length ? (
         <div className="compare-selected">
@@ -268,13 +283,14 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             series={data.items
               .filter((item) => item.persistenceCurve && item.persistenceCurve.points?.length >= 2)
               .map((item) => ({ id: item.id, name: item.name, curve: item.persistenceCurve! }))}
+            locale={locale}
           />
 
           {/* Pairwise Clash Warnings Banner */}
           {clashes.length > 0 ? (
             <section className="card clash-card" style={{ marginTop: 20, padding: "16px 20px" }} aria-label="Pairwise clash warnings">
               <div className="clash-callout-head">
-                <span className="clash-badge">! {clashes.length} STRUCTURAL {clashes.length === 1 ? "CLASH" : "CLASHES"} DETECTED</span>
+                <span className="clash-badge">{clashes.length === 1 ? t("explore.compare.clashesDetectedSingular") : t("explore.compare.clashesDetectedPlural", { count: clashes.length })}</span>
               </div>
               <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
                 {clashes.map((c) => (
@@ -286,7 +302,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                     </p>
                     {c.avoid?.mitigation ? (
                       <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--ink-2)" }}>
-                        <strong>Mitigation:</strong> {c.avoid.mitigation}
+                        <strong>{t("pairing.mitigation")}</strong> {c.avoid.mitigation}
                       </p>
                     ) : null}
                   </div>
@@ -300,10 +316,10 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             <section className="card" style={{ marginTop: 20, padding: "18px 20px" }} aria-label="Basic tastes comparison">
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
                 <p className="kicker" style={{ margin: 0 }}>
-                  Basic tastes · Composite palate ({hasCustomWeights ? "Ratio-weighted average" : "Equal-parts average"} · {data.items.length} entries)
+                  {t("food.basicTastes")} · {t("explore.compare.compositePalate")} ({hasCustomWeights ? t("explore.compare.ratioWeighted") : t("explore.compareEqualParts")} · {t("explore.compare.entriesCount", { count: data.items.length })})
                 </p>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 12.5, color: "var(--ink-3)" }}>
-                  <span>{hasCustomWeights ? "Weighted by column ratios (0–100)" : "Equal-parts average (0–100)"}</span>
+                  <span>{hasCustomWeights ? t("explore.compare.weightedByRatios") : t("explore.compare.equalPartsScale")}</span>
                   {hasCustomWeights ? (
                     <button
                       type="button"
@@ -311,18 +327,18 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                       style={{ padding: "2px 8px", fontSize: 12 }}
                       onClick={() => setRatioWeights({})}
                     >
-                      Reset to equal parts
+                      {t("explore.compare.resetEqualParts")}
                     </button>
                   ) : null}
                 </span>
               </div>
               <div className="basic-tastes-grid">
-                {BASIC_TASTE_META.map(({ key, label, color }) => {
+                {BASIC_TASTE_META.map(({ key, labelKey, color }) => {
                   const val = compositeBasicTastes[key] ?? 0;
                   return (
                     <div key={key} className="basic-taste-item" style={{ opacity: val > 0 ? 1 : 0.45 }}>
                       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13 }}>
-                        <span style={{ fontWeight: val >= 40 ? 600 : 400 }}>{label}</span>
+                        <span style={{ fontWeight: val >= 40 ? 600 : 400 }}>{t(labelKey)}</span>
                         <span className="tnum" style={{ color: "var(--ink-2)" }}>{val}</span>
                       </div>
                       <div style={{ height: 6, background: "var(--paper-sunk)", borderRadius: 99, marginTop: 5 }}>
@@ -352,11 +368,11 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                 <div className="compare-col-head">
                   <p className="kicker">{item.kicker}</p>
                   <h2 style={{ margin: "4px 0 8px" }}>
-                    <Link href={kind === "food" ? `/foods/${item.id}` : `/compounds/${item.id}`}>{item.name}</Link>
+                    <Link href={lhref(kind === "food" ? `/foods/${item.id}` : `/compounds/${item.id}`)}>{item.name}</Link>
                   </h2>
                   <p className="compare-col-dek" style={{ color: "var(--ink-2)", fontSize: 14.5 }}>{item.dek}</p>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-                    <FamilyChip familyId={item.familyId} />
+                    <FamilyChip familyId={item.familyId} locale={locale} />
                     {kind === "food" ? (
                       <div className="ratio-weight-group" role="group" aria-label={`Ratio weight for ${item.name}`}>
                         <span className="ratio-weight-label">Ratio</span>
@@ -387,6 +403,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                         subcategory={itemSubcategory}
                         name={item.name}
                         compact
+                        locale={locale}
                       />
                     ) : null}
                   </div>
@@ -394,13 +411,13 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
 
                 {kind === "food" && item.basicTastes ? (
                   <div className="compare-col-tastes">
-                    <p className="kicker" style={{ marginBottom: 6 }}>Basic tastes</p>
+                    <p className="kicker" style={{ marginBottom: 6 }}>{t("food.basicTastes")}</p>
                     <div style={{ display: "grid", gap: 4 }}>
-                      {BASIC_TASTE_META.map(({ key, label, color }) => {
+                      {BASIC_TASTE_META.map(({ key, labelKey, color }) => {
                         const val = Math.max(0, Math.min(100, Math.round(Number(item.basicTastes?.[key] ?? 0))));
                         return (
                           <div key={key} style={{ display: "grid", gridTemplateColumns: "62px 1fr 28px", gap: 6, alignItems: "center", fontSize: 12, opacity: val > 0 ? 1 : 0.4 }}>
-                            <span>{label}</span>
+                            <span>{t(labelKey)}</span>
                             <div style={{ height: 5, background: "var(--paper-sunk)", borderRadius: 99 }}>
                               <div style={{ width: `${val}%`, height: "100%", background: color, borderRadius: 99 }} />
                             </div>
@@ -435,7 +452,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6 }}>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
                             <FamilyGlyph familyId={fid} size={13} />
-                            <span>{fam.name}</span>
+                            <span>{localizedFamilyName(fid, locale)}</span>
                           </span>
                           <span className="tnum">{pct > 0 ? pct : "—"}</span>
                         </div>
@@ -454,7 +471,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                   })}
                 </div>
 
-                <p className="kicker" style={{ marginTop: 20 }}>Key aromatic compounds</p>
+                <p className="kicker" style={{ marginTop: 20 }}>{t("food.moleculesInEntry")}</p>
                 <ul className="compare-compound-list">
                   {item.compounds.map((c) => {
                     const tags = (c.sensoryTags?.length ? c.sensoryTags : c.sensoryDescriptors ?? []).slice(0, 3);
@@ -469,7 +486,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                           borderRadius: 6,
                         }}
                       >
-                        <Link href={`/compounds/${c.id}`}>{c.name}</Link>
+                        <Link href={lhref(`/compounds/${c.id}`)}>{c.name}</Link>
                         {tags.length ? (
                           <span style={{ display: "block", fontSize: 12, color: "var(--ink-3)", fontWeight: 400 }}>
                             {tags.join(" · ")}
@@ -493,7 +510,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                     <ul style={{ paddingLeft: 18, fontSize: 13.5, margin: "4px 0 0" }}>
                       {item.substitutions.map((s, idx) => (
                         <li key={idx}>
-                          {s.foodId ? <Link href={`/foods/${s.foodId}`}>{s.substitute}</Link> : <strong>{s.substitute}</strong>}
+                          {s.foodId ? <Link href={lhref(`/foods/${s.foodId}`)}>{s.substitute}</Link> : <strong>{s.substitute}</strong>}
                           {" — "}{s.note}
                         </li>
                       ))}
@@ -511,7 +528,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
             <div style={{ marginTop: 24 }}>
               {data.items.length >= 3 ? (
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 8 }}>
-                  <p className="kicker" style={{ margin: 0 }}>Pairwise breakdown ({data.pairings.length} pairs)</p>
+                  <p className="kicker" style={{ margin: 0 }}>{t("explore.compare.pairwiseBreakdown", { count: data.pairings.length })}</p>
                   <button
                     type="button"
                     className="btn btn-ghost"
@@ -524,7 +541,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                       setExpandedPairs(next);
                     }}
                   >
-                    {data.pairings.every((pair) => expandedPairs[`${pair.a}-${pair.b}`]) ? "Collapse all" : "Expand all"}
+                    {data.pairings.every((pair) => expandedPairs[`${pair.a}-${pair.b}`]) ? t("explore.compare.collapseAll") : t("explore.compare.expandAll")}
                   </button>
                 </div>
               ) : null}
@@ -550,10 +567,10 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                         <span className="compare-pair-title">{nameOf(p.a)} × {nameOf(p.b)}</span>
                         <span className="compare-pair-summary">
                           {p.avoid ? (
-                            <span className="clash-badge">! CLASH</span>
+                            <span className="clash-badge">{t("pairing.badgeClash")}</span>
                           ) : p.pairing ? (
                             <>
-                              <span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span>
+                              <span className={`badge badge-${p.pairing.pairingType}`}>{localizedPairingType(p.pairing.pairingType, locale)}</span>
                               {typeof p.pairing.affinityScore === "number" ? (
                                 <span className="tnum" style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
                                   {p.pairing.affinityScore}/100
@@ -562,7 +579,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                             </>
                           ) : (
                             <span style={{ fontSize: 12.5, color: "var(--ink-3)" }}>
-                              {p.shared.length > 0 ? `${p.shared.length} shared · ` : ""}{p.bridges?.length ?? 0} bridges
+                              {p.shared.length > 0 ? `${t("explore.compare.sharedSummary", { count: p.shared.length })} · ` : ""}{t("explore.compare.bridgesSummary", { count: p.bridges?.length ?? 0 })}
                             </span>
                           )}
                           <span aria-hidden="true" style={{ fontSize: 14, color: "var(--ink-2)" }}>{isOpen ? "▾" : "▸"}</span>
@@ -576,7 +593,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                 {p.avoid ? (
                   <div className="clash-callout" style={{ marginBottom: 10 }}>
                     <div className="clash-callout-head">
-                      <span className="clash-badge">! CLASH</span>
+                      <span className="clash-badge">{t("pairing.badgeClash")}</span>
                       {p.avoid.clashType ? <span className="clash-type">{p.avoid.clashType}</span> : null}
                     </div>
                     <p style={{ margin: "6px 0 0", fontSize: 14 }}>
@@ -584,22 +601,22 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                     </p>
                     {p.avoid.mitigation ? (
                       <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--ink-2)" }}>
-                        <strong>Mitigation:</strong> {p.avoid.mitigation}
+                        <strong>{t("pairing.mitigation")}</strong> {p.avoid.mitigation}
                       </p>
                     ) : null}
                   </div>
                 ) : null}
                 {p.pairing ? (
                   <p style={{ margin: 0 }}>
-                    <span className={`badge badge-${p.pairing.pairingType}`}>{p.pairing.pairingType}</span>{" "}
+                    <span className={`badge badge-${p.pairing.pairingType}`}>{localizedPairingType(p.pairing.pairingType, locale)}</span>{" "}
                     {p.pairing.tier && p.pairing.tier.toLowerCase() !== String(p.pairing.pairingType).toLowerCase() ? (
                       <span className="badge" style={{ background: "var(--tint)", color: "var(--ink)", marginRight: 6 }}>
-                        {p.pairing.tier}
+                        {localizedPairingTier(p.pairing.tier, locale)}
                       </span>
                     ) : null}
                     {typeof p.pairing.affinityScore === "number" ? (
                       <span className="tnum" style={{ fontSize: 13, color: "var(--ink-3)", marginRight: 8 }}>
-                        Affinity {p.pairing.affinityScore}/100
+                        {t("pairing.affinity", { score: p.pairing.affinityScore })}
                       </span>
                     ) : null}
                     {p.pairing.rationale}
@@ -607,12 +624,12 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                 ) : (
                   <>
                     <p style={{ color: "var(--ink-2)" }}>
-                      No direct curated pairing between {nameOf(p.a)} and {nameOf(p.b)}.{" "}
-                      Shared molecules: {p.shared.map((c) => c.name).join(", ") || "none"}.
+                      {t("explore.compare.noDirectPairing", { a: nameOf(p.a), b: nameOf(p.b) })}{" "}
+                      {t("explore.compare.sharedMoleculesList", { list: p.shared.map((c) => c.name).join(", ") || t("explore.compare.none") })}
                     </p>
                     {p.bridges && p.bridges.length > 0 ? (
                       <div style={{ marginTop: 14 }}>
-                        <p className="kicker" style={{ marginBottom: 8 }}>Suggested bridge ingredients</p>
+                        <p className="kicker" style={{ marginBottom: 8 }}>{t("explore.compare.suggestedBridges")}</p>
                         <div className="grid-2" style={{ gap: 10 }}>
                           {p.bridges.map((b) => (
                             <div
@@ -625,7 +642,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                               }}
                             >
                               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-                                <Link href={`/foods/${b.foodId}`} style={{ fontWeight: 600 }}>
+                                <Link href={lhref(`/foods/${b.foodId}`)} style={{ fontWeight: 600 }}>
                                   {b.name}
                                 </Link>
                                 {ids.length < MAX_COMPARE && !ids.includes(b.foodId) ? (
@@ -635,7 +652,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                                     style={{ padding: "2px 8px", fontSize: 12 }}
                                     onClick={() => addById(b.foodId)}
                                   >
-                                    + Add bridge
+                                    {t("explore.compare.addBridge")}
                                   </button>
                                 ) : null}
                               </div>
@@ -649,7 +666,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
                 )}
                         {subs.length > 0 ? (
                           <div style={{ marginTop: 12, fontSize: 13, color: "var(--ink-2)" }}>
-                            <strong>86-Substitutions:</strong>{" "}
+                            <strong>{t("explore.compare.substitutions86")}</strong>{" "}
                             {subs.slice(0, 4).map((sub, idx) => (
                               <span key={idx}>
                                 {idx > 0 ? " · " : ""}
@@ -668,7 +685,7 @@ export function CompareExplorer({ initialKind, initialIds }: { initialKind?: str
         </>
       ) : (
         <div className="card" style={{ marginTop: 24, padding: 24, color: "var(--ink-2)" }}>
-          Choose 2 to 6 {kind === "food" ? "entries" : "compounds"} above to compare their basic tastes, flavor profiles, sensory falloff curves, and pairings side by side.
+          {kind === "food" ? t("explore.compare.emptyFoods") : t("explore.compare.emptyCompounds")}
         </div>
       )}
     </div>
