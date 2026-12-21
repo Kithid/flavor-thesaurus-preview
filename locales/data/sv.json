@@ -1,0 +1,4700 @@
+{
+  "$schema": "../schema/data-overlay.schema.json",
+  "schemaVersion": "1.0",
+  "locale": "sv",
+  "baseDatasetVersion": "1.4.1",
+  "hashAlgorithm": "sha1",
+  "wave": 1,
+  "taxonomies": {
+    "allergens": {
+      "gluten": {
+        "text": "Gluten",
+        "srcHash": "90f42d4e79f79d048403c179404cb690f51419de",
+        "status": "draft"
+      },
+      "crustaceans": {
+        "text": "Kräftdjur",
+        "srcHash": "a362ca5110a826240ccfc0c3972b4405b33e5471",
+        "status": "draft"
+      },
+      "eggs": {
+        "text": "Ägg",
+        "srcHash": "2d52658f23e1d93c3a6144473bb460de077de071",
+        "status": "draft"
+      },
+      "fish": {
+        "text": "Fisk",
+        "srcHash": "3030e8ec7633ec1a524bb246aee7dbda6fb3e4bc",
+        "status": "draft"
+      },
+      "peanuts": {
+        "text": "Jordnötter",
+        "srcHash": "039109b05909616221fa67bdb1eb17cbff762b84",
+        "status": "draft"
+      },
+      "soybeans": {
+        "text": "Soja",
+        "srcHash": "ba40f0bc40b813ba5866c81eac6ef8d3ae9824cd",
+        "status": "draft"
+      },
+      "milk": {
+        "text": "Mjölk",
+        "srcHash": "f2f4decd56d814d6a535fcf190ee0011a4ac223d",
+        "status": "draft"
+      },
+      "nuts": {
+        "text": "Nötter",
+        "srcHash": "6f2c6e21b436a4b109ad02c01641bc33a9fb4504",
+        "status": "draft"
+      },
+      "celery": {
+        "text": "Selleri",
+        "srcHash": "5e66f5dcada08cd27c050f2114330be919acb3af",
+        "status": "draft"
+      },
+      "mustard": {
+        "text": "Senap",
+        "srcHash": "931e8d8cc7286798b1633cc33805cf51193e14f9",
+        "status": "draft"
+      },
+      "sesame": {
+        "text": "Sesam",
+        "srcHash": "4a371f0dfb3139f8070516f3e534746b0ad8cdf8",
+        "status": "draft"
+      },
+      "sulphites": {
+        "text": "Sulfiter",
+        "srcHash": "3c85531f02b029fbb81d93b1f5d86ff3dc34edf0",
+        "status": "draft"
+      },
+      "lupin": {
+        "text": "Lupin",
+        "srcHash": "8f69f598c271d48bc3bab173ba65156210cf5959",
+        "status": "draft"
+      },
+      "molluscs": {
+        "text": "Blötdjur",
+        "srcHash": "a9d0ca1398b583f98043bf80360736b0508bf2a2",
+        "status": "draft"
+      }
+    },
+    "dietaryTags": {
+      "vegan": {
+        "text": "Vegansk",
+        "srcHash": "f50322ad183cfb22e350855e2129cba22153071c",
+        "status": "draft"
+      },
+      "vegetarian": {
+        "text": "Vegetarisk",
+        "srcHash": "599271d9491b1c317fd3d625f2a37a45361aaab8",
+        "status": "draft"
+      },
+      "gluten-free": {
+        "text": "Glutenfri",
+        "srcHash": "9ce60bdc57674f021794b43a90218c283e49e661",
+        "status": "draft"
+      },
+      "alcohol-free": {
+        "text": "Alkoholfri",
+        "srcHash": "bd308385fe7c199d7b1a785adbea03f91e161f3e",
+        "status": "draft"
+      }
+    },
+    "foodCategories": {
+      "Fruits": {
+        "text": "Frukt & bär",
+        "srcHash": "cb05f92ab14b45af61d8e23f90fe5584007ec130",
+        "status": "draft"
+      },
+      "Vegetables": {
+        "text": "Grönsaker",
+        "srcHash": "2a4dba76ead08154f3a1eb6cb751962208044fa9",
+        "status": "draft"
+      },
+      "Herbs": {
+        "text": "Örter",
+        "srcHash": "bd629b84235b2a195d822979153731f7410f4671",
+        "status": "draft"
+      },
+      "Spices": {
+        "text": "Kryddor",
+        "srcHash": "d4dcbb3f4af5cfc86586c25426a3a0d6880b947b",
+        "status": "draft"
+      },
+      "Dairy & Eggs": {
+        "text": "Mejeri & ägg",
+        "srcHash": "3b8459c7bc2ae8dbc23d5238278413af3ee403bf",
+        "status": "draft"
+      },
+      "Meats & Seafood": {
+        "text": "Kött & skaldjur/fisk",
+        "srcHash": "44b201ee64faf44da65befad152c856a5c2010fe",
+        "status": "draft"
+      },
+      "Nuts & Seeds": {
+        "text": "Nötter & frön",
+        "srcHash": "312c3fe82f1af49615e3fceede0994e6afe962f5",
+        "status": "draft"
+      },
+      "Grains & Legumes": {
+        "text": "Spannmål & baljväxter",
+        "srcHash": "cc002ec5aee29270ab5425ea7cd3f2ec581a2b50",
+        "status": "draft"
+      },
+      "Fermented & Condiments": {
+        "text": "Fermenterat & smaksättare",
+        "srcHash": "e0ad4f38d1b334996d37fdfaed0a94ca4f356dd2",
+        "status": "draft"
+      },
+      "Sweets & Chocolates": {
+        "text": "Sötsaker & choklad",
+        "srcHash": "569f1e56913b8607e58287277d6663a402369d11",
+        "status": "draft"
+      },
+      "Non-Alcoholic Beverages": {
+        "text": "Alkoholfria drycker",
+        "srcHash": "223c01c8ce8dbd255c2b764ad8fa15b373ac8637",
+        "status": "draft"
+      },
+      "Spirits & Liqueurs": {
+        "text": "Sprit & likör",
+        "srcHash": "5ed274122ac9532e7e5ea0a16ca285d75dec9596",
+        "status": "draft"
+      },
+      "Wine": {
+        "text": "Vin",
+        "srcHash": "80ed1492c7690df12e90d25c2cfc90a7125c86d1",
+        "status": "draft"
+      },
+      "Oils & Fats": {
+        "text": "Oljor & fetter",
+        "srcHash": "bf5c48c19fda6ffa25994a0857da37def2886681",
+        "status": "draft"
+      },
+      "Beer": {
+        "text": "Öl",
+        "srcHash": "6a9d220b874dd2322d5e3e5666e7dde03ca51bcf",
+        "status": "draft"
+      }
+    },
+    "foodSubcategories": {
+      "Berries": {
+        "text": "Bär",
+        "srcHash": "0ce86084786174d9fe059d223b6b3955fc5a976d",
+        "status": "draft"
+      },
+      "Citrus": {
+        "text": "Citrus",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      },
+      "Orchard Fruit": {
+        "text": "Kärnfrukt",
+        "srcHash": "d44730baf74125750cb5e4b575d208095b22835b",
+        "status": "draft"
+      },
+      "Stone Fruit": {
+        "text": "Stenfrukt",
+        "srcHash": "c4c3bf0fb2f5f32ebde5379e9d6147050ed2d27e",
+        "status": "draft"
+      },
+      "Tropical": {
+        "text": "Tropiskt",
+        "srcHash": "e2c6952dfb0aa2f79d41284d69953c1f84b12c14",
+        "status": "draft"
+      },
+      "Melons": {
+        "text": "Meloner",
+        "srcHash": "7205855ab3c54366d0c77afa6a107807d674354c",
+        "status": "draft"
+      },
+      "Mediterranean Fruit": {
+        "text": "Medelhavsfrukt",
+        "srcHash": "86544780164f59dd0df92ee98bfb995b21baaddb",
+        "status": "draft"
+      },
+      "Nightshades": {
+        "text": "Potatisväxter (nattskatta)",
+        "srcHash": "8ddd0d7938503ea8cda942e4a40da2099a065a4b",
+        "status": "draft"
+      },
+      "Alliums": {
+        "text": "Lökväxter",
+        "srcHash": "d7cd02758ab91857a35cea76ca69c39112249191",
+        "status": "draft"
+      },
+      "Roots": {
+        "text": "Rotfrukter",
+        "srcHash": "4d78ec7d11785b1a4e09dcd627cb5ba543db6c8b",
+        "status": "draft"
+      },
+      "Fungi": {
+        "text": "Svampar",
+        "srcHash": "73be16d6b27a87513f7a44fcb8ac6428680451d2",
+        "status": "draft"
+      },
+      "Tubers": {
+        "text": "Knölar",
+        "srcHash": "4c720df4ee9dc5619e1acb7595ff10c37117afa4",
+        "status": "draft"
+      },
+      "Aromatic Vegetables": {
+        "text": "Aromatiska grönsaker",
+        "srcHash": "3b5ab07e8bdc7bcbff83ff1a0c7292c805fa38ed",
+        "status": "draft"
+      },
+      "Gourds": {
+        "text": "Gurkväxter",
+        "srcHash": "93a0efd473e87cfd3ec017998188a0dbd3e99be9",
+        "status": "draft"
+      },
+      "Grains & Vegetables": {
+        "text": "Spannmål & grönsaker",
+        "srcHash": "58048bd63934a661b8e907848767c0a50643d328",
+        "status": "draft"
+      },
+      "Shoots": {
+        "text": "Skott",
+        "srcHash": "5aa3fa7bced851dd4e3a565b96edd828249de070",
+        "status": "draft"
+      },
+      "Soft Herbs": {
+        "text": "Mjuka örter",
+        "srcHash": "47c1974848536154535763d5767f0d17fe346dcd",
+        "status": "draft"
+      },
+      "Woody Herbs": {
+        "text": "Vedartade örter",
+        "srcHash": "76cdf6705907a7999a87ead7d2dbc4bf1cb26e88",
+        "status": "draft"
+      },
+      "Aromatic Stalks": {
+        "text": "Aromatiska stjälkar",
+        "srcHash": "578823b809ee435f8dff624da3c9e222260154eb",
+        "status": "draft"
+      },
+      "Peppercorns": {
+        "text": "Pepparkorn",
+        "srcHash": "0e7659291def7f882fc859e66f39a90d90726fc8",
+        "status": "draft"
+      },
+      "Warm Spices": {
+        "text": "Varma kryddor",
+        "srcHash": "559a74dd46933bf2482495379170ad1be9591219",
+        "status": "draft"
+      },
+      "Aromatic Pods": {
+        "text": "Aromatiska kapslar",
+        "srcHash": "899317776144d5da5d789061c2d11257c83aa916",
+        "status": "draft"
+      },
+      "Earthy Spices": {
+        "text": "Jordiga kryddor",
+        "srcHash": "960cc7466463e5b9e8f22e61155d593a08886554",
+        "status": "draft"
+      },
+      "Anise Spices": {
+        "text": "Aniskryddor",
+        "srcHash": "4c5a60968a8351a39f427408931cb817ab6630b0",
+        "status": "draft"
+      },
+      "Floral Spices": {
+        "text": "Blommiga kryddor",
+        "srcHash": "31a36ebcc864e43fbb7db5a49bfc2ae4ce067603",
+        "status": "draft"
+      },
+      "Rhizomes": {
+        "text": "Jordstammar",
+        "srcHash": "ac4126551842a7801557d3532e5025f661a24d0c",
+        "status": "draft"
+      },
+      "Capsicums": {
+        "text": "Capsicum",
+        "srcHash": "14e2b584fc23ea8525a6891bca138c016ea31ffe",
+        "status": "draft"
+      },
+      "Pungent Seeds": {
+        "text": "Skarpa frön",
+        "srcHash": "6c0236bb5883ca5133c6da50c71026de39382580",
+        "status": "draft"
+      },
+      "Aromatic Seeds": {
+        "text": "Aromatiska frön",
+        "srcHash": "c77c6d2ddfb69504d7d17228b4ee9afa4a551249",
+        "status": "draft"
+      },
+      "Fats & Cream": {
+        "text": "Fett & grädde",
+        "srcHash": "9b50c459cb7ffba582cb54f94fde4cf64a592597",
+        "status": "draft"
+      },
+      "Aged Cheeses": {
+        "text": "Lagrade ostar",
+        "srcHash": "65b186abf69f8fcdf493525c5d2a9ec5c34f2e71",
+        "status": "draft"
+      },
+      "Mold-Ripened Cheeses": {
+        "text": "Mögelostar",
+        "srcHash": "03853386357a8ab407479220677888b3b207f2ac",
+        "status": "draft"
+      },
+      "Fresh Cheeses": {
+        "text": "Färskostar",
+        "srcHash": "2039f13aae1a08b1ee68c0e2b428d31114ad35d1",
+        "status": "draft"
+      },
+      "Brined Cheeses": {
+        "text": "Saltlakeostar",
+        "srcHash": "d7ea397e7ea38c5d17dd9cf6db4d07616ff619d4",
+        "status": "draft"
+      },
+      "Red Meat": {
+        "text": "Rött kött",
+        "srcHash": "bf5309cc2688b2b1154f2656958a33551253c02b",
+        "status": "draft"
+      },
+      "Cured Meats": {
+        "text": "Charkuterier",
+        "srcHash": "dabc871ccf2ee0eb209363f33bf37abb129a4054",
+        "status": "draft"
+      },
+      "Fatty Fish": {
+        "text": "Fet fisk",
+        "srcHash": "451a69a6e891dc4f5888affe8c5f1f8be1263286",
+        "status": "draft"
+      },
+      "Shellfish": {
+        "text": "Skaldjur",
+        "srcHash": "55e801fff310f8a7ab3db910bc7690dd5d9e66f7",
+        "status": "draft"
+      },
+      "Cured Fish": {
+        "text": "Saltad & gravad fisk",
+        "srcHash": "073bff0c0dbd941c76499e2a4782d42afceb402a",
+        "status": "draft"
+      },
+      "Poultry": {
+        "text": "Fågel",
+        "srcHash": "f14d50cf8e7beabf568f0cbdecc954f695f49a92",
+        "status": "draft"
+      },
+      "Tree Nuts": {
+        "text": "Trädnötter",
+        "srcHash": "14f1da5ef427fdb5f28735e4a90c7d8509ab2b9f",
+        "status": "draft"
+      },
+      "Legume Nuts": {
+        "text": "Baljväxtnötter",
+        "srcHash": "6a047357dfde8afc2fdd8a5921d652ce452baba6",
+        "status": "draft"
+      },
+      "Seeds": {
+        "text": "Frön",
+        "srcHash": "505d6a6ad497585f79a1117cc14ae425515cf832",
+        "status": "draft"
+      },
+      "Tropical Nuts": {
+        "text": "Tropiska nötter",
+        "srcHash": "79cb202437123af5a589090ec6680f96008f806e",
+        "status": "draft"
+      },
+      "Aromatic Grains": {
+        "text": "Aromatiska sädesslag",
+        "srcHash": "c27763006061070a757e28a144312fb095db7ca9",
+        "status": "draft"
+      },
+      "Breads": {
+        "text": "Bröd",
+        "srcHash": "e338534b7e15ac070bcc7100ca5c5a09935a557d",
+        "status": "draft"
+      },
+      "Whole Grains": {
+        "text": "Fullkorn",
+        "srcHash": "b166b8d7dd07f54d3155e492786b8231adcaa82b",
+        "status": "draft"
+      },
+      "Legumes": {
+        "text": "Baljväxter",
+        "srcHash": "afc25b55d0481d7e6bc7fbe50791d54ac70ed4b1",
+        "status": "draft"
+      },
+      "Fermented Sauces": {
+        "text": "Fermenterade såser",
+        "srcHash": "9b5ea7968bb00cd235fe7936e3cb590c33d675f2",
+        "status": "draft"
+      },
+      "Fermented Pastes": {
+        "text": "Fermenterade pastor",
+        "srcHash": "544c6a633a6a9439ebcc05c615bf42a0637640ba",
+        "status": "draft"
+      },
+      "Vinegars": {
+        "text": "Vinäger",
+        "srcHash": "9d3626412c000fb05712fe4ded1fb844ba6555ab",
+        "status": "draft"
+      },
+      "Fermented Vegetables": {
+        "text": "Fermenterade grönsaker",
+        "srcHash": "c4e330aeec433bb42d0b1158b59bb2f425e0cdc7",
+        "status": "draft"
+      },
+      "Pickled Buds": {
+        "text": "Inlagda knoppar",
+        "srcHash": "08e79e5aad6d8f14001d706bf1eb5a28989dec8c",
+        "status": "draft"
+      },
+      "Cacao": {
+        "text": "Kakao",
+        "srcHash": "e0abdd9fcc439c92833d7d8338d7026435d1f819",
+        "status": "draft"
+      },
+      "Syrups": {
+        "text": "Sirap",
+        "srcHash": "ec46da168d03b3b0ae4bc566e2607075e599661a",
+        "status": "draft"
+      },
+      "Sweeteners": {
+        "text": "Sötningsmedel",
+        "srcHash": "3730264a96a5aaf64a4d79f4b5157703266af94a",
+        "status": "draft"
+      },
+      "Confections": {
+        "text": "Konfektyr",
+        "srcHash": "e827473fc029fe713efdc3a9608b9f3c0b9cca83",
+        "status": "draft"
+      },
+      "Caffeinated": {
+        "text": "Koffeinhaltigt",
+        "srcHash": "66d3c39d4e9d04199239b428ce9a1d114802933d",
+        "status": "draft"
+      },
+      "Teas": {
+        "text": "Te",
+        "srcHash": "9db0ebdba8069d544498bbf3af13b25877db3125",
+        "status": "draft"
+      },
+      "Loose-Leaf Green Tea": {
+        "text": "Grönt lösviktste",
+        "srcHash": "2cda4e6ea3550152157a943b5277ebf1695d57ec",
+        "status": "draft"
+      },
+      "Spirits": {
+        "text": "Sprit",
+        "srcHash": "4c654c86edc249017bb5c45eba8de04e060a9d79",
+        "status": "draft"
+      },
+      "Rice Wine (Sake)": {
+        "text": "Risvin (sake)",
+        "srcHash": "eb09cd2efaf9e8c632627136229fbe6249456365",
+        "status": "draft"
+      },
+      "Plant Oils": {
+        "text": "Vegetabiliska oljor",
+        "srcHash": "08caa28acc359e6587dc137d205ea2093ff51b7f",
+        "status": "draft"
+      },
+      "Nut & Seed Oils": {
+        "text": "Nöt- & fröoljor",
+        "srcHash": "8eeaa500c12818b60b6e10bc36965be581691a32",
+        "status": "draft"
+      },
+      "Dairy Fats": {
+        "text": "Mejerifetter",
+        "srcHash": "ee828a1aad9aeebf761e244475c06f82501ed1f9",
+        "status": "draft"
+      },
+      "White Wine": {
+        "text": "Vitt vin",
+        "srcHash": "778fd72e9e563ed2f7c8cfeb08a1ef5825f0cd4a",
+        "status": "draft"
+      },
+      "Red Wine": {
+        "text": "Rött vin",
+        "srcHash": "c3541d02e497d85b7b3bbc6cfed0eaf6423766ba",
+        "status": "draft"
+      },
+      "Sparkling Wine": {
+        "text": "Mousserande vin",
+        "srcHash": "805a68b11512ec296820045793c0f0855ef5bf71",
+        "status": "draft"
+      },
+      "Rosé Wine": {
+        "text": "Rosévin",
+        "srcHash": "b5a6b22a2d3afdd25620e73cb3ce25c51ee6e545",
+        "status": "draft"
+      },
+      "Fortified Wine": {
+        "text": "Starkvin",
+        "srcHash": "cd663efef7741509553649afb97d8c1dbf5e374b",
+        "status": "draft"
+      },
+      "Hop-Forward Ale": {
+        "text": "Humlearomatisk ale",
+        "srcHash": "d86400aec5f49f1dec018c892014a118bb070d82",
+        "status": "draft"
+      },
+      "Pale Lager": {
+        "text": "Ljus lager",
+        "srcHash": "53b946e8157f13fe15fe7bd23a770b5d244794ee",
+        "status": "draft"
+      },
+      "Wheat Beer": {
+        "text": "Veteöl",
+        "srcHash": "afeba8af70da0c9276b54e97e1cedd688f7b5fb1",
+        "status": "draft"
+      },
+      "Dark Ale": {
+        "text": "Mörk ale",
+        "srcHash": "3d5efb891c8aa57c8189b280c9488cd9117e2943",
+        "status": "draft"
+      },
+      "Abbey Ale": {
+        "text": "Klosterale",
+        "srcHash": "74540649a2568d3cf62fec9d453650b9a4ee84c7",
+        "status": "draft"
+      },
+      "Spontaneous Sour Ale": {
+        "text": "Spontanjäst suröl",
+        "srcHash": "365e5e6f1c1bfa29076bda03bdab90910f3f40c9",
+        "status": "draft"
+      },
+      "Botanical Spirit": {
+        "text": "Botanisk sprit",
+        "srcHash": "39741b6db5318a9e79954f5a3ed8b78cd379e9f2",
+        "status": "draft"
+      },
+      "Agave Spirit": {
+        "text": "Agavesprit",
+        "srcHash": "5c87365192ec73bbac3ee84c900e2e3a62b035e9",
+        "status": "draft"
+      },
+      "Bitter Liqueur": {
+        "text": "Bitterlikör",
+        "srcHash": "780a62b8ed9a9b917cbe9473f8720e1ecbd11bdf",
+        "status": "draft"
+      },
+      "Aromatized Wine": {
+        "text": "Aromatiserat vin",
+        "srcHash": "07e99889653b54f44e805cffc22048b779104d80",
+        "status": "draft"
+      },
+      "Single Malt Whisky": {
+        "text": "Single malt-whisky",
+        "srcHash": "64f169e0b29b885f80bdb7148084193d3f3c9ce1",
+        "status": "draft"
+      },
+      "Cane Spirit": {
+        "text": "Sockerrörssprit",
+        "srcHash": "7cf91d5fb76e37643ebbc6b6ef9a17513fc6337c",
+        "status": "draft"
+      },
+      "Powdered Green Tea": {
+        "text": "Pulvriserat grönt te",
+        "srcHash": "d63fdd87c37f1b133f656806ece6ef794f7a166a",
+        "status": "draft"
+      },
+      "Cold-Extracted Coffee": {
+        "text": "Kallextraherat kaffe",
+        "srcHash": "06dd5a97684f62559b32e4bd9072875b75e634b4",
+        "status": "draft"
+      },
+      "Scented Black Tea": {
+        "text": "Smaksatt svart te",
+        "srcHash": "7db75fde3a1777a9ccd9c5d96056ec1768f23f56",
+        "status": "draft"
+      },
+      "Fermented Tea": {
+        "text": "Fermenterat te",
+        "srcHash": "52c3b94c44bf6de37a8332cdb8449571c9a41298",
+        "status": "draft"
+      },
+      "Botanical Mixer": {
+        "text": "Botanisk blanddryck",
+        "srcHash": "fda03d5c9850acb728ae4f75f9460b6a799cdd21",
+        "status": "draft"
+      },
+      "Unripe Grape Juice": {
+        "text": "Omogen druvjuice",
+        "srcHash": "113c14e5080e5777df1d5dd8fb9eea383790e329",
+        "status": "draft"
+      },
+      "Capsicum & Smoke": {
+        "text": "Capsicum & rök",
+        "srcHash": "abd55facb0aa59c2e88ff1e66fdcada4d4927fbb",
+        "status": "draft"
+      },
+      "Tropical & Tart": {
+        "text": "Tropiskt & syrligt",
+        "srcHash": "780678179f937801d7132feb681e6951d03eeb9a",
+        "status": "draft"
+      },
+      "Tart & Berry Spices": {
+        "text": "Syrliga bärkryddor",
+        "srcHash": "07514be028543604ca4015ccf61dbf4c4028dd80",
+        "status": "draft"
+      },
+      "Bitters & Modifiers": {
+        "text": "Bitter & modifierare",
+        "srcHash": "842c368f952da59111eb7867b2b00ec0d8bc9d5e",
+        "status": "draft"
+      },
+      "Edible Flowers": {
+        "text": "Ätbara blommor",
+        "srcHash": "5f5f1a2f0fc38d66fe94fc5e4595b8481329ca2d",
+        "status": "draft"
+      },
+      "American Whiskey": {
+        "text": "Amerikansk whiskey",
+        "srcHash": "747bc9e1d178718940a6ecbc108a2d38bca78c25",
+        "status": "draft"
+      },
+      "Brandy": {
+        "text": "Brandy",
+        "srcHash": "730edbfe54bf825afd2da01786c71f0c1164b212",
+        "status": "draft"
+      },
+      "Citrus Liqueur": {
+        "text": "Citruslikör",
+        "srcHash": "1ba96c5ca465e8d0ac998eeb5cb93999eafc38c0",
+        "status": "draft"
+      },
+      "Cocktail Syrups": {
+        "text": "Cocktailsirap",
+        "srcHash": "c06839bbbb9ebd608490c64af62ddd64fec42faf",
+        "status": "draft"
+      },
+      "Fruit Liqueur": {
+        "text": "Fruktlikör",
+        "srcHash": "402f429a8cde915b77800789e92a48d0980638b6",
+        "status": "draft"
+      },
+      "Dessert Wine": {
+        "text": "Dessertvin",
+        "srcHash": "424b01d8e76cd7a5bf071787519e033b6e30968e",
+        "status": "draft"
+      },
+      "Eggs": {
+        "text": "Ägg",
+        "srcHash": "2d52658f23e1d93c3a6144473bb460de077de071",
+        "status": "draft"
+      },
+      "Cultured Cream": {
+        "text": "Syrad grädde",
+        "srcHash": "56a84c2f524de1039ac3e43b049965f1d55e1cbe",
+        "status": "draft"
+      },
+      "Cultured Dairy": {
+        "text": "Syrade mejeriprodukter",
+        "srcHash": "1009a62c15be5b1223914d93eeed5eddc0bcad3d",
+        "status": "draft"
+      },
+      "Poultry & Game": {
+        "text": "Fågel & vilt",
+        "srcHash": "acb0ae0f789cb63bcb3f2c22bc3f7b07ab85fe29",
+        "status": "draft"
+      },
+      "Lean Fish": {
+        "text": "Mager fisk",
+        "srcHash": "8c37eacbdfa67903f7488a53ee19cf41f78848d9",
+        "status": "draft"
+      },
+      "Soy Proteins": {
+        "text": "Sojaproteiner",
+        "srcHash": "d86b6806b86c675addf843c28f31326064acb50f",
+        "status": "draft"
+      },
+      "Cooking Wines & Vinegars": {
+        "text": "Matlagningsvin & vinäger",
+        "srcHash": "424b2bd3144912ca51c60c164c8400eb111b4630",
+        "status": "draft"
+      },
+      "Condiments": {
+        "text": "Smaksättare",
+        "srcHash": "821f0831970851957d5597f287f68bc4eaf477d4",
+        "status": "draft"
+      }
+    },
+    "flavorFamilies": {
+      "floral": {
+        "text": "Blommig",
+        "srcHash": "cecd9ef83e213689be0fe51b77a60db2f109ad37",
+        "status": "draft"
+      },
+      "citrus": {
+        "text": "Citrus",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      },
+      "fruity": {
+        "text": "Fruktig",
+        "srcHash": "df65725fda02661dbc91121940937a2fe836e082",
+        "status": "draft"
+      },
+      "green-vegetal": {
+        "text": "Grön & vegetal",
+        "srcHash": "24b52645fb0f6cc74d5755a33c98179f24acd653",
+        "status": "draft"
+      },
+      "herbal": {
+        "text": "Örtig",
+        "srcHash": "f56f84ee76fbed392e30404f4b53a500af37b10d",
+        "status": "draft"
+      },
+      "spicy": {
+        "text": "Kryddig",
+        "srcHash": "8a59efd58ac43b86c9e176ada1222b49208585a2",
+        "status": "draft"
+      },
+      "woody-resinous": {
+        "text": "Träig & kådig",
+        "srcHash": "9d2ac3d6f071e2394fcb88692dd3e633c2b83275",
+        "status": "draft"
+      },
+      "roasted-toasty": {
+        "text": "Rostad",
+        "srcHash": "b6f39a0c7628758cbe235d5852171b712ec8c39d",
+        "status": "draft"
+      },
+      "earthy-musty": {
+        "text": "Jordig & unken",
+        "srcHash": "c552a934dc9d489f37b24c8957577b635276a73e",
+        "status": "draft"
+      },
+      "sweet-caramel": {
+        "text": "Söt & kola",
+        "srcHash": "87d885161f683ef53987875f13a9c3167d0b5a6d",
+        "status": "draft"
+      },
+      "creamy-dairy": {
+        "text": "Krämig & mejeri",
+        "srcHash": "63b33fc5ed4cf11d6bd50450b7b59f8d2d0f6400",
+        "status": "draft"
+      },
+      "savory-umami": {
+        "text": "Umami & salt-smakrik",
+        "srcHash": "f1f24f289050fa3a2d9ec97e20323b65641ae777",
+        "status": "draft"
+      },
+      "sulfurous-allium": {
+        "text": "Svavlig & lökig",
+        "srcHash": "48565dc4ebb7ff5e7e508ff6e2a680443810b1e7",
+        "status": "draft"
+      },
+      "smoky-phenolic": {
+        "text": "Rökig & fenolisk",
+        "srcHash": "f5f9c62c375c6b0eab89d839fb8d0213ca91acd0",
+        "status": "draft"
+      },
+      "nutty": {
+        "text": "Nötig",
+        "srcHash": "6d4208d0bf89de320674e06a32f67752e7d50d1a",
+        "status": "draft"
+      }
+    },
+    "techniqueCategories": {
+      "Thermal": {
+        "text": "Termisk",
+        "srcHash": "5438c31263c7aa3b2a1cb1d9aa8b16f53fb72233",
+        "status": "draft"
+      },
+      "Extraction": {
+        "text": "Extraktion",
+        "srcHash": "2552a425fb8790e0f695ca92b27048d76d1f3804",
+        "status": "draft"
+      },
+      "Fermentation": {
+        "text": "Fermentering",
+        "srcHash": "cf8d24ae9a38e454a94096ec314246b46971923a",
+        "status": "draft"
+      },
+      "Mechanical / Enzymatic": {
+        "text": "Mekanisk / enzymatisk",
+        "srcHash": "ae951be36633bc3706aa7e0813f9c74c9767aa7a",
+        "status": "draft"
+      },
+      "Thermal / Pyrolysis": {
+        "text": "Termisk / pyrolys",
+        "srcHash": "0bd56fc40bd1a2b6fb080a501d79f1dbd64dde4c",
+        "status": "draft"
+      },
+      "Enzymatic / Aging": {
+        "text": "Enzymatisk / lagring",
+        "srcHash": "e9a197b2b6d1b51ccc388b3adf4c5cb6e254f67d",
+        "status": "draft"
+      },
+      "Thermal / Hydrolysis": {
+        "text": "Termisk / hydrolys",
+        "srcHash": "f62133a9b5cdec06b2e410d3e880f4ad08ca535e",
+        "status": "draft"
+      },
+      "Chemical / Preservation": {
+        "text": "Kemisk / konservering",
+        "srcHash": "73c2023abad83b996fe2bfd80c95b903627255c5",
+        "status": "draft"
+      },
+      "Enzymatic / Thermal": {
+        "text": "Enzymatisk / termisk",
+        "srcHash": "ecf64134b74613ede50b8e514321026756ae64e3",
+        "status": "draft"
+      },
+      "Chemical": {
+        "text": "Kemisk",
+        "srcHash": "f238c7f009564ee35f2f08a9f477b565f09a068e",
+        "status": "draft"
+      },
+      "Concentration": {
+        "text": "Koncentrering",
+        "srcHash": "c3bc4cee55ed40f07305cce3d847454ca3fcb199",
+        "status": "draft"
+      },
+      "Osmotic / Enzymatic": {
+        "text": "Osmotisk / enzymatisk",
+        "srcHash": "61e855401f3503171494ad773971d9b3351c05ad",
+        "status": "draft"
+      },
+      "Physical": {
+        "text": "Fysikalisk",
+        "srcHash": "919b82a0b4b5d5896760f3a05f1930eaf0d6d1e1",
+        "status": "draft"
+      },
+      "Extraction / Oxidation": {
+        "text": "Extraktion / oxidation",
+        "srcHash": "2879414e5a8472383af896db1352aad4611105ea",
+        "status": "draft"
+      }
+    }
+  },
+  "foods": {
+    "strawberry": {
+      "name": {
+        "text": "Jordgubbe",
+        "srcHash": "393d46da8467a9e4437aa15a2eef178693e18f06",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera råa eller lätt macererade med socker och syra; långvarig kokning tar bort de känsliga estrarna och lämnar syltig furaneol.",
+        "srcHash": "be960c9ab09584627a0f95aae8be9eabf40916e2",
+        "status": "draft"
+      }
+    },
+    "lemon": {
+      "name": {
+        "text": "Citron",
+        "srcHash": "4459b791a680572873dc2cf033487dc21edfcb9c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt skalet utanför värmen eller under sista minuten för att bevara flyktig citral; använd saften i slutet för att lyfta såser och balansera fett.",
+        "srcHash": "f1b86354d7cf8e4b11ba1dadcd0cf9c0b40a918f",
+        "status": "draft"
+      }
+    },
+    "lime": {
+      "name": {
+        "text": "Lime",
+        "srcHash": "7e845d62d2ff38633cd16021f0b03eb78640abe0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Pressa färskt precis före servering; limesaft oxiderar och blir besk och terpenig inom några timmar efter pressning.",
+        "srcHash": "785de640b9df34bdc46197f293b86403b8004ecc",
+        "status": "draft"
+      }
+    },
+    "orange": {
+      "name": {
+        "text": "Apelsin",
+        "srcHash": "c2730715e7d6077022e000f977b681c35568b80b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd det färgade ytterskalet (flavedo) för koncentrerad arom utan bitterheten från det vita; reducera saften varsamt till glaze.",
+        "srcHash": "2aa443459e6df772d4505d8901d7953757d67e3e",
+        "status": "draft"
+      }
+    },
+    "grapefruit": {
+      "name": {
+        "text": "Grapefrukt",
+        "srcHash": "cc797fd9ea63cfa77f1e398b460092f4eb6cbc8e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skär ut klyftor (suprêmes) fria från beska vita hinnor till sallader; pressa färska skaloljor direkt över cocktails.",
+        "srcHash": "0a4cd3fd431f9bb503b35d5bb129ba43a62cf582",
+        "status": "draft"
+      }
+    },
+    "apple": {
+      "name": {
+        "text": "Äpple",
+        "srcHash": "476432a3e85a0aa21c23f5abd2975a89b6820d63",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Välj syrliga, fasta sorter (Granny Smith, Honeycrisp) till bakning och matiga fläskrätter; vänd råa skivor i syra för att förhindra brunfärgning.",
+        "srcHash": "6f764cdfed7bc77db14328f4de7bfa48d01ead28",
+        "status": "draft"
+      }
+    },
+    "pear": {
+      "name": {
+        "text": "Päron",
+        "srcHash": "547a82ee0d8700eed69fd310f4138d46af5b2379",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd lätt omogna päron till pochering och ugnsrostning så att de behåller formen; servera fullmogna råa med salta ostar.",
+        "srcHash": "c78108c416e512477be8d744cbea47f753ef2eb9",
+        "status": "draft"
+      }
+    },
+    "peach": {
+      "name": {
+        "text": "Persika",
+        "srcHash": "9d572da1024594cb0ffa3ca7f0e020f962f27a26",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera i rumstemperatur för att maximera laktonaromen; kort grillning på hög värme koncentrerar sockret utan att fruktköttet blir mosigt.",
+        "srcHash": "de6770c8e49e520314532131fafc2d9de2f4c06e",
+        "status": "draft"
+      }
+    },
+    "apricot": {
+      "name": {
+        "text": "Aprikos",
+        "srcHash": "a569f065ec60cae4f6f00d921d29dbb2dc565cfc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Färska aprikoser kommer till sin rätt rostade eller pocherade med honung och kryddor; torkade aprikoser ger koncentrerad syrlig sötma i tagines.",
+        "srcHash": "4cef618843b2ec9078367b792e4f3640b5a6229b",
+        "status": "draft"
+      }
+    },
+    "mango": {
+      "name": {
+        "text": "Mango",
+        "srcHash": "fbc34dccfdfcf9a1a9dcf4c2a76a9db1912f712e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Kombinera mogen mango med lime, chili eller salt för att bryta den sirapsaktiga fylligheten; använd grön omogen mango för skarp, syrlig krispighet i sallader.",
+        "srcHash": "edc746103a54fe0fc1b9bb4ac41f675dbde26ca0",
+        "status": "draft"
+      }
+    },
+    "banana": {
+      "name": {
+        "text": "Banan",
+        "srcHash": "fc6fae10db2bd0b625077d7c6d1b9a96925fd2b7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd kraftigt prickiga bananer för maximal isoamylacetatarom i bakning; karamellisera kort i smör och rom till desserter.",
+        "srcHash": "08eeaeb7edf1eb795d0756bfd423ba436cfd83b8",
+        "status": "draft"
+      }
+    },
+    "raspberry": {
+      "name": {
+        "text": "Hallon",
+        "srcHash": "b7870749a82019bec25fcc2db279951e62cdbd42",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Krossa varsamt och sila bort kärnorna till coulis och vinägretter; undvik långvarig hög värme för att behålla den klara, violdoftande beta-jononnoten.",
+        "srcHash": "e7a2d71e74900a74bdb824ec11eb12d6a97cbded",
+        "status": "draft"
+      }
+    },
+    "cherry": {
+      "name": {
+        "text": "Sur- & sötkörsbär",
+        "srcHash": "11b7516c1457a08886591f160b1722ba298d0640",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd syrliga Montmorency-körsbär till pajer och anksåser; macerera sötkörsbär i bourbon eller kirsch för att förstärka bensaldehydens djup.",
+        "srcHash": "36fab8c43dad5cfb1029869a157be699d1f0f805",
+        "status": "draft"
+      }
+    },
+    "pineapple": {
+      "name": {
+        "text": "Ananas",
+        "srcHash": "347aecd593ec2bc501b2e5e751e16bedee81b5f8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Grilla eller rosta för att karamellisera furaneol och inaktivera bromelain (som annars bryter ner gelatin och får mejeriprodukter att skära sig).",
+        "srcHash": "95ba4ee6a666b04fb5319aaff84fb3143189b0ab",
+        "status": "draft"
+      }
+    },
+    "watermelon": {
+      "name": {
+        "text": "Vattenmelon",
+        "srcHash": "654a5083667369ba4ea98c6fad0fba9b362d84f9",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld och rå; en nypa flingsalt och limesaft dämpar beska gröna toner och förstärker den upplevda sötman.",
+        "srcHash": "4157d0fb2863af7acf675a375cb1c9295ac47c7d",
+        "status": "draft"
+      }
+    },
+    "fig": {
+      "name": {
+        "text": "Svart fikon",
+        "srcHash": "3a51ca98aa1bdf609a2d68f5be1b9e77024a8845",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera mogna fikon råa med salt ost eller rosta kort i 200 °C med honung och timjan för att koncentrera det syltiga sockret.",
+        "srcHash": "7bbef4f62fc7cae146b4ccfd1a2e77e65dd9af65",
+        "status": "draft"
+      }
+    },
+    "tomato": {
+      "name": {
+        "text": "Mogen tomat",
+        "srcHash": "ab85d555c499d34ade10e9afb04f188003793755",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Förvara mogna tomater i rumstemperatur (kyla hämmar bildningen av flyktig cis-3-hexenol); långsamrosta eller sjud med olivolja för att koncentrera glutamat och lösa ut beta-jonon.",
+        "srcHash": "372a14dc098acb0cd8dc903a896b6d5e5236ebb0",
+        "status": "draft"
+      }
+    },
+    "garlic": {
+      "name": {
+        "text": "Vitlök",
+        "srcHash": "364d8c0e3791019d33fcf19728271628e1c15089",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Krossa och låt vila 5–10 minuter för maximal rå allicinskärpa, eller fräs varsamt i olja under 140 °C så att diallyldisulfiden förblir söt och nötig i stället för frän.",
+        "srcHash": "4b24b512ec915d5e8da88f2f5afc1c7134835530",
+        "status": "draft"
+      }
+    },
+    "onion": {
+      "name": {
+        "text": "Gul lök",
+        "srcHash": "9f67626efc467bb4d4ec041510ddf6aeb987e812",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skölj skivad rå lök i kallt vatten för att tämja den svavliga skärpan; långsamkaramellisera 35–45 minuter med en nypa salt för att frigöra djup furaneolsötma.",
+        "srcHash": "7aaafe3e553156a0869778d7c965cbd5220b062f",
+        "status": "draft"
+      }
+    },
+    "shallot": {
+      "name": {
+        "text": "Schalottenlök",
+        "srcHash": "a86072d0c7efacdd368520b287a01d73893e73b0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Finhacka och macerera i vinäger till mignonette och vinägretter, eller fräs varsamt i smör utan att bryna till klassiska franska pannsåser.",
+        "srcHash": "6b0d02b13c5ccc21b65880af4b7854735ae433ac",
+        "status": "draft"
+      }
+    },
+    "bell-pepper": {
+      "name": {
+        "text": "Grön & röd paprika",
+        "srcHash": "2fdb866fe69e4dd2217b62d02fff07af5ad01f4d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd rå grön paprika sparsamt för krispig metoxipyrazinton; svärta och skala röd paprika över öppen låga för att få fram sött, rökigt fruktkött.",
+        "srcHash": "7c1a907dd1db86961c3161199b536be03830bc46",
+        "status": "draft"
+      }
+    },
+    "beetroot": {
+      "name": {
+        "text": "Rödbeta",
+        "srcHash": "12f07768f1eb0ebd4fa93624b62d9740ab8f6e2f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Rosta inlindade i folie i 200 °C för att koncentrera det naturliga sockret; avsluta alltid med syra (vinäger eller citrus) för att lyfta och mjuka upp geosminets jordighet.",
+        "srcHash": "1efd7de291ba480cde0bb181c3ea8fa04ad11521",
+        "status": "draft"
+      }
+    },
+    "button-mushroom": {
+      "name": {
+        "text": "Champinjon (vit & brun)",
+        "srcHash": "c2fb9d21d6ac5f6027bfbcf69a14a1e991fd76c7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Stek i en het panna utan trängsel tills allt vatten har avdunstat innan du saltar, så att svampen får stekyta och Maillard-nötighet i stället för att ångkokas.",
+        "srcHash": "33e71d5dbf5e5ebbf975dd3c3ee75eba26436d0a",
+        "status": "draft"
+      }
+    },
+    "shiitake-mushroom": {
+      "name": {
+        "text": "Shiitake",
+        "srcHash": "1c2ddf758d294e3233c3c7ab5b651327ff239648",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ta bort de sega fötterna och använd dem till fond; blötlägg torkad shiitake i kallt eller ljummet vatten i 30–60 minuter och spara det lentioninrika blötläggningsvattnet.",
+        "srcHash": "d4b11328196cd9ad0e550b3a8ca2680e979aa86a",
+        "status": "draft"
+      }
+    },
+    "potato": {
+      "name": {
+        "text": "Potatis",
+        "srcHash": "cd9830ae76f94f43b9a8b67825bc439167d99567",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ugnsrosta eller fritera i 190–220 °C för att bilda metional och knapriga pyraziner; salta kokvattnet rikligt och berika puréer med varmt fett.",
+        "srcHash": "332a63d72d2b3ae1c9b14126ddb0946afc2a5759",
+        "status": "draft"
+      }
+    },
+    "celery": {
+      "name": {
+        "text": "Selleri",
+        "srcHash": "5e66f5dcada08cd27c050f2114330be919acb3af",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Fräs tärnade stjälkar varsamt i mirepoix för en grundläggande mustig, örtig ryggrad; spara de möra, ljusa innerbladen som frisk rå garnering.",
+        "srcHash": "78fc3e5ee18cc3754f5cd28fd9f89a6d1d202556",
+        "status": "draft"
+      }
+    },
+    "cucumber": {
+      "name": {
+        "text": "Gurka",
+        "srcHash": "2270b4873eb9e505087d1cdb7abf8226ebfab5a4",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera rå, lätt saltad eller snabbinlagd; värme förstör de krispiga gröna bladflyktiga ämnena och gör fruktköttet vattnigt.",
+        "srcHash": "91ae76edc3a19255aedf2f0bc597c9b938ed061e",
+        "status": "draft"
+      }
+    },
+    "carrot": {
+      "name": {
+        "text": "Morot",
+        "srcHash": "617fec0ebd8f2fad4acd6ce1b8db5e52f905bce1",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Rosta i 205 °C eller glacera i smör för att karamellisera det naturliga sockret och mildra råa, talliga terpener; avgörande för söt balans i mirepoix.",
+        "srcHash": "a1581924135be77efa6af8af4936dacc78968871",
+        "status": "draft"
+      }
+    },
+    "sweet-corn": {
+      "name": {
+        "text": "Sockermajs",
+        "srcHash": "cab4c64a3dc735fe064b147b4681f290c07a6dab",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillaga kort (3–5 min ångkokning eller förkolning på hög värme) för att bevara söt dimetylsulfid och krispigt tuggmotstånd; sjud de rensade kolvarna till majsfond.",
+        "srcHash": "0f2112689438eb84481103c26f3c403ca0e5d6d4",
+        "status": "draft"
+      }
+    },
+    "asparagus": {
+      "name": {
+        "text": "Sparris",
+        "srcHash": "09f8d308889b894d14a31887f50e6b1ffe1f231d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Bryt av de träiga ändarna och tillaga kort (förväll 2–3 min eller rosta hett 8–10 min) så att stjälkarna förblir klargröna och undviker blöt, svavlig nedbrytning.",
+        "srcHash": "42612089e281518f998730d6ce6617245836d6e6",
+        "status": "draft"
+      }
+    },
+    "sweet-basil": {
+      "name": {
+        "text": "Basilika",
+        "srcHash": "b95ee057f1e26533d6f3ec28dece7b5cbe247bc5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Riv eller strimla precis före servering och tillsätt utanför värmen; långvarig sjudning mattar linaloolen och svärtar bladen.",
+        "srcHash": "56ca1b00f879c493108412e0cad4a94942e283a6",
+        "status": "draft"
+      }
+    },
+    "rosemary": {
+      "name": {
+        "text": "Rosmarin",
+        "srcHash": "f92b42ea72e316c3eff29eac7a5c7f01eaa36e56",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Repa barren från de träiga stjälkarna och finhacka, eller låt hela kvistar dra i olja/smör; tål lång rostning men blir såpig vid överdosering.",
+        "srcHash": "87b12232aa7bc42349335ccd5373e15fd000653e",
+        "status": "draft"
+      }
+    },
+    "thyme": {
+      "name": {
+        "text": "Timjan",
+        "srcHash": "d7b0e60d9cf4979e9983c6e01a1a1a36c25ec2cd",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt tidigt i fonder, grytor och stekar – tymol är värmetåligt och avges stadigt i fett och vin.",
+        "srcHash": "d917b8752cc0fc9bd1674e99dcea37b30556ff36",
+        "status": "draft"
+      }
+    },
+    "oregano": {
+      "name": {
+        "text": "Oregano",
+        "srcHash": "584a30b8cb3c5d4f0599b58d7b4cb599263e8876",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Gnid torkad grekisk eller mexikansk oregano mellan handflatorna för att krossa oljekörtlarna och fräs i olivolja eller tomatsås; färsk oregano är mildare och fungerar bra rå.",
+        "srcHash": "3fdef1121cf2e6736ceec646afd9ff4de18b4c96",
+        "status": "draft"
+      }
+    },
+    "mint": {
+      "name": {
+        "text": "Grönmynta & pepparmynta",
+        "srcHash": "5878e2a3ce718247f0df7b5ee6f51149c535fcb6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd grönmynta till matigt lamm, sallader och mojitos (mildare karvon) och pepparmynta till choklad och te (intensivt mentol); muddla varsamt utan att strimla för att undvika beska.",
+        "srcHash": "622a7b41572113aebe67e18e40ad231eb1bae34d",
+        "status": "draft"
+      }
+    },
+    "cilantro": {
+      "name": {
+        "text": "Koriander (färska blad)",
+        "srcHash": "d67ec1d1625110c94d186b6b678e4a2678e12aa7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt bladen utanför värmen som avslutande ört; finhackade möra stjälkar bär koncentrerad smak och kan frästas kort i currypastor.",
+        "srcHash": "f60f9932761e9328970dafbeb49b3d51d482696e",
+        "status": "draft"
+      }
+    },
+    "dill": {
+      "name": {
+        "text": "Färsk dill",
+        "srcHash": "33792fa35247801bf1f28f72b28f3d606fd4142c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Hacka färska dillvippor och vänd ner i allra sista stund; använd hela dillfrön tidigt i inläggningslager och rågbröd.",
+        "srcHash": "605e9a2562b1e6f8f656f94555fdf18bb5f048a6",
+        "status": "draft"
+      }
+    },
+    "tarragon": {
+      "name": {
+        "text": "Fransk dragon",
+        "srcHash": "17d49310654abf0e87ea58e95c7576011260f4d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd fransk dragon sparsamt – dess kraftfulla estragol kommer till sin rätt i vinägerreduktioner (béarnaise), kryddsmör och ugnsstekt kyckling när den tillsätts sent.",
+        "srcHash": "06cbf7c872613420d7bbd4e95c511fc63329cb2c",
+        "status": "draft"
+      }
+    },
+    "sage": {
+      "name": {
+        "text": "Kryddsalvia",
+        "srcHash": "d8624169eb77bb5c3c11a80ee5e816495b7942ae",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Fritera hela blad krispiga i skummande smör (140–150 °C) för att tämja rå beska och smaksätta fettet; dosera försiktigt så att kamfertonerna inte dominerar.",
+        "srcHash": "e34917de20e4e00a16ce3868d74912cbd10d3ed0",
+        "status": "draft"
+      }
+    },
+    "bay-leaf": {
+      "name": {
+        "text": "Lagerblad",
+        "srcHash": "2f991223ffc95255daff5522b6c459131af86949",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sjud 1–2 hela torkade blad per quart fond, gryta eller ris i minst 20 minuter för att långsamt frigöra 1,8-cineol och eugenol; ta bort före servering.",
+        "srcHash": "17bff1a8d3bec39dc0f710591ef675d833198afd",
+        "status": "draft"
+      }
+    },
+    "parsley": {
+      "name": {
+        "text": "Bladpersilja",
+        "srcHash": "8782fc5d0c88980079f48f2767b6256fd5ff62d3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd bladpersilja (italiensk) generöst som rå avslutning (gremolata, chimichurri, tabbouleh) för att bryta vitlök och fett; sjud stjälkarna i fonder.",
+        "srcHash": "2ba1da19b5885795833908aee3881b8f30bf0d5b",
+        "status": "draft"
+      }
+    },
+    "lemongrass": {
+      "name": {
+        "text": "Citrongräs",
+        "srcHash": "68cba9de56ae7ff2534e8de473d8095405987d92",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Krossa de nedre ljusa stjälkarna med knivryggen till buljonger och curryrätter, eller finhacka den möra kärnan mycket fint till pastor; låt dra varsamt så att citralen förblir klar.",
+        "srcHash": "15f013e5fee639c8f7905c89e9687336e88d55ac",
+        "status": "draft"
+      }
+    },
+    "black-pepper": {
+      "name": {
+        "text": "Svartpeppar",
+        "srcHash": "116660e69ad4bfc0bf799e710af1517c548c5185",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Krossa hela Tellicherry- eller Kampot-pepparkorn färska precis före servering för att fånga flyktig rotundon och pinen; fräs kort i varmt smör till cacio e pepe.",
+        "srcHash": "7f36244e60a9e8c255bd171656873512fe3a82c8",
+        "status": "draft"
+      }
+    },
+    "clove": {
+      "name": {
+        "text": "Kryddnejlika",
+        "srcHash": "cb4358a0cd3eb81c46ce2933f8b8ac228a06bd3f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dosera med yttersta återhållsamhet – 1–3 hela kryddnejlikor parfymerar en hel gryta eller glöggkastrull; för mycket eugenol blir bedövande och medicinskt.",
+        "srcHash": "0ba929ce343bbde976fd83af703df84e650447f5",
+        "status": "draft"
+      }
+    },
+    "cinnamon": {
+      "name": {
+        "text": "Kanel",
+        "srcHash": "9514c73226b68635bcf5ab86f6c3091d62cdde8d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt hela kanelstänger dra i grytor, biryanis och sirap för ren extraktion; använd ceylonkanel för delikat blommig sötma och kassia för kraftfull smak i bakverk.",
+        "srcHash": "d806cf14bf0e73ee4af2bdcd0b136c4913ea5085",
+        "status": "draft"
+      }
+    },
+    "vanilla-bean": {
+      "name": {
+        "text": "Vaniljstång",
+        "srcHash": "945138c83d9e9ffb825ea4c768010a34cafd584c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dela stången på längden, skrapa ner fröna i varm grädde eller sirap och låt den urskrapade stången dra med (torka den sedan till vaniljsocker); tillsätt alkoholbaserat extrakt utanför värmen. Obs: upplevd ”sötma” är till stor del retronasal arom (vanillin, laktoner, estrar); smakbart socker är lågt.",
+        "srcHash": "5caca7385cb462f042ca1f22327d2284110176f9",
+        "status": "draft"
+      }
+    },
+    "cumin": {
+      "name": {
+        "text": "Spiskummin",
+        "srcHash": "00aed09cb1143953bd9cedc3bf40deae3fed27e6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta hela frön 1–2 minuter tills de doftar, mal sedan färskt eller fräs hela i het olja (tadka); bränd spiskummin blir skarpt besk.",
+        "srcHash": "10e2ceee8d7817ba4d18a316b1a62442ff332816",
+        "status": "draft"
+      }
+    },
+    "cardamom": {
+      "name": {
+        "text": "Grön kardemumma",
+        "srcHash": "243fee7edbcbcb3c2ee947d6d67512d008d1ce80",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Knäck hela gröna kapslar precis innan de får dra i chai, ris eller sirap, eller mal de svarta inre fröna färska – färdigmald kardemumma förlorar snabbt flyktig cineol.",
+        "srcHash": "56defb1a0d9af5d5ed466c32bca9be423473a1df",
+        "status": "draft"
+      }
+    },
+    "star-anise": {
+      "name": {
+        "text": "Stjärnanis",
+        "srcHash": "f91497b4d6623b86c708769ac701c770213cae13",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sjud 1–2 hela stjärnor per gryta, phobuljong eller glödgad sprit; anetol extraheras långsamt och fördjupar köttig mustighet utan att smaka uppenbart godis vid lätt dosering.",
+        "srcHash": "2f6df6c4626ff78fe74952b7c0666884c235b572",
+        "status": "draft"
+      }
+    },
+    "fennel-seed": {
+      "name": {
+        "text": "Fänkålsfrö",
+        "srcHash": "0ecd55f18f65781eba982b663fc413fa8611af83",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta lätt och krossa grovt i mortel till korv, ugnsstekt fläsk och bröd; fräses rent i olivolja.",
+        "srcHash": "5060cbee7df1a2a30590c60cfb3396c293d7863b",
+        "status": "draft"
+      }
+    },
+    "nutmeg": {
+      "name": {
+        "text": "Muskotnöt",
+        "srcHash": "7f37abf2aa4924626979e374d8a3c85021bcf8d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Riv alltid hel muskotnöt färsk på ett microplane-rivjärn i slutet av tillagningen; 3–4 drag lyfter béchamel, spenat och eggnog utan att bli såpigt.",
+        "srcHash": "1282c800188227758ac2eeb206655bd1507b1b88",
+        "status": "draft"
+      }
+    },
+    "saffron": {
+      "name": {
+        "text": "Saffran",
+        "srcHash": "69c38e17b47064a77fa24734f255f030b9120789",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Krossa 15–25 trådar med en nypa salt eller socker och låt dra 15–20 minuter i varmt vatten, mjölk eller vitt vin innan det vänds ner i ris, bouillabaisse eller krämer.",
+        "srcHash": "f887ed17af005af251c953b18103e1e28ca54c8e",
+        "status": "draft"
+      }
+    },
+    "ginger": {
+      "name": {
+        "text": "Färsk & torkad ingefära",
+        "srcHash": "960ec41529b0cd64c714d237d97ee2cd00fe8169",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt riven färsk ingefära sent för klar, citrusaktig 6-gingerolskärpa, eller fräs/sjud längre för sötare, varmare zingerondjup; använd torkad mald ingefära till bakning.",
+        "srcHash": "681727e43686a5ee81325966bd4ea7f10cafe792",
+        "status": "draft"
+      }
+    },
+    "turmeric": {
+      "name": {
+        "text": "Gurkmeja",
+        "srcHash": "f795fe9e2bce2bfa0dc95c693d04bfac1ce6905a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Fräs mald gurkmeja kort (30–60 sek) i varm olja eller ghee med svartpeppar för att lösa ut kurkumin och ta bort den råa kritigheten; undvik att bränna.",
+        "srcHash": "9bc55d5ae09db127b947c46c18b01c7d3e526766",
+        "status": "draft"
+      }
+    },
+    "chili-pepper": {
+      "name": {
+        "text": "Chili",
+        "srcHash": "921f1bfee3c4220c5dbf59c3f1c78c4f0ee57b69",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ta bort de ljusa inre hinnorna och fröna för att dämpa kapsaicinhettan; fräs torkad chili i varm olja för att extrahera fettlöslig hetta och fruktiga, rökiga aromer.",
+        "srcHash": "7d18938ae056e300ee4af47b9ec82ca62e288221",
+        "status": "draft"
+      }
+    },
+    "mustard-seed": {
+      "name": {
+        "text": "Senapsfrö",
+        "srcHash": "2a329b08ab448cfab09bce932a71366ffcfe78ad",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Poppa hela frön i het olja (tadka) för nötig värme, eller blötlägg krossade frön i kallt vatten 10 minuter innan vinäger tillsätts för att maximera den skarpa allylisotiocyanaten.",
+        "srcHash": "cdeeeed7e1d00a699f8e0814095a933c7256d57c",
+        "status": "draft"
+      }
+    },
+    "fenugreek": {
+      "name": {
+        "text": "Bockhornsklöverfrö",
+        "srcHash": "0088058bbb7914d6897809edaeeabf30c382ec13",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd en lätt hand (1/4–1/2 tsk per curry) och rosta bara kort tills den är gyllene – överrostad bockhornsklöver blir intensivt besk.",
+        "srcHash": "ea4c406184a041757827ddf834b4268ac55bad2f",
+        "status": "draft"
+      }
+    },
+    "butter": {
+      "name": {
+        "text": "Syrat smör",
+        "srcHash": "33dd932f85bbf165d32ebd0d8ee65c1f42fc02a7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd osaltat smör för exakt saltning; vispa ner kalla tärningar i heta såser utanför värmen (monter au beurre) för att bevara flyktig diacetyl och en blank emulsion.",
+        "srcHash": "229eeed54731f1587c5a96022b9b8ee8918a40c2",
+        "status": "draft"
+      }
+    },
+    "browned-butter": {
+      "name": {
+        "text": "Brynt smör (beurre noisette)",
+        "srcHash": "c0b22f117b3e9a3cffe080fb5444c06278d54475",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Snurra smöret i en ljus panna tills mjölkproteinerna blir hasselnötsbruna (140–150 °C) och doftar rostat; häll genast över i en sval skål för att stoppa bränningen.",
+        "srcHash": "6cc784ce77c3ba5e984dc3eb1680a3b746fd1af5",
+        "status": "draft"
+      }
+    },
+    "parmigiano-reggiano": {
+      "name": {
+        "text": "Parmigiano-Reggiano",
+        "srcHash": "e05fb4c37c082f502473256f12ada9d237b63ef7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Riv fint precis innan pasta eller risotto avslutas utanför värmen så att proteinerna smälter jämnt i stället för att klumpa sig; sjud överblivna kanter i soppor och ragùer för gratis umami.",
+        "srcHash": "66598331a120c515c65c13bceddbbd7ea74afa91",
+        "status": "draft"
+      }
+    },
+    "blue-cheese": {
+      "name": {
+        "text": "Blåmögelost (Roquefort / Gorgonzola)",
+        "srcHash": "d498e47714a2b1af423f0ebf90dcab964afebd18",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera i rumstemperatur på ostbrickor, eller smula ner i varma såser utanför värmen så att flyktig 2-heptanon förblir aromatisk i stället för skarp; kombinera med söt frukt eller honung. Kostnotering: SUB Roquefort och SUB Gorgonzola kräver enligt lag animaliskt löpe; kontrollera blåmögelostar med mikrobiellt löpe för vegetarisk servering.",
+        "srcHash": "7b6bf73691a32898955933d7eab4404a420d9d27",
+        "status": "draft"
+      }
+    },
+    "goat-cheese": {
+      "name": {
+        "text": "Färsk getost (chèvre)",
+        "srcHash": "a75f3eee83f7c04fdf679b8989f355e90ea9fc7b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Smula kall eller vispa med en skvätt grädde och olivolja till röror; baka kort (5–8 min) för att värma och mjuka upp utan att den smälter platt.",
+        "srcHash": "bb44a2a8b32a49bbaea852f4ac4760e85d4fc4b9",
+        "status": "draft"
+      }
+    },
+    "cheddar": {
+      "name": {
+        "text": "Lagrad cheddar",
+        "srcHash": "a7d840de5e4b5c0355c7eac60296bde9605c0da8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Riv från biten i stället för att köpa färdigriven (stärkelse mot klumpning hindrar jämn smältning); smält varsamt i en redning eller natriumcitratsås under 80 °C.",
+        "srcHash": "9c187f0be53f94633f4ece01f88af325563f562a",
+        "status": "draft"
+      }
+    },
+    "cream": {
+      "name": {
+        "text": "Vispgrädde",
+        "srcHash": "e679fd4517a39c38c3c88e7deef54cebed1cbb93",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sjud varsamt för att reducera och tjockna utan att bränna; låt kryddor, kaffe eller vanilj dra i varm grädde (75–85 °C) i 20–30 minuter för att extrahera fettlösliga aromer.",
+        "srcHash": "4eaccd6c09c86633a786c1092be8fe1c86fcd23e",
+        "status": "draft"
+      }
+    },
+    "feta": {
+      "name": {
+        "text": "Fetaost",
+        "srcHash": "408a677287aad454f85e3488ff966d712eaf6e5b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Köp fetaost av fårmjölk förvarad i saltlake och torka av före smulning; smaka innan du saltar mer, eller vispa med olivolja och citron till en len dipp. Kostnotering: grekisk SUB Feta kräver enligt lag animaliskt löpe; kontrollera producenter med mikrobiellt löpe för vegetarisk servering.",
+        "srcHash": "ffd39d5e676769e023644ac9c10a361cc727fba1",
+        "status": "draft"
+      }
+    },
+    "roasted-beef": {
+      "name": {
+        "text": "Rostat & stekt nötkött",
+        "srcHash": "1091c606c86a400adc846b7a58538e0679bd3ebe",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torka ytan helt torr och bryn över 200 °C för att maximera Maillardpyraziner och 2-acetyltiazol; deglasera stekskyn med vin eller fond och låt vila före skivning.",
+        "srcHash": "0915ccdc244931148f592d388d27986256330504",
+        "status": "draft"
+      }
+    },
+    "pork": {
+      "name": {
+        "text": "Ugnsstekt fläsk",
+        "srcHash": "ff5292581489d406dab53638e018f43a83aaa628",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrsalta 12–24 timmar med salt och aromater; ta ut magra filéer vid 62–63 °C för saftighet, eller bräsera fet bog till 93 °C för att lösa upp kollagenet.",
+        "srcHash": "e2a0a2d8501a479972034e7e7bf51a715e081a0b",
+        "status": "draft"
+      }
+    },
+    "lamb": {
+      "name": {
+        "text": "Ugnsstekt lamm",
+        "srcHash": "dd3d3a732de92b2699d0c8fe0e8fbddceaa71052",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Kombinera lammets fylliga, grenkedjiga fetter med kraftiga aromater (rosmarin, vitlök, spiskummin) och klar syra (citron, myntvinäger) för att hålla gommen ren.",
+        "srcHash": "38380f78aa382506950aac98e538da51a9e6e775",
+        "status": "draft"
+      }
+    },
+    "bacon": {
+      "name": {
+        "text": "Rökt bacon",
+        "srcHash": "8b6f1095e340cfe6e17404c447f3a139738e8f58",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Starta i en kall stekpanna på medellåg värme för att smälta fettet jämnt utan att bränna sockret; använd det utsmälta baconfettet till att fräsa aromater eller dressa varma grönsaker.",
+        "srcHash": "e46b177b70bfbe1ff1ee0b69009d4fc9b6f6a800",
+        "status": "draft"
+      }
+    },
+    "salmon": {
+      "name": {
+        "text": "Lax",
+        "srcHash": "0eb183206648b37ee50f3c44656d36e0dac2cd06",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Stek med skinnsidan ner tills den är krispig och ta ut vid 50–52 °C (medium rare) för silkeslent fett; bryt den feta omega-3-oljigheten med dill, citron, miso eller senap.",
+        "srcHash": "abe6e743f5d1929a21f538038b11b7ee44c25a09",
+        "status": "draft"
+      }
+    },
+    "oyster": {
+      "name": {
+        "text": "Färskt ostron",
+        "srcHash": "fd76dc1da45b8f8f8f84eca2faa570ae4ba33073",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Öppna precis före servering på krossad is och bevara den naturliga laken; dressa lätt med citron eller schalottenmignonette så att de känsliga gurk- och melontonerna framträder.",
+        "srcHash": "247af80818590abb9086f4ef304fc10d30aeff42",
+        "status": "draft"
+      }
+    },
+    "anchovy": {
+      "name": {
+        "text": "Saltad sardell",
+        "srcHash": "9206ace7d71d9f3c12b6d597f1946dc273d243e2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Smält 1–3 oljeinlagda filéer direkt i varm olivolja med vitlök i början av tillagningen – de löses upp helt till ren IMP-/glutamatumami utan att smaka fisk.",
+        "srcHash": "196ef778df8f34b9e55db7c061fc596d33964c65",
+        "status": "draft"
+      }
+    },
+    "shrimp": {
+      "name": {
+        "text": "Stekta räkor",
+        "srcHash": "7956c8f7bf9a3e1750218bb7f8e420e3e40359f2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Stek snabbt på hög värme (1–2 min per sida) tills de precis krullat sig och blivit ogenomskinliga; spara skalen att sjuda i olja eller fond för intensivt söt, rostad bisquearom.",
+        "srcHash": "53fa808470b789c22d4f11c12ccde74b6bc5dd46",
+        "status": "draft"
+      }
+    },
+    "roasted-chicken": {
+      "name": {
+        "text": "Ugnsstekt kyckling",
+        "srcHash": "450a98968e03ffaa7c13a1e56aacad5bdd609cf6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Lufttorka det saltade skinnet utan täckning i kylen över natten och stek i 220 °C för krispigt Maillardskinn; ta ut bröstet vid 68 °C och låt vila 10 min för eftervärmepastörisering (USDA:s standard för omedelbar säkerhet är 74 °C / 165 °F), och låren vid 78–82 °C.",
+        "srcHash": "46ef3dc8690ebe399281722230b25fb5e45e5d88",
+        "status": "draft"
+      }
+    },
+    "almond": {
+      "name": {
+        "text": "Rostad mandel",
+        "srcHash": "51f7f1fed0d563d954ff8c9e797f4014acf859ca",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Rosta hel eller skivad mandel i 165 °C i 8–10 minuter tills den är gyllene inuti för att väcka pyrazinerna; använd bittermandelsextrakt sparsamt (1/4 tsk per sats).",
+        "srcHash": "dff4c86b71da7c458a05558e97ea821842b51600",
+        "status": "draft"
+      }
+    },
+    "hazelnut": {
+      "name": {
+        "text": "Rostad hasselnöt",
+        "srcHash": "f429a763a06eb6ec66f69089070245a40f6699e6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Rosta i 175 °C i 12–15 minuter och gnid kraftigt i en kökshandduk för att få bort de beska, papperstunna skalen; kombinera med choklad, kaffe eller brynt smör.",
+        "srcHash": "8f0756418d8b306b47840b508b4d7fcb1575efe9",
+        "status": "draft"
+      }
+    },
+    "peanut": {
+      "name": {
+        "text": "Rostad jordnöt",
+        "srcHash": "864414c4f6554e76b47305193a55e9f72cc75c12",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd nyrostade jordnötter (krossade precis före servering) för krispighet och klar 2,5-dimetylpyrazinarom; späd jordnötssmör med varmt vatten, lime och chili till såser.",
+        "srcHash": "ad54e014a8d9026aec1baf25f6ef148c28111c0a",
+        "status": "draft"
+      }
+    },
+    "walnut": {
+      "name": {
+        "text": "Valnöt",
+        "srcHash": "691ecbcbc1753bbd5eddf1ff0c26db4143f148a7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Förvara i frysen så att de känsliga fleromättade oljorna inte härsknar; rosta lätt (160 °C, 7–8 min) för att söta de tanninrika skalen.",
+        "srcHash": "e29f15ad4a49f5d78d310a3db7a0028faea7f770",
+        "status": "draft"
+      }
+    },
+    "sesame-seed": {
+      "name": {
+        "text": "Rostade sesamfrön",
+        "srcHash": "bab9341e794e39cc1c23ee067c5c81e0c88866fb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta vita frön i en stekpanna tills de är gyllene och poppar, krossa dem sedan lätt i en mortel (suribachi) precis före garnering för att frigöra de aromatiska oljorna.",
+        "srcHash": "0c83b22715c4aa13b2a92f6570a111bbbff3703f",
+        "status": "draft"
+      }
+    },
+    "coconut": {
+      "name": {
+        "text": "Kokos",
+        "srcHash": "3a0f02a0558acbe82e748ae48b41ad99bd97c0f8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta riven kokos i 165 °C för att frigöra nötiga laktoner; skaka konserverad kokosmjölk väl och sjud varsamt (undvik kraftig kokning som får emulsionen att skära sig).",
+        "srcHash": "66949b1b1315838ee900e925cda98f4e6ba593e1",
+        "status": "draft"
+      }
+    },
+    "pistachio": {
+      "name": {
+        "text": "Pistasch",
+        "srcHash": "684f7802c91ed7e0ade6b6b76c4e7a7409958e20",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd råa osaltade sicilianska eller iranska pistaschnötter, varsamt rostade (150 °C, 6–8 min), för att bevara den smaragdgröna färgen och den delikata, tallsöta nötigheten.",
+        "srcHash": "8c2f63030380baaebdcf16963aec55c5f4ec5541",
+        "status": "draft"
+      }
+    },
+    "basmati-rice": {
+      "name": {
+        "text": "Basmati- & jasminris",
+        "srcHash": "c1da10b2094d2563489fb1feb2d9554aa9689b83",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skölj tills vattnet är klart och blötlägg 20–30 minuter före ångkokning under lock; servera genast medan den flyktiga popcornaromen från 2-acetyl-1-pyrrolin är som starkast.",
+        "srcHash": "042f480e689085345e45a194fb0a17e017d2772c",
+        "status": "draft"
+      }
+    },
+    "sourdough-bread": {
+      "name": {
+        "text": "Surdegsbröd med krispig skorpa",
+        "srcHash": "e776b96547d6f52f4e38e398f24e99a84f01bfba",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Rosta eller grilla tjocka skivor med olivolja eller smör för att återförflyktiga skorpans pyraziner och 2-acetyl-1-pyrrolin; gammalt bröd blir utmärkt panzanella och pangrattato.",
+        "srcHash": "51b0765c414fb27ae6a566d38d368ba2fe5d9cab",
+        "status": "draft"
+      }
+    },
+    "oats": {
+      "name": {
+        "text": "Rostad havre",
+        "srcHash": "e64d5d9987b85969fbf3f6c578f6cce461d4a3de",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta valsad eller krossad havre i en stekpanna med en klick smör i 3–4 minuter innan vätskan tillsätts för att kraftigt förstärka maltol och nötiga pyraziner.",
+        "srcHash": "47e35e53e10b15f6a74893f66f456be0b90c43cf",
+        "status": "draft"
+      }
+    },
+    "popcorn": {
+      "name": {
+        "text": "Popcorn",
+        "srcHash": "166ac88bb364e9b6e290ea5cf9e7b1b094539a36",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Poppa färskt i neutral olja eller klarnat smör och krydda medan de är varma; låt nypoppade korn dra i varm grädde eller fond i 20 minuter för att fånga intensiv rostad majsarom.",
+        "srcHash": "d6411235f4df8bb3907cda53acea507a2e8b9c7c",
+        "status": "draft"
+      }
+    },
+    "chickpea": {
+      "name": {
+        "text": "Kikärta",
+        "srcHash": "a053fa349815c7e93766e2d0c6d7f3cd0a0a8c90",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sjud torkade kikärtor med en nypa bikarbonat för extra krämig hummus, eller torka ordentligt och rosta i 210 °C med olja och kryddor till knapriga, nötiga snacks.",
+        "srcHash": "af65f89126be73510b46fe9eb40bce26726d5774",
+        "status": "draft"
+      }
+    },
+    "toasted-barley": {
+      "name": {
+        "text": "Maltat & rostat korn",
+        "srcHash": "4263be6ba74436cd53395ba02fa666dd33c67b3f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Torrosta pärlgryn före sjudning i soppor och risottos, eller låt mörkrostat korn (mugicha) dra i varmt eller kallt vatten till en nötig, koffeinfri dryck.",
+        "srcHash": "b6ffc6c523fb77f6230a1c967e37235f7994971d",
+        "status": "draft"
+      }
+    },
+    "soy-sauce": {
+      "name": {
+        "text": "Bryggd sojasås",
+        "srcHash": "149311049fa28c98ef1d57e7d0e2a6746463cd87",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Slå i mot wokens heta kant för att karamellisera aromaterna, eller avsluta rätter utanför värmen för att bevara känslig 4-etylguajakol och sotolon; minska tillsatt salt därefter. Kostnotering: naturligt bryggd sojasås innehåller ~1,5–2,5 % ABV från fermenteringen; använd certifierade 0,0 %-/halalalternativ för strikt alkoholfri servering.",
+        "srcHash": "5299d4db5d4817bc753ce9d064dd2e02a1d49db2",
+        "status": "draft"
+      }
+    },
+    "miso": {
+      "name": {
+        "text": "Lagrad misopasta",
+        "srcHash": "eea5dc56d9c4882dbfa450df71f88a51d0eb7aee",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Lös upp miso i varm buljong eller sås utanför värmen (under 75 °C) för att skydda känsliga blommigt fermenterade ämnen och levande enzymer; välj vit miso för sötma och röd miso för djupa grytor. Allergennotering: ris- (kome) och ren sojamiso (hatcho) är glutenfria, medan korn- (mugi) och vetekojimiso innehåller gluten.",
+        "srcHash": "6d567f1f3ef07f6622ad8e93c7a5561c90011aa3",
+        "status": "draft"
+      }
+    },
+    "balsamic-vinegar": {
+      "name": {
+        "text": "Lagrad balsamvinäger",
+        "srcHash": "b5fc59e91b9e595a88097b9785e90b4924eda725",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ringla lagrad traditionell balsamvinäger rå som avslutande accent över bär, Parmigiano eller grillat kött – koka aldrig lagrad balsamvinäger; använd vardaglig SGB-balsamvinäger till reduktioner och vinägretter.",
+        "srcHash": "24167e07efc72a8b2d68dd091b9392177ab00983",
+        "status": "draft"
+      }
+    },
+    "fish-sauce": {
+      "name": {
+        "text": "Fisksås",
+        "srcHash": "a3c330c7bab0097f7658a69aab308f09638db982",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd 1/2–1 tsk som osynlig umamiförstärkare i ragùer, dressingar och marinader; balansera den råa skärpan med limesaft, chili och socker (nuoc cham).",
+        "srcHash": "3997f534a599836ee3255c84c411a3ef7c8240da",
+        "status": "draft"
+      }
+    },
+    "sauerkraut": {
+      "name": {
+        "text": "Fermenterad surkål",
+        "srcHash": "6a96e3897dea71a27749cd2fb24263e7450cb05f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera opastöriserad surkål kall eller varsamt uppvärmd för att behålla krispighet och klar mjölksyrlighet; skölj kort om den är för salt innan den bräseras med fläsk och kummin.",
+        "srcHash": "78f75910d8d6700827e20224259d4a62e209f050",
+        "status": "draft"
+      }
+    },
+    "kimchi": {
+      "name": {
+        "text": "Kimchi på salladskål",
+        "srcHash": "3a298184d6d4120bc1e7dbf3b32ca11e4e85b6d2",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera ung, krispig kimchi rå som banchan och spara äldre, surare kimchi (plus lake) till wokning, jjigae-grytor och stekt ris. Allergennotering: traditionell baechu-kimchi innehåller saltade fermenterade räkor (saeujeot) och fisksås; veganska/skaldjursfria versioner görs utan skaldjur och fisk.",
+        "srcHash": "026c05f2ed4c1600d2559f28ec873107ac12ebee",
+        "status": "draft"
+      }
+    },
+    "apple-cider-vinegar": {
+      "name": {
+        "text": "Äppelcidervinäger",
+        "srcHash": "f4b85f9e57eb9e8891cbfabaa28954fb1346cd51",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Vispa 1 del vinäger till 3 delar olja till friska vinägretter, eller slå 1–2 tsk i bräserade grönsaker, coleslaw och fläsksåser precis före servering för att lätta upp tyngden.",
+        "srcHash": "3de156e7ba465f443b80b1051a9bbf14ecdebae3",
+        "status": "draft"
+      }
+    },
+    "caper": {
+      "name": {
+        "text": "Saltad kapris",
+        "srcHash": "453a8695246637d0e954940270636913e71095f3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skölj saltinlagd kapris noga (låt lakinlagd rinna av) och tillsätt mot slutet av tillagningen för att behålla den klara, blommigt salta smaken; torka och fritera i het olja tills de slagit ut och blivit krispiga.",
+        "srcHash": "11adf148e52ace50edecf21b15adc036c9474609",
+        "status": "draft"
+      }
+    },
+    "dark-chocolate": {
+      "name": {
+        "text": "Mörk choklad (70 %+)",
+        "srcHash": "d83a2f3d22efa45a877a084d1757a8542e073751",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Smält varsamt över knappt sjudande vatten (under 48 °C) för att undvika att den stelnar eller bränns; en nypa flingsalt eller espresso skärper kakaodjupet och tämjer beskan.",
+        "srcHash": "978c6fd7166101fd52bedf301eaf546196f4bbd2",
+        "status": "draft"
+      }
+    },
+    "maple-syrup": {
+      "name": {
+        "text": "Ren lönnsirap",
+        "srcHash": "69ca3bef13b3cd9d2444acc806a0d1ab6faf403f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Välj Grade A Dark Color / Robust Taste till matlagning, glaze och bourboncocktails så att sotolon och träig karamell står sig mot starka smaker; sänk värmen vid glasering för att undvika bränning.",
+        "srcHash": "de51f8cf6c0c760b80623c7c3bebec0495a3ed6a",
+        "status": "draft"
+      }
+    },
+    "honey": {
+      "name": {
+        "text": "Ängshonung",
+        "srcHash": "57c0b2c904dd726179803dfb56fc71d755e0c972",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ringla rå över ostar, rostade grönsaker eller i varmt (inte kokande) te och cocktails för att bevara flyktiga blommiga aromer från 2-fenyletanol; kombinera med syra för att balansera sötman.",
+        "srcHash": "867d3b8a8f13dad1b8058539d883c25851d43e30",
+        "status": "draft"
+      }
+    },
+    "caramel": {
+      "name": {
+        "text": "Bärnstensfärgad karamell",
+        "srcHash": "565cbfcbabb5a1c9be56b86c5c2390a8b1c44015",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Koka sockret till djup bärnstensfärg (170–178 °C) för komplex bittersöt balans i stället för kväljande sötma. För mjölkfri/vegansk karamell, avbryt kokningen med hett vatten, kokosgrädde eller en nypa salt; avslutning med smör eller vispgrädde ger klassisk mejerikaramell (innehåller mjölk och är inte vegansk).",
+        "srcHash": "3c625440bab7c92cda330541db003ecf60529a35",
+        "status": "draft"
+      }
+    },
+    "molasses": {
+      "name": {
+        "text": "Mörk melass",
+        "srcHash": "775cf87b262183a76f16842129c95d23ea20f6bc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd osvavlad mörk melass till pepparkakor, barbecueglaze och bakade bönor; spara intensiv blackstrap-melass till små doser för matigt djup (1–2 tsk) för att undvika överdriven beska.",
+        "srcHash": "b72289c73720120119cc0bfb56783af6fa2c74d4",
+        "status": "draft"
+      }
+    },
+    "roasted-coffee": {
+      "name": {
+        "text": "Rostat kaffe",
+        "srcHash": "fb99669160962eb9229d1bbb6ba9ed350aa31d96",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Mal hela bönor precis före bryggning eller infusion för att fånga den flyktiga 2-furfuryltiolen; tillsätt en skvätt stark espresso i chokladsmet eller kryddrubb till nötkött för rostat djup utan tydlig kaffesmak.",
+        "srcHash": "574270078d454ecd295657975ead92579df903d8",
+        "status": "draft"
+      }
+    },
+    "black-tea": {
+      "name": {
+        "text": "Svart te",
+        "srcHash": "70bf1454dc17a41da1e8a1e41a5feb8aed780580",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt dra i 92–98 °C i 3–4 minuter för att extrahera blommig linalool/geraniol och balanserade tanniner; låt dra direkt i varm mjölk, grädde eller högprocentig sprit (15–30 min) till krämer och cocktails.",
+        "srcHash": "c93029c065201cf866277be91f3becb91ec7e120",
+        "status": "draft"
+      }
+    },
+    "green-tea": {
+      "name": {
+        "text": "Japanskt grönt te (sencha)",
+        "srcHash": "5f863cc8aff1ee431c8264ee83b13601229f4c64",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt sencha dra varsamt i 70–80 °C i 1–2 minuter (kokande vatten bränner katekinerna till skarp beska); använd kallbryggda blad i buljonger, dashi eller lätta sirap för att bevara den gräsiga, marina friskheten.",
+        "srcHash": "fdca6f5a9930aa495e208f9e73e3781a3c6b8f09",
+        "status": "draft"
+      }
+    },
+    "bourbon": {
+      "name": {
+        "text": "Fatlagrad bourbon",
+        "srcHash": "dfc1b4cb27801c3d06eabc3ad90334d2b0e1d186",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt utanför värmen eller flambera kort för att bränna bort rå etanol men behålla ekextraherad vanillin, whiskylakton och kolad rök; i cocktails, rör med stor klar is för att kontrollera utspädningen. Obs: upplevd ”sötma” är till stor del retronasal arom (vanillin, laktoner, estrar); smakbart socker är lågt (inget tillsatt socker i ren sprit).",
+        "srcHash": "05a376aff2f3689ef1ace4733d83c1f650de68d0",
+        "status": "draft"
+      }
+    },
+    "sake": {
+      "name": {
+        "text": "Junmai ginjo-sake",
+        "srcHash": "c9dd1f681c0847800185c760e1da5c31d82c5607",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera junmai ginjo lätt kyld (10–12 °C) för att framhäva de känsliga isoamylacetatestrarna; använd vardaglig junmai-sake i marinader, glaze och buljonger för att möra och lyfta umami.",
+        "srcHash": "1c906866e8ced16ac7627a2307ab438072b8e578",
+        "status": "draft"
+      }
+    },
+    "extra-virgin-olive-oil": {
+      "name": {
+        "text": "Extra jungfruolivolja",
+        "srcHash": "22b1e1c1df41f06d48bb2458bc254829faf921d5",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Ringla kraftig, nyskördad extra jungfruolivolja rå som avslutande olja för att bevara gräsig cis-3-hexenol och pepprig oleokantal; fräs varsamt under 180 °C till soffritto och vitlöksinfusioner.",
+        "srcHash": "6494993e8a2e604f2615a0877b62bd5dcd17a73c",
+        "status": "draft"
+      }
+    },
+    "toasted-sesame-oil": {
+      "name": {
+        "text": "Rostad sesamolja",
+        "srcHash": "b80721134c70b38b40a2588c1f100fbb2c8f3abb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Behandla som en kraftfull avslutande smaksättare (1/2–1 tsk per rätt utanför värmen), inte som stekolja för hög värme – dess rostade pyraziner och guajakol bränns och blir snabbt beska.",
+        "srcHash": "87efc9b79d39c0d592765d5c0b3f986972820702",
+        "status": "draft"
+      }
+    },
+    "ghee": {
+      "name": {
+        "text": "Ghee (klarnat smör)",
+        "srcHash": "46ed9358b455b97899b039ca8ba26dc387b9ee86",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Idealisk för bryning på hög värme och kryddfräsning (rökpunkt ~250 °C) eftersom mjölkproteiner och vatten har avlägsnats; ringla en varm sked över dal eller ris som avslutning.",
+        "srcHash": "570651779f156d2cbfc8072ade7317877b546e19",
+        "status": "draft"
+      }
+    },
+    "sauvignon-blanc": {
+      "name": {
+        "text": "Sauvignon Blanc",
+        "srcHash": "2b756424e174a27c74b6b9a6d155acf3fd6cb8a6",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 7–9 °C i ett tulpanformat vitvinsglas; i matlagning, använd till snabb deglasering av skaldjur och reduktioner med örtsmör utan långvarig kokning. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "997e06eb989b50f9fc864f9d1b079ae2133e1cff",
+        "status": "draft"
+      }
+    },
+    "pinot-noir": {
+      "name": {
+        "text": "Pinot Noir",
+        "srcHash": "e2b9cffe7da9aed200dcac31adc91b27aa62834c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera lätt kyld vid 14-16 °C i ett vidbukigt bourgogneglas; utmärkt i milda pannreduktioner med svamp, anka eller schalottenlök. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "34eb2fbca3272f0ee1fbeec16a566651a00fcac5",
+        "status": "draft"
+      }
+    },
+    "cabernet-sauvignon": {
+      "name": {
+        "text": "Cabernet Sauvignon",
+        "srcHash": "3776cd4e69914cc3189abcddb8396ae25b16133c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 16–18 °C efter 30-60 min dekantering; kombinera med protein- och fettrikt stekt nötkött eller hårda lagrade ostar för att mjuka upp den fasta strävheten. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "675d93fe30527c405d6520d75cce2f00a091b5b9",
+        "status": "draft"
+      }
+    },
+    "oaked-chardonnay": {
+      "name": {
+        "text": "Ekfatslagrad Chardonnay",
+        "srcHash": "e8bbff590dd0bdbfafcad7af283668de9937c02b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera sval (inte iskall) vid 10–12 °C i ett brett vitvinsglas så att ek- och diacetylaromerna öppnar sig; idealisk till såser med brynt smör och ugnsstekt fågel. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "f3cae8b4fb7e17c6a57ba8f1fdcaacc141575ab0",
+        "status": "draft"
+      }
+    },
+    "dry-riesling": {
+      "name": {
+        "text": "Torr Riesling",
+        "srcHash": "2dccf3e1e1b56f605a3d652bacc594f29e03b2fa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 7–9 °C; dess höga syra och aromatiska frukt skär igenom fet fläsk, anka och milt kryddade ingefärsrätter (till eldig kapsaicinhetta, välj halvtorr Riesling med restsocker som dämpar brännan). Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "e8278594ec0e1e2f3e23aad87ccfc677ee510056",
+        "status": "draft"
+      }
+    },
+    "syrah": {
+      "name": {
+        "text": "Syrah / Shiraz",
+        "srcHash": "161d1f84fbfb23c6da050f8f831df5a1fb2c2851",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 16-18 °C; matchar pepparkrustat kött, svedd lammstek och rökiga grytor genom gemensam rotundon och fenolisk rök. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "5520be53f48dff79245421bc4c28f2162cda78bb",
+        "status": "draft"
+      }
+    },
+    "brut-champagne": {
+      "name": {
+        "text": "Brut champagne / mousserande vin",
+        "srcHash": "f38a14ab6d016cce0587a2c8c81543c24a0010c8",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera väl kyld vid 6–8 °C i ett tulpanglas (inte en smal flute) för att frigöra briocheartade aromer; kolsyra och syra skrubbar rent efter salt, friterad och salt mat. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "ef0db6826c7915348ee9d91e986188d0f8353035",
+        "status": "draft"
+      }
+    },
+    "provence-rose": {
+      "name": {
+        "text": "Torr rosé från Provence",
+        "srcHash": "fa038f430b649df9f29cc18cbabb0ef1a5c498aa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 8-10 °C; överbryggar medelhavsrätter med tomat, olivolja, vitlök och grillade skaldjur där röda viner tar över och vita känns tunna. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "76593dcfebabe0038172f665f1c3f1a3ea313cec",
+        "status": "draft"
+      }
+    },
+    "fino-sherry": {
+      "name": {
+        "text": "Torr fino-sherry",
+        "srcHash": "94de8dd1bfa9eb2e2b165dfe883f983b971ff6eb",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kall vid 6–8 °C från en nyöppnad flaska; slå 15-30 mL i krämiga soppor, svampfräsningar eller skaldjurspannor precis före servering. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "ab7ea2ef119eb0e525dd8fdd94a92318a610f4f0",
+        "status": "draft"
+      }
+    },
+    "tawny-port": {
+      "name": {
+        "text": "Tawnyportvin",
+        "srcHash": "4d158f6b76ba412dcc1dee0582f81a14c5db6150",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera lätt sval vid 12-15 °C; passar utan ansträngning till blåmögelost, rostade valnötter, mörka chokladtårtor eller som blank pannglaze till anka. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "d198637c4a1dbac8264cb36bac60ed6fd489d48f",
+        "status": "draft"
+      }
+    },
+    "west-coast-ipa": {
+      "name": {
+        "text": "West Coast IPA",
+        "srcHash": "0690e8b7de51619ea2ba96e133a8c7f1677cf469",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 5–7 °C i ett tulpan- eller IPA-glas; undvik att reducera i matlagning (isohumuloner koncentreras till skarp beska) – servera till kryddstarka, feta eller cheddarrika rätter.",
+        "srcHash": "ee5f1d16c38ed89d63c17a424722ba25fa6a6ce3",
+        "status": "draft"
+      }
+    },
+    "hazy-ipa": {
+      "name": {
+        "text": "Hazy New England IPA",
+        "srcHash": "8a9afa9e667f6dbc80503f45bb2d827667db67bf",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera färsk och kall vid 6-8 °C; dess saftiga tropiska terpener och mjuka havremunkänsla dämpar chilihetta och ekar mangosalsa eller citrusglaserad kyckling.",
+        "srcHash": "1ddbc80a6c750aa47183ed35f81ed3c89b596a91",
+        "status": "draft"
+      }
+    },
+    "czech-pilsner": {
+      "name": {
+        "text": "Tjeckisk pilsner",
+        "srcHash": "2c279c9677cc1aef889a88a81d4f9fb45674acfa",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kall vid 5-7 °C med ett tätt skumlock; mångsidig bas för ölsmet (tillräckligt låg beska för ren fritering) och klassisk matchning till salt friterad fisk och skaldjur eller ugnsstekt fläsk.",
+        "srcHash": "1d4a011d8fcab47c5c17487da1163fee032fb311",
+        "status": "draft"
+      }
+    },
+    "belgian-witbier": {
+      "name": {
+        "text": "Belgisk witbier",
+        "srcHash": "76264cd46b34ba5c29d1fd3d0b93742b1c23d182",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 5-7 °C; ger en aromatisk ångkokningsbuljong för musslor och räkor och passar sömlöst till getostsallader och citrusceviche.",
+        "srcHash": "52f7c1b1cddc9612f3cb517e99ded57363bfc6c3",
+        "status": "draft"
+      }
+    },
+    "dry-irish-stout": {
+      "name": {
+        "text": "Torr irländsk stout",
+        "srcHash": "0cb9826aaa1889e39a6ab291cee5dc793cdf68d7",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 8–10 °C; klassisk torr kontrast till salta ostron och fyllig mörk chokladkaka, och ger djup rostad maltryggrad åt nötköttsgrytor.",
+        "srcHash": "55141ed87f867207c561972ee115438e404b69b0",
+        "status": "draft"
+      }
+    },
+    "belgian-dubbel": {
+      "name": {
+        "text": "Belgisk dubbel",
+        "srcHash": "fd6d6780b85f49ea929273a9cb4c8c4fad110fea",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 10-12 °C i en kalk; enastående bräseringsvätska för carbonnade flamande (gryta på nötkött och lök) och naturlig partner till kitostar eller lagrade ostar.",
+        "srcHash": "b08e32e632be5f057c07e896e2d2d355814f862a",
+        "status": "draft"
+      }
+    },
+    "bavarian-hefeweizen": {
+      "name": {
+        "text": "Bayersk hefeweizen (veteöl)",
+        "srcHash": "4664f8ae34021657d1d279f1f956be5b918c1514",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 6-8 °C i ett högt weizenglas och virvla varsamt upp jästfällningen; passar till frukostkorv, mild getost och desserter med banan och karamell.",
+        "srcHash": "a8c4ae8ebc81b43d8cb711fb0cb3f16b75263fb0",
+        "status": "draft"
+      }
+    },
+    "lambic-gueuze": {
+      "name": {
+        "text": "Lambic / gueuze",
+        "srcHash": "7989a2255712c4040f6cf4657c8fc975186035fc",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 8-10 °C i tumlare eller tulpanglas; fungerar som torr mousserande cider eller champagne vid bordet och skär igenom trippelkrämiga ostar, fläskrillettes och musslor.",
+        "srcHash": "f5b7c6735df7c7bb06906b4fe710912d28e9f5be",
+        "status": "draft"
+      }
+    },
+    "london-dry-gin": {
+      "name": {
+        "text": "London Dry Gin",
+        "srcHash": "2e18fc282c09b8ab2c696fb6354ed95ebff53108",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Håll kall för krispiga martinis och gin & tonic; i matlagning, slå i gravlaxsaltningar, tomat- och gräddsåser eller bärkompotter utanför värmen för att bevara flyktiga terpener.",
+        "srcHash": "77c1dca2505dc362289ee0a137685799df7ef334",
+        "status": "draft"
+      }
+    },
+    "espadin-mezcal": {
+      "name": {
+        "text": "Mezcal espadín",
+        "srcHash": "2ce2df2e925ac69b8f4ec8f1478d1a191b235cb0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Smutta ren i rumstemperatur med apelsin och sal de gusano, eller använd 15-30 mL som rökig delad bas i citruscocktails och glaze till förkolnad ananas. Obs: upplevd ”sötma” är till stor del retronasal arom (estrar från kokt agave, furanoner, terpener); smakbart socker är lågt (inget tillsatt socker i ren sprit).",
+        "srcHash": "83ee5d153f7043b71e0a2248bba0f2d68c6dee38",
+        "status": "draft"
+      }
+    },
+    "red-bitter-aperitivo": {
+      "name": {
+        "text": "Röd bitteraperitif (Campari-stil)",
+        "srcHash": "a7c08de1a607be91eb5f40fabb05abb09943071a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dosera 15-30 mL i Negronis, spritzar eller beska citrussorbeter; sötman förstärker upplevd citrus medan beskan stimulerar aptiten och skär igenom fet antipasti.",
+        "srcHash": "a820d156741c4f3a1fc379ff9155b1d745f7ca91",
+        "status": "draft"
+      }
+    },
+    "sweet-vermouth": {
+      "name": {
+        "text": "Söt röd vermouth (rosso)",
+        "srcHash": "910a0c13b4c6af16a0e4a91f970554cf8dfafef1",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Förvara i kylen efter öppning och använd inom 4-6 veckor; bär upp Manhattans och Negronis och berikar bräserad högrev eller körsbärspannsåser. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "f359f9f0bcfb5344d508e250c04f7995d5486a3a",
+        "status": "draft"
+      }
+    },
+    "dry-vermouth": {
+      "name": {
+        "text": "Torr vermouth",
+        "srcHash": "dc08f59b4e3e5fa61409ab512e8b06721fbabe19",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Förvara i kylen efter öppning; en oumbärlig deglaseringsvätska i köket för kyckling, schalottenlök och skaldjur eftersom dess botaniska ämnen klarar varsam sjudning bättre än känsliga bordsviner. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "d31f3216350eb3f6da7a8153c6c403f649c50885",
+        "status": "draft"
+      }
+    },
+    "peated-islay-scotch": {
+      "name": {
+        "text": "Rökig Islay-whisky",
+        "srcHash": "0d5dd3943c09df9fccefcd83a4f3dc7d775a356d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd som spray/sköljning (2-5 mL) i cocktails som Penicillin, eller smutta ren med en droppe vatten för att frigöra fenolerna; passar dramatiskt till mörk choklad, blåmögelost och rökt lax. Obs: upplevd ”sötma” är till stor del retronasal arom (vanillin, laktoner, estrar); smakbart socker är lågt (inget tillsatt socker i ren sprit).",
+        "srcHash": "bb69f17ca0f458f783423675641dfe7864f5aa04",
+        "status": "draft"
+      }
+    },
+    "aged-dark-rum": {
+      "name": {
+        "text": "Lagrad mörk rom",
+        "srcHash": "dfe282bb0dfa56f823026868c3f45b6ddd05992c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillsätt i bananas Foster, ananasglaze eller kryddiga kakor utanför värmen (eller flambera kort); i cocktails passar den sömlöst till lime, ingefära och aromatisk bitter. Obs: osötade lagrade romer är torra (0 g/L socker, med upplevd sötma från ekens vanillin, laktoner och estrar), medan många kommersiella mörka romer har upp till 20 g/L tillsatt dosage (halvtorra).",
+        "srcHash": "38d00ec282aea743437e0431e174d8b3c560a50c",
+        "status": "draft"
+      }
+    },
+    "ceremonial-matcha": {
+      "name": {
+        "text": "Ceremoniell matcha",
+        "srcHash": "006e364a03d601388faccea8022a7639ef87978f",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sikta 2 g per 60-70 mL vatten på 70-75 °C (aldrig kokande, det bränner katekinerna till skarp beska) och vispa kraftigt; vänd ner i vit choklad, vaniljkräm med yuzu eller sesamfinancier.",
+        "srcHash": "a00bf494c99524e3abeaa9bce7689af8d586b392",
+        "status": "draft"
+      }
+    },
+    "cold-brew-coffee": {
+      "name": {
+        "text": "Cold brew-kaffe",
+        "srcHash": "a0b54d12bd9df3d14dbfb04c1eab3cb7e8b59c97",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Späd 1:1 med vatten, mjölk eller tonic över is; idealiskt syrasnålt kaffekoncentrat till espresso martinis, tiramisudränkning och chokladganache utan att mejeriprodukter skär sig.",
+        "srcHash": "c873c8bf2941677c2471a16a99f1db07bf637812",
+        "status": "draft"
+      }
+    },
+    "earl-grey-tea": {
+      "name": {
+        "text": "Earl Grey (bergamott-te)",
+        "srcHash": "acb0f8774b4bf67a18b257d476db884f96703f53",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt dra 3-4 min i 90-95 °C (för lång dragning gör tanninerna sträva); låt dra direkt i varm grädde till krämer, mördegskakor eller gin sours.",
+        "srcHash": "40671e3a67f0ed50a1c0e762382a70ec1a7dffd2",
+        "status": "draft"
+      }
+    },
+    "ginger-citrus-kombucha": {
+      "name": {
+        "text": "Kombucha med ingefära & citrus",
+        "srcHash": "3564c73daf73d7f0252250a0894f76a9e7389b85",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 4-6 °C som syrarik alkoholfri matchning till dumplings, friterad kyckling eller fett fläsk; kan även ersätta mild vinäger i friska dressingar. Kostnotering: opastöriserad kombucha innehåller spår av alkohol från fermenteringen (~0,4 % ABV) och är inte strikt 0,0 % ABV.",
+        "srcHash": "a0c2d8919a237e19e67cac0826879fc621d7fd89",
+        "status": "draft"
+      }
+    },
+    "quinine-tonic-water": {
+      "name": {
+        "text": "Tonic med kinin",
+        "srcHash": "42b4de80d7ef16374d2e1306c9f5610223aacc5a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Häll kall över stor klar is precis före servering för att behålla den skarpa kolsyran; lyfter London Dry Gin, cold brew-kaffe och torr vermouth lika väl.",
+        "srcHash": "25b7689426d74acce58e312a7d1cc91bca7a2365",
+        "status": "draft"
+      }
+    },
+    "verjus": {
+      "name": {
+        "text": "Verjus (omogen druvjuice)",
+        "srcHash": "b2a640d6d8e28efd2425276f4d93bd1011059cc3",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd 1:1 i stället för vinäger eller vitt vin i vinägretter, deglaseringar och alkoholfria spritzar när du vill ha klar syra som inte krockar med fina bordsviner.",
+        "srcHash": "a22c1d11522db263de611c1555d36b4c0372ecdf",
+        "status": "draft"
+      }
+    },
+    "yuzu": {
+      "name": {
+        "text": "Yuzu",
+        "srcHash": "a38936f59da5c8f83879e44232530352a7e62e3a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd skal och saft enbart som avslutande accent (5-15 mL) i ponzu, crudo, gin sours eller desserter med vit choklad – värme förstör snabbt dess känsliga blommiga toppnoter.",
+        "srcHash": "c4f6e74f6c85f81d1493794f74e6304deb14ea50",
+        "status": "draft"
+      }
+    },
+    "smoked-paprika": {
+      "name": {
+        "text": "Rökt paprikapulver (pimentón)",
+        "srcHash": "be9b6d930ff50c08b79dd83de72f0109dad35421",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Fräs 1-2 tsk i varm olivolja utanför värmen i 15-30 sekunder – hög värme bränner det naturliga sockret till frän beska inom några sekunder.",
+        "srcHash": "abc77559bc101f8a2feeb349051b5919423ddfcb",
+        "status": "draft"
+      }
+    },
+    "tamarind": {
+      "name": {
+        "text": "Tamarind",
+        "srcHash": "2af04b89167448ef3a985a89fe918711789d5789",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt fruktköttet från blocket dra i hett vatten och sila, eller vispa ner 1-2 msk pasta i såser mitt under sjudningen; dess icke-flyktiga vinsyra förblir skarp genom lång tillagning.",
+        "srcHash": "8fec0445c9c3a1c3b1442337181c375a5f802f4f",
+        "status": "draft"
+      }
+    },
+    "sumac": {
+      "name": {
+        "text": "Sumak",
+        "srcHash": "fca072eee500b5decf7bf6afd937ac84807fcbda",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Pudra generöst som torr avslutande syra över rostade grönsaker, grillat lamm, lök eller yoghurtdippar – ger livfull citronfriskhet utan att tillföra vätska.",
+        "srcHash": "a4b48416b16a91e6d8a797556e11f4aeecc333c4",
+        "status": "draft"
+      }
+    },
+    "aromatic-bitters": {
+      "name": {
+        "text": "Aromatisk bitter (Angostura-typ)",
+        "srcHash": "c2b2a15802b4aec62cbf70075fbbbfa52039e559",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dosera strikt i stänk (2-4 stänk, ~1-2 mL) för att binda samman sprit, socker och citrus i Old Fashioneds, sours, vispad grädde eller kryddiga fruktkompotter.",
+        "srcHash": "8d2046b6b41a0779b41b8d5b5e734ddaef898a18",
+        "status": "draft"
+      }
+    },
+    "elderflower": {
+      "name": {
+        "text": "Fläder",
+        "srcHash": "a09a718de37dfa0326d40a0e387b8c59b981d9ef",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Låt färska blommor dra kallt i sockerlag, sprit eller champagne i 24-48 h (undvik kokning, som gör de känsliga blomtonerna gräsiga); kombinera med gin, gurka, grapefrukt och krusbär.",
+        "srcHash": "68dd9b271e80f0890acfcaa3333868d4cb0bf960",
+        "status": "draft"
+      }
+    },
+    "rye-whiskey": {
+      "name": {
+        "text": "Rågwhiskey",
+        "srcHash": "c1875ac3fd9d5cc22b8665f56cc6e6a495ab671e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera ren vid 18–20 °C eller rörd 2:1 med söt vermouth i en Manhattan eller Sazerac; högprocentig bottled-in-bond-rågwhiskey på 100 proof behåller sin kryddiga struktur vid utspädning.",
+        "srcHash": "a106b8a1bbeb4a8bc0abd040af00ce6bfcbb8db3",
+        "status": "draft"
+      }
+    },
+    "tequila-blanco": {
+      "name": {
+        "text": "Tequila blanco (100 % agave)",
+        "srcHash": "f736663f281e890a5ba2f7e01cad545935d6453e",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera ren vid 16–18 °C i en copita eller skakad kall med färsk lime och triple sec/agave; undvik tunga mörka modifierare som begraver de känsliga rostade agavearomerna.",
+        "srcHash": "24b7ca8ee9a77efe5c5d76858e61d6809aed7eb5",
+        "status": "draft"
+      }
+    },
+    "cognac": {
+      "name": {
+        "text": "Cognac (VSOP / XO)",
+        "srcHash": "d8ec412e7a2e8b1696bac22be19e8f1ff5a7fa6c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera ren vid 18–20 °C i ett tulpanglas (hoppa över överdimensionerade uppvärmda kupor som blåser upp etanolbrännan); använd VSOP till cocktails som Sidecar eller till flamberade pannsåser.",
+        "srcHash": "107c10ad0147a002622b6ce772e6c8ede727c802",
+        "status": "draft"
+      }
+    },
+    "white-rum": {
+      "name": {
+        "text": "Vit rom (silver / blanco)",
+        "srcHash": "754501f7753a662ea63d87234b1292ec9e23d660",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skaka hårt med färsk lime och socker (2:0,75:0,75) för en knivskarp Daiquiri; passar utan ansträngning till mynta, kokos, ananas och blommiga modifierare.",
+        "srcHash": "9fd61e01f3488caa48ab430d67e890fbb0c98613",
+        "status": "draft"
+      }
+    },
+    "amaro-averna": {
+      "name": {
+        "text": "Amaro (sicilianskt, Averna-stil)",
+        "srcHash": "26c9530a93b8b63355e1fb516a31aafb71da9dcd",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld över en stor isbit med en pressad apelsinzest vid 6–10 °C, eller rör 1 oz med 2 oz rågwhiskey och bitter till en Black Manhattan.",
+        "srcHash": "2a32529db8a1a84e45036bf2c7d3b2d8f119a3d6",
+        "status": "draft"
+      }
+    },
+    "triple-sec": {
+      "name": {
+        "text": "Triple sec / apelsinlikör",
+        "srcHash": "cb075a075cc3bdb70418b1f643abae5ff4657136",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dosera 0,5–0,75 oz i skakade citrussours (Margarita, Sidecar, Corpse Reviver #2) för att ge både sötma och intensiv apelsinoljearom; utmärkt även i crêpes och ganache.",
+        "srcHash": "84ed961f61c2b9d4c1aef1200bb115813d1f9b01",
+        "status": "draft"
+      }
+    },
+    "aperol": {
+      "name": {
+        "text": "Aperol (lätt bitter aperitivo)",
+        "srcHash": "c5abecbb6117b33be3de35148d63bb8ce29801c0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Bygg 3:2:1 (mousserande vin : Aperol : soda) över rikligt med is vid 4–6 °C med en färsk apelsinskiva, eller skaka 0,75 oz i lika delar med bourbon, amaro och citron till en Paper Plane.",
+        "srcHash": "29de3d522e40bdebf258b719ec79067e24e99b77",
+        "status": "draft"
+      }
+    },
+    "orgeat": {
+      "name": {
+        "text": "Orgeat (mandelsirap)",
+        "srcHash": "3db65ec3b1e99d84b11963cba63ec9c34f77da9a",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skaka 0,5–0,75 oz med lime och rom, cognac eller gin för att bygga sammetslent skum och marsipan- och blomfyllighet; skaka flaskan före servering eftersom naturliga mandeloljor separerar.",
+        "srcHash": "28e9b37b15a8056da93a7cff0f579c4f6e1024b0",
+        "status": "draft"
+      }
+    },
+    "maraschino-liqueur": {
+      "name": {
+        "text": "Maraschinolikör",
+        "srcHash": "d6428f1e66bf539ddb0bdcb46f2ef5507132f934",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dosera sparsamt (0,25–0,5 oz) som modifierare – för mycket dominerar citrussours med funky körsbärskärnsötma; glänser med gin, rågwhiskey, lime, grapefrukt och Chartreuse.",
+        "srcHash": "924836da1b8d0427dfb02f3d8e1f0dcd6bdf4e49",
+        "status": "draft"
+      }
+    },
+    "nebbiolo-barolo": {
+      "name": {
+        "text": "Nebbiolo (Barolo)",
+        "srcHash": "ce129c063e882ec563a4bf1d507e4a4be2f5272d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Dekantera ung Barolo 1–2 timmar och servera vid 16–18 °C i ett vidbukigt bourgogne-/nebbiologlas; kombinera alltid med fylligt fett, kollagen eller lagrad ost för att dämpa den kraftiga strävheten. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "d06004e0934020195bf2134829b438d36a69f93f",
+        "status": "draft"
+      }
+    },
+    "sangiovese-chianti": {
+      "name": {
+        "text": "Sangiovese (Chianti Classico)",
+        "srcHash": "ef79b3ee2c063a1d15c9d19a90181bbb02c8aa3d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera vid 16–18 °C; dess höga naturliga syra speglar mogna tomatsåser utan att bli metallisk eller slapp, vilket gör det till ett av de mest mångsidiga matvinerna på glas på en vinlista. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "9fe3035681b79afd93b2e0ca9c71d0b154763781",
+        "status": "draft"
+      }
+    },
+    "chablis": {
+      "name": {
+        "text": "Chablis (Chardonnay utan ek)",
+        "srcHash": "5faf3415f818552854e9433267c226303dd71148",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera friskt kyld vid 8–10 °C; dess ekfria, syrarika, salta krispighet skär rent igenom råa ostron, beurre blanc och getost där ekfatslagrad Chardonnay skulle krocka. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "14f8bfb628f1b43dbdfbc24bc9125c9604d2e4a2",
+        "status": "draft"
+      }
+    },
+    "albarino": {
+      "name": {
+        "text": "Albariño",
+        "srcHash": "a2114e02c89d0abd7916b212e0b976e3d7751b81",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 8–10 °C; dess lätt skaliga, salta finish hanterar både känsliga råa skaldjur och vitlöks- och örtiga skaldjursrätter med lätthet. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "448f34d62ae240dd41731d8876679eb7e0c0a26d",
+        "status": "draft"
+      }
+    },
+    "gamay-beaujolais": {
+      "name": {
+        "text": "Gamay (Cru Beaujolais)",
+        "srcHash": "0fd2afaf57961e899ec933e3ee432a41e60816d0",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera lätt kyld vid 12–14 °C; låg strävhet och livlig rödbärssyra låter det gå rent över till fisk (lax, tonfisk) och kryddad fågel där tunga röda viner krockar. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "303b5271719960f51f680a7b09315e6a5a0671b4",
+        "status": "draft"
+      }
+    },
+    "sauternes": {
+      "name": {
+        "text": "Sauternes",
+        "srcHash": "5fa0e39cba6f75540281f91c866aec05eeb6c086",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Servera kyld vid 8–10 °C i små portioner på 2–3 oz; kombinera med salt blåmögelost (Roquefort) för klassisk söt-salt kontrast, eller med desserter som är mindre söta än vinet självt. Kostnotering: kontrollera producentens klarning – traditionella viner kan klaras med äggvita, kasein (mjölk), gelatin eller husbloss; välj oklarade eller certifierat veganskt klarade buteljeringar för vegansk/vegetarisk servering.",
+        "srcHash": "aace9ef68b1e5eae22ba426b1d06b6d8ed911448",
+        "status": "draft"
+      }
+    },
+    "whole-egg": {
+      "name": {
+        "text": "Helt ägg",
+        "srcHash": "ce3b8483df51557ad0c78a9c433ee6d546204204",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Tillaga varsamt (63–70 °C för silkeslena krämer och mjukpocherade gulor); överkokning över 85 °C ger svavliga bismaker och gummiaktiga vitor. Temperera gulorna långsamt när du tillsätter het vätska eller syra.",
+        "srcHash": "b704b11e5c2cae8798fc1ac977e59da5ebe5d10f",
+        "status": "draft"
+      }
+    },
+    "creme-fraiche": {
+      "name": {
+        "text": "Crème fraiche",
+        "srcHash": "6db5ed671e29d32d822d9bef18567df6cc2f7ee9",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Vispa ner i varma pannsåser, veloutéer eller bräserade rätter – till skillnad från gräddfil eller mjölk motstår dess höga fetthalt att skära sig vid sjudning; klicka även kall över rökt lax, rostade rödbetor eller stenfruktstårtor.",
+        "srcHash": "700ccedb6733d4e96c1922ab3cd22bce83892565",
+        "status": "draft"
+      }
+    },
+    "greek-yogurt": {
+      "name": {
+        "text": "Grekisk yoghurt",
+        "srcHash": "15432297754706ff7239f38c94d5725a96012876",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd kall till tzatziki, raita och tallriksdekor, eller som mild mjölksyramarinad som mörar med vitlök, spiskummin och citron; vänd ner i heta såser bara utanför värmen för att undvika att proteinet skär sig.",
+        "srcHash": "dcf6e3b1772e06ecde27c9a3d252961b1a53e78d",
+        "status": "draft"
+      }
+    },
+    "duck-breast": {
+      "name": {
+        "text": "Ankbröst",
+        "srcHash": "e105f7780d8b9d4eac12fb494fc797fbfd65f8ed",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Skåra skinnet rent utan att skära i köttet, starta med skinnsidan ner i en kall panna på medellåg värme för att smälta fram krispigt fett, ta sedan ut vid 54–56 °C (medium rare) och låt vila 8 minuter.",
+        "srcHash": "540d79e32f29feede57d2a63a2e961db253a922d",
+        "status": "draft"
+      }
+    },
+    "sea-scallop": {
+      "name": {
+        "text": "Pilgrimsmussla",
+        "srcHash": "c0b0cea64856bfce0fbb5f18aaa671a6a597abf4",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd torrpackade (kemikaliefria) pilgrimsmusslor, torka helt torra, bryn 90 sekunder per sida i rykande het neutral olja + ös med brynt smör, och ta ut vid 48–50 °C med genomskinlig mitt.",
+        "srcHash": "69697a8ed22d1fc153f5f97dadeb7ea82f3a6da8",
+        "status": "draft"
+      }
+    },
+    "white-fish": {
+      "name": {
+        "text": "Vit fisk (torsk / hälleflundra)",
+        "srcHash": "fba8d38179fca35b365bb2c79a8cedf3711e6032",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Lägg i saltlake 15 minuter i 3 % saltlösning för saftiga flagor, ugnsstek sedan i panna eller pochera varsamt till 52–54 °C innertemperatur; undvik kraftig rök, aggressiv strävhet eller dominerande kryddor som suddar ut den delikata sötman.",
+        "srcHash": "051658a9b223adeb0c075bef00ce0583ad8ead24",
+        "status": "draft"
+      }
+    },
+    "firm-tofu": {
+      "name": {
+        "text": "Fast tofu",
+        "srcHash": "d7d917cfc82d29d0be96ba1005991a728ce210ed",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Pressa 15–20 minuter eller förväll kort i saltat vatten för att pressa ut överflödig fukt och fasta upp texturen före stekning eller marinering; tar utan ansträngning upp ingefära, soja, miso, chili och sesamolja.",
+        "srcHash": "1966975e3d8afbd96f008b19a756e607c8f804c4",
+        "status": "draft"
+      }
+    },
+    "mirin": {
+      "name": {
+        "text": "Hon-mirin (sött risvin)",
+        "srcHash": "0bdb7e824780fb3dbf07c8323a69769ec260007b",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Sjud kort för att koka bort den råa alkoholen (nikiri) till kalla dressingar eller sushisåser, eller reducera 1:1 med sojasås till blank glaze för yakitori och lax.",
+        "srcHash": "1067d1e054e3c5ec03537a2e2b214a53f527361f",
+        "status": "draft"
+      }
+    },
+    "rice-vinegar": {
+      "name": {
+        "text": "Risvinäger",
+        "srcHash": "517f9b7a0808b1afe2f5c974860cd10ee5c44545",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Använd osmaksatt risvinäger för full kontroll över salt och socker; slå i buljonger, coleslaw och dippsåser precis före servering för att väcka umami utan att överrösta känslig fisk eller örter.",
+        "srcHash": "2525fb374043597869825fd753b6b454f6e78e47",
+        "status": "draft"
+      }
+    },
+    "dijon-mustard": {
+      "name": {
+        "text": "Dijonsenap",
+        "srcHash": "5fe66275f8ac6128fecfd50a79b40e19bf04960d",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Vispa 1 tsk per 3 msk olja i vinägretter för stenhård emulgering; rör ner i grädde eller skysås utanför värmen så att höga temperaturer inte driver bort den flyktiga skärpan i näsan.",
+        "srcHash": "7d15802a17788f45ac9a8222e0b644bcf7505d94",
+        "status": "draft"
+      }
+    },
+    "gochujang": {
+      "name": {
+        "text": "Gochujang",
+        "srcHash": "f3acd2a1569dfe605309ba471700d8c62c70cf6c",
+        "status": "draft"
+      },
+      "dosageGuidance": {
+        "text": "Vispa med risvinäger, rostad sesamolja och mirin/honung för att lösa upp den tjocka pastan till glaze eller dippsåser; håll koll på värmen vid stekning eftersom det höga maltosinnehållet karamelliseras och bränns snabbt.",
+        "srcHash": "045a9a1a063c0c288772a0e31f046952144cf4f9",
+        "status": "draft"
+      }
+    }
+  },
+  "compounds": {
+    "vanillin": {
+      "name": {
+        "text": "Vanillin",
+        "srcHash": "6a323d7f7d8eed2ec564083169b5fc0e3b57f1e5",
+        "status": "draft"
+      }
+    },
+    "d-limonene": {
+      "name": {
+        "text": "D-limonen",
+        "srcHash": "eb3365d5bf3e9065ee6f5d51a21194edabd9f3e3",
+        "status": "draft"
+      }
+    },
+    "linalool": {
+      "name": {
+        "text": "Linalool",
+        "srcHash": "f1347ba4c0c953e178f3650c114a79b114661511",
+        "status": "draft"
+      }
+    },
+    "eugenol": {
+      "name": {
+        "text": "Eugenol",
+        "srcHash": "d80726a5ae044dd03aeb938c21e994ad6d4b4be2",
+        "status": "draft"
+      }
+    },
+    "cinnamaldehyde": {
+      "name": {
+        "text": "Kanelaldehyd",
+        "srcHash": "241d7f8e48854a6dc27572eca36f76ada0380be5",
+        "status": "draft"
+      }
+    },
+    "2-acetyl-1-pyrroline": {
+      "name": {
+        "text": "2-acetyl-1-pyrrolin",
+        "srcHash": "86f06617e971ef23ace2c5728d095457af2d0dbe",
+        "status": "draft"
+      }
+    },
+    "sotolon": {
+      "name": {
+        "text": "Sotolon",
+        "srcHash": "e07ba57127f333a71033a249196f855fbd545f6c",
+        "status": "draft"
+      }
+    },
+    "furaneol": {
+      "name": {
+        "text": "Furaneol",
+        "srcHash": "2def821e42f2bd52abc9a6bfaaa9b5111dfdc465",
+        "status": "draft"
+      }
+    },
+    "beta-ionone": {
+      "name": {
+        "text": "beta-jonon",
+        "srcHash": "ad79ec7fc105b4afc32386b81a0b6e9ebdd5c7fc",
+        "status": "draft"
+      }
+    },
+    "alpha-pinene": {
+      "name": {
+        "text": "alfa-pinen",
+        "srcHash": "4f7dbc88a09898a7472e1c2873aea98876aad6da",
+        "status": "draft"
+      }
+    },
+    "geosmin": {
+      "name": {
+        "text": "Geosmin",
+        "srcHash": "57d5587a28b7764e0415c2f7fb34f33fcb86e188",
+        "status": "draft"
+      }
+    },
+    "allicin": {
+      "name": {
+        "text": "Allicin",
+        "srcHash": "df1515a29b22c0e1cba4584b5b361d11bcc0aa13",
+        "status": "draft"
+      }
+    },
+    "diallyl-disulfide": {
+      "name": {
+        "text": "Diallyldisulfid",
+        "srcHash": "b091fbf2132884c6a500f7213d495547a8022c83",
+        "status": "draft"
+      }
+    },
+    "capsaicin": {
+      "name": {
+        "text": "Kapsaicin",
+        "srcHash": "44a31f9b7a2915505b495e7f80c4dc233fb0aa09",
+        "status": "draft"
+      }
+    },
+    "piperine": {
+      "name": {
+        "text": "Piperin",
+        "srcHash": "b0671460844e2fcef065a8755d2ca8b353f47151",
+        "status": "draft"
+      }
+    },
+    "benzaldehyde": {
+      "name": {
+        "text": "Bensaldehyd",
+        "srcHash": "e7d1118e0291a8b21495912a07851979b9e33924",
+        "status": "draft"
+      }
+    },
+    "isoamyl-acetate": {
+      "name": {
+        "text": "Isoamylacetat",
+        "srcHash": "362f807de4ec3309bbfb9db7ecbd0dcaacf78289",
+        "status": "draft"
+      }
+    },
+    "hexanal": {
+      "name": {
+        "text": "Hexanal",
+        "srcHash": "6b51a6641017ce4ef85a79fcb35518ed5f4ed742",
+        "status": "draft"
+      }
+    },
+    "cis-3-hexenol": {
+      "name": {
+        "text": "cis-3-hexen-1-ol",
+        "srcHash": "53a7511547f0f43285ca21b3b3cae3f735c5ea66",
+        "status": "draft"
+      }
+    },
+    "1-octen-3-ol": {
+      "name": {
+        "text": "1-okten-3-ol",
+        "srcHash": "c6f5dabb7b0b3b0408975f7cb6b8cb0be26ef2fa",
+        "status": "draft"
+      }
+    },
+    "guaiacol": {
+      "name": {
+        "text": "Guajakol",
+        "srcHash": "6792e8b84cce0d411f558eb352a6b9d622fb49f5",
+        "status": "draft"
+      }
+    },
+    "4-ethylguaiacol": {
+      "name": {
+        "text": "4-etylguajakol",
+        "srcHash": "c7025ff1dc6e122932bb77ae283db3290ccb14e4",
+        "status": "draft"
+      }
+    },
+    "methional": {
+      "name": {
+        "text": "Metional",
+        "srcHash": "1456dc73d6eed1056a121e0e00b8fdc7bab2a649",
+        "status": "draft"
+      }
+    },
+    "diacetyl": {
+      "name": {
+        "text": "Diacetyl",
+        "srcHash": "44582a92e46b2dca83afca1db0f191ec6daca00d",
+        "status": "draft"
+      }
+    },
+    "butyric-acid": {
+      "name": {
+        "text": "Smörsyra",
+        "srcHash": "e620047c76f59f04855630e828ade81cba987233",
+        "status": "draft"
+      }
+    },
+    "ethyl-butyrate": {
+      "name": {
+        "text": "Etylbutyrat",
+        "srcHash": "2d293ccfb741d77a485457cc2c6be7352f71edfd",
+        "status": "draft"
+      }
+    },
+    "methyl-salicylate": {
+      "name": {
+        "text": "Metylsalicylat",
+        "srcHash": "85221af19b1258811eaaea587dc98efd7adeec7d",
+        "status": "draft"
+      }
+    },
+    "thymol": {
+      "name": {
+        "text": "Tymol",
+        "srcHash": "c32ebedc395ecd57c8f62ff7bc9a7b7813e1b96e",
+        "status": "draft"
+      }
+    },
+    "carvacrol": {
+      "name": {
+        "text": "Karvakrol",
+        "srcHash": "bb95909786009933eb7ebd354e3ee85969c2322d",
+        "status": "draft"
+      }
+    },
+    "menthol": {
+      "name": {
+        "text": "Mentol",
+        "srcHash": "61447b4bd8ba8b8d3ccc9c3a1d4e27751c2a0304",
+        "status": "draft"
+      }
+    },
+    "geraniol": {
+      "name": {
+        "text": "Geraniol",
+        "srcHash": "a92ec499c633587c1f87841f144d0a8dac7f9cb1",
+        "status": "draft"
+      }
+    },
+    "citral": {
+      "name": {
+        "text": "Citral",
+        "srcHash": "1ac4f70b5ce3b0ce7b17471c7ed4fe32ee85e7ed",
+        "status": "draft"
+      }
+    },
+    "anethole": {
+      "name": {
+        "text": "Anetol",
+        "srcHash": "fb927e1543fb60ee34ca6e46eeaeecfdc49ddf99",
+        "status": "draft"
+      }
+    },
+    "estragole": {
+      "name": {
+        "text": "Estragol",
+        "srcHash": "fe07390399d3ca7ba91cd94066df0a595d72e5ca",
+        "status": "draft"
+      }
+    },
+    "cuminaldehyde": {
+      "name": {
+        "text": "Kuminaldehyd",
+        "srcHash": "3e64455540ec7a0e50fe2e2e0d0dce428bf73442",
+        "status": "draft"
+      }
+    },
+    "safranal": {
+      "name": {
+        "text": "Safranal",
+        "srcHash": "de0d88714707f93e77bc146128759a9ae0c89fdc",
+        "status": "draft"
+      }
+    },
+    "rotundone": {
+      "name": {
+        "text": "Rotundon",
+        "srcHash": "b86f80eeccf39f153376b7e64808e447b2ee9a43",
+        "status": "draft"
+      }
+    },
+    "2-isobutyl-3-methoxypyrazine": {
+      "name": {
+        "text": "2-isobutyl-3-metoxipyrazin",
+        "srcHash": "30fa112f95a1ba342f7a896f3256b694e9463ca5",
+        "status": "draft"
+      }
+    },
+    "dimethyl-sulfide": {
+      "name": {
+        "text": "Dimetylsulfid",
+        "srcHash": "ef2f8c2464bb8c9bbeee369ea3457b1b7d6b47f1",
+        "status": "draft"
+      }
+    },
+    "lenthionine": {
+      "name": {
+        "text": "Lentionin",
+        "srcHash": "14b81410c9e678adc33f1d9cf251e29b1bab68a6",
+        "status": "draft"
+      }
+    },
+    "2-phenylethanol": {
+      "name": {
+        "text": "2-fenyletanol",
+        "srcHash": "3aeca98950531fd098b7baa42fdc19c7204a6aed",
+        "status": "draft"
+      }
+    },
+    "gamma-decalactone": {
+      "name": {
+        "text": "gamma-dekalakton",
+        "srcHash": "6d6a04c8bc5e9c27c2846e247f77560fbb032498",
+        "status": "draft"
+      }
+    },
+    "delta-decalactone": {
+      "name": {
+        "text": "delta-dekalakton",
+        "srcHash": "b1c8d972a27b292fb00923f1729d21c56fd7cf5a",
+        "status": "draft"
+      }
+    },
+    "maltol": {
+      "name": {
+        "text": "Maltol",
+        "srcHash": "6aa49a31030ac134d8fec6ef7da900513b22845f",
+        "status": "draft"
+      }
+    },
+    "2-5-dimethylpyrazine": {
+      "name": {
+        "text": "2,5-dimetylpyrazin",
+        "srcHash": "157c5eec65f249b01a1aa63d5e19dfafabbee237",
+        "status": "draft"
+      }
+    },
+    "2-acetylthiazole": {
+      "name": {
+        "text": "2-acetyltiazol",
+        "srcHash": "4024d63146462c30ac3905dc99d97928eab070dc",
+        "status": "draft"
+      }
+    },
+    "allyl-isothiocyanate": {
+      "name": {
+        "text": "Allylisotiocyanat",
+        "srcHash": "57d8fb57f22424799f070097cf820a2783eb3f4c",
+        "status": "draft"
+      }
+    },
+    "zingerone": {
+      "name": {
+        "text": "Zingeron",
+        "srcHash": "67bad3d7cd5c81e0881df718ade90c988f0e0091",
+        "status": "draft"
+      }
+    },
+    "6-gingerol": {
+      "name": {
+        "text": "6-gingerol",
+        "srcHash": "d35f74543936c9cd6a1384c456578beeb63e3fca",
+        "status": "draft"
+      }
+    },
+    "curcumin": {
+      "name": {
+        "text": "Kurkumin",
+        "srcHash": "ed52bafe4bc94f361f3108f3ff7b0b32dd6936dc",
+        "status": "draft"
+      }
+    },
+    "myristicin": {
+      "name": {
+        "text": "Myristicin",
+        "srcHash": "fa12b6c785bb857c20ff0e834229fc9496f2323d",
+        "status": "draft"
+      }
+    },
+    "carvone": {
+      "name": {
+        "text": "Karvon",
+        "srcHash": "6c95d505f603425e45e3e7eceb5991503f7f11a7",
+        "status": "draft"
+      }
+    },
+    "1-8-cineole": {
+      "name": {
+        "text": "1,8-cineol (eukalyptol)",
+        "srcHash": "040735067ae7f671ce9d76ef7f5a1148e43cc42e",
+        "status": "draft"
+      }
+    },
+    "beta-caryophyllene": {
+      "name": {
+        "text": "beta-karyofyllen",
+        "srcHash": "4f6ef0821e7c93dd161abfe76efd2b2a1e06334a",
+        "status": "draft"
+      }
+    },
+    "alpha-humulene": {
+      "name": {
+        "text": "alfa-humulen",
+        "srcHash": "e6b9c3eae934934211935f78096ec29619f128c0",
+        "status": "draft"
+      }
+    },
+    "2-furfurylthiol": {
+      "name": {
+        "text": "2-furfuryltiol",
+        "srcHash": "50f45f441d904865626dd8003289c20bbfb482d3",
+        "status": "draft"
+      }
+    },
+    "syringol": {
+      "name": {
+        "text": "Syringol",
+        "srcHash": "3f9c61b5d98740b293cf32b80ecdb3c1d3d1cec9",
+        "status": "draft"
+      }
+    },
+    "glutamic-acid": {
+      "name": {
+        "text": "L-glutaminsyra",
+        "srcHash": "72fc05152705779c08eb38880a689145d93b9fa7",
+        "status": "draft"
+      }
+    },
+    "inosine-monophosphate": {
+      "name": {
+        "text": "Inosinmonofosfat (IMP)",
+        "srcHash": "4004b08a38520f0814c08a205fcb8f499f29a356",
+        "status": "draft"
+      }
+    },
+    "theobromine": {
+      "name": {
+        "text": "Teobromin",
+        "srcHash": "c4db1737e5d79d9f74dbc0e0175bcd9d361fa181",
+        "status": "draft"
+      }
+    },
+    "caffeine": {
+      "name": {
+        "text": "Koffein",
+        "srcHash": "22859fa3d4076d7a55f9ca6b2c7659d499f52440",
+        "status": "draft"
+      }
+    },
+    "lactic-acid": {
+      "name": {
+        "text": "Mjölksyra",
+        "srcHash": "1a662c20dcc0cbbcc5f2c75361bcc9192c3ec96d",
+        "status": "draft"
+      }
+    },
+    "acetic-acid": {
+      "name": {
+        "text": "Ättiksyra",
+        "srcHash": "3a904e83c36fa992c5f92d93a5bd622fa8459020",
+        "status": "draft"
+      }
+    },
+    "citric-acid": {
+      "name": {
+        "text": "Citronsyra",
+        "srcHash": "1f5069ef4578e957c221b3cb649f05b6dd3652fc",
+        "status": "draft"
+      }
+    },
+    "3-methylbutanal": {
+      "name": {
+        "text": "3-metylbutanal",
+        "srcHash": "236f286e11f48cbdd8ba2b76dd7f8815c21f3e36",
+        "status": "draft"
+      }
+    },
+    "2-methylbutanal": {
+      "name": {
+        "text": "2-metylbutanal",
+        "srcHash": "c4a49becd7e2ed2b8a703616cb66eb5b56dd9171",
+        "status": "draft"
+      }
+    },
+    "gamma-nonalactone": {
+      "name": {
+        "text": "gamma-nonalakton",
+        "srcHash": "be563a5cd6b2dc360983374fe92b6f1092cb1add",
+        "status": "draft"
+      }
+    },
+    "methyl-cinnamate": {
+      "name": {
+        "text": "Metylcinnamat",
+        "srcHash": "9d4026a4daed8bfcf3d981fff1ca616a2d4e2de5",
+        "status": "draft"
+      }
+    },
+    "alpha-terpineol": {
+      "name": {
+        "text": "alfa-terpineol",
+        "srcHash": "2984846a846534c235061124ab2ac2307a2c07c0",
+        "status": "draft"
+      }
+    },
+    "2-heptanone": {
+      "name": {
+        "text": "2-heptanon",
+        "srcHash": "82a325f186a58fc41092847dd825683605484558",
+        "status": "draft"
+      }
+    },
+    "beta-myrcene": {
+      "name": {
+        "text": "beta-myrcen",
+        "srcHash": "ae4ac687e6b13f34584e854900edad27aba68335",
+        "status": "draft"
+      }
+    },
+    "3-mercaptohexan-1-ol": {
+      "name": {
+        "text": "3-merkaptohexan-1-ol (3-MH)",
+        "srcHash": "5e71295b43baf850f7ec8dcdd1d96bf951ea5a89",
+        "status": "draft"
+      }
+    },
+    "3-mercaptohexyl-acetate": {
+      "name": {
+        "text": "3-merkaptohexylacetat (3-MHA)",
+        "srcHash": "0e15b2ffc719704ac20bc38a8f645ba85b3310ae",
+        "status": "draft"
+      }
+    },
+    "4-ethylphenol": {
+      "name": {
+        "text": "4-etylfenol",
+        "srcHash": "6044526d577e12187d1563edf4f49a2222a7de0b",
+        "status": "draft"
+      }
+    },
+    "4-vinylguaiacol": {
+      "name": {
+        "text": "4-vinylguajakol",
+        "srcHash": "c1dfa3b22e62e3464866956da2d47a88fd71e1a5",
+        "status": "draft"
+      }
+    },
+    "isohumulone": {
+      "name": {
+        "text": "Isohumulon",
+        "srcHash": "b006a5540549f622ec19ab83260acfe0d798b392",
+        "status": "draft"
+      }
+    },
+    "quinine": {
+      "name": {
+        "text": "Kinin",
+        "srcHash": "4d29bee16a2dcf904985cfb1e92558aefc8f11bb",
+        "status": "draft"
+      }
+    },
+    "citronellol": {
+      "name": {
+        "text": "Citronellol",
+        "srcHash": "af5711ae2eb0e1f836aaba6e0fe1f8364f391382",
+        "status": "draft"
+      }
+    },
+    "tdn": {
+      "name": {
+        "text": "TDN (1,1,6-trimetyl-1,2-dihydronaftalen)",
+        "srcHash": "f1709b17b8ca9efbbc6b59903f5008970c74c483",
+        "status": "draft"
+      }
+    },
+    "catechin": {
+      "name": {
+        "text": "(+)-katekin",
+        "srcHash": "71deffef19b25301671982af987cc64eecd819b4",
+        "status": "draft"
+      }
+    },
+    "l-theanine": {
+      "name": {
+        "text": "L-teanin",
+        "srcHash": "175a48240578c407e501ab89c2b706007364009d",
+        "status": "draft"
+      }
+    },
+    "beta-damascenone": {
+      "name": {
+        "text": "beta-damascenon",
+        "srcHash": "62f44dfefd49e436222110e0fecabd92518721de",
+        "status": "draft"
+      }
+    },
+    "linalyl-acetate": {
+      "name": {
+        "text": "Linalylacetat",
+        "srcHash": "470c95747999a319ca0c89c4da9d57f2cdef6a0e",
+        "status": "draft"
+      }
+    },
+    "ethyl-hexanoate": {
+      "name": {
+        "text": "Etylhexanoat",
+        "srcHash": "4e13a193d9cd33b55288532e3eb68fbd785d1dfe",
+        "status": "draft"
+      }
+    },
+    "whisky-lactone": {
+      "name": {
+        "text": "Eklakton (whiskylakton)",
+        "srcHash": "a8bcf5a8f02334d391c99d945941fd20ce0c02a4",
+        "status": "draft"
+      }
+    },
+    "tartaric-acid": {
+      "name": {
+        "text": "L-(+)-vinsyra",
+        "srcHash": "add1dfc49d3d4d49f55ce222b423d38650f2222d",
+        "status": "draft"
+      }
+    }
+  },
+  "flavorNotes": {
+    "floral": {
+      "name": {
+        "text": "Blommig",
+        "srcHash": "cecd9ef83e213689be0fe51b77a60db2f109ad37",
+        "status": "draft"
+      }
+    },
+    "rose": {
+      "name": {
+        "text": "Ros",
+        "srcHash": "51ad0eae3f66ecd3c72bfac9373650513d6f6603",
+        "status": "draft"
+      }
+    },
+    "violet": {
+      "name": {
+        "text": "Viol",
+        "srcHash": "ddcd2f2e783a0ee9fa8d93732423a0504c651596",
+        "status": "draft"
+      }
+    },
+    "blossom-lavender": {
+      "name": {
+        "text": "Blom & lavendel",
+        "srcHash": "d22756a02d2b1e37ddb09b616335b0f4561bc6c9",
+        "status": "draft"
+      }
+    },
+    "citrus": {
+      "name": {
+        "text": "Citrus",
+        "srcHash": "07f57dfc4887efc60424aacd4089ae042c312029",
+        "status": "draft"
+      }
+    },
+    "lemon-zest": {
+      "name": {
+        "text": "Citronskal",
+        "srcHash": "c1227a2e7a1dcc199acdb5057d83df148ee65b15",
+        "status": "draft"
+      }
+    },
+    "sweet-orange": {
+      "name": {
+        "text": "Söt apelsin",
+        "srcHash": "c2730715e7d6077022e000f977b681c35568b80b",
+        "status": "draft"
+      }
+    },
+    "tart-acidic": {
+      "name": {
+        "text": "Syrlig & syrig",
+        "srcHash": "7fef9c643d7cad654b3ef6cbd58e83c2acd12212",
+        "status": "draft"
+      }
+    },
+    "fruity": {
+      "name": {
+        "text": "Fruktig",
+        "srcHash": "df65725fda02661dbc91121940937a2fe836e082",
+        "status": "draft"
+      }
+    },
+    "berry": {
+      "name": {
+        "text": "Bär",
+        "srcHash": "790456c61a24b82fdf2acd866fe9722919cb6358",
+        "status": "draft"
+      }
+    },
+    "stone-fruit": {
+      "name": {
+        "text": "Stenfrukt",
+        "srcHash": "c4c3bf0fb2f5f32ebde5379e9d6147050ed2d27e",
+        "status": "draft"
+      }
+    },
+    "tropical": {
+      "name": {
+        "text": "Tropisk",
+        "srcHash": "e2c6952dfb0aa2f79d41284d69953c1f84b12c14",
+        "status": "draft"
+      }
+    },
+    "orchard-banana": {
+      "name": {
+        "text": "Kärnfrukt & banan",
+        "srcHash": "1d9076c78abd15fd12e64007da2830f276fa53f6",
+        "status": "draft"
+      }
+    },
+    "green-vegetal": {
+      "name": {
+        "text": "Grön & vegetal",
+        "srcHash": "24b52645fb0f6cc74d5755a33c98179f24acd653",
+        "status": "draft"
+      }
+    },
+    "fresh-cut-grass": {
+      "name": {
+        "text": "Nyklippt gräs",
+        "srcHash": "18e59160208e0f6ef15d770ad21fee0a05a30cfc",
+        "status": "draft"
+      }
+    },
+    "green-bell-pepper": {
+      "name": {
+        "text": "Grön paprika",
+        "srcHash": "dd5c7e0cfb086a3fcfaa7c73d72c40e74cf01d00",
+        "status": "draft"
+      }
+    },
+    "vegetal-cucumber": {
+      "name": {
+        "text": "Krispig vegetal",
+        "srcHash": "cb06a7a9b9b337edd77e396d481641f646ea3390",
+        "status": "draft"
+      }
+    },
+    "herbal": {
+      "name": {
+        "text": "Örtig",
+        "srcHash": "f56f84ee76fbed392e30404f4b53a500af37b10d",
+        "status": "draft"
+      }
+    },
+    "minty-cooling": {
+      "name": {
+        "text": "Mintig & svalkande",
+        "srcHash": "9910ad84d4bae3449ec2503f2f6efa2b255860c8",
+        "status": "draft"
+      }
+    },
+    "anise-licorice": {
+      "name": {
+        "text": "Anis & lakrits",
+        "srcHash": "de7da1773954fc9c10008ebc51b27422eea74f6e",
+        "status": "draft"
+      }
+    },
+    "camphoraceous": {
+      "name": {
+        "text": "Kamfer & eukalyptol",
+        "srcHash": "eb5826a39701c7c5d3eff658c9d257fa7fef7aa2",
+        "status": "draft"
+      }
+    },
+    "savory-herb": {
+      "name": {
+        "text": "Mustig medelhavsört",
+        "srcHash": "f0a6050f8e6b7b5fd60707ddb1ca5b2f66106c18",
+        "status": "draft"
+      }
+    },
+    "spicy": {
+      "name": {
+        "text": "Kryddig",
+        "srcHash": "8a59efd58ac43b86c9e176ada1222b49208585a2",
+        "status": "draft"
+      }
+    },
+    "pungent-heat": {
+      "name": {
+        "text": "Skarp hetta",
+        "srcHash": "874dcf6f7fc5257f2ce7899fa7596516baa6369f",
+        "status": "draft"
+      }
+    },
+    "warm-baking-spice": {
+      "name": {
+        "text": "Varm bakkrydda",
+        "srcHash": "cd5259cbf83f6109871be6759230f87746698702",
+        "status": "draft"
+      }
+    },
+    "clove-spicy": {
+      "name": {
+        "text": "Kryddnejlika & kryddpeppar",
+        "srcHash": "a696d06847b6c7ed666e35cc447ebf8dcbab7f50",
+        "status": "draft"
+      }
+    },
+    "peppery": {
+      "name": {
+        "text": "Peppar & spiskummin",
+        "srcHash": "8be71a0e349142315e2f31c14b0623459c7ca711",
+        "status": "draft"
+      }
+    },
+    "woody-resinous": {
+      "name": {
+        "text": "Träig & kådig",
+        "srcHash": "9d2ac3d6f071e2394fcb88692dd3e633c2b83275",
+        "status": "draft"
+      }
+    },
+    "pine-resinous": {
+      "name": {
+        "text": "Tall & kåda",
+        "srcHash": "1342263811989296c961488c23ba32cb18da99a4",
+        "status": "draft"
+      }
+    },
+    "cedar-woody": {
+      "name": {
+        "text": "Ceder & ek",
+        "srcHash": "13ed1995bcb53f40ef34a65f9d74e8f0cd7c355c",
+        "status": "draft"
+      }
+    },
+    "balsamic-spice-wood": {
+      "name": {
+        "text": "Balsamisk & varmt trä",
+        "srcHash": "95bd7e0f92f812b4a7c516fc61a9df726f8f5f5a",
+        "status": "draft"
+      }
+    },
+    "roasted-toasty": {
+      "name": {
+        "text": "Rostad",
+        "srcHash": "b6f39a0c7628758cbe235d5852171b712ec8c39d",
+        "status": "draft"
+      }
+    },
+    "coffee-roast": {
+      "name": {
+        "text": "Kafferost",
+        "srcHash": "497cb3bfee41e0e49e56565ee724d136ac8d54ea",
+        "status": "draft"
+      }
+    },
+    "toasted-bread": {
+      "name": {
+        "text": "Rostat bröd & popcorn",
+        "srcHash": "b829054d50146d0eaec230579119203506deb814",
+        "status": "draft"
+      }
+    },
+    "cocoa-malty": {
+      "name": {
+        "text": "Kakao & malt",
+        "srcHash": "48337aa5f2dc3fb8a46afe7972bd9d25aa8eac5c",
+        "status": "draft"
+      }
+    },
+    "earthy-musty": {
+      "name": {
+        "text": "Jordig & unken",
+        "srcHash": "c552a934dc9d489f37b24c8957577b635276a73e",
+        "status": "draft"
+      }
+    },
+    "damp-soil": {
+      "name": {
+        "text": "Fuktig jord & rödbeta",
+        "srcHash": "21a25d546d46b121c07208b5ef470d5f6cb6feae",
+        "status": "draft"
+      }
+    },
+    "mushroom-forest": {
+      "name": {
+        "text": "Svamp & skogsbotten",
+        "srcHash": "5eb5d7b50f48abbf8f7245ea7520eb5e913df2a5",
+        "status": "draft"
+      }
+    },
+    "bitter-earthy": {
+      "name": {
+        "text": "Besk & tanninrik",
+        "srcHash": "3fa370c07c5c2c2719c6e3d3539e3bd961673280",
+        "status": "draft"
+      }
+    },
+    "sweet-caramel": {
+      "name": {
+        "text": "Söt & kola",
+        "srcHash": "87d885161f683ef53987875f13a9c3167d0b5a6d",
+        "status": "draft"
+      }
+    },
+    "vanilla-sweet": {
+      "name": {
+        "text": "Vanilj",
+        "srcHash": "bd1a4899e98207775c7d6912ae1623b81507d429",
+        "status": "draft"
+      }
+    },
+    "caramel-burnt-sugar": {
+      "name": {
+        "text": "Karamell & sockervadd",
+        "srcHash": "20719952ee125e54594bfcef9e9d76411ab53dab",
+        "status": "draft"
+      }
+    },
+    "maple-fenugreek": {
+      "name": {
+        "text": "Lönn & currysöt",
+        "srcHash": "b869f362d22a1da4920295e22d5cd6a8079b1f87",
+        "status": "draft"
+      }
+    },
+    "creamy-dairy": {
+      "name": {
+        "text": "Krämig & mejeri",
+        "srcHash": "63b33fc5ed4cf11d6bd50450b7b59f8d2d0f6400",
+        "status": "draft"
+      }
+    },
+    "buttery": {
+      "name": {
+        "text": "Smörig",
+        "srcHash": "43e9a3746db62681fea74e2bb8bf106d494641ab",
+        "status": "draft"
+      }
+    },
+    "milky-lactonic": {
+      "name": {
+        "text": "Mjölkig & kokosgrädde",
+        "srcHash": "1b2baff9e0168d217bec3691963b780f3af7e79b",
+        "status": "draft"
+      }
+    },
+    "cheesy-tangy": {
+      "name": {
+        "text": "Ostig & syrad",
+        "srcHash": "b133eebc561476e25b00b180b7a7df60319b8404",
+        "status": "draft"
+      }
+    },
+    "savory-umami": {
+      "name": {
+        "text": "Umami & salt-smakrik",
+        "srcHash": "f1f24f289050fa3a2d9ec97e20323b65641ae777",
+        "status": "draft"
+      }
+    },
+    "meaty-brothy": {
+      "name": {
+        "text": "Köttig & buljong",
+        "srcHash": "1425424e49413b84424a60fcb9a29f3b2d27ce22",
+        "status": "draft"
+      }
+    },
+    "roasted-savory": {
+      "name": {
+        "text": "Rostad potatis & mustig",
+        "srcHash": "642e630a4d7629fa9aec17124f6445f3bfc3bdb3",
+        "status": "draft"
+      }
+    },
+    "fermented-savory": {
+      "name": {
+        "text": "Fermenterad & soja",
+        "srcHash": "27dbd19804048de9c11b01109d3c3c767d81f41b",
+        "status": "draft"
+      }
+    },
+    "sulfurous-allium": {
+      "name": {
+        "text": "Svavlig & lökig",
+        "srcHash": "48565dc4ebb7ff5e7e508ff6e2a680443810b1e7",
+        "status": "draft"
+      }
+    },
+    "pungent-allium": {
+      "name": {
+        "text": "Skarp vitlök & lök",
+        "srcHash": "e3bfbc8688572598d02cb069d3240696a8995839",
+        "status": "draft"
+      }
+    },
+    "cooked-sulfurous": {
+      "name": {
+        "text": "Kokt majs & havssälta",
+        "srcHash": "9153d12ada9dfb323b696a71b889d2c6130b9e2a",
+        "status": "draft"
+      }
+    },
+    "mustard-horseradish": {
+      "name": {
+        "text": "Senaps- & wasabisting",
+        "srcHash": "f531f1ccac092aec0becbf01b3244ca6edf9aebd",
+        "status": "draft"
+      }
+    },
+    "smoky-phenolic": {
+      "name": {
+        "text": "Rökig & fenolisk",
+        "srcHash": "f5f9c62c375c6b0eab89d839fb8d0213ca91acd0",
+        "status": "draft"
+      }
+    },
+    "wood-smoke": {
+      "name": {
+        "text": "Vedrök",
+        "srcHash": "2754a6a4670105340f2d3d4af338258b0ad8dffe",
+        "status": "draft"
+      }
+    },
+    "charred-phenolic": {
+      "name": {
+        "text": "Förkolnad & kryddrökig",
+        "srcHash": "ce62231b1506a16b140e87db5381b43f1352a020",
+        "status": "draft"
+      }
+    },
+    "nutty": {
+      "name": {
+        "text": "Nötig",
+        "srcHash": "6d4208d0bf89de320674e06a32f67752e7d50d1a",
+        "status": "draft"
+      }
+    },
+    "toasted-nut": {
+      "name": {
+        "text": "Rostad nöt & frö",
+        "srcHash": "5142c633c8176b2623a1e3d539690815e88015e7",
+        "status": "draft"
+      }
+    },
+    "bitter-almond": {
+      "name": {
+        "text": "Bittermandel & marsipan",
+        "srcHash": "e6735f4ece662c49138d1cc45b2a2450742e1cb2",
+        "status": "draft"
+      }
+    }
+  },
+  "techniques": {
+    "maillard-browning": {
+      "name": {
+        "text": "Maillardreaktion (bryning)",
+        "srcHash": "6db1036c048cf152c4f865b271f2fdb2535340a1",
+        "status": "draft"
+      }
+    },
+    "caramelization": {
+      "name": {
+        "text": "Karamellisering",
+        "srcHash": "cc6753c4fb6edde98465215377cc5e70b1d2b641",
+        "status": "draft"
+      }
+    },
+    "dry-toasting-spices": {
+      "name": {
+        "text": "Torrostning av kryddor",
+        "srcHash": "1542d87d6257fdbf50bec2d3324201088a7e33b1",
+        "status": "draft"
+      }
+    },
+    "oil-blooming": {
+      "name": {
+        "text": "Fräsning av kryddor i fett (tadka)",
+        "srcHash": "f1cf6bfc556a0febfe27ac83538efe16d22c79d8",
+        "status": "draft"
+      }
+    },
+    "lactic-fermentation": {
+      "name": {
+        "text": "Mjölksyrajäsning",
+        "srcHash": "674c2d86f15d711d1d187408dec0471a8fdfd4ab",
+        "status": "draft"
+      }
+    },
+    "koji-fermentation": {
+      "name": {
+        "text": "Koji- och enzymatisk fermentering",
+        "srcHash": "7cef94a990dfebca5c72a44c3031e92cbbfafc33",
+        "status": "draft"
+      }
+    },
+    "enzymatic-cleavage": {
+      "name": {
+        "text": "Enzymatisk spjälkning (krossning & hackning)",
+        "srcHash": "43d7371cc370e600f98c5d3ccb02e6d66938669e",
+        "status": "draft"
+      }
+    },
+    "wood-smoking": {
+      "name": {
+        "text": "Rökning över trä",
+        "srcHash": "649b144d35de0ad5a402f9e0a689edb1a33f9074",
+        "status": "draft"
+      }
+    },
+    "dry-aging": {
+      "name": {
+        "text": "Torrhängning & mognad",
+        "srcHash": "bf9a0534b17cbf86d9dce0adc13b6da220b46437",
+        "status": "draft"
+      }
+    },
+    "slow-braising": {
+      "name": {
+        "text": "Långkok & bräsering",
+        "srcHash": "a6cbcb52ba3086d107dbd38b01f184460caec85c",
+        "status": "draft"
+      }
+    },
+    "charring-grilling": {
+      "name": {
+        "text": "Svedning & grillning över öppen eld",
+        "srcHash": "cdd017cd9a7173f9781e558c62bf795583fb319c",
+        "status": "draft"
+      }
+    },
+    "pickling-acidification": {
+      "name": {
+        "text": "Inläggning & syrning",
+        "srcHash": "164f466962be330c1090e6bb32925566b912de9c",
+        "status": "draft"
+      }
+    },
+    "steeping-infusion": {
+      "name": {
+        "text": "Dragning & infusion i vatten",
+        "srcHash": "6a55b64e43cf696ccb628e7ed9a5cb5e781ef66d",
+        "status": "draft"
+      }
+    },
+    "alcohol-extraction": {
+      "name": {
+        "text": "Alkoholextraktion & deglasering",
+        "srcHash": "5014b7eed6c4a0c6da5dbfefb69644b0619dccd8",
+        "status": "draft"
+      }
+    },
+    "browning-butter": {
+      "name": {
+        "text": "Bryning av smör (beurre noisette)",
+        "srcHash": "699929d2d81a8a6c638011d75a944fd04aab15a9",
+        "status": "draft"
+      }
+    },
+    "malting": {
+      "name": {
+        "text": "Mältning & torkning (kölning)",
+        "srcHash": "a05d599acc86e1c9ea7be3397a99b3eb826ffe97",
+        "status": "draft"
+      }
+    },
+    "nixtamalization": {
+      "name": {
+        "text": "Alkalisk behandling (nixtamalisering)",
+        "srcHash": "a94f9edd84d21fc7630546a1515d57c7ca1dc002",
+        "status": "draft"
+      }
+    },
+    "sun-drying-dehydrating": {
+      "name": {
+        "text": "Soltorkning & torkning",
+        "srcHash": "03ff5dda9f0d61054d8772f8ebc5b9e6d0fe445b",
+        "status": "draft"
+      }
+    },
+    "salt-curing": {
+      "name": {
+        "text": "Saltning & fermentering (rimning, gravning)",
+        "srcHash": "2543b164888c8c84a8319233e9448cab103b3fb0",
+        "status": "draft"
+      }
+    },
+    "roasting-baking": {
+      "name": {
+        "text": "Ugnsrostning & bakning",
+        "srcHash": "1043349eb0e233ab99d71e3e25e652dc45c9872a",
+        "status": "draft"
+      }
+    },
+    "emulsification": {
+      "name": {
+        "text": "Emulgering",
+        "srcHash": "063b36525c4a5281b223a3e31007c99224dddc23",
+        "status": "draft"
+      }
+    },
+    "oak-barrel-aging": {
+      "name": {
+        "text": "Ekfatslagring",
+        "srcHash": "7d85dbe63807c85b95e55940254697c9841bd5a1",
+        "status": "draft"
+      }
+    }
+  },
+  "avoidPairings": {
+    "avoid-cabernet-sauvignon-oyster": {
+      "reason": {
+        "text": "Cabernets högre halt av tvåvärt järn katalyserar lipidoxidation av råa ostrons fleromättade fettsyror till fiskigt metalliska aldehyder (Tamura et al. 2009), förstärkt av druvans kraftiga sträva tanniner.",
+        "srcHash": "aa23f7938efb1f844003b4c12b98cff8d4420c8b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + marina fleromättade lipider & kraftiga tanniner → fiskigt metallisk oxidation",
+        "srcHash": "74d86835abfd8d48ea42e7ce74670d72709baba6",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-oyster": {
+      "reason": {
+        "text": "Barolos tvåvärda järn katalyserar fiskigt metallisk oxidation av råa ostronlipider medan väldiga sträva tanniner skalar bort den känsliga sältan.",
+        "srcHash": "383ef2c874045d0ca3359c58f7b46f1d724329c1",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + marina lipider & höga tanniner → fiskigt metallisk strävhet",
+        "srcHash": "f61ea35d831fe0156e92cec80998b5b6715948df",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-sea-scallop": {
+      "reason": {
+        "text": "Ekfatslagrad Cabernets tvåvärda järn och fasta druvtanniner katalyserar plåtiga lipidbismaker och krossar den söta, känsliga glykogenskorpan på stekta pilgrimsmusslor.",
+        "srcHash": "b2032cf99716de5ea43e68a12249af3052ee18e0",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + känsliga skaldjurslipider & höga tanniner → metallisk krock",
+        "srcHash": "dd3a3c73d67cd4ce09a59d0c04e39f91e9ea88da",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-sea-scallop": {
+      "reason": {
+        "text": "Våldsamma piemontesiska tanniner, hög alkohol och tvåvärt järn i rött vin överväldigar pilgrimsmusslans känsliga sötma och utlöser metallisk lipidoxidation.",
+        "srcHash": "99b37e134669b6088b7fe33d6be6fb191395dbe9",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + känsliga skaldjurslipider & höga tanniner → metallisk oxidation",
+        "srcHash": "4e931827627dc1983f037c8573a101e19de27720",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-white-fish": {
+      "reason": {
+        "text": "Kraftig ek, fasta tanniner och tvåvärt järn i rött vin överröstar mager, flagig vit fisk och oxiderar marina lipider till skarp fiskigt metallisk beska.",
+        "srcHash": "804926b1fdc06e1c0f34d91f1bf3831795130347",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + lipider i mager fisk & höga tanniner → fiskigt metallisk beska",
+        "srcHash": "327eae1abaca2b3947b0a6d59eba71a15fc70d19",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-white-fish": {
+      "reason": {
+        "text": "Tanninrik Barolo dominerar känslig torsk eller hälleflundra och förstör texturen medan vinets tvåvärda järn gör subtila marina lipider metalliska.",
+        "srcHash": "dfbb24c337a24b1e7d50046331fd8e8e968cfbad",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + känsliga lipider i vit fisk & höga tanniner → metallisk överväldigning",
+        "srcHash": "3c225fc045e68230e4c9573bc889f117eafada45",
+        "status": "draft"
+      }
+    },
+    "avoid-syrah-oyster": {
+      "reason": {
+        "text": "Fyllig Syrahs tvåvärda järn katalyserar fiskigt metallisk oxidation av råa ostronlipider, förstärkt av pepprigt tanninrikt grepp mot den känsliga sältan.",
+        "srcHash": "f96c2b892898dafecec567ef2edaac3a89fbe8ab",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + marina lipider & fasta tanniner → fiskigt metallisk eftersmak",
+        "srcHash": "9203a639140686afe7f6e4d05f5785751cab6e03",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-anchovy": {
+      "reason": {
+        "text": "Intensiva salta oljor från saltad fisk krockar med Cabernets täta tanniner och förstärker fiskig härskhet och strävhet.",
+        "srcHash": "438d1d5f2e9c9b3a166e9b220b7531de6020f96a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Höga tanniner + intensiva fiskoljor/salt → skarp metallisk beska",
+        "srcHash": "abbcfb8eaa67a602d7e21d871ffb67deae41363b",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-shrimp": {
+      "reason": {
+        "text": "Fasta Nebbiolotanniner och tvåvärt järn i rött vin krockar med kräftdjurens söta kött och oxiderar marina lipider till en sträv, metallisk eftersmak.",
+        "srcHash": "8cd50d720630ad21eaa746d28b42c5b3c201149a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tvåvärt järn i rött vin + kräftdjurslipider & höga tanniner → metallisk strävhet",
+        "srcHash": "ebe9e5c0ec65d98afe8988f57b7146247f856ba3",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-asparagus": {
+      "reason": {
+        "text": "Sparrisens svavelhaltiga asparagussyra och gröna vegetala toner krockar våldsamt med rostade eklaktoner och smörig diacetyl och gör vinet surt och metalliskt.",
+        "srcHash": "3a20a0578500f8278a4c6e2f2470e5a6f15a0adb",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Svavelhaltiga vegetala ämnen + rostad ek/diacetyl → sur metallisk krock",
+        "srcHash": "8c4ecbf99caa8adebacfedd7a182c4c44b7dae2d",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-garlic": {
+      "reason": {
+        "text": "Rå, skarp allicin biter mot krämig rostad ek och smörig malolaktisk fyllighet och får vinet att smaka klumpigt och beskt.",
+        "srcHash": "c1ef609b59dc292129de44f4a059847454ba48d0",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Skarp rå allicin + smörig ek → skarp strukturell krock",
+        "srcHash": "e613e4b8436a5cbda003ee9692e852bebe00b712",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-apple-cider-vinegar": {
+      "reason": {
+        "text": "Vinägerns skarpa ättiksyra skalar bort ekfatslagrad Chardonnays krämiga mittparti och lämnar råa ektanniner och sur alkohol blottade.",
+        "srcHash": "a5026f4bc88d4de7e7ff68c69999a7a2a2e4973b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Skarp ättiksyra + fyllig ek → tillplattad frukt & skarpt trä",
+        "srcHash": "34c8ed533bc1bab74f534ec67952217b6386cc5a",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-kimchi": {
+      "reason": {
+        "text": "Svavel från fermenterad kål, skarp mjölk- och ättiksyrlighet och kapsaicinhetta sliter sönder smörig ekfatslagrad Chardonnay till besk, plåtig hetta.",
+        "srcHash": "04022aa03da51fcf338275f239c3cb269d033039",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kapsaicin + fermenterat svavel + rostad ek → besk, het krock",
+        "srcHash": "92ab3d6a1df32458c588112471d54c7a0c588e72",
+        "status": "draft"
+      }
+    },
+    "avoid-oaked-chardonnay-sauerkraut": {
+      "reason": {
+        "text": "Den friska syran och svavlet i fermenterad kål krockar med vaniljartade eklaktoner och får vinet att smaka platt och träigt.",
+        "srcHash": "b09bcfd4dad8a0cbb035cf080a02619288f0b719",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög fermenterad syra + rostad ek → träig sur krock",
+        "srcHash": "38afe254782fcc9ab23b236c68d2dd422a137157",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-chili-pepper": {
+      "reason": {
+        "text": "Hög etanolhalt (14 %+) och greppande tanniner förstärker kapsaicinets TRPV1-bränna och tar bort fruktsötman, så att både vin och rätt blir aggressivt heta och beska.",
+        "srcHash": "1005f72b583eec205f71649e0a955a02e42c5b01",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög ABV + höga tanniner + kapsaicin → förstärkt TRPV1-bränna & beska",
+        "srcHash": "a106ece47d0a42aabfd1854a56dbbf9ec406913d",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-chili-pepper": {
+      "reason": {
+        "text": "Barolos våldsamma tanniner och 14,5 % alkohol tänder chilins kapsaicin till smärtsam sträv hetta, utan restsocker som dämpar den.",
+        "srcHash": "f8ed42fb51baf3b79f9b745a80abc5659eaf896b",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög ABV + höga tanniner + kapsaicin → förstärkt TRPV1-bränna",
+        "srcHash": "616570c873347a72a358bf4249fe5f9ff4a387a7",
+        "status": "draft"
+      }
+    },
+    "avoid-syrah-chili-pepper": {
+      "reason": {
+        "text": "Syrah älskar nykrossad svartpeppar (rotundon), men eldig kapsaicinhetta förstärker Syrahs höga alkohol och torra tanniner till skarp bränna.",
+        "srcHash": "473c5280702ee6d4631194cbfa351fa72168be45",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög ABV + tanniner + kapsaicin → bränt mittparti",
+        "srcHash": "90f8b6d6f5e68165fc96b8753f34d279c70aae31",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-gochujang": {
+      "reason": {
+        "text": "Söt-stark fermenterad chilipasta krockar med torra ektanniner, förstärker kapsaicinbrännan och lämnar en besk, grumlig eftersmak.",
+        "srcHash": "644ee3a96331f473081d3cd66eb084ae4de0b079",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kapsaicin + fermenterad soja + torra tanniner → förstärkt besk hetta",
+        "srcHash": "fa25106801250e27a19aad4ddca43886d0ddb34a",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-dijon-mustard": {
+      "reason": {
+        "text": "Skarp allylisotiocyanat i näsan och vinägersyra kämpar mot Barolos stränga tanniner och överdriver beskan.",
+        "srcHash": "9f8f8a724b8bf44afb2c4d3451318a44e189ab2f",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "TRPA1-senapsskärpa + ättiksyra + höga tanniner → skarp strävhet",
+        "srcHash": "339fea1e9d22111540b7ecd0dc95a39fdee0ca96",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-white-fish": {
+      "reason": {
+        "text": "Kraftig medicinsk torvrök (guajakol/4-etylfenol) utplånar helt den flagiga vita fiskens känsliga sötma.",
+        "srcHash": "aa9198f9f7c4d06e32bd1c365924f4beeb03351d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kraftig fenolisk torvrök + känsligt protein → aromatisk utplåning",
+        "srcHash": "2a32b44007640c329052076c3445271431703bf0",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-sea-scallop": {
+      "reason": {
+        "text": "Intensiv lägereldsrök och 46 % ABV överväldigar den söta, sköra glykogenkaramelliseringen på stekta pilgrimsmusslor.",
+        "srcHash": "e9a1753630cc720e610f120a39afaf4d6e564817",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kraftig fenolisk rök + känsliga skaldjur → aromatisk överväldigning",
+        "srcHash": "fb9c5b7af6ca6c36535b52c4ae72c967bcba5c63",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-cucumber": {
+      "reason": {
+        "text": "Vattnig, krispig grön gurka blir märkligt metallisk och askkoppsartad mot tunga medicinska torvfenoler från Islay.",
+        "srcHash": "67b00a4797e53d5d9ca0363478931fae64221e2d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Känsliga vattniga gröna aldehyder + tunga torvfenoler → askkoppsbismak",
+        "srcHash": "588066593e59c4595a3276d89e320348ed1d8b7f",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-elderflower": {
+      "reason": {
+        "text": "Flädrens skira blomdoft försvinner omedelbart under tät Islay-torvrök och högprocentig spritvärme.",
+        "srcHash": "53933ba946e993a07c1c3e763c4c28b97242a16c",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kraftig fenolisk rök + känsliga blommiga toppnoter → total maskering",
+        "srcHash": "c444ddca19665675ae04e56be7f726b442c2bc31",
+        "status": "draft"
+      }
+    },
+    "avoid-peated-islay-scotch-asparagus": {
+      "reason": {
+        "text": "Svavelhaltig grön sparris krockar med tjärrökiga torvfenoler och ger en frän, besk metallisk eftersmak.",
+        "srcHash": "89ab8a4ecee26c549824d4fa55daf9fa28c710c9",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Svavelhaltiga vegetala ämnen + tunga torvfenoler → frän krock",
+        "srcHash": "a88f28391c8ee9b892be1c6b7a45cdedc1845934",
+        "status": "draft"
+      }
+    },
+    "avoid-cream-apple-cider-vinegar": {
+      "reason": {
+        "text": "Skarp ättiksyra får ostabiliserad vispgrädde att skära sig till grynig ostmassa och skarp syrlighet.",
+        "srcHash": "4199f7b1a10652b5e3bf990801f86e3335bea753",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Skarp ättiksyra + mejerikasein → omedelbar ystning",
+        "srcHash": "7d33c020a6b1cf05a114ccf28f34137d2d1e589b",
+        "status": "draft"
+      }
+    },
+    "avoid-cream-rice-vinegar": {
+      "reason": {
+        "text": "Vinäger tillsatt direkt i het vispgrädde utlöser koagulering av kasein och förstör den sammetslena såstexturen.",
+        "srcHash": "7443acf527b4bee29a573d7bae15018070b18c9d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Ättiksyra + upphettad grädde → såsen skär sig",
+        "srcHash": "f59b8f933d320acd6817aa5315f9d5c41cb76575",
+        "status": "draft"
+      }
+    },
+    "avoid-greek-yogurt-balsamic-vinegar": {
+      "reason": {
+        "text": "Syrarik lagrad vinäger krockar med den silade yoghurtens syrliga mjölksyra och blir grumlig i färgen och skarpt sur.",
+        "srcHash": "d10718eb3f6020538de5e857b0afdae70980cf69",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Dubbel syra (ättik- + mjölksyra) + mejeri → skarp, ystad textur",
+        "srcHash": "0d9e9049d1eb387572edee47da5114fbeaf4e31a",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-brut-champagne": {
+      "reason": {
+        "text": "Krispig, torr Brut Champagne serverad bredvid eller efter honungsaktig Sauternes smakar straffande sur, tunn och utan frukt.",
+        "srcHash": "619fd0ab3dffdfe9733bb39498c477e2afbd708a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Högt restsocker + torr hög syra → gomskalande syrlighet",
+        "srcHash": "a774093e6fef7a21e4cce9453ce357bcdebc9d58",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-fino-sherry": {
+      "reason": {
+        "text": "Botrytisens restsocker gör helt torr, biologiskt lagrad fino-sherry våldsamt besk och sträng i kontrast.",
+        "srcHash": "4cea42ae3e3bd1b57be79c2cf2f4690153ffb24d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Högt restsocker + helt torr florsälta → skarp besk kontrast",
+        "srcHash": "564c57cfbc486c177aafabef7e1efbe53b2092b4",
+        "status": "draft"
+      }
+    },
+    "avoid-sauternes-chablis": {
+      "reason": {
+        "text": "Sauternes yppiga sötma får knivskarp, ekfri Chablis att smaka aggressivt syrlig och metallisk.",
+        "srcHash": "afca8dc57ec44870adfb35eb50a378258c6fd428",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Högt restsocker + helt torr hög syra → sur metallisk förskjutning",
+        "srcHash": "ab1bcde4c6f3dff965f6fa1f4015df145e805e75",
+        "status": "draft"
+      }
+    },
+    "avoid-tawny-port-sauvignon-blanc": {
+      "reason": {
+        "text": "Sött, oxidativt portvin på 20 % ABV krockar skarpt med helt torr, örtig Sauvignon Blanc och överdriver syrligheten och den gröna pyrazinbeskan.",
+        "srcHash": "665d894e445a8a532080d69c9d355b0bd7ec3d0a",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Sött, oxidativt starkvin + torra gröna tioler → skarp syrakrock",
+        "srcHash": "9a75cd5b9ef53d803ffa6e09fb196271a0bb1453",
+        "status": "draft"
+      }
+    },
+    "avoid-tawny-port-oyster": {
+      "reason": {
+        "text": "Sött, nötigt starkvin (portvin) på 20 % ABV gör råa, salta ostron kväljande metalliska och tunga.",
+        "srcHash": "4764193e29422b9d6e2eb881d1ee62794de8c864",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Högt socker + hög ABV + rå marin sälta → kväljande metallisk krock",
+        "srcHash": "47cbdfdbcb1c4ac61ede738ad58f0626c2b0f1a6",
+        "status": "draft"
+      }
+    },
+    "avoid-cabernet-sauvignon-whole-egg": {
+      "reason": {
+        "text": "Fyllig äggula täcker tungan medan svavel från tillagat ägg reagerar med Cabernets tanniner och får vinet att smaka matt, platt och metalliskt.",
+        "srcHash": "51c2150b5f5543f2e9e634b48e07ae217800f9fe",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Lipidbeläggning från gulan + äggsvavel + höga tanniner → metallisk platthet",
+        "srcHash": "92adb3ea364267bdffef5f2e31920ee2ca0ad8b9",
+        "status": "draft"
+      }
+    },
+    "avoid-nebbiolo-barolo-whole-egg": {
+      "reason": {
+        "text": "Svavliga äggtoner och sammetslen gula krockar skarpt med Barolos torra, sträva tanniner och blottlägger ett beskt grepp.",
+        "srcHash": "98b471e7b32b1e73812d6eab5c9dbcd8a159714c",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Äggsvavel + höga tanniner → besk metallisk krock",
+        "srcHash": "2d7cfa994bad943d33fa99913e897b07d461da79",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-white-fish": {
+      "reason": {
+        "text": "Aggressiv humlebeska från isohumulon (65+ IBU) kör över känslig torsk eller hälleflundra och lämnar en kvardröjande skalbitter beska.",
+        "srcHash": "4967bdf8dec357736e9ac149a2fe71538ea876c1",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög beska från humlens isohumulon + mager känslig fisk → total överväldigning",
+        "srcHash": "766c520ab75551a2d7c0f850d987506b08e3402b",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-sea-scallop": {
+      "reason": {
+        "text": "Kådig, tallig humlebeska krockar med söta stekta pilgrimsmusslor och maskerar skaldjurets känsliga karamellisering.",
+        "srcHash": "f419bab6b22bf1e52d76715a671f31fa0e6bbe11",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög IBU-humlebeska + känslig skaldjurssötma → besk maskering",
+        "srcHash": "68b704ec27923fc3f1e6025412fc7e156960b338",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-vanilla-bean": {
+      "reason": {
+        "text": "Skarp, kådig tallbeska kämpar mot vaniljstångens söta, känsliga doft om den inte förankras av mörka rostade stoutmalter.",
+        "srcHash": "4a61b6b21c72b6a4e240f9a6fce2ada14e96208d",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög tallig IBU-beska + känslig vanillin → osammanhängande bittersöt krock",
+        "srcHash": "d57639deeb26e2ed55c36a79565889347a340d64",
+        "status": "draft"
+      }
+    },
+    "avoid-west-coast-ipa-watermelon": {
+      "reason": {
+        "text": "Krispig, vattnig melonsötma blir märkligt såpig och metallisk mot aggressiv, kådig West Coast-humlebeska.",
+        "srcHash": "2a4a53e1a96cf693c9fb49c98aaf69a4fb81b917",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Känslig vattnig melon + talliga humlearomer med hög IBU → såpig besk krock",
+        "srcHash": "cbcb9fb85ea4af7afbe92a9a04c260471bc44ce5",
+        "status": "draft"
+      }
+    },
+    "avoid-green-tea-garlic": {
+      "reason": {
+        "text": "Rå, skarp allicin utplånar senchans känsliga gräsiga cis-3-hexenol och L-teanin-umami och lämnar en skarp, besk eftersmak.",
+        "srcHash": "82baf5331312cc23270b46ebbdc541657cfbc92e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Skarpt svavel från lökväxter + känsliga tekatekiner → besk maskering",
+        "srcHash": "5db6476989d9fb1593af5aed8f3ed5ebe26e5926",
+        "status": "draft"
+      }
+    },
+    "avoid-green-tea-blue-cheese": {
+      "reason": {
+        "text": "Roqueforts intensiva metylketoner och salt överväldigar känsligt grönt sencha-te och förstärker tekatekinernas strävhet.",
+        "srcHash": "0f020a7798d75bc3560cb4e568c8a5c4c37e4d3e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Hög sälta/ketonfunk + känsliga tekatekiner → skarp strävhet",
+        "srcHash": "dd0b9250c39e8b9d326ea711efa867e329f395fb",
+        "status": "draft"
+      }
+    },
+    "avoid-ceremonial-matcha-bacon": {
+      "reason": {
+        "text": "Kraftig lövträsrök och saltat fläskfett dränker ceremoniell matchas stillsamma vegetala umami och gör katekinerna kritiga.",
+        "srcHash": "140ddd93c2661184c4c1c3893fc0745bae6338e3",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Kraftig rök + saltat fett + känslig matcha → kritig aromatisk krock",
+        "srcHash": "9789aeb819bb87933ad65d8e4d83e9c2da0dd7b8",
+        "status": "draft"
+      }
+    },
+    "avoid-ceremonial-matcha-peated-islay-scotch": {
+      "reason": {
+        "text": "Medicinsk torvrök och 46 % etanol suddar ut matchans nyanserade sötma från skuggodlade blad och förstärker skarp beska.",
+        "srcHash": "4d02141f17783bb02b29a92a5e3effdfe7935c70",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Tunga torvfenoler + katekinbeska → frän överbelastning",
+        "srcHash": "7494c90e7cec6aee8b2dff581806cd0cf173790a",
+        "status": "draft"
+      }
+    },
+    "avoid-anchovy-dark-chocolate": {
+      "reason": {
+        "text": "Intensiva oljor och lake från saltad fisk krockar våldsamt med kakaosmör och besk teobromin och ger en kvardröjande fiskig beska.",
+        "srcHash": "680789f6f32816ed5d5023fe32d78f0b51e73f19",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Oljor från saltad fisk + beska kakaoalkaloider → fiskigt metallisk beska",
+        "srcHash": "07f541554d8c0ff6fbe8e4af625d0c95bcf33591",
+        "status": "draft"
+      }
+    },
+    "avoid-fish-sauce-vanilla-bean": {
+      "reason": {
+        "text": "Skarpa aminer från fermenterad sardell överröstar känslig, krämig vanillin med en skärande matig-söt dissonans.",
+        "srcHash": "9b8439cffc93a027a1a77dc7da3fe6ac6e037585",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Aminer från fermenterad fisk + söt vanillin → luktmässig dissonans",
+        "srcHash": "5af8c24f0f79cc00198ad4cb836b322c2f9700cd",
+        "status": "draft"
+      }
+    },
+    "avoid-oyster-dark-chocolate": {
+      "reason": {
+        "text": "Rå marin jod och salt lake krockar med besk, polyfenolrik mörk choklad och ger en metallisk, kritig eftersmak.",
+        "srcHash": "c02b351bc0ad4c318a659820d77f0fcdbab81b6e",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Marin jod + kakaotanniner/teobromin → metallisk strävhet",
+        "srcHash": "6bb69e60b9f60448b9074ae7bfda4ca5e27cf7c2",
+        "status": "draft"
+      }
+    },
+    "avoid-sauvignon-blanc-dark-chocolate": {
+      "reason": {
+        "text": "Helt torr, genomträngande syrarik Sauvignon Blanc smakar tunn, sur och aggressivt grön bredvid bittersöt mörk choklad på 70 %.",
+        "srcHash": "9c112d7e1e52dc178e4a2750c80df9cb09680721",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Helt torr hög syra + bittersött kakaofett → sur sträv krock",
+        "srcHash": "043fb732cab7ca9a23739b6b26f05a633070a9c2",
+        "status": "draft"
+      }
+    },
+    "avoid-pinot-noir-oyster": {
+      "reason": {
+        "text": "Även tanninsnålt rött vin bär tillräckligt med druvpolyfenoler och rödfruktig tyngd för att göra rå ostronlake lätt metallisk.",
+        "srcHash": "7d6d63f73c2e80d0059752fed22b6d39033b7a69",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Polyfenoler i rött vin + rått marint järn → mild metallisk ton",
+        "srcHash": "bd0512dff89d4323587417b55a99be461df305e5",
+        "status": "draft"
+      }
+    },
+    "avoid-dry-riesling-blue-cheese": {
+      "reason": {
+        "text": "Torr Riesling saknar det restsocker som behövs för att dämpa Roqueforts intensiva salt och skarpa 2-heptanon, vilket får vinet att smaka skarpt syrligt.",
+        "srcHash": "d1c087ce7253ee5bb45f13a72b9e722bc101d2f6",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Torr hög syra + hög sälta/skarp ost → skarp sur krock",
+        "srcHash": "cd8f4dfb1c820df44f498b37a4ea562fa851f996",
+        "status": "draft"
+      }
+    },
+    "avoid-espadin-mezcal-white-fish": {
+      "reason": {
+        "text": "Rustik rök från rostad agave och 45 % ABV överröstar lätt känslig ångkokt eller pocherad vit fisk, om den inte motverkas av en kraftig citrusmarinad (ceviche).",
+        "srcHash": "e7a39cb86a9325d3b2a1b055ddcdece1a57dfa76",
+        "status": "draft"
+      },
+      "structuralCause": {
+        "text": "Rökig högprocentig agave + känslig mager fisk → aromatisk dominans",
+        "srcHash": "489c3bae371b4a28a0c6682d1c8d105428241223",
+        "status": "draft"
+      }
+    }
+  }
+}

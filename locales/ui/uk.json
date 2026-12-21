@@ -1,0 +1,2348 @@
+{
+  "$schema": "../schema/ui-overlay.schema.json",
+  "schemaVersion": "1.0",
+  "locale": "uk",
+  "hashAlgorithm": "sha1",
+  "strings": {
+    "meta.description": {
+      "text": "Польовий довідник смаку: продукти, ароматичні сполуки, сенсорні ноти та кулінарні техніки з простежуваними джерелами.",
+      "srcHash": "37fb2d5715beb2d379e9ee153b975f13018d6fd8",
+      "status": "draft"
+    },
+    "nav.primaryLabel": {
+      "text": "Основна",
+      "srcHash": "a9a96ec019494d5b8b041c1d2468061ae66e35d5",
+      "status": "draft"
+    },
+    "nav.mobileLabel": {
+      "text": "Мобільна навігація",
+      "srcHash": "058f36b25e30337737b8c0a914b5249208150a86",
+      "status": "draft"
+    },
+    "nav.footerLabel": {
+      "text": "Навігація у футері",
+      "srcHash": "a32d98c0efff47fda47b369d2ef7da80d3d7f6fd",
+      "status": "draft"
+    },
+    "nav.languageLabel": {
+      "text": "Мова",
+      "srcHash": "89b86ab0e66f527166d98df92ddbcf5416ed58f6",
+      "status": "draft"
+    },
+    "nav.search": {
+      "text": "Пошук",
+      "srcHash": "bce06414177f72ab70e6387b6af9f8ceef0d6049",
+      "status": "draft"
+    },
+    "nav.network": {
+      "text": "Мережа",
+      "srcHash": "53ebc572b4a44802ba114729f07bdaaf5409a9d7",
+      "status": "draft"
+    },
+    "nav.wheel": {
+      "text": "Колесо",
+      "srcHash": "0d972afce858a071cc6d48101b788a267789167f",
+      "status": "draft"
+    },
+    "nav.matrix": {
+      "text": "Матриця",
+      "srcHash": "58947ebc8ff43456c10a258659e8fb435561a3ff",
+      "status": "draft"
+    },
+    "nav.compare": {
+      "text": "Порівняти",
+      "srcHash": "8d105cf44d3926289e65c1c83d8e37cb23fd049e",
+      "status": "draft"
+    },
+    "nav.foods": {
+      "text": "Продукти й напої",
+      "srcHash": "bd32ee72cd51715d5d7b5f62e06a4a17f2dda6b4",
+      "status": "draft"
+    },
+    "nav.compounds": {
+      "text": "Сполуки",
+      "srcHash": "15e62a8c091e05255589316d12fe177b69e79d6e",
+      "status": "draft"
+    },
+    "nav.notes": {
+      "text": "Смакові ноти",
+      "srcHash": "2bab954f9958568f906188bc5a501174be115148",
+      "status": "draft"
+    },
+    "nav.techniques": {
+      "text": "Техніки",
+      "srcHash": "0b4b058a048fc58f7cc9589f239b42e939508324",
+      "status": "draft"
+    },
+    "nav.admin": {
+      "text": "Адмін",
+      "srcHash": "4e7afebcfbae000b22c7c85e5560f89a2a0280b4",
+      "status": "draft"
+    },
+    "masthead.volume": {
+      "text": "Том 1 · Продукти й напої: {count}",
+      "srcHash": "b57c46b4c85a1a14b4dbb0c697fa4c95d922166a",
+      "status": "draft"
+    },
+    "footer.description": {
+      "text": "Відкритий польовий довідник кулінарного аромату. Хімічні ідентифікатори звірено з PubChem; нотатки про поєднання розрізняють гармонійні, контрастні й перехідні (місток) зв’язки.",
+      "srcHash": "bad9e9ea729cde4a37e0c1bed030b6a5330b4362",
+      "status": "draft"
+    },
+    "home.heroTitleBefore": {
+      "text": "Що смачно",
+      "srcHash": "6ea5a034ff223ce3e544cb65c1f8b15f3e146669",
+      "status": "draft"
+    },
+    "home.heroTitleEm": {
+      "text": "разом",
+      "srcHash": "9034ff9e2b8f00b47a44dfaf3c2a37176c101e2a",
+      "status": "draft"
+    },
+    "home.heroTitleAfter": {
+      "text": " і чому.",
+      "srcHash": "d6092f25ca0f33714f937cc9cd24c903ff1c8955",
+      "status": "draft"
+    },
+    "home.heroDek": {
+      "text": "Простежте молекули, що дарують аромат полуниці, обсмаження, яке створює скоринку, і поєднання, яким шефи вже довіряють.",
+      "srcHash": "3d7b86abaebeaccf4677a7af5019cccbbb73080c",
+      "status": "draft"
+    },
+    "home.explorersKicker": {
+      "text": "Чотири шляхи",
+      "srcHash": "182de348692d87d8bc4b6c5b4bd5b58119574278",
+      "status": "draft"
+    },
+    "home.explorersHeading": {
+      "text": "Інтерактивні інструменти",
+      "srcHash": "12bad49cf96e9e17f2c48b57f493a4dc9eaa1651",
+      "status": "draft"
+    },
+    "home.view1Kicker": {
+      "text": "Вигляд 1",
+      "srcHash": "3b8e2daf1e9ee69c1e3518fb7ddc70b3a082837b",
+      "status": "draft"
+    },
+    "home.view1Title": {
+      "text": "Граф зв’язків",
+      "srcHash": "f90c2983162582ea0e1366cfb69da1159cd9c8d0",
+      "status": "draft"
+    },
+    "home.view1Dek": {
+      "text": "Досліджуйте продукти, молекули, ноти й техніки як живу мапу.",
+      "srcHash": "f6463b8fb1f5ae57cd3f974a72cb5d02cff3245c",
+      "status": "draft"
+    },
+    "home.view2Kicker": {
+      "text": "Вигляд 2",
+      "srcHash": "c7ce49c6befb9d7757feedee543700be010d2eda",
+      "status": "draft"
+    },
+    "home.view2Title": {
+      "text": "Колесо смаків",
+      "srcHash": "3aa1b402e544d65d1c9f3bb68f1d56929f0a4f3f",
+      "status": "draft"
+    },
+    "home.view2Dek": {
+      "text": "Прочитайте сенсорний підпис із 15 родин і сполуки, що стоять за ним.",
+      "srcHash": "b44882f178e66a42c0f0e25d3f208cffe702cd2d",
+      "status": "draft"
+    },
+    "home.view3Kicker": {
+      "text": "Вигляд 3",
+      "srcHash": "7156907e10a43a214a05b68d87516440b13dd652",
+      "status": "draft"
+    },
+    "home.view3Title": {
+      "text": "Матриця поєднань",
+      "srcHash": "e36527afa518ad22433e274d7d86bc29304ac0fd",
+      "status": "draft"
+    },
+    "home.view3Dek": {
+      "text": "Порівняйте збіг спільних сполук у кулінарній палітрі.",
+      "srcHash": "1dab721b0e3058945a4edde3c08cb1e54bc93a14",
+      "status": "draft"
+    },
+    "home.view4Kicker": {
+      "text": "Вигляд 4",
+      "srcHash": "c6ee3a0a12cd6b8b85d1fb9583aebec66ea04517",
+      "status": "draft"
+    },
+    "home.view4Title": {
+      "text": "Поруч",
+      "srcHash": "89bc3d29d24d8f3304833ff8f2e2ab83541a9ad0",
+      "status": "draft"
+    },
+    "home.view4Dek": {
+      "text": "Покладіть від двох до шести продуктів чи молекул поруч.",
+      "srcHash": "698f083b72db8d40e24014791ea819f593b87e1b",
+      "status": "draft"
+    },
+    "home.catalogFoodsDesc": {
+      "text": "Кулінарних категорій: {count}",
+      "srcHash": "a81b03dd66baab0dc5b31b710f25350bb46a3c17",
+      "status": "draft"
+    },
+    "home.catalogCompoundsDesc": {
+      "text": "Ідентифікатори звірено з PubChem",
+      "srcHash": "913e09fd262060b2652ad73d614639ec4bdb425d",
+      "status": "draft"
+    },
+    "home.catalogNotesDesc": {
+      "text": "15 родин, 46 підтонів",
+      "srcHash": "6048040ed81ccf2b53b2b226ee18c502c871ef2a",
+      "status": "draft"
+    },
+    "home.catalogTechniquesDesc": {
+      "text": "Нагрів, ферментація, екстракція, витримка",
+      "srcHash": "3a2faf061f696e4d4979482e7e7e4de60a5906c7",
+      "status": "draft"
+    },
+    "home.familiesKicker": {
+      "text": "П’ятнадцять основних родин",
+      "srcHash": "b28d549be492912ea7e719de87f8c83a6a8afabc",
+      "status": "draft"
+    },
+    "home.familiesHeading": {
+      "text": "Огляд за смаком",
+      "srcHash": "0cf98befc48350f7b29d619bf9ad636e3f309010",
+      "status": "draft"
+    },
+    "home.scienceKicker": {
+      "text": "Наука й метод",
+      "srcHash": "04b6183e238fd163f32fc51ea4b95f9621d302f5",
+      "status": "draft"
+    },
+    "home.scienceHeading": {
+      "text": "Спільні молекули — це лінза, а не закон.",
+      "srcHash": "cd68e8afaef05d5ad2453943cd3b4940214281bd",
+      "status": "draft"
+    },
+    "home.scienceP1": {
+      "text": "Гармонійні поєднання мають спільні леткі сполуки — полуниця з базиліком, чорний перець із вином Сіра, кава з обсмаженою яловичиною. Контрастні поєднання протиставляють жир кислоті або солодке гостроті. Перехідні поєднання переносять смак з одного регістру в інший.",
+      "srcHash": "1171af435713fb067a39c5c2ff1c9eb060618b0e",
+      "status": "draft"
+    },
+    "home.scienceQuote": {
+      "text": "Західні кухні часто тяжіють до гармонії спільних сполук; багато східноазійських кухонь цінують контраст. Цей тезаурус фіксує всі три підходи.",
+      "srcHash": "5ed0a389c7a32054cbb3ee9176ab61da59c6bed8",
+      "status": "draft"
+    },
+    "home.scienceP2": {
+      "text": "Усі ароматичні сполуки ({count}) звірено з NCBI PubChem PUG REST API щодо CID, молекулярної формули та номера CAS. Виразність — це кулінарно-хімічний сигнал, а не вимірювання в мільйонних частках: молекула все одно має перевищити свій поріг запаху в продукті.",
+      "srcHash": "33a3992186b7ce32484344d9a5d8afc6174a5ed8",
+      "status": "draft"
+    },
+    "home.scienceCta": {
+      "text": "Переглянути перевірений запис сполуки →",
+      "srcHash": "5bd24a0e6f77afe400b3c18bdd952fe28b046d5d",
+      "status": "draft"
+    },
+    "spotlight.kicker": {
+      "text": "У фокусі дня",
+      "srcHash": "883c2d152e63635b74e0cfa31e28c07f2b566c8a",
+      "status": "draft"
+    },
+    "spotlight.sharedMolecules": {
+      "text": "Спільні молекули",
+      "srcHash": "0fe23e551e7147cf0a1bd7de4b096fded1ffd2aa",
+      "status": "draft"
+    },
+    "spotlight.compareLink": {
+      "text": "Порівняти →",
+      "srcHash": "364031ca29130b6f85fd5a47209cfe5fe9569356",
+      "status": "draft"
+    },
+    "spotlight.readEntry": {
+      "text": "Читати: {name} →",
+      "srcHash": "bdd89f1b405ad7a6b2ca6bc9e78200923524a2c0",
+      "status": "draft"
+    },
+    "spotlight.explorePairing": {
+      "text": "Дослідити поєднання →",
+      "srcHash": "9e5bc11ac680bd2f3ddd8ee32934883f667d128f",
+      "status": "draft"
+    },
+    "spotlight.moreKicker": {
+      "text": "Також у сьогоднішньому випуску",
+      "srcHash": "df8c7e1c930fd2195eabaaf05cc60c0e782a1b4c",
+      "status": "draft"
+    },
+    "search.pageTitle": {
+      "text": "Пошук",
+      "srcHash": "bce06414177f72ab70e6387b6af9f8ceef0d6049",
+      "status": "draft"
+    },
+    "search.kicker": {
+      "text": "Перехресний пошук",
+      "srcHash": "a61a65dc28457605466587a22d693151e938dd41",
+      "status": "draft"
+    },
+    "search.heading": {
+      "text": "Пошук у конкордансі",
+      "srcHash": "712f78c936126040dc930293a4de6e71e40acd51",
+      "status": "draft"
+    },
+    "search.loading": {
+      "text": "Завантаження пошуку…",
+      "srcHash": "4f09fd96ffcec20d3dd8e195695702d2bd0e97d8",
+      "status": "draft"
+    },
+    "search.placeholderCompact": {
+      "text": "Продукти, сполуки…",
+      "srcHash": "b42b7751547c6ad46378314cce3936ccb2420d87",
+      "status": "draft"
+    },
+    "search.placeholderFull": {
+      "text": "Продукти, напої, ноти…",
+      "srcHash": "e98f6f4bc0b5d61335698a266f8295a8412066c2",
+      "status": "draft"
+    },
+    "search.ariaLabel": {
+      "text": "Пошук в Aroma Concordance",
+      "srcHash": "5457e334dd73ba419d1438e976f74f7288273334",
+      "status": "draft"
+    },
+    "search.groupFoods": {
+      "text": "Інгредієнти",
+      "srcHash": "f9e84ee2ac4634a39452780983326a651e6d12d8",
+      "status": "draft"
+    },
+    "search.groupCompounds": {
+      "text": "Ароматичні сполуки",
+      "srcHash": "8ac47873fa0fe6ac77a07b39017de7a848e7efa1",
+      "status": "draft"
+    },
+    "search.groupNotes": {
+      "text": "Смакові родини",
+      "srcHash": "de293a3a7bc3bf1cf7d14d0a8cfbf39c72851672",
+      "status": "draft"
+    },
+    "search.groupTechniques": {
+      "text": "Кулінарні техніки",
+      "srcHash": "b1e000c6eb8f4dba163f59a435876df56a82c0e0",
+      "status": "draft"
+    },
+    "search.noDropdownMatches": {
+      "text": "Нічого не знайдено за «{q}». Спробуйте ліналоол, шафран, імбир або реакцію Маяра.",
+      "srcHash": "efcbe99ccc5edaceec999dd23121236f9c50d00e",
+      "status": "draft"
+    },
+    "search.dropdownHint": {
+      "text": "↑↓ навігація · ↵ відкрити · Shift+↵ порівняти ·",
+      "srcHash": "bb3d71d933867a7f9cd1d642757437d18192ee91",
+      "status": "draft"
+    },
+    "search.seeAllResults": {
+      "text": "Усі результати",
+      "srcHash": "e18a6ab44d697076b89d01be1d621847e3dc9df7",
+      "status": "draft"
+    },
+    "search.allCategories": {
+      "text": "Усі категорії",
+      "srcHash": "060be00f4f266242360002d88dfca23a03981b39",
+      "status": "draft"
+    },
+    "search.allFamilies": {
+      "text": "Усі смакові родини",
+      "srcHash": "b7c8aad6b3df893566cbc75023f7a99572eab8ff",
+      "status": "draft"
+    },
+    "search.allDietary": {
+      "text": "Будь-яка дієта",
+      "srcHash": "6bcc819b26a3018eb61e271f0890c4fa81eaab74",
+      "status": "draft"
+    },
+    "search.allBarRoles": {
+      "text": "Будь-яка роль у барі",
+      "srcHash": "0444fcc180c15ee4aa846e01ff914728b9d63ebb",
+      "status": "draft"
+    },
+    "search.freeFromAllergen": {
+      "text": "Без (алерген)",
+      "srcHash": "34b7d8b9e7a78acd9725242c96978e25ced2a0cc",
+      "status": "draft"
+    },
+    "search.dietaryLabel": {
+      "text": "Дієта",
+      "srcHash": "69c297efcdc74f574fe6110e441443aa3f2f3f4c",
+      "status": "draft"
+    },
+    "search.barRoleLabel": {
+      "text": "Роль у барі",
+      "srcHash": "496130d65d82ffd0a700db495c4e7ab6b1f7e9cf",
+      "status": "draft"
+    },
+    "search.moreFilters": {
+      "text": "Більше фільтрів",
+      "srcHash": "bf7117ef3caeec922ae77d204e0a5fe4b81fcb8d",
+      "status": "draft"
+    },
+    "search.fewerFilters": {
+      "text": "Менше фільтрів",
+      "srcHash": "cc1d6b958d9ec0d538cab61f256dc3b8045b11f0",
+      "status": "draft"
+    },
+    "search.clearFilters": {
+      "text": "Скинути фільтри",
+      "srcHash": "412226715c56d3a8f898070fe9b9de9fe723ed09",
+      "status": "draft"
+    },
+    "search.connectedToAny": {
+      "text": "Зв’язок з будь-яким типом",
+      "srcHash": "03a9c91be36b739a26ba76d6ebd3c60f378f84a0",
+      "status": "draft"
+    },
+    "search.linkedTo": {
+      "text": "Пов’язано з",
+      "srcHash": "e7ca9e0288f32d8ddc87935b5344e95b195cdcc6",
+      "status": "draft"
+    },
+    "search.resultsCount": {
+      "text": "Результатів: {count}",
+      "srcHash": "4bd25e35494e36b50a561c0cf7af494dbd38222f",
+      "status": "draft"
+    },
+    "search.resultSingular": {
+      "text": "1 результат",
+      "srcHash": "4e633811d5f61e7ef626265d09c454908f56df17",
+      "status": "draft"
+    },
+    "search.emptyTitle": {
+      "text": "Немає відповідних записів",
+      "srcHash": "110d2a90a3b052f8a2c091af75a0c501c6b92da4",
+      "status": "draft"
+    },
+    "search.emptySuggestion": {
+      "text": "Спробуйте ширший запит, скиньте фільтр або почніть з одного з цих:",
+      "srcHash": "3f29ac3f22e292d794971b537f880a4c58ec4976",
+      "status": "draft"
+    },
+    "browse.kicker": {
+      "text": "Каталог",
+      "srcHash": "4a88d27bbae1de4425c9fd8fbb9edc938773265d",
+      "status": "draft"
+    },
+    "browse.filterPlaceholder": {
+      "text": "Фільтрувати список…",
+      "srcHash": "b5c86654ac5df50aa4964ee32f4593c1fc86e9d2",
+      "status": "draft"
+    },
+    "browse.allCategories": {
+      "text": "Усі категорії",
+      "srcHash": "060be00f4f266242360002d88dfca23a03981b39",
+      "status": "draft"
+    },
+    "browse.allFamilies": {
+      "text": "Усі родини",
+      "srcHash": "7a3d99acec95fcdbec01eab960edb1814514c674",
+      "status": "draft"
+    },
+    "browse.showingCount": {
+      "text": "Показано {shown} з {total}",
+      "srcHash": "1ba927832cda5f524a952fc507d3d29858b7c54c",
+      "status": "draft"
+    },
+    "browse.foodsTitle": {
+      "text": "Продукти",
+      "srcHash": "bd32ee72cd51715d5d7b5f62e06a4a17f2dda6b4",
+      "status": "draft"
+    },
+    "browse.foodsDek": {
+      "text": "Продукти й напої ({count}): від ягід і цибулевих до ферментів, фінішних олій і барного візка.",
+      "srcHash": "7dbb73cdb13038d77972d6294c2d24cc20837f60",
+      "status": "draft"
+    },
+    "browse.compoundsTitle": {
+      "text": "Ароматичні сполуки",
+      "srcHash": "8ac47873fa0fe6ac77a07b39017de7a848e7efa1",
+      "status": "draft"
+    },
+    "browse.compoundsPageTitle": {
+      "text": "Сполуки",
+      "srcHash": "15e62a8c091e05255589316d12fe177b69e79d6e",
+      "status": "draft"
+    },
+    "browse.compoundsDek": {
+      "text": "Молекули ({count}) з PubChem CID, формулами та номерами CAS із контрольною цифрою.",
+      "srcHash": "5dda7b9bb4cafa6fafb260372cbcf10940361d5f",
+      "status": "draft"
+    },
+    "browse.notesTitle": {
+      "text": "Смакові ноти",
+      "srcHash": "2bab954f9958568f906188bc5a501174be115148",
+      "status": "draft"
+    },
+    "browse.notesDek": {
+      "text": "П’ятнадцять основних родин і сорок шість кінцевих нот, що дають колесу його словник.",
+      "srcHash": "f7a6a944ec7884ceb2dd0ec1e62b657af1f01bfe",
+      "status": "draft"
+    },
+    "browse.rootFamily": {
+      "text": "Основна родина",
+      "srcHash": "ffdbb24ca0afabbbb43846b9c5fcee42fd3d811f",
+      "status": "draft"
+    },
+    "browse.techniquesTitle": {
+      "text": "Кулінарні техніки",
+      "srcHash": "b1e000c6eb8f4dba163f59a435876df56a82c0e0",
+      "status": "draft"
+    },
+    "browse.techniquesDek": {
+      "text": "Процеси, що створюють, приховують або перетворюють смакові сполуки.",
+      "srcHash": "aa65e8c30341503344e49bdf0a99895d1a15ae60",
+      "status": "draft"
+    },
+    "food.flavorWheelBtn": {
+      "text": "Колесо смаків",
+      "srcHash": "3aa1b402e544d65d1c9f3bb68f1d56929f0a4f3f",
+      "status": "draft"
+    },
+    "food.compareBtn": {
+      "text": "Порівняти",
+      "srcHash": "8d105cf44d3926289e65c1c83d8e37cb23fd049e",
+      "status": "draft"
+    },
+    "food.networkBtn": {
+      "text": "Мережа",
+      "srcHash": "53ebc572b4a44802ba114729f07bdaaf5409a9d7",
+      "status": "draft"
+    },
+    "food.jumpToSection": {
+      "text": "Перейти до розділу",
+      "srcHash": "15c717b7330519f6c8560906c802dab09af909a0",
+      "status": "draft"
+    },
+    "food.jumpPairings": {
+      "text": "Поєднання ({count})",
+      "srcHash": "4ea15313e32521b2e7801a5d6845a9aa1c2a1c95",
+      "status": "draft"
+    },
+    "food.jumpClashes": {
+      "text": "Конфлікти ({count})",
+      "srcHash": "58e55a03a88a87ad7647313953d142b5bf909f27",
+      "status": "draft"
+    },
+    "food.jumpFalloff": {
+      "text": "Сенсорне згасання",
+      "srcHash": "b36fce84c4b3e9771e116a8e1ac9145a1d406b7b",
+      "status": "draft"
+    },
+    "food.jumpProfile": {
+      "text": "Смаковий профіль",
+      "srcHash": "71d0710269a197787f69cf613659f5d4c7f2ca77",
+      "status": "draft"
+    },
+    "food.jumpCompounds": {
+      "text": "Ароматичні молекули",
+      "srcHash": "dc4e1dac77db84acea45c8c20f6e848d3c0124b9",
+      "status": "draft"
+    },
+    "food.jumpReceptors": {
+      "text": "Рецептори рота",
+      "srcHash": "e5172eb35ae0fcd7672f3ac1a6e3114f7e277a4d",
+      "status": "draft"
+    },
+    "food.jumpSources": {
+      "text": "Джерела",
+      "srcHash": "2eb56be3c2d93cdab0c52e677e3167dfddb30ac5",
+      "status": "draft"
+    },
+    "food.basicTastes": {
+      "text": "Базові смаки",
+      "srcHash": "fd6871f556491852f51444cbda7fb54e680324a9",
+      "status": "draft"
+    },
+    "food.palateBalance": {
+      "text": "Баланс смаку (0–100)",
+      "srcHash": "54a58ae7fe0e4b20f3160b00e39fc11f8436e6e8",
+      "status": "draft"
+    },
+    "food.tasteSweet": {
+      "text": "Солодкий",
+      "srcHash": "ea7c9c676f3889cc99d3469c4795e590f202f18e",
+      "status": "draft"
+    },
+    "food.tasteSour": {
+      "text": "Кислий",
+      "srcHash": "50517f58bc0fd37412918e3b0c9f5623e63ceb93",
+      "status": "draft"
+    },
+    "food.tasteSalty": {
+      "text": "Солоний",
+      "srcHash": "5387bb338b312c004e9022a7432a25282fc29ad5",
+      "status": "draft"
+    },
+    "food.tasteBitter": {
+      "text": "Гіркий",
+      "srcHash": "0a7590ccf98fc7de6b575e94772b3e9be003c949",
+      "status": "draft"
+    },
+    "food.tasteUmami": {
+      "text": "Умамі",
+      "srcHash": "845d1978fe6f0ed49d08903853abbb3e8a45fc5f",
+      "status": "draft"
+    },
+    "food.tastePungent": {
+      "text": "Пекучий",
+      "srcHash": "94dff89196967e6a8232e4beb1bde2f30868ee66",
+      "status": "draft"
+    },
+    "food.dosageKitchen": {
+      "text": "Дозування й поради для кухні",
+      "srcHash": "07cafc3b6324c2bb3ce20ef6612597a90cb938ce",
+      "status": "draft"
+    },
+    "food.dosageMixing": {
+      "text": "Дозування й поради для міксології",
+      "srcHash": "a5a41b47ec8ddc509582f066d5e6924c13d39bab",
+      "status": "draft"
+    },
+    "food.substitutions": {
+      "text": "Заміни",
+      "srcHash": "c97fbb53eca73c319aff1e431ee81f01ded30886",
+      "status": "draft"
+    },
+    "food.pairingsKicker": {
+      "text": "Поєднання",
+      "srcHash": "7885a5e1bef6705ff3a756d051d631a4950c58e2",
+      "status": "draft"
+    },
+    "food.pairingsHeading": {
+      "text": "З чим воно дружить",
+      "srcHash": "d68799f819daa192633c486934c371e2f15ed268",
+      "status": "draft"
+    },
+    "food.pairingLegendHarmonic": {
+      "text": "Гармонійне",
+      "srcHash": "443d65e67621ee91588a4ab3e9439e3080085e6b",
+      "status": "draft"
+    },
+    "food.pairingLegendHarmonicDesc": {
+      "text": "спільні аромати, що підсилюють одне одного",
+      "srcHash": "6b0522aea8b99256b2cc5d0401587f749876fdc7",
+      "status": "draft"
+    },
+    "food.pairingLegendContrasting": {
+      "text": "Контрастне",
+      "srcHash": "95695a9ee17854b4a7ab8f6a596050e1281c4fb1",
+      "status": "draft"
+    },
+    "food.pairingLegendContrastingDesc": {
+      "text": "протилежні смаки, що врівноважують",
+      "srcHash": "03614d2630b1d9242673a58bba6eae8f2275b34c",
+      "status": "draft"
+    },
+    "food.pairingLegendBridge": {
+      "text": "Місток",
+      "srcHash": "34214aaa545394c0a712b4c45a62bd37830e7e6a",
+      "status": "draft"
+    },
+    "food.pairingLegendBridgeDesc": {
+      "text": "поєднує два різні інгредієнти",
+      "srcHash": "0455721e0a3173e5eba9db3337f3d945da2bef98",
+      "status": "draft"
+    },
+    "food.noPairingsPrefix": {
+      "text": "Кураторських поєднань ще немає — відкрийте",
+      "srcHash": "38edea5ebcd02b99f6ee5236a082d1b38ada2285",
+      "status": "draft"
+    },
+    "food.noPairingsLink": {
+      "text": "Матрицю поєднань",
+      "srcHash": "600e683d629339d2b5c02cd0a90cc2d320a4410e",
+      "status": "draft"
+    },
+    "food.noPairingsSuffix": {
+      "text": ", щоб переглянути молекулярні збіги.",
+      "srcHash": "f485e78d2a9214c40de748ab86f44cd7b621a3a0",
+      "status": "draft"
+    },
+    "food.clashesKicker": {
+      "text": "Конфлікти й пастки",
+      "srcHash": "05f3c1b10b05fe77a91275e8b7397e0a316aeec0",
+      "status": "draft"
+    },
+    "food.clashesHeading": {
+      "text": "З чим бути обережними",
+      "srcHash": "786f5439a67dd648a1ae1ab3af7033c01c09f5fb",
+      "status": "draft"
+    },
+    "food.severityCaution": {
+      "text": "Обережно",
+      "srcHash": "55a89527100d7affacb785a535913eceec75eda6",
+      "status": "draft"
+    },
+    "food.severityStrongClash": {
+      "text": "Сильний конфлікт – уникати",
+      "srcHash": "c7344c2aeb3d14596348bb86906ebe41fc1d2fcd",
+      "status": "draft"
+    },
+    "food.falloffKicker": {
+      "text": "Сенсорне згасання",
+      "srcHash": "b36fce84c4b3e9771e116a8e1ac9145a1d406b7b",
+      "status": "draft"
+    },
+    "food.profileKicker": {
+      "text": "Сенсорний профіль",
+      "srcHash": "02fff1a073d87f56b67302f03fcaf3b05c87eb3d",
+      "status": "draft"
+    },
+    "food.profileHeading": {
+      "text": "Смакові родини",
+      "srcHash": "de293a3a7bc3bf1cf7d14d0a8cfbf39c72851672",
+      "status": "draft"
+    },
+    "food.moleculesKicker": {
+      "text": "Хімія",
+      "srcHash": "d0a3c82b64c1387b0e7ed12e68abe99151828b63",
+      "status": "draft"
+    },
+    "food.receptorsKicker": {
+      "text": "Рецептори рота",
+      "srcHash": "e5172eb35ae0fcd7672f3ac1a6e3114f7e277a4d",
+      "status": "draft"
+    },
+    "food.techniquesKicker": {
+      "text": "Перетворення",
+      "srcHash": "dc1c231275a16e11dae243561efa84b2936b1b19",
+      "status": "draft"
+    },
+    "food.techniquesHeadingFood": {
+      "text": "Як його змінює готування",
+      "srcHash": "5f42d16c107d5b62dfcc6d418a656668fec9740b",
+      "status": "draft"
+    },
+    "food.techniquesHeadingDrink": {
+      "text": "Як його змінює техніка",
+      "srcHash": "00bbe5efdf9dee17f2995ee7007dd219ef21c69f",
+      "status": "draft"
+    },
+    "food.colCompound": {
+      "text": "Сполука",
+      "srcHash": "d15381199a44a16dc88db091318da6eb4f355e3a",
+      "status": "draft"
+    },
+    "food.colFormula": {
+      "text": "Формула",
+      "srcHash": "720f58fb1f9353ab3c904b888ccb774c40393e06",
+      "status": "draft"
+    },
+    "food.colProminence": {
+      "text": "Виразність",
+      "srcHash": "a08318b83ed04cc43c3d6de16a8a3b2aac4a5d41",
+      "status": "draft"
+    },
+    "food.colSensory": {
+      "text": "Сенсорні ноти",
+      "srcHash": "df0bb5800fa064fac04d55339a58e99f1f308f04",
+      "status": "draft"
+    },
+    "food.colNotes": {
+      "text": "Роль у записі",
+      "srcHash": "2230e2501ee64c88df0fbe114566df796e10fe92",
+      "status": "draft"
+    },
+    "food.colTechnique": {
+      "text": "Техніка",
+      "srcHash": "9233a9af8029fcc7de1b37ddd41107a4169dd197",
+      "status": "draft"
+    },
+    "food.colEffect": {
+      "text": "Ефект",
+      "srcHash": "720b5dbc53190f0e13902f7885ccaf43bb9991de",
+      "status": "draft"
+    },
+    "food.prominencePrimary": {
+      "text": "Основна",
+      "srcHash": "a9a96ec019494d5b8b041c1d2468061ae66e35d5",
+      "status": "draft"
+    },
+    "food.prominenceSecondary": {
+      "text": "Другорядна",
+      "srcHash": "025de599ea0a6262eeb4ea073413e273d0ea875b",
+      "status": "draft"
+    },
+    "food.prominenceTrace": {
+      "text": "Слідова",
+      "srcHash": "2f38169a712e499b917900e244feafc980a814f4",
+      "status": "draft"
+    },
+    "print.staffBrief": {
+      "text": "Друкувати пам’ятку для персоналу",
+      "srcHash": "1517aeb47e1c08b362647e253b8333d000da41f2",
+      "status": "draft"
+    },
+    "print.sheet": {
+      "text": "Друкувати аркуш",
+      "srcHash": "864e64b701372f847dec3dee1bec06f687d9f3cd",
+      "status": "draft"
+    },
+    "print.title": {
+      "text": "Надрукувати односторінкову пам’ятку для інструктажу перед зміною",
+      "srcHash": "c080e4dbec215e7177ad4fa796daafd4a9642f39",
+      "status": "draft"
+    },
+    "badges.beverageStructure": {
+      "text": "Структура напою",
+      "srcHash": "616ff6fe8593ad51f74398e66040653c65960a14",
+      "status": "draft"
+    },
+    "badges.culinaryStructure": {
+      "text": "Кулінарна структура",
+      "srcHash": "c9fe53122ea5b8d96a4f63c474a14671cccf7b91",
+      "status": "draft"
+    },
+    "badges.allergensEu14": {
+      "text": "Алергени (14 за нормами ЄС)",
+      "srcHash": "cd7fc2e5ea499b643540f74be9e41cceb70fb1af",
+      "status": "draft"
+    },
+    "badges.dietary": {
+      "text": "Дієта",
+      "srcHash": "69c297efcdc74f574fe6110e441443aa3f2f3f4c",
+      "status": "draft"
+    },
+    "badges.noEuAllergens": {
+      "text": "Жодного з 14 алергенів ЄС не зазначено",
+      "srcHash": "1af08f7cf554f15d0b8ef8e3e3bd051b447b3bbf",
+      "status": "draft"
+    },
+    "badges.abv": {
+      "text": "Міцність",
+      "srcHash": "2c9386f8e47da3acb5d2cd713a6d3e11ca383de0",
+      "status": "draft"
+    },
+    "badges.acidity": {
+      "text": "Кислотність",
+      "srcHash": "8e820d8c54573b68f8f69b18efccbdf84c9f3e71",
+      "status": "draft"
+    },
+    "badges.tannin": {
+      "text": "Танінність",
+      "srcHash": "1801df8ac2cd71e6e0ca8b64addc6ea77ec525ad",
+      "status": "draft"
+    },
+    "badges.body": {
+      "text": "Тіло",
+      "srcHash": "718a7e8a582e982e452dd5700addba4ffc1cf40d",
+      "status": "draft"
+    },
+    "badges.rs": {
+      "text": "Залишковий цукор",
+      "srcHash": "54561fd891ee8d3bc3718283afdce5d24a9fb9d4",
+      "status": "draft"
+    },
+    "badges.oak": {
+      "text": "Дуб",
+      "srcHash": "7badddf11e798303d6321ad096d5b2b447f97293",
+      "status": "draft"
+    },
+    "badges.bubbles": {
+      "text": "Ігристість",
+      "srcHash": "58356fb4cac0b801f011b397f9dff45adb863892",
+      "status": "draft"
+    },
+    "badges.serve": {
+      "text": "Подача",
+      "srcHash": "61ca21c8049d9fe403478d2ecf8e989ab81c039f",
+      "status": "draft"
+    },
+    "badges.barRole": {
+      "text": "Роль у барі",
+      "srcHash": "496130d65d82ffd0a700db495c4e7ab6b1f7e9cf",
+      "status": "draft"
+    },
+    "badges.fat": {
+      "text": "Жир",
+      "srcHash": "7b71bd0c3d7679a8e2749e3877c27f8e48900246",
+      "status": "draft"
+    },
+    "badges.texture": {
+      "text": "Текстура",
+      "srcHash": "7e9afd079fbdf71164bdb6f9c818f655c7cfb394",
+      "status": "draft"
+    },
+    "badges.season": {
+      "text": "Сезон",
+      "srcHash": "62255f5671e8a384c041bbdbb113701d4016304a",
+      "status": "draft"
+    },
+    "badges.salt": {
+      "text": "Сіль",
+      "srcHash": "49f8edc3eb21c8ef5d93ba9dfc2e27c34c23bf06",
+      "status": "draft"
+    },
+    "badges.heat": {
+      "text": "Гострота",
+      "srcHash": "64c6caa5bd34fb1d67bc1d3f21648da03579831c",
+      "status": "draft"
+    },
+    "compound.kickerPrefix": {
+      "text": "Ароматична молекула",
+      "srcHash": "0851d5293f65e5a187477bb7f892953bea4adc3a",
+      "status": "draft"
+    },
+    "compound.smellsLike": {
+      "text": "Запах і смак: {descriptors}.",
+      "srcHash": "7cfab0141bdc0d4d7942535e0631887c9ef6a11a",
+      "status": "draft"
+    },
+    "compound.skeletalCaption": {
+      "text": "2D скелетна формула",
+      "srcHash": "90e6a4730ba9e5b3130b46149f744bc4a6c591b8",
+      "status": "draft"
+    },
+    "compound.extractionKicker": {
+      "text": "Практична хімія",
+      "srcHash": "52d0cab7e8a497ab7d70a7b6178bf1e15e69086e",
+      "status": "draft"
+    },
+    "compound.extractionHeading": {
+      "text": "Екстракція й нагрів",
+      "srcHash": "664e0d1a4f35b529df2d98308cf3639c802d3507",
+      "status": "draft"
+    },
+    "compound.solubility": {
+      "text": "Розчинність",
+      "srcHash": "a30abed74f966a42e9cd79d9c31b91fcc85e7971",
+      "status": "draft"
+    },
+    "compound.volatility": {
+      "text": "Леткість",
+      "srcHash": "205bdd6065184dad54352849fb95ae595e324b14",
+      "status": "draft"
+    },
+    "compound.odorThreshold": {
+      "text": "Поріг запаху",
+      "srcHash": "af5f2230d09bf53d1db8bc6c30b521b53187569c",
+      "status": "draft"
+    },
+    "compound.flavorNotesHeading": {
+      "text": "Смакові ноти",
+      "srcHash": "2bab954f9958568f906188bc5a501174be115148",
+      "status": "draft"
+    },
+    "compound.foundInHeading": {
+      "text": "Міститься в",
+      "srcHash": "d6cfc2d8ab5d260afae73741743955c9140bf69f",
+      "status": "draft"
+    },
+    "compound.verifyPubchem": {
+      "text": "Перевірити в PubChem ↗",
+      "srcHash": "f7e9753e8658160867278dd1c1254c7399e9d40e",
+      "status": "draft"
+    },
+    "compound.compareLink": {
+      "text": "Порівняти з іншою молекулою →",
+      "srcHash": "4afe634ec9e6c727a360f62292cf6cf4a52553a5",
+      "status": "draft"
+    },
+    "note.kickerRoot": {
+      "text": "Основна смакова родина",
+      "srcHash": "a042da4640bcbc12864a0fffdd04c940a07a7e50",
+      "status": "draft"
+    },
+    "note.kickerSub": {
+      "text": "Смакова нота",
+      "srcHash": "5644d54fb71d87d202462b03b272c1ead7140068",
+      "status": "draft"
+    },
+    "note.subNotesHeading": {
+      "text": "Підноти",
+      "srcHash": "1a124f5f27373438a22530cfdf7318491c13d8ca",
+      "status": "draft"
+    },
+    "note.parentFamily": {
+      "text": "Батьківська родина",
+      "srcHash": "18a2ab4ab4caccc361fcda6edde6f373f8d5b56a",
+      "status": "draft"
+    },
+    "note.foodsHeading": {
+      "text": "Продукти й напої з цією нотою",
+      "srcHash": "739a99d652b466d79676168e01d90b6e4f2364f9",
+      "status": "draft"
+    },
+    "note.compoundsHeading": {
+      "text": "Сполуки з цією нотою",
+      "srcHash": "8ed48f493a61728940e7ad65fcb397ce212c854c",
+      "status": "draft"
+    },
+    "technique.kickerPrefix": {
+      "text": "Техніка",
+      "srcHash": "9233a9af8029fcc7de1b37ddd41107a4169dd197",
+      "status": "draft"
+    },
+    "technique.plainEnglishKicker": {
+      "text": "Простими словами",
+      "srcHash": "9f78518efa5e5bc29a4cb4de0d88c31b52599ea6",
+      "status": "draft"
+    },
+    "technique.mechanismKicker": {
+      "text": "Хімія й механізм",
+      "srcHash": "9bef29546de1ba7e0f80b301e92005ea1704dfdb",
+      "status": "draft"
+    },
+    "technique.parametersHeading": {
+      "text": "Типові параметри",
+      "srcHash": "08604b6b34be5e829ec2d878b4c26cdcaa80a994",
+      "status": "draft"
+    },
+    "technique.compoundsHeading": {
+      "text": "Ключові ароматичні сполуки",
+      "srcHash": "7a057679b3f8c44d79c725f949deb284a5c22e05",
+      "status": "draft"
+    },
+    "technique.searchLinked": {
+      "text": "Продукти, які змінює ця техніка →",
+      "srcHash": "31eb43a59bacbd36c67e15ef9cb840ea5f54e102",
+      "status": "draft"
+    },
+    "technique.linkedFoodsHeading": {
+      "text": "Пов’язані продукти",
+      "srcHash": "0749eedb9a3f9fa4633f93059e1846bfd987dd88",
+      "status": "draft"
+    },
+    "technique.colFood": {
+      "text": "Продукт",
+      "srcHash": "35b259290ec3acbb839d14cd18752dfb010f79ec",
+      "status": "draft"
+    },
+    "technique.colTransformation": {
+      "text": "Перетворення",
+      "srcHash": "dc1c231275a16e11dae243561efa84b2936b1b19",
+      "status": "draft"
+    },
+    "sources.heading": {
+      "text": "Джерела й посилання",
+      "srcHash": "c40ce6e2e30ec3798d867927c98baf0512d7510e",
+      "status": "draft"
+    },
+    "sources.countOne": {
+      "text": "1 джерело",
+      "srcHash": "79fc09900cefaee6b76f271e16c1100974aa0f8d",
+      "status": "draft"
+    },
+    "sources.countMany": {
+      "text": "Джерел: {count}",
+      "srcHash": "414b3c1083935365af8c6fa0df7aadfcacc07fae",
+      "status": "draft"
+    },
+    "charts.falloffTitle": {
+      "text": "Крива сенсорного згасання",
+      "srcHash": "2ee646aa4ceaa2159da164c50663743a3353a555",
+      "status": "draft"
+    },
+    "charts.falloffOnset": {
+      "text": "Початок",
+      "srcHash": "6526407ce30aa63147fa2a99c2e8168842f07da1",
+      "status": "draft"
+    },
+    "charts.falloffPeak": {
+      "text": "Пік",
+      "srcHash": "c83dbbd3e6073afe3e35ca2abaaf19a669d398ea",
+      "status": "draft"
+    },
+    "charts.falloffFinish": {
+      "text": "Післясмак",
+      "srcHash": "b74bdee9c34f37b6b9b0d20a8ca8a9bf6797f6e1",
+      "status": "draft"
+    },
+    "charts.falloffIntensity": {
+      "text": "Інтенсивність",
+      "srcHash": "0ad6e4483007a85dd6b873ed86b5df33e419b182",
+      "status": "draft"
+    },
+    "charts.falloffTime": {
+      "text": "Час після дегустації",
+      "srcHash": "a8cc75ae15423857602c3dabecbfad395e9f8b7b",
+      "status": "draft"
+    },
+    "charts.falloffLiterature": {
+      "text": "Усереднено за літературою",
+      "srcHash": "19e2320079d2387b98fcd0a202e39d7b68116d40",
+      "status": "draft"
+    },
+    "charts.falloffEstimate": {
+      "text": "Типова сенсорна оцінка",
+      "srcHash": "9a580296ca85b1cb12a96a352ef4eb1786cdb288",
+      "status": "draft"
+    },
+    "charts.tongueTitle": {
+      "text": "Карта язика та смакових рецепторів",
+      "srcHash": "c831840c6032696839eff8fc9ef601fc0b806a88",
+      "status": "draft"
+    },
+    "charts.tongueSubtitle": {
+      "text": "Смакові сосочки розташовані по всьому язику (без зон «мапи язика» 1901 року).",
+      "srcHash": "361c284b77b3ce6848c5786a6534d4b949c81890",
+      "status": "draft"
+    },
+    "charts.receptorsNone": {
+      "text": "Основна дія — через леткий аромат (OR), а не через смакові рецептори рота.",
+      "srcHash": "ff2553faed5051eb105e2a9ebbc5dc5578919563",
+      "status": "draft"
+    },
+    "explore.networkTitle": {
+      "text": "Граф зв’язків",
+      "srcHash": "f90c2983162582ea0e1366cfb69da1159cd9c8d0",
+      "status": "draft"
+    },
+    "explore.networkLoading": {
+      "text": "Завантаження графа зв’язків…",
+      "srcHash": "14d7911782a8d72bdc5515e7f903ddac3541bfc2",
+      "status": "draft"
+    },
+    "explore.wheelTitle": {
+      "text": "Колесо смаків",
+      "srcHash": "3aa1b402e544d65d1c9f3bb68f1d56929f0a4f3f",
+      "status": "draft"
+    },
+    "explore.wheelLoading": {
+      "text": "Завантаження колеса смаків…",
+      "srcHash": "a4ecb800b0e16256f9e6e8a9609442338b9ac4e3",
+      "status": "draft"
+    },
+    "explore.matrixTitle": {
+      "text": "Матриця поєднань",
+      "srcHash": "e36527afa518ad22433e274d7d86bc29304ac0fd",
+      "status": "draft"
+    },
+    "explore.matrixLoading": {
+      "text": "Завантаження матриці поєднань…",
+      "srcHash": "dd3c391d30e04fb5c642d878a658367ba017ade7",
+      "status": "draft"
+    },
+    "explore.matrixFiltersToggle": {
+      "text": "Фільтри й керування",
+      "srcHash": "65b9a69101685c19f48298e118bfcc3d82ccf0ec",
+      "status": "draft"
+    },
+    "explore.matrixExcludeAllergens": {
+      "text": "Виключити алергени (14 за нормами ЄС)",
+      "srcHash": "d508e36240ab1bb2ef27b35a870674f48bf9a721",
+      "status": "draft"
+    },
+    "explore.compareTitle": {
+      "text": "Порівняння",
+      "srcHash": "8d105cf44d3926289e65c1c83d8e37cb23fd049e",
+      "status": "draft"
+    },
+    "explore.compareLoading": {
+      "text": "Завантаження порівняння…",
+      "srcHash": "c7b8070432f818cc8922e341ac05ff49fed19bad",
+      "status": "draft"
+    },
+    "explore.compareEqualParts": {
+      "text": "Середнє рівних частин",
+      "srcHash": "070d3507871e7c73711b557e14a1834243f155e1",
+      "status": "draft"
+    },
+    "explore.viewFullPage": {
+      "text": "На всю сторінку",
+      "srcHash": "ef80a403560522e5043511bbf95190d8f2b6f88f",
+      "status": "draft"
+    },
+    "notFound.kicker": {
+      "text": "Немає в тезаурусі",
+      "srcHash": "df9a3358308a6d94fb7a872f99a8d159d2948528",
+      "status": "draft"
+    },
+    "notFound.heading": {
+      "text": "Ця сторінка ще не має аромату.",
+      "srcHash": "3243764b31caccf9c30ddd93abd3f58f98ccad00",
+      "status": "draft"
+    },
+    "notFound.returnHome": {
+      "text": "Повернутися на головну",
+      "srcHash": "3f3efc5ea1050b0113dfdf2180b27ee53e53d58e",
+      "status": "draft"
+    },
+    "notFound.or": {
+      "text": "або",
+      "srcHash": "1758356db21759f7c5a0da9b4dd1db8fd6feab3f",
+      "status": "draft"
+    },
+    "notFound.searchCatalog": {
+      "text": "пошукати в каталозі",
+      "srcHash": "8fd994d6fcb6b0be61334621d41d6a807d17f87e",
+      "status": "draft"
+    },
+    "admin.title": {
+      "text": "Адмін",
+      "srcHash": "4e7afebcfbae000b22c7c85e5560f89a2a0280b4",
+      "status": "draft"
+    },
+    "entity.food": {
+      "text": "Продукт",
+      "srcHash": "35b259290ec3acbb839d14cd18752dfb010f79ec",
+      "status": "draft"
+    },
+    "entity.compound": {
+      "text": "Сполука",
+      "srcHash": "d15381199a44a16dc88db091318da6eb4f355e3a",
+      "status": "draft"
+    },
+    "entity.note": {
+      "text": "Смакова нота",
+      "srcHash": "5644d54fb71d87d202462b03b272c1ead7140068",
+      "status": "draft"
+    },
+    "entity.technique": {
+      "text": "Техніка",
+      "srcHash": "9233a9af8029fcc7de1b37ddd41107a4169dd197",
+      "status": "draft"
+    },
+    "pairing.tierClassic": {
+      "text": "Класичне",
+      "srcHash": "130cd7fe33343e419f107596f21d6c9f9d976849",
+      "status": "draft"
+    },
+    "pairing.tierUnexpected": {
+      "text": "Несподіване",
+      "srcHash": "3b67a8c945fa63207e584aca7d16efb37df00d70",
+      "status": "draft"
+    },
+    "pairing.tierBridge": {
+      "text": "Місток",
+      "srcHash": "34214aaa545394c0a712b4c45a62bd37830e7e6a",
+      "status": "draft"
+    },
+    "pairing.tierExperimental": {
+      "text": "Експериментальне",
+      "srcHash": "b718f8c3a83788b1b360cc38380401a994fb4892",
+      "status": "draft"
+    },
+    "pairing.affinity": {
+      "text": "Спорідненість {score}/100",
+      "srcHash": "9645ebea1db8907a30a804a36f55266258c386ce",
+      "status": "draft"
+    },
+    "pairing.badgeAvoid": {
+      "text": "! УНИКАТИ",
+      "srcHash": "79f52d1c5d1dc6efb45279cf8fb2d9affbed7a8d",
+      "status": "draft"
+    },
+    "pairing.badgeClash": {
+      "text": "! КОНФЛІКТ",
+      "srcHash": "9c3b5442325127c0cac5c19e246120b1a5958406",
+      "status": "draft"
+    },
+    "pairing.mitigation": {
+      "text": "Як пом’якшити:",
+      "srcHash": "be056641485347e259a5ccdf87c4ed16f592e951",
+      "status": "draft"
+    },
+    "pairing.typeSuffix": {
+      "text": "Поєднання · {type}",
+      "srcHash": "d1dbe2aab34b2929ca90c5f91e13ae9da214d0a4",
+      "status": "draft"
+    },
+    "food.clashesBadgeKicker": {
+      "text": "Структурні застереження",
+      "srcHash": "83533289aec8c2b3ef9e443caf2382cc0acf5ac6",
+      "status": "draft"
+    },
+    "food.clashesBlockHeading": {
+      "text": "Уникати / структурні конфлікти",
+      "srcHash": "c3ffc0e01a6bf4d7fcdae22936800a6e854a58f3",
+      "status": "draft"
+    },
+    "food.falloffCardTitle": {
+      "text": "Сенсорне згасання · післясмак",
+      "srcHash": "5ff10d68271385fdd242911307f5e48f99f83dd9",
+      "status": "draft"
+    },
+    "food.scoreCaption": {
+      "text": "Бали — відносний якісний індекс від 0 до 100, а не концентрація чи вимірювання в ppm.",
+      "srcHash": "2029ea70df2f2a0653549ade665c1c3477f65924",
+      "status": "draft"
+    },
+    "food.moleculesInCup": {
+      "text": "Молекули в чашці",
+      "srcHash": "4edea055db5d4661e091f7f6e7c4ac03be1272ca",
+      "status": "draft"
+    },
+    "food.moleculesInGlass": {
+      "text": "Молекули в келиху",
+      "srcHash": "41b87f2fee823ff4fcadb2b0248136e848905880",
+      "status": "draft"
+    },
+    "food.moleculesInBrew": {
+      "text": "Молекули в напої",
+      "srcHash": "b749aa093cf60e12e5ade44c3adbb85ec7b7a92d",
+      "status": "draft"
+    },
+    "food.moleculesInSpirit": {
+      "text": "Молекули в міцному напої",
+      "srcHash": "ed2fcddc558bea74185ce00d137aea7b781fc62f",
+      "status": "draft"
+    },
+    "food.moleculesInRoastCacao": {
+      "text": "Молекули в обсмаженому та какао",
+      "srcHash": "869bd6e57947de89149706d1a7ba597c7e9bb5cc",
+      "status": "draft"
+    },
+    "food.moleculesInFerment": {
+      "text": "Молекули у ферментованому продукті",
+      "srcHash": "0507c46f252fc8b4fe7b8b4a6c8b4c7bffde49a4",
+      "status": "draft"
+    },
+    "food.moleculesInSpice": {
+      "text": "Молекули в спеції",
+      "srcHash": "d77437e31b4a90659ea01ccd01fb54c9307b4d14",
+      "status": "draft"
+    },
+    "food.moleculesInHerb": {
+      "text": "Молекули в зелені",
+      "srcHash": "28e0da3bd8928828238c67e23f4c6bc6dbedc5c1",
+      "status": "draft"
+    },
+    "food.moleculesInDairy": {
+      "text": "Молекули в молочному продукті",
+      "srcHash": "a897dfb86d89db383d6e265b7ac07f8cc5316e52",
+      "status": "draft"
+    },
+    "food.moleculesInFruit": {
+      "text": "Молекули у фрукті",
+      "srcHash": "7db4db1d96ce47b0ec3d4e3a3d6a362d56e00caf",
+      "status": "draft"
+    },
+    "food.moleculesInVegetable": {
+      "text": "Молекули в овочі",
+      "srcHash": "db96fe06557711d25d97e961f24948397c639200",
+      "status": "draft"
+    },
+    "food.moleculesInOil": {
+      "text": "Молекули в олії",
+      "srcHash": "42be8e67da7994814502090d2e0bab65d3286d1b",
+      "status": "draft"
+    },
+    "food.moleculesInKernelSeed": {
+      "text": "Молекули в ядрі та насінні",
+      "srcHash": "deec62d5183cedd2d7853f5e2c55c88b129092e9",
+      "status": "draft"
+    },
+    "food.moleculesInGrain": {
+      "text": "Молекули в зерні",
+      "srcHash": "1a3bbe034d1acc28a1675be70d1306cd248ab226",
+      "status": "draft"
+    },
+    "food.moleculesInCutCatch": {
+      "text": "Молекули в м’ясі та рибі",
+      "srcHash": "74915856c7968fe7725dba4a8455b252e2b067e7",
+      "status": "draft"
+    },
+    "food.moleculesInEntry": {
+      "text": "Ключові ароматичні сполуки",
+      "srcHash": "a9cc8ddd5c1a13813825da0273321ed922dc97c4",
+      "status": "draft"
+    },
+    "compound.openPubchem": {
+      "text": "Відкрити запис PubChem",
+      "srcHash": "33130eba029dd5f90b9794b572056523218dd80c",
+      "status": "draft"
+    },
+    "compound.findRelated": {
+      "text": "Знайти пов’язані записи",
+      "srcHash": "508cadb3d1d50b4bbeab8828d3e13a2409879e17",
+      "status": "draft"
+    },
+    "compound.extractionSubheading": {
+      "text": "Як поводиться на кухні та в барі",
+      "srcHash": "c12110d6a86f79eeb13a4d5734542903649bc3e2",
+      "status": "draft"
+    },
+    "compound.howItSmellsKicker": {
+      "text": "Сенсорний профіль",
+      "srcHash": "02fff1a073d87f56b67302f03fcaf3b05c87eb3d",
+      "status": "draft"
+    },
+    "compound.howItSmellsHeading": {
+      "text": "Як пахне і смакує",
+      "srcHash": "7d2987be3a2487f2e889b7d623becc4e94c1f8d2",
+      "status": "draft"
+    },
+    "compound.whereItAppearsKicker": {
+      "text": "Кулінарна присутність",
+      "srcHash": "e297a18e8dd1f58c8ae590053ed32590bb697917",
+      "status": "draft"
+    },
+    "compound.whereItAppearsHeading": {
+      "text": "Де трапляється",
+      "srcHash": "ae79d40ca27871e29794c43de8e96a17fb01821b",
+      "status": "draft"
+    },
+    "compound.colNote": {
+      "text": "Нота",
+      "srcHash": "2c924e3088204ee77ba681f72be3444357932fca",
+      "status": "draft"
+    },
+    "compound.colIntensity": {
+      "text": "Інтенсивність",
+      "srcHash": "0ad6e4483007a85dd6b873ed86b5df33e419b182",
+      "status": "draft"
+    },
+    "compound.colFood": {
+      "text": "Продукт",
+      "srcHash": "35b259290ec3acbb839d14cd18752dfb010f79ec",
+      "status": "draft"
+    },
+    "technique.parametersKicker": {
+      "text": "Робочі параметри",
+      "srcHash": "a384cd12e86f491b0472677089bd48f3e8198a72",
+      "status": "draft"
+    },
+    "technique.keyMoleculesKicker": {
+      "text": "Ключові молекули",
+      "srcHash": "72188ff7af2dac8a926642d14e5aa179841111f4",
+      "status": "draft"
+    },
+    "technique.compoundsFormedHeading": {
+      "text": "Сполуки, що утворюються чи екстрагуються",
+      "srcHash": "1b9bae97357bb6f3cc7e1947705cfd40ddc4d7ed",
+      "status": "draft"
+    },
+    "technique.printBrief": {
+      "text": "Друкувати пам’ятку з техніки",
+      "srcHash": "927a5740cc23dbc5464889acb87f15dd7f44355d",
+      "status": "draft"
+    },
+    "search.heroHeading": {
+      "text": "Знайдіть усе зі спільним смаком.",
+      "srcHash": "fa75ecc4850869a6e8c41adbe9fca54507fb4dce",
+      "status": "draft"
+    },
+    "search.heroDek": {
+      "text": "Шукайте продукти, сполуки, ноти й техніки — або переходьте від одного запису до всього, що з ним пов’язано.",
+      "srcHash": "f1e5f14098d6a8e0fff7e357813ac3be3dfdba7f",
+      "status": "draft"
+    },
+    "search.filterInputPlaceholder": {
+      "text": "Фільтр: продукти, молекули, ноти, алергени, дієти…",
+      "srcHash": "8a18b16d986e26c6e96808c9c4d27bb5ad0300d2",
+      "status": "draft"
+    },
+    "search.clearQuery": {
+      "text": "Очистити ×",
+      "srcHash": "05e8d6d1dbdd9078266ced08fcd2ca35e01fc17a",
+      "status": "draft"
+    },
+    "search.allFoodCategories": {
+      "text": "Усі категорії продуктів",
+      "srcHash": "6f7130ffd5403755a0fbcdc6904dc669480ec8d7",
+      "status": "draft"
+    },
+    "search.freeFromCount": {
+      "text": "Без ({count})",
+      "srcHash": "cdc20cb54fdb424c8e621054c82bf09b7adcd8fb",
+      "status": "draft"
+    },
+    "search.freeFromEu14": {
+      "text": "Без (14 алергенів ЄС)",
+      "srcHash": "a9a4350d4f313c3b5bbd1ca3bd8eddba1ccc5c25",
+      "status": "draft"
+    },
+    "search.freeFromChip": {
+      "text": "Без: {label}",
+      "srcHash": "8ffeda817983821d9abd1f134724cf1bb3214953",
+      "status": "draft"
+    },
+    "search.clear": {
+      "text": "Очистити",
+      "srcHash": "719ea396ad92e01b4757ec2b93bb1e5f270f771d",
+      "status": "draft"
+    },
+    "search.pairsWithOrContains": {
+      "text": "Поєднується з або містить…",
+      "srcHash": "9698cc7cab4e040ab3913e8a901e596c532feb82",
+      "status": "draft"
+    },
+    "search.pairsWithFood": {
+      "text": "Поєднується з продуктом",
+      "srcHash": "6637814a3438ccee143a074f45aac0ba0400b51e",
+      "status": "draft"
+    },
+    "search.containsCompound": {
+      "text": "Містить сполуку",
+      "srcHash": "ad3b1c6b730d324d335f443bc15685bb695a2dbe",
+      "status": "draft"
+    },
+    "search.hasFlavorNote": {
+      "text": "Має смакову ноту",
+      "srcHash": "27c6aaccee4551183f53859092081476c37dcbd9",
+      "status": "draft"
+    },
+    "search.usesTechnique": {
+      "text": "Використовує техніку",
+      "srcHash": "2138c19fb44e89e9ea4936956873cfee08d3faab",
+      "status": "draft"
+    },
+    "search.linkedToPlaceholder": {
+      "text": "Пов’язано з… (напр., ліналоол)",
+      "srcHash": "bb866f17a852484fe794d4ef6a9b671a6befbf26",
+      "status": "draft"
+    },
+    "search.searching": {
+      "text": "Пошук…",
+      "srcHash": "1a6a5ba8c23ddb672874a2996abaee1fe933abcd",
+      "status": "draft"
+    },
+    "search.matchesCount": {
+      "text": "Збігів: {count}",
+      "srcHash": "b58a6571fc9bc3c71c4e43ae0295555dc9b5f8fa",
+      "status": "draft"
+    },
+    "search.matchSingular": {
+      "text": "1 збіг",
+      "srcHash": "3e78a7cc70f54c54e6cdc53e9030eec4d03e5922",
+      "status": "draft"
+    },
+    "search.forQuery": {
+      "text": "за запитом «{q}»",
+      "srcHash": "8003fd680226833b721d6d2171f79af017a2677f",
+      "status": "draft"
+    },
+    "search.noMatches": {
+      "text": "Немає збігів",
+      "srcHash": "cd0af6cfca75c5899cf7e65ad84cc8da0f0de726",
+      "status": "draft"
+    },
+    "search.emptyTryThese": {
+      "text": "Спробуйте одну з цих відправних точок або скиньте фільтри:",
+      "srcHash": "cc6f2702f30fb6895f42b3c7b24dcd85865c5177",
+      "status": "draft"
+    },
+    "search.resetFilters": {
+      "text": "Скинути фільтри",
+      "srcHash": "56553100b028cf32544522d0a9ac81629de6f741",
+      "status": "draft"
+    },
+    "barRole.base-spirit": {
+      "text": "Базовий дистилят",
+      "srcHash": "4623e4f520b6ae73106c86c571ec7a905d8d8bc5",
+      "status": "draft"
+    },
+    "barRole.wine": {
+      "text": "Вино",
+      "srcHash": "80ed1492c7690df12e90d25c2cfc90a7125c86d1",
+      "status": "draft"
+    },
+    "barRole.beer": {
+      "text": "Пиво",
+      "srcHash": "6a9d220b874dd2322d5e3e5666e7dde03ca51bcf",
+      "status": "draft"
+    },
+    "barRole.modifier": {
+      "text": "Модифікатор",
+      "srcHash": "f260e757cec75096bc3eefbfb1c4a14720832017",
+      "status": "draft"
+    },
+    "barRole.bitter-amaro": {
+      "text": "Гіркий компонент (амаро)",
+      "srcHash": "e545e25b6f94e38c54fdf359dc5bdc6e03fe2a86",
+      "status": "draft"
+    },
+    "barRole.na-base": {
+      "text": "Безалкогольна основа",
+      "srcHash": "7e8e4edc7b13ad92079c9006aa110e0fa0bad0ad",
+      "status": "draft"
+    },
+    "barRole.mixer": {
+      "text": "Міксер",
+      "srcHash": "7f45fc57bbe9bc9aa1dcbbb953b9e98697d0a0a6",
+      "status": "draft"
+    },
+    "barRole.acid-citrus": {
+      "text": "Кислотний компонент (цитрус)",
+      "srcHash": "9ea433f33f5ed274553ab3f8324475d4f9a672ea",
+      "status": "draft"
+    },
+    "barRole.sweetener": {
+      "text": "Підсолоджувач",
+      "srcHash": "608b2295d7027003181c0f8afaeda3652a4a0db9",
+      "status": "draft"
+    },
+    "struct.none": {
+      "text": "Немає",
+      "srcHash": "6eef6648406c333a4035cd5e60d0bf2ecf2606d7",
+      "status": "draft"
+    },
+    "struct.low": {
+      "text": "Низька",
+      "srcHash": "a124947cbd2d1d92b47e027274c3269ff0c7a84b",
+      "status": "draft"
+    },
+    "struct.medium": {
+      "text": "Середня",
+      "srcHash": "d404968ea90b07f16774ce75c7978d6ff60962f2",
+      "status": "draft"
+    },
+    "struct.high": {
+      "text": "Висока",
+      "srcHash": "b1a5954a483f8f8b0207385095f74aeb409b3f80",
+      "status": "draft"
+    },
+    "struct.light": {
+      "text": "Легке",
+      "srcHash": "a36ef8aba22905e2d2efbf1ac1d6230d5761859d",
+      "status": "draft"
+    },
+    "struct.full": {
+      "text": "Повне",
+      "srcHash": "10b28a8c1e445017f5c61e4266d4b7ad9e9a3748",
+      "status": "draft"
+    },
+    "struct.bone-dry": {
+      "text": "Екстрасухе",
+      "srcHash": "bb86dac7a71fc82fa44a2a9b0dee3e6bbebdd357",
+      "status": "draft"
+    },
+    "struct.dry": {
+      "text": "Сухе",
+      "srcHash": "659e4aab0187f91f20c1ecf649c42f864ebc6419",
+      "status": "draft"
+    },
+    "struct.off-dry": {
+      "text": "Напівсухе",
+      "srcHash": "41bc06efdaabc20faf93781b5d889a804b07282b",
+      "status": "draft"
+    },
+    "struct.sweet": {
+      "text": "Солодке",
+      "srcHash": "ea7c9c676f3889cc99d3469c4795e590f202f18e",
+      "status": "draft"
+    },
+    "struct.neutral": {
+      "text": "Нейтральне",
+      "srcHash": "4bd29139454399c996a8b055dee941aca7053b89",
+      "status": "draft"
+    },
+    "struct.toasted-oak": {
+      "text": "Підсмажений дуб",
+      "srcHash": "d1fc4cc2b14f67a839c5c7b39be7a9664851ecdf",
+      "status": "draft"
+    },
+    "struct.charred-oak": {
+      "text": "Обвуглений дуб",
+      "srcHash": "5c942f156ec43fa75bdbfb2df1302eee75653c81",
+      "status": "draft"
+    },
+    "struct.still": {
+      "text": "Тихе",
+      "srcHash": "b493d179b940a15b26e0fa74611e34abec0ce2e8",
+      "status": "draft"
+    },
+    "struct.sparkling": {
+      "text": "Ігристе",
+      "srcHash": "98e32dd6e1db3ed857aa61ec3d3eb57ceacbc872",
+      "status": "draft"
+    },
+    "struct.spring": {
+      "text": "Весна",
+      "srcHash": "89677615c2ec030bc5542abbacb5c286b12096fe",
+      "status": "draft"
+    },
+    "struct.early-summer": {
+      "text": "Початок літа",
+      "srcHash": "54d878ad897c1264f70117eb2d9472c88e241a19",
+      "status": "draft"
+    },
+    "struct.summer": {
+      "text": "Літо",
+      "srcHash": "7c92fc5cf65f2ba5a464fb79ff7952d9cecdda49",
+      "status": "draft"
+    },
+    "struct.late-summer": {
+      "text": "Кінець літа",
+      "srcHash": "c2368bdf336b9cca2bc630d3213a28ebc6e56d46",
+      "status": "draft"
+    },
+    "struct.autumn": {
+      "text": "Осінь",
+      "srcHash": "36da46482340573194056bac9a54cb3a7221e53b",
+      "status": "draft"
+    },
+    "struct.winter": {
+      "text": "Зима",
+      "srcHash": "24615d93d230ffac17943498c1b4b5d6b8af0e06",
+      "status": "draft"
+    },
+    "struct.year-round": {
+      "text": "Цілий рік",
+      "srcHash": "107893336d078fe68f467abf4838b870911e1324",
+      "status": "draft"
+    },
+    "charts.falloffFinishBadge": {
+      "text": "Післясмак: {label}",
+      "srcHash": "8f5318511066980e5f18f114533580a7fdfe7cea",
+      "status": "draft"
+    },
+    "charts.falloffCurveSource": {
+      "text": "Джерело кривої:",
+      "srcHash": "617b91b5c0025ddc55e346d504f8f0422cd9ab39",
+      "status": "draft"
+    },
+    "charts.falloffOverlayTitle": {
+      "text": "Накладання кривих сенсорного згасання",
+      "srcHash": "75508a4fbef6572c51a02111c87fbff332309aa2",
+      "status": "draft"
+    },
+    "charts.falloffOverlaySubtitle": {
+      "text": "Час–інтенсивність на спільній шкалі — порівняйте швидку верхню ноту з довгим післясмаком.",
+      "srcHash": "479daf9b45aa1e1f9789fea488e790453b3baf9a",
+      "status": "draft"
+    },
+    "charts.falloffPeakShort": {
+      "text": "пік",
+      "srcHash": "6a28d069a8addd4ded3cd6e849c49cf42216d91d",
+      "status": "draft"
+    },
+    "charts.falloffLingerShort": {
+      "text": "триває",
+      "srcHash": "bc442ed7edf78f0cf984b515d5b666d5917a7c2f",
+      "status": "draft"
+    },
+    "charts.finishFlash": {
+      "text": "Миттєвий",
+      "srcHash": "b62482236f533b5e0f245e716211965a8774a2f2",
+      "status": "draft"
+    },
+    "charts.finishShort": {
+      "text": "Короткий",
+      "srcHash": "0fe7d82f25a3015040a206e54f9c1d3a9717c4c4",
+      "status": "draft"
+    },
+    "charts.finishMedium": {
+      "text": "Середній",
+      "srcHash": "d404968ea90b07f16774ce75c7978d6ff60962f2",
+      "status": "draft"
+    },
+    "charts.finishLong": {
+      "text": "Довгий",
+      "srcHash": "11eda67f9b15a760342f8e98a3fc78d8d3ea9945",
+      "status": "draft"
+    },
+    "charts.finishExtended": {
+      "text": "Дуже довгий",
+      "srcHash": "e4b32be299faae5dc636d87c67fe1da88f55cdd6",
+      "status": "draft"
+    },
+    "charts.tongueOrTitle": {
+      "text": "Ретроназальна ароматична сполука",
+      "srcHash": "511a90ba29b0cf9179bb1802b10aeabd99668ffa",
+      "status": "draft"
+    },
+    "charts.tongueOrDefault": {
+      "text": "Сприймається через леткий аромат, що піднімається через м’яке піднебіння до нюхових рецепторів (OR), а не смаковими сосочками язика.",
+      "srcHash": "106ea83586374d862b3c410a83a429ba0786732c",
+      "status": "draft"
+    },
+    "charts.tongueSource": {
+      "text": "Джерело:",
+      "srcHash": "922acd282cc0f3bb9e6dffb4c4b3c4fe33787051",
+      "status": "draft"
+    },
+    "charts.tongueSubtle": {
+      "text": "Слабка пряма смакова активність; враження від смаку формує переважно леткий аромат.",
+      "srcHash": "4c9dae002b8c718269cd634949f70650075fab0c",
+      "status": "draft"
+    },
+    "charts.tonguePathwayGustatory": {
+      "text": "Усі зони смакових сосочків",
+      "srcHash": "7f29a44a449a067939d57e5a5735ed76df876b26",
+      "status": "draft"
+    },
+    "charts.tonguePathwayAstringency": {
+      "text": "PRP слини · трійчастий нерв",
+      "srcHash": "b2cb142d94475b4af350b39a29ba52d88b13771c",
+      "status": "draft"
+    },
+    "charts.tonguePathwayTrigeminal": {
+      "text": "Трійчастий нерв CN V",
+      "srcHash": "546517f29e6b280509facedbf0151a055cee6d6e",
+      "status": "draft"
+    },
+    "preset.mediterranean": {
+      "text": "Середземноморський стіл",
+      "srcHash": "76b4408e23dea2e8927cae645a851310cb7bfa58",
+      "status": "draft"
+    },
+    "preset.roast": {
+      "text": "Обсмажування й Маяр",
+      "srcHash": "0f81ad9526acc3e681d82d19b2f306950f740693",
+      "status": "draft"
+    },
+    "preset.citrus": {
+      "text": "Цитрусовий сад",
+      "srcHash": "5aa4330f92ec3fad215d5596dea2cb294429ad61",
+      "status": "draft"
+    },
+    "preset.ferment": {
+      "text": "Ферментація й умамі",
+      "srcHash": "b8284a766fb98aca926fe632559c773ee496b022",
+      "status": "draft"
+    },
+    "preset.sweet": {
+      "text": "Солодка кухня",
+      "srcHash": "48a502368b88397b0c06ec5b83f828608e7619e9",
+      "status": "draft"
+    },
+    "preset.wine": {
+      "text": "Вино й стіл",
+      "srcHash": "7d5935fc33ab430fb7ae3473c8ef86fb9dc21fa2",
+      "status": "draft"
+    },
+    "preset.cocktail": {
+      "text": "Коктейлі й барний візок",
+      "srcHash": "0f65f6aaab4142361ef917b5988a3629b397f7e9",
+      "status": "draft"
+    },
+    "preset.dishes-x-wines": {
+      "text": "Страви меню × вина на келихи",
+      "srcHash": "868252b08ff0d6992d5834458b6fbf649978c2dd",
+      "status": "draft"
+    },
+    "preset.spirits-x-modifiers": {
+      "text": "Базові дистиляти × модифікатори",
+      "srcHash": "d4af20d3b8664d93d12fdf35f367d25ae00646a2",
+      "status": "draft"
+    },
+    "preset.cocktails-x-modifiers": {
+      "text": "Класичні коктейлі",
+      "srcHash": "a088c34763d9a66d659ae634d23dc74365c642d2",
+      "status": "draft"
+    },
+    "preset.wine-x-table": {
+      "text": "Вино й стіл",
+      "srcHash": "a6e82babdac5760aa87d2550c6297ec5e3a13a16",
+      "status": "draft"
+    },
+    "explore.network.modeForce": {
+      "text": "Сили",
+      "srcHash": "41f38a09cc899b75f8a86524ce3fe712e5fe1461",
+      "status": "draft"
+    },
+    "explore.network.modeForceShort": {
+      "text": "Сили",
+      "srcHash": "41f38a09cc899b75f8a86524ce3fe712e5fe1461",
+      "status": "draft"
+    },
+    "explore.network.modeForceDesc": {
+      "text": "Органічний кластер із пружинною фізикою",
+      "srcHash": "3a57b3a3434d84e4001264924ec24ee2d46fb5aa",
+      "status": "draft"
+    },
+    "explore.network.modeCircular": {
+      "text": "Колова сплайн-схема",
+      "srcHash": "0db400c0a299d6714e8231dd10a658031b2ca02a",
+      "status": "draft"
+    },
+    "explore.network.modeCircularShort": {
+      "text": "Колова",
+      "srcHash": "782acc59ceecf8f5bf197bf4c4bc95a255bbe1ff",
+      "status": "draft"
+    },
+    "explore.network.modeCircularDesc": {
+      "text": "Радіальне колесо родин із пучками сплайнів",
+      "srcHash": "b21e4617dc1c9ee655101ca9756a3e2a57192bf9",
+      "status": "draft"
+    },
+    "explore.network.modeConcentric": {
+      "text": "Концентрична",
+      "srcHash": "9e1ddec7f3e1801212809a51ef1890b484c0c9a3",
+      "status": "draft"
+    },
+    "explore.network.modeConcentricShort": {
+      "text": "Кільця",
+      "srcHash": "75b04b88d4665ea98ec1865b9a9e1a72e6b5c1d7",
+      "status": "draft"
+    },
+    "explore.network.modeConcentricDesc": {
+      "text": "Продукти ззовні · сполуки в центрі · ноти всередині",
+      "srcHash": "699660751beca82c45586bd21f02f4769d06488b",
+      "status": "draft"
+    },
+    "explore.network.modeLayered": {
+      "text": "Шарова",
+      "srcHash": "b42645a4c65212e59c2de822e4fe6e6e2be87054",
+      "status": "draft"
+    },
+    "explore.network.modeLayeredShort": {
+      "text": "Шари",
+      "srcHash": "f055f18aeadcf43179462eaf15e54d98e16c8b02",
+      "status": "draft"
+    },
+    "explore.network.modeLayeredDesc": {
+      "text": "Потік у три колонки: продукти → сполуки → ноти",
+      "srcHash": "c4aabcdf8e50a3b3d34e08fe34fe5ee0274572fe",
+      "status": "draft"
+    },
+    "explore.network.fullGraph": {
+      "text": "Увесь граф",
+      "srcHash": "bb4dd7fa334a02a0e7f97130b56bfc63d284aac1",
+      "status": "draft"
+    },
+    "explore.network.typesCount": {
+      "text": "Типів: {count}",
+      "srcHash": "22e02deee70440ee390bd24f15ff9ba718f22f11",
+      "status": "draft"
+    },
+    "explore.network.hop1": {
+      "text": "1 крок",
+      "srcHash": "73ce478742cd340931287ca3dd594d3b54119739",
+      "status": "draft"
+    },
+    "explore.network.hop2": {
+      "text": "2 кроки",
+      "srcHash": "35d2cba95b480b1214f7bbf86fbac8a61e04cde0",
+      "status": "draft"
+    },
+    "explore.network.searchPlaceholder": {
+      "text": "Пошук для фокусу…",
+      "srcHash": "85cda66e8592230ee95d0c7b34de2181bc29c4ae",
+      "status": "draft"
+    },
+    "explore.network.focusBtn": {
+      "text": "Фокус",
+      "srcHash": "fe7f55b8bf68fd47d248a271d541e7e183621010",
+      "status": "draft"
+    },
+    "explore.network.allLabels": {
+      "text": "Усі підписи",
+      "srcHash": "f3c87f2d7f902a4ff5aa2a382b48eb9fffeacd49",
+      "status": "draft"
+    },
+    "explore.network.reset": {
+      "text": "Скинути",
+      "srcHash": "44c57abd888a66b36d4b7c902134063e4a097223",
+      "status": "draft"
+    },
+    "explore.network.nodeShapes": {
+      "text": "Форми вузлів",
+      "srcHash": "2c986c1c2adc968ec1781723566ebc4326d935aa",
+      "status": "draft"
+    },
+    "explore.network.shapeFood": {
+      "text": "Продукт (подвійне кільце)",
+      "srcHash": "81af2087369dc7e039da0e6978f6f3b5d0b7b8f9",
+      "status": "draft"
+    },
+    "explore.network.shapeCompound": {
+      "text": "Сполука (ромб)",
+      "srcHash": "b6684973482a6a44685b299bf5c5cf515dc096d3",
+      "status": "draft"
+    },
+    "explore.network.shapeNote": {
+      "text": "Смакова нота (пунктир)",
+      "srcHash": "29b702da730e3fd3b85377d1a1b8a01a6750294d",
+      "status": "draft"
+    },
+    "explore.network.shapeTechnique": {
+      "text": "Техніка (заокр. квадрат)",
+      "srcHash": "021a643a4ce9062477cb054b1e8a5da7af322a56",
+      "status": "draft"
+    },
+    "explore.network.shapePairingEdge": {
+      "text": "Зв’язок поєднання",
+      "srcHash": "fa999d7149e762bef53d5f1d76743ec3bdacbb6b",
+      "status": "draft"
+    },
+    "explore.network.families": {
+      "text": "Родини",
+      "srcHash": "37e616d40565679bf7b7ff9bd9781fc5e133080a",
+      "status": "draft"
+    },
+    "explore.network.close": {
+      "text": "Закрити ×",
+      "srcHash": "5408ab602669faad66d250925a7793c177fa96db",
+      "status": "draft"
+    },
+    "explore.network.expandNeighborhood": {
+      "text": "Розгорнути сусідство",
+      "srcHash": "93834e998de325fddb5d04e67d52d981bde85b3b",
+      "status": "draft"
+    },
+    "explore.network.openInMatrix": {
+      "text": "Відкрити в матриці",
+      "srcHash": "b0f91b4b4755bd6a11896741f6645823e23afa78",
+      "status": "draft"
+    },
+    "explore.network.pairedFoods": {
+      "text": "Поєднані продукти ({count})",
+      "srcHash": "71907660c878b92655fb464212b15b06a60de800",
+      "status": "draft"
+    },
+    "explore.network.keyCompounds": {
+      "text": "Ключові сполуки ({count})",
+      "srcHash": "53766908bf43298e53ef090bf186ffb7bde21cac",
+      "status": "draft"
+    },
+    "explore.network.flavorNotesCount": {
+      "text": "Смакові ноти ({count})",
+      "srcHash": "a3cd20060129a9ce095afa1206a7f06d8698aaea",
+      "status": "draft"
+    },
+    "explore.network.colFoodsDrinks": {
+      "text": "ПРОДУКТИ Й НАПОЇ",
+      "srcHash": "539fa5f9839b17bb0ebde8673bdb1f558a9c9433",
+      "status": "draft"
+    },
+    "explore.network.colAromaCompounds": {
+      "text": "АРОМАТИЧНІ СПОЛУКИ",
+      "srcHash": "45ab4aa0930abb862f561c72d6c3c4c1c22654bd",
+      "status": "draft"
+    },
+    "explore.network.colFlavorNotes": {
+      "text": "СМАКОВІ НОТИ",
+      "srcHash": "fac842fd58c761c8fae31e19d170091fc04dbe8f",
+      "status": "draft"
+    },
+    "explore.network.colTechniques": {
+      "text": "ТЕХНІКИ",
+      "srcHash": "3c3f43770e15fa1ddf9f32073b11e25e6ee26a86",
+      "status": "draft"
+    },
+    "explore.network.colNotesTechniques": {
+      "text": "НОТИ Й ТЕХНІКИ",
+      "srcHash": "be7701852c24f63c027f0e6d29b12f5ee96b195a",
+      "status": "draft"
+    },
+    "explore.network.otherAndTechniques": {
+      "text": "Інше й техніки",
+      "srcHash": "ccb1ee83881ed4a3b05b58a1ad110e2d2b2badd2",
+      "status": "draft"
+    },
+    "explore.wheel.filterPlaceholder": {
+      "text": "Фільтр записів…",
+      "srcHash": "505d2399993529824f86186eefbe46c6160578e4",
+      "status": "draft"
+    },
+    "explore.wheel.heading": {
+      "text": "Колесо смаків і активний профіль",
+      "srcHash": "26684a4d3c8304492f58852bc478752b8f001711",
+      "status": "draft"
+    },
+    "explore.wheel.topActiveFamilies": {
+      "text": "Найактивніші родини",
+      "srcHash": "4c03e06d6b960caed9c7b656f6ef24c506d17a79",
+      "status": "draft"
+    },
+    "explore.wheel.dominantRegisters": {
+      "text": "Домінантні сенсорні регістри",
+      "srcHash": "a4ecefc0ddddfa93832728533fe012a8e48be9ad",
+      "status": "draft"
+    },
+    "explore.wheel.noActiveFamilies": {
+      "text": "Для цього запису не зафіксовано активних смакових родин.",
+      "srcHash": "8687b3df2bc47b5c6f08de99f5d3a1f6fd908332",
+      "status": "draft"
+    },
+    "explore.wheel.absentSingular": {
+      "text": "Ще 1 родина має 0 балів (приглушена на колесі).",
+      "srcHash": "1e01ff12a421b03c3c7f7a0034b49845a89fbd78",
+      "status": "draft"
+    },
+    "explore.wheel.absentPlural": {
+      "text": "Інших родин із 0 балів: {count} (приглушені на колесі).",
+      "srcHash": "767ec4d28ad213665bb6cdd4ddbb83f532117154",
+      "status": "draft"
+    },
+    "explore.wheel.scoreCaption": {
+      "text": "Бал 0–100 — відносний якісний індекс, а не концентрація чи вимірювання в ppm.",
+      "srcHash": "b3d333c28505c5fee84010ccfa1458aabbdb2880",
+      "status": "draft"
+    },
+    "explore.wheel.subNotes": {
+      "text": "Підноти",
+      "srcHash": "1a124f5f27373438a22530cfdf7318491c13d8ca",
+      "status": "draft"
+    },
+    "explore.wheel.contributingCompounds": {
+      "text": "Сполуки-учасники",
+      "srcHash": "bce52c51d96fc9d33c85497d0744cbeabde1863e",
+      "status": "draft"
+    },
+    "explore.matrix.customLabel": {
+      "text": "Власна ({rows}×{cols})",
+      "srcHash": "64e9a15ff3079e18956cf2f6781655e3a7414c6a",
+      "status": "draft"
+    },
+    "explore.matrix.asymmetric": {
+      "text": "Асиметрична (рядки × стовпці)",
+      "srcHash": "422c01e62847cf8e8d3bcc0fe9f660b01b4b206c",
+      "status": "draft"
+    },
+    "explore.matrix.symmetric": {
+      "text": "Симетрична (N×N)",
+      "srcHash": "f4ddc8af36b92a4740015d1267617040b9a971e3",
+      "status": "draft"
+    },
+    "explore.matrix.sortFamily": {
+      "text": "Сортувати за смаковою родиною",
+      "srcHash": "1195b71063553924ebea900f503904d683af82fa",
+      "status": "draft"
+    },
+    "explore.matrix.sortAffinity": {
+      "text": "Сортувати за сумарною спорідненістю",
+      "srcHash": "82a47b9496c1f427a6d0b6d4f1998a9efb14c761",
+      "status": "draft"
+    },
+    "explore.matrix.sortAz": {
+      "text": "Сортувати А–Я",
+      "srcHash": "57f7ded83cce3696f1ab1e2cd322ff60c1910a51",
+      "status": "draft"
+    },
+    "explore.matrix.clearBlank": {
+      "text": "Очистити / почати з нуля",
+      "srcHash": "9a87ad0e327bfc99df60ca0c83af3c2449977b3f",
+      "status": "draft"
+    },
+    "explore.matrix.printMatrix": {
+      "text": "Друкувати матрицю",
+      "srcHash": "7286a95cefb0339235729a2245a7edca80b533a7",
+      "status": "draft"
+    },
+    "explore.matrix.addRowPlaceholder": {
+      "text": "+ Додати рядок (страва / дистилят)…",
+      "srcHash": "27cbd326cec9b000ea3183ef7b23bdd918b7aa29",
+      "status": "draft"
+    },
+    "explore.matrix.addColPlaceholder": {
+      "text": "+ Додати стовпець (вино / модифікатор)…",
+      "srcHash": "03b60108e66413f12b78262f5e3f7e0b89dbc16b",
+      "status": "draft"
+    },
+    "explore.matrix.addEntryPlaceholder": {
+      "text": "+ Додати запис до палітри…",
+      "srcHash": "e3627516acc294e468b0d36c13652e684dc433db",
+      "status": "draft"
+    },
+    "explore.matrix.showLabel": {
+      "text": "Показати:",
+      "srcHash": "18163d49f67923a1a3d0d0c5e045f020c0011b14",
+      "status": "draft"
+    },
+    "explore.matrix.filterAll": {
+      "text": "Усі клітинки",
+      "srcHash": "e587b88752320aa018ddbbe24b632add5bdfcf35",
+      "status": "draft"
+    },
+    "explore.matrix.filterCurated": {
+      "text": "Лише кураторські",
+      "srcHash": "4744a57f74b86533d490641333b898150a9ae951",
+      "status": "draft"
+    },
+    "explore.matrix.filterClashes": {
+      "text": "Конфлікти (!)",
+      "srcHash": "0285ad15fa2bd7818605444f42c58f4bf5327702",
+      "status": "draft"
+    },
+    "explore.matrix.clearAll": {
+      "text": "Очистити все",
+      "srcHash": "c043160a89ba0acd714977735d49455f662b1c79",
+      "status": "draft"
+    },
+    "explore.matrix.legendCurated": {
+      "text": "Кураторська спорідненість:",
+      "srcHash": "e88b9d6666581e56efcb2eaae9308b27a9b7d2a7",
+      "status": "draft"
+    },
+    "explore.matrix.legendMolecular": {
+      "text": "Лише молекулярний збіг",
+      "srcHash": "b028fb14cbfb57588df581bd82336daf94a8d80b",
+      "status": "draft"
+    },
+    "explore.matrix.legendClash": {
+      "text": "Структурний конфлікт / уникати",
+      "srcHash": "51d8bff2bdd95a8045b3bc25f6ec33dd1f8623f4",
+      "status": "draft"
+    },
+    "explore.matrix.blankCanvas": {
+      "text": "Порожнє полотно",
+      "srcHash": "15a9d3fda2e19d5ab08212665d64b2af4672f433",
+      "status": "draft"
+    },
+    "explore.matrix.blankAsymHelp": {
+      "text": "Скористайтеся полями пошуку рядків і стовпців вище, щоб створити власну перехресну таблицю, або виберіть готовий шаблон для ресторану й бару в один клік.",
+      "srcHash": "cc2b820a402ec1a818a051435377158c597cb9b7",
+      "status": "draft"
+    },
+    "explore.matrix.blankSymHelp": {
+      "text": "Шукайте й додавайте записи вище, щоб створити власну палітру поєднань, або виберіть шаблон.",
+      "srcHash": "8379875f18e60bf060982bd8ad9ca34137b9c90e",
+      "status": "draft"
+    },
+    "explore.matrix.rowsColsCorner": {
+      "text": "Рядки ↓ · Стовпці →",
+      "srcHash": "b661ba85ba2c3f5cfb10a2afde99a2850d0c6ac4",
+      "status": "draft"
+    },
+    "explore.matrix.printLegend": {
+      "text": "Суцільні клітинки = кураторські поєднання · Пунктирні клітинки = лише спільні леткі молекули · Червоний ! = структурний конфлікт / уникати",
+      "srcHash": "312add234e5a5a3132fd5e9cd1c2506d8abf5591",
+      "status": "draft"
+    },
+    "explore.matrix.molecularNote": {
+      "text": "Не кураторське кулінарне поєднання — ці записи мають спільних летких молекул: {count} (молекулярний індекс {score}/100). Перевірте структуру (кислотність, жир, танін) на смак перед подачею.",
+      "srcHash": "1c38b35cc71b715f70f49e208acf902a686ac7e1",
+      "status": "draft"
+    },
+    "explore.matrix.compareSideBySide": {
+      "text": "Порівняти поруч →",
+      "srcHash": "db5830f46e07db0440bd6cf941eba6ef2642027e",
+      "status": "draft"
+    },
+    "explore.compare.kicker": {
+      "text": "Порівняння поруч",
+      "srcHash": "6d8a286e7a0aeab66b91a5ee44f8a8a63bcb1717",
+      "status": "draft"
+    },
+    "explore.compare.heading": {
+      "text": "Від двох до шести — в однаковому світлі",
+      "srcHash": "ef46be16018136411c191932f3f158e7ee94e051",
+      "status": "draft"
+    },
+    "explore.compare.addFoodPlaceholder": {
+      "text": "Додайте інгредієнт, напр., томат",
+      "srcHash": "a7b87f04e81e0d8402ec3c0f5880a1cbf3e15fb3",
+      "status": "draft"
+    },
+    "explore.compare.addCompoundPlaceholder": {
+      "text": "Додайте сполуку, напр., ванілін",
+      "srcHash": "092fee41872d7d345220e4acb05f8f2764fe6a55",
+      "status": "draft"
+    },
+    "explore.compare.addBtn": {
+      "text": "Додати",
+      "srcHash": "61cc55aa0453184734c3fa0b621eda6fa874bd83",
+      "status": "draft"
+    },
+    "explore.compare.clearBtn": {
+      "text": "Очистити",
+      "srcHash": "719ea396ad92e01b4757ec2b93bb1e5f270f771d",
+      "status": "draft"
+    },
+    "explore.compare.errNoMatch": {
+      "text": "Немає збігів для «{q}».",
+      "srcHash": "b2b5969c06635a4451f55c7dee4c824f1f545fdd",
+      "status": "draft"
+    },
+    "explore.compare.errAlreadyAdded": {
+      "text": "{name} уже є в порівнянні.",
+      "srcHash": "932cae6d53a91c355d0204944cc90058c0cef075",
+      "status": "draft"
+    },
+    "explore.compare.errMaxSix": {
+      "text": "Порівнюйте до шести записів.",
+      "srcHash": "e18ba5582a5003aefaa4fa38b9d15b870d4f3dc6",
+      "status": "draft"
+    },
+    "explore.compare.clashesDetectedSingular": {
+      "text": "! ВИЯВЛЕНО 1 СТРУКТУРНИЙ КОНФЛІКТ",
+      "srcHash": "460ed5aedbc56f2c712a5a9ae7ed63d31305f45f",
+      "status": "draft"
+    },
+    "explore.compare.clashesDetectedPlural": {
+      "text": "! СТРУКТУРНИХ КОНФЛІКТІВ: {count}",
+      "srcHash": "d8e2e80840eb25abba96a2a935e9ea36afe5f4ae",
+      "status": "draft"
+    },
+    "explore.compare.compositePalate": {
+      "text": "Сукупний смаковий профіль",
+      "srcHash": "7b4891b83fa164a33b993bd003b7d851d1878c7f",
+      "status": "draft"
+    },
+    "explore.compare.ratioWeighted": {
+      "text": "Середнє, зважене за пропорціями",
+      "srcHash": "047fd22db880e42070447d613e521ed4e1393487",
+      "status": "draft"
+    },
+    "explore.compare.entriesCount": {
+      "text": "Записів: {count}",
+      "srcHash": "53720fd9908d70f968de40017efd311975010adb",
+      "status": "draft"
+    },
+    "explore.compare.weightedByRatios": {
+      "text": "Зважено за пропорціями стовпців (0–100)",
+      "srcHash": "126fc361589a43fe50877ab5603a8b21ac92ccb9",
+      "status": "draft"
+    },
+    "explore.compare.equalPartsScale": {
+      "text": "Середнє в рівних частках (0–100)",
+      "srcHash": "798464e8beeb21846c2fcca9cd34f5ae40b96eb9",
+      "status": "draft"
+    },
+    "explore.compare.resetEqualParts": {
+      "text": "Скинути до рівних часток",
+      "srcHash": "fa298c9b989d4369dcbe6c35bce8b2e0a28db5fc",
+      "status": "draft"
+    },
+    "explore.compare.pairwiseBreakdown": {
+      "text": "Попарний розбір (пар: {count})",
+      "srcHash": "7368bc9368ee380e58bd9c0109186c823521f01a",
+      "status": "draft"
+    },
+    "explore.compare.expandAll": {
+      "text": "Розгорнути все",
+      "srcHash": "2af9d498f852995329b0033573277dce32d09ba0",
+      "status": "draft"
+    },
+    "explore.compare.collapseAll": {
+      "text": "Згорнути все",
+      "srcHash": "ec898362fe9593764e822dd17c78f1f972c20d90",
+      "status": "draft"
+    },
+    "explore.compare.sharedSummary": {
+      "text": "Спільних: {count}",
+      "srcHash": "5607817fcf8f35ccc8f0b59ebfcd473953117520",
+      "status": "draft"
+    },
+    "explore.compare.bridgesSummary": {
+      "text": "Містків: {count}",
+      "srcHash": "29ff424fc058656fa2ce308a08508d59d12932ac",
+      "status": "draft"
+    },
+    "explore.compare.noDirectPairing": {
+      "text": "Немає прямого кураторського поєднання між {a} і {b}.",
+      "srcHash": "16561f724d4f1230022e8c251e2e7d94540e3ef2",
+      "status": "draft"
+    },
+    "explore.compare.sharedMoleculesList": {
+      "text": "Спільні молекули: {list}.",
+      "srcHash": "e76cb0b4e3f1b2e205fa3dccaf38e8df1766b4de",
+      "status": "draft"
+    },
+    "explore.compare.none": {
+      "text": "немає",
+      "srcHash": "71f8e7976e4cbc4561c9d62fb283e7f788202acb",
+      "status": "draft"
+    },
+    "explore.compare.suggestedBridges": {
+      "text": "Запропоновані інгредієнти-містки",
+      "srcHash": "8fdf800156576e86eab3f878c1d4d1656bd18930",
+      "status": "draft"
+    },
+    "explore.compare.addBridge": {
+      "text": "+ Додати місток",
+      "srcHash": "3fda26c3087b265d131bfe93a92cdb6d149fd5a3",
+      "status": "draft"
+    },
+    "explore.compare.substitutions86": {
+      "text": "Заміни, якщо скінчилося (86):",
+      "srcHash": "4621450df6637f24473ef31956bc0bf5eaa20901",
+      "status": "draft"
+    },
+    "explore.compare.emptyFoods": {
+      "text": "Виберіть від 2 до 6 записів вище, щоб порівняти поруч їхні базові смаки, смакові профілі, криві сенсорного згасання та поєднання.",
+      "srcHash": "3e32edb329a8cc266b0e6d05793274c3279208b3",
+      "status": "draft"
+    },
+    "explore.compare.emptyCompounds": {
+      "text": "Виберіть від 2 до 6 сполук вище, щоб порівняти поруч їхні смакові профілі та криві сенсорного згасання.",
+      "srcHash": "53591e385a160b0cccec526fe9a82b3a1f701331",
+      "status": "draft"
+    }
+  }
+}
